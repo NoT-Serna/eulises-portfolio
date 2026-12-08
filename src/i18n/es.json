@@ -1,0 +1,129 @@
+{
+  "site": {
+    "skipToContent": "Ir al contenido principal",
+    "defaultDescription": "Sitio web académico del Profesor Eulises — biografía, docencia, servicio académico, investigación y contacto."
+  },
+  "nav": {
+    "home": "Inicio",
+    "bio": "Biografía",
+    "teaching": "Docencia",
+    "service": "Servicio",
+    "research": "Investigación",
+    "contact": "Contacto",
+    "mainNavigation": "Navegación principal",
+    "openMenu": "Abrir menú de navegación",
+    "closeMenu": "Cerrar menú de navegación",
+    "languageLabel": "Idioma"
+  },
+  "hero": {
+    "carouselLabel": "Destacados académicos",
+    "previousSlide": "Diapositiva anterior",
+    "nextSlide": "Diapositiva siguiente",
+    "pauseAutoplay": "Pausar presentación",
+    "resumeAutoplay": "Reanudar presentación",
+    "goToSlide": "Ir a la diapositiva {number}",
+    "slideStatus": "Diapositiva {current} de {total}"
+  },
+  "home": {
+    "teachingTitle": "Docencia",
+    "teachingIntro": "Seminarios de grado, coloquios de posgrado y dirección de tesis basados en la lectura crítica y el rigor metodológico.",
+    "teachingCta": "Ver toda la docencia",
+    "serviceTitle": "Servicio",
+    "serviceIntro": "Comités universitarios, consejos editoriales, evaluación por pares y vinculación cultural con la comunidad.",
+    "serviceCta": "Ver todo el servicio",
+    "researchTitle": "Investigación",
+    "researchIntro": "Publicaciones arbitradas, proyectos colaborativos financiados e iniciativas de archivo en acceso abierto.",
+    "researchCta": "Ver toda la investigación",
+    "currentCoursesLabel": "Cursos actuales",
+    "keyRolesLabel": "Cargos principales",
+    "selectedWorksLabel": "Publicaciones destacadas"
+  },
+  "bio": {
+    "eyebrow": "Perfil Académico",
+    "downloadCv": "Descargar CV (PDF)",
+    "shortBioHeading": "En breve",
+    "educationHeading": "Formación Académica",
+    "appointmentsHeading": "Trayectoria Docente",
+    "awardsHeading": "Premios y Becas"
+  },
+  "teaching": {
+    "eyebrow": "Pedagogía y Cursos",
+    "currentHeading": "Cursos Actuales y Próximos",
+    "pastHeading": "Cursos Anteriores Seleccionados",
+    "supervisionHeading": "Dirección de Estudiantes",
+    "philosophyHeading": "Filosofía Docente",
+    "syllabusLink": "Programa",
+    "levels": {
+      "undergraduate": "Grado",
+      "graduate": "Posgrado",
+      "seminar": "Seminario"
+    }
+  },
+  "service": {
+    "eyebrow": "Compromiso Académico",
+    "committeesHeading": "Comités Departamentales y Universitarios",
+    "editorialHeading": "Labor Editorial",
+    "reviewingHeading": "Evaluación de Revistas y Congresos",
+    "outreachHeading": "Divulgación y Comunidad"
+  },
+  "research": {
+    "eyebrow": "Investigación y Publicaciones",
+    "interestsHeading": "Líneas de Investigación",
+    "publicationsHeading": "Publicaciones",
+    "projectsHeading": "Proyectos y Subvenciones",
+    "collaboratorsHeading": "Colaboradores",
+    "filterAllYears": "Todos los años",
+    "filterAllTypes": "Todos los tipos",
+    "filterYearLabel": "Filtrar por año",
+    "filterTypeLabel": "Filtrar por tipo de publicación",
+    "resultsCount": "Mostrando {count} de {total} publicaciones",
+    "noResults": "No hay publicaciones que coincidan con los filtros seleccionados.",
+    "resetFilters": "Restablecer filtros",
+    "doiLabel": "DOI",
+    "preprintLabel": "Preprint / PDF",
+    "bibtexLabel": "BibTeX",
+    "copyBibtex": "Copiar BibTeX",
+    "copied": "Copiado",
+    "types": {
+      "journal": "Artículo de Revista",
+      "conference": "Ponencia en Congreso",
+      "book": "Libro / Monografía",
+      "chapter": "Capítulo de Libro",
+      "preprint": "Preprint"
+    }
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "formHeading": "Enviar un Mensaje",
+    "infoHeading": "Despacho y Contacto Directo",
+    "profilesHeading": "Perfiles Académicos",
+    "nameLabel": "Nombre completo",
+    "namePlaceholder": "Dra. María García",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "usted@universidad.edu",
+    "subjectLabel": "Asunto",
+    "subjectPlaceholder": "Consulta de investigación, tutoría o invitación",
+    "messageLabel": "Mensaje",
+    "messagePlaceholder": "Escriba su mensaje aquí...",
+    "submitButton": "Enviar mensaje",
+    "sendingButton": "Enviando...",
+    "directEmailLabel": "Correo",
+    "officeLabel": "Dirección del despacho",
+    "officeHoursLabel": "Horario de atención",
+    "mapLinkLabel": "Ver ubicación del campus en el mapa",
+    "successMessage": "Gracias — su mensaje ha sido enviado. Responderé a la mayor brevedad.",
+    "demoMessage": "Modo de vista previa: formulario validado correctamente. Configure Formspree/Web3Forms en .env o escriba por correo directo.",
+    "errorMessage": "Ocurrió un problema al enviar el mensaje. Inténtelo de nuevo o utilice el correo directo.",
+    "validationError": "Por favor, complete todos los campos obligatorios con un correo electrónico válido."
+  },
+  "fallback": {
+    "notice": "Esta sección se muestra actualmente en inglés. Próximamente se añadirá su traducción al español."
+  },
+  "footer": {
+    "quickLinks": "Navegación",
+    "contactHeading": "Contacto",
+    "profilesHeading": "Perfiles Académicos",
+    "lastUpdated": "Última actualización",
+    "copyright": "Todos los derechos reservados."
+  }
+}

@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/inter";
+
+@theme {
+  /* Requested warm parchment color palette */
+  --color-canvas: #EBE2CC;
+  --color-surface: #DED6C1;
+  --color-surface-alt: #CFC6B1;
+  --color-taupe: #B7B09E;
+
+  /* WCAG 2.1 AA/AAA harmonizing dark ink & academic accent tones */
+  --color-ink: #23201B;
+  --color-ink-muted: #4F493F;
+  --color-ink-subtle: #5C5549;
+  --color-accent: #6B3F2E;
+  --color-accent-hover: #4E2C1F;
+
+  /* Editorial academic typography */
+  --font-serif: "Newsreader Variable", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-underline-offset: 3px;
+    transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  }
+
+  a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1.25rem;
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+  font-weight: 600;
+  border-radius: 0.375rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* Editorial prose styling for Markdown content */
+.academic-prose {
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  line-height: 1.78;
+}
+
+.academic-prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.academic-prose h2 {
+  font-size: 1.75rem;
+  font-weight: 500;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-taupe);
+}
+
+.academic-prose h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.academic-prose p {
+  color: var(--color-ink);
+}
+
+.academic-prose ul,
+.academic-prose ol {
+  padding-left: 1.5rem;
+}
+
+.academic-prose ul {
+  list-style-type: disc;
+}
+
+.academic-prose ol {
+  list-style-type: decimal;
+}
+
+.academic-prose li + li {
+  margin-top: 0.45rem;
+}
+
+.academic-prose blockquote {
+  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-surface);
+  padding: 1rem 1.25rem;
+  border-radius: 0 0.375rem 0.375rem 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.academic-prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-taupe);
+}
+
+.academic-prose a:hover {
+  text-decoration-color: var(--color-accent);
+}

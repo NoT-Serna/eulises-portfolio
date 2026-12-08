@@ -1,0 +1,112 @@
+---
+import LanguageSelector from './LanguageSelector.astro';
+import { PAGE_SLUGS, type Locale } from '@i18n/config';
+import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+  profile: CollectionEntry<'profile'>['data'];
+}
+
+const { locale, currentPath, profile } = Astro.props;
+const department = getLocalizedText(profile.department, locale).text;
+const university = getLocalizedText(profile.university, locale).text;
+const officeAddress = getLocalizedText(profile.officeAddress, locale).text;
+const year = new Date().getFullYear();
+
+const quickLinks = PAGE_SLUGS.map((slug) => ({
+  label: t(locale, `nav.${slug}` as const),
+  href: getLocalizedPath(`/${slug}`, locale),
+}));
+---
+
+<footer class="mt-16 border-t border-taupe bg-surface text-ink">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Professor Identity & Affiliation -->
+      <div class="space-y-2.5">
+        <p class="font-serif text-xl font-semibold text-ink">{profile.name}</p>
+        <p class="text-sm text-ink-muted">{department}</p>
+        <p class="text-sm text-ink-muted">{university}</p>
+      </div>
+
+      <!-- Quick Links to the 5 Main Pages -->
+      <div>
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-widest text-ink-subtle">
+          {t(locale, 'footer.quickLinks')}
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {quickLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-ink-muted no-underline hover:text-accent hover:underline"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact Details -->
+      <div>
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-widest text-ink-subtle">
+          {t(locale, 'footer.contactHeading')}
+        </h2>
+        <address class="mt-3 space-y-2 text-sm not-italic text-ink-muted">
+          <p>
+            <a
+              href={`mailto:${profile.email}`}
+              class="text-accent underline decoration-taupe hover:decoration-accent"
+            >
+              {profile.email}
+            </a>
+          </p>
+          <p>{officeAddress}</p>
+        </address>
+      </div>
+
+      <!-- Academic Profiles & Language Switcher Repeat -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="font-sans text-xs font-semibold uppercase tracking-widest text-ink-subtle">
+            {t(locale, 'footer.profilesHeading')}
+          </h2>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {profile.profiles.map((item) => (
+              <li>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 rounded-md border border-taupe bg-surface-alt/80 px-2.5 py-1 text-xs font-medium text-ink no-underline hover:border-accent hover:bg-canvas"
+                >
+                  <span>{item.label}</span>
+                  <svg class="h-3 w-3 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="pt-1">
+          <LanguageSelector locale={locale} currentPath={currentPath} compact />
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-2 border-t border-taupe pt-6 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        &copy; {year} {profile.name}. {t(locale, 'footer.copyright')}
+      </p>
+      <p>
+        {t(locale, 'footer.lastUpdated')}: <time datetime={profile.lastUpdated}>{profile.lastUpdated}</time>
+      </p>
+    </div>
+  </div>
+</footer>

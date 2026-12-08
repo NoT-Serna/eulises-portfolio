@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" width="1600" height="760" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ms-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2D261F"/>
+      <stop offset="60%" stop-color="#3E352B"/>
+      <stop offset="100%" stop-color="#23201B"/>
+    </linearGradient>
+    <linearGradient id="page-left" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DED6C1"/>
+      <stop offset="85%" stop-color="#EBE2CC"/>
+      <stop offset="100%" stop-color="#CFC6B1"/>
+    </linearGradient>
+    <linearGradient id="page-right" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CFC6B1"/>
+      <stop offset="15%" stop-color="#EBE2CC"/>
+      <stop offset="100%" stop-color="#DED6C1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="760" fill="url(#ms-bg)"/>
+
+  <!-- Warm Lamp Glow -->
+  <circle cx="1180" cy="360" r="420" fill="#EBE2CC" opacity="0.1"/>
+
+  <!-- Open Archival Codex Spread -->
+  <g transform="translate(820, 120) rotate(-4)">
+    <!-- Leather Cover -->
+    <rect x="-24" y="-18" width="668" height="496" rx="8" fill="#5A3729"/>
+    <rect x="-14" y="-10" width="648" height="480" rx="4" fill="#B7B09E"/>
+
+    <!-- Left Folio -->
+    <rect x="0" y="0" width="310" height="460" rx="2" fill="url(#page-left)"/>
+    <!-- Right Folio -->
+    <rect x="310" y="0" width="310" height="460" rx="2" fill="url(#page-right)"/>
+    <!-- Spine Shadow -->
+    <rect x="304" y="0" width="12" height="460" fill="#23201B" opacity="0.18"/>
+
+    <!-- Illuminated Drop Cap & Ruled Lines (Left Folio) -->
+    <rect x="38" y="48" width="54" height="54" rx="2" fill="#6B3F2E"/>
+    <rect x="44" y="54" width="42" height="42" fill="none" stroke="#EBE2CC" stroke-width="1.5"/>
+    <g stroke="#4F493F" stroke-width="2.5" stroke-linecap="round" opacity="0.55">
+      <line x1="108" y1="58" x2="270" y2="58"/>
+      <line x1="108" y1="76" x2="255" y2="76"/>
+      <line x1="108" y1="94" x2="268" y2="94"/>
+      <line x1="38" y1="126" x2="272" y2="126"/>
+      <line x1="38" y1="146" x2="260" y2="146"/>
+      <line x1="38" y1="166" x2="274" y2="166"/>
+      <line x1="38" y1="186" x2="248" y2="186"/>
+      <line x1="38" y1="220" x2="270" y2="220"/>
+      <line x1="38" y1="240" x2="262" y2="240"/>
+      <line x1="38" y1="260" x2="275" y2="260"/>
+      <line x1="38" y1="280" x2="232" y2="280"/>
+      <line x1="38" y1="316" x2="268" y2="316"/>
+      <line x1="38" y1="336" x2="256" y2="336"/>
+      <line x1="38" y1="356" x2="264" y2="356"/>
+    </g>
+
+    <!-- Marginalia Glosses (Right Folio) -->
+    <g stroke="#4F493F" stroke-width="2.5" stroke-linecap="round" opacity="0.55">
+      <line x1="348" y1="58" x2="510" y2="58"/>
+      <line x1="348" y1="78" x2="500" y2="78"/>
+      <line x1="348" y1="98" x2="515" y2="98"/>
+      <line x1="348" y1="118" x2="495" y2="118"/>
+      <line x1="348" y1="150" x2="512" y2="150"/>
+      <line x1="348" y1="170" x2="504" y2="170"/>
+      <line x1="348" y1="190" x2="518" y2="190"/>
+      <line x1="348" y1="210" x2="482" y2="210"/>
+      <line x1="348" y1="250" x2="512" y2="250"/>
+      <line x1="348" y1="270" x2="496" y2="270"/>
+      <line x1="348" y1="290" x2="508" y2="290"/>
+      <line x1="348" y1="330" x2="502" y2="330"/>
+      <line x1="348" y1="350" x2="488" y2="350"/>
+    </g>
+    <!-- Marginal Notes in Terracotta Ink -->
+    <g stroke="#6B3F2E" stroke-width="2" stroke-linecap="round" opacity="0.72">
+      <line x1="534" y1="68" x2="586" y2="68"/>
+      <line x1="534" y1="82" x2="578" y2="82"/>
+      <line x1="534" y1="96" x2="582" y2="96"/>
+      <line x1="534" y1="254" x2="586" y2="254"/>
+      <line x1="534" y1="268" x2="574" y2="268"/>
+      <rect x="526" y="56" width="68" height="52" fill="none" stroke-dasharray="3 3" stroke-width="1"/>
+    </g>
+
+    <!-- Silk Bookmark Ribbon -->
+    <path d="M 310 0 L 310 495 L 324 478 L 338 495 L 338 0 Z" fill="#6B3F2E" opacity="0.9"/>
+  </g>
+</svg>

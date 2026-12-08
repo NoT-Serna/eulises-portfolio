@@ -1,0 +1,56 @@
+---
+interface HighlightItem {
+  title: string;
+  meta: string;
+}
+
+interface Props {
+  title: string;
+  intro: string;
+  listLabel: string;
+  items: HighlightItem[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const { title, intro, listLabel, items, ctaLabel, ctaHref } = Astro.props;
+---
+
+<section class="flex h-full flex-col justify-between rounded-xl border border-taupe bg-surface p-6 shadow-xs transition-colors hover:border-ink-muted sm:p-7">
+  <div>
+    <h2 class="font-serif text-2xl font-medium text-ink sm:text-[1.75rem]">
+      {title}
+    </h2>
+    <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+      {intro}
+    </p>
+
+    <div class="mt-5 border-t border-taupe/80 pt-4">
+      <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+        {listLabel}
+      </p>
+      <ul class="mt-3 space-y-3">
+        {items.map((item) => (
+          <li class="rounded-md bg-canvas/70 px-3.5 py-2.5">
+            <p class="text-sm font-medium leading-snug text-ink">{item.title}</p>
+            <p class="mt-0.5 text-xs text-ink-muted">{item.meta}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-6 pt-2">
+    <a
+      href={ctaHref}
+      class="group inline-flex items-center gap-1.5 text-sm font-semibold text-accent no-underline hover:text-accent-hover"
+    >
+      <span class="underline decoration-taupe underline-offset-4 group-hover:decoration-accent">
+        {ctaLabel}
+      </span>
+      <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 12h14M13 5l7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</section>

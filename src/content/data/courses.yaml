@@ -1,0 +1,126 @@
+courses:
+  - id: "hum-304"
+    code: "HUM 304"
+    title:
+      en: "Translation, Mobility, and Mediterranean Texts"
+      es: "Traducción, movilidad y textos mediterráneos"
+      it: "Traduzione, mobilità e testi del Mediterraneo"
+      fr: "Traduction, mobilité et textes méditerranéens"
+    term:
+      en: "Fall 2026"
+      es: "Otoño 2026"
+      it: "Autunno 2026"
+      fr: "Automne 2026"
+    year: 2026
+    level: "undergraduate"
+    current: true
+    description:
+      en: "Examines how multilingual glossaries, travel narratives, and civic chronicles circulated between Iberian, Italian, and French ports from 1450 to 1700."
+      es: "Analiza cómo glosarios multilingües, relatos de viaje y crónicas cívicas circularon entre puertos ibéricos, italianos y franceses entre 1450 y 1700."
+      it: "Esamina la circolazione di glossari multilingue, resoconti di viaggio e cronache civiche tra porti iberici, italiani e francesi dal 1450 al 1700."
+      fr: "Examine la circulation des glossaires multilingues, récits de voyage et chroniques civiques entre ports ibériques, italiens et français de 1450 à 1700."
+    syllabusUrl: "/cv/Eulises_CV.pdf"
+
+  - id: "hum-612"
+    code: "HUM 612"
+    title:
+      en: "Digital Scholarly Editing & Archival Standards"
+      es: "Edición académica digital y estándares de archivo"
+      it: "Edizione critica digitale e standard archivistici"
+      fr: "Édition savante numérique et normes archivistiques"
+    term:
+      en: "Fall 2026"
+      es: "Otoño 2026"
+      it: "Autunno 2026"
+      fr: "Automne 2026"
+    year: 2026
+    level: "graduate"
+    current: true
+    description:
+      en: "Hands-on doctoral seminar covering TEI-XML encoding, sustainable plain-text archival pipelines, and critical apparatus design."
+      es: "Seminario doctoral práctico sobre codificación TEI-XML, flujos archivísticos sostenibles y diseño de aparatos críticos."
+      it: "Seminario dottorale pratico su codifica TEI-XML, flussi archivistici sostenibili e progettazione di apparati critici."
+      fr: "Séminaire doctoral pratique consacré à l'encodage TEI-XML, aux chaînes archivistiques pérennes et à la conception d'apparats critiques."
+    syllabusUrl: "/cv/Eulises_CV.pdf"
+
+  - id: "hum-418"
+    code: "HUM 418"
+    title:
+      en: "Historiography & the Ethics of the Archive"
+      es: "Historiografía y ética del archivo"
+      it: "Storiografia ed etica dell'archivio"
+      fr: "Historiographie et éthique de l'archive"
+    term:
+      en: "Spring 2026"
+      es: "Primavera 2026"
+      it: "Primavera 2026"
+      fr: "Printemps 2026"
+    year: 2026
+    level: "seminar"
+    current: false
+    description:
+      en: "Upper-level research seminar questioning archival silences, provenance documentation, and public memory."
+      es: "Seminario avanzado de investigación sobre los silencios del archivo, la procedencia documental y la memoria pública."
+      it: "Seminario avanzato di ricerca sui silenzi archivistici, la documentazione di provenienza e la memoria pubblica."
+      fr: "Séminaire avancé de recherche interrogeant les silences archivistiques, la provenance et la mémoire publique."
+
+  - id: "hum-201"
+    code: "HUM 201"
+    title:
+      en: "Foundations of Comparative Philology"
+      es: "Fundamentos de filología comparada"
+      it: "Fondamenti di filologia comparata"
+      fr: "Fondements de la philologie comparée"
+    term:
+      en: "Fall 2025"
+      es: "Otoño 2025"
+      it: "Autunno 2025"
+      fr: "Automne 2025"
+    year: 2025
+    level: "undergraduate"
+    current: false
+    description:
+      en: "Introduces textual criticism, manuscript materiality, and comparative reading across Romance traditions."
+      es: "Introduce la crítica textual, la materialidad del manuscrito y la lectura comparada en las tradiciones románicas."
+      it: "Introduce alla critica testuale, alla materialità del manoscritto e alla lettura comparata nelle tradizioni romanze."
+      fr: "Initie à la critique textuelle, à la matérialité des manuscrits et à la lecture comparée des traditions romanes."
+
+supervision:
+  - student: "Elena Marchetti"
+    level:
+      en: "Ph.D. Candidate (Primary Advisor)"
+      es: "Doctoranda (Director principal)"
+      it: "Dottoranda (Relatore principale)"
+      fr: "Doctorante (Directeur de thèse)"
+    topic:
+      en: "Bilingual Notarial Registers in Sixteenth-Century Genoa and Barcelona"
+      es: "Registros notariales bilingües en la Génova y Barcelona del siglo XVI"
+      it: "Registri notarili bilingui nella Genova e Barcellona del Cinquecento"
+      fr: "Registres notariaux bilingues à Gênes et Barcelone au XVIe siècle"
+    period: "2023 – Present"
+
+  - student: "Lucas Moreau"
+    level:
+      en: "Ph.D. Candidate (Co-Advisor)"
+      es: "Doctorando (Codirector)"
+      it: "Dottorando (Correlatore)"
+      fr: "Doctorant (Co-directeur)"
+    topic:
+      en: "Computational Stemmatology for Vernacular Translation Networks"
+      es: "Estematología computacional para redes de traducción vernácula"
+      it: "Stemmatologia computazionale per reti di traduzione volgare"
+      fr: "Stemmatologie computationnelle pour les réseaux de traduction vernaculaire"
+    period: "2024 – Present"
+
+  - student: "Sofía Delgado"
+    level:
+      en: "M.A. Thesis (Completed)"
+      es: "Tesis de Máster (Finalizada)"
+      it: "Tesi Magistrale (Conclusa)"
+      fr: "Mémoire de Master (Soutenu)"
+    topic:
+      en: "Open-Access Pedagogical Editions for Municipal Archives"
+      es: "Ediciones pedagógicas en acceso abierto para archivos municipales"
+      it: "Edizioni pedagogiche ad accesso aperto per archivi comunali"
+      fr: "Éditions pédagogiques en libre accès pour les archives municipales"
+    period: "2024 – 2025"

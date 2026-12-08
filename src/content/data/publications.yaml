@@ -1,0 +1,118 @@
+publications:
+  - id: "eulises-2026-margins"
+    title: "Margins of the Mediterranean: Multilingual Glosses and Civic Memory (1480–1640)"
+    authors: "Eulises"
+    venue: "Mediterranean University Press"
+    year: 2026
+    type: "book"
+    summary:
+      en: "A comparative monograph tracing marginal annotations across Spanish, Italian, and French municipal codices."
+      es: "Monografía comparada sobre las anotaciones marginales en códices municipales españoles, italianos y franceses."
+      it: "Monografia comparata sulle annotazioni marginali nei codici comunali spagnoli, italiani e francesi."
+      fr: "Monographie comparée retraçant les annotations marginales dans les codex municipaux espagnols, italiens et français."
+    doi: "10.1234/mup.2026.001"
+    preprintUrl: "https://doi.org/10.1234/mup.2026.001"
+    bibtex: "@book{eulises2026margins,\n  author = {Eulises},\n  title = {Margins of the Mediterranean: Multilingual Glosses and Civic Memory (1480--1640)},\n  publisher = {Mediterranean University Press},\n  year = {2026}\n}"
+    featured: true
+
+  - id: "eulises-2025-archival-alignment"
+    title: "Cross-Lingual Variant Alignment in Early Modern Port Chronicles"
+    authors: "Eulises, Elena Marchetti"
+    venue: "Journal of Mediterranean Textual Studies, 19(2), 114–142"
+    year: 2025
+    type: "journal"
+    summary:
+      en: "Introduces a lightweight philological alignment method for parallel vernacular witnesses."
+      es: "Presenta un método filológico ligero de alineación para testimonios vernáculos paralelos."
+      it: "Introduce un metodo filologico leggero di allineamento per testimoni volgari paralleli."
+      fr: "Présente une méthode philologique légère d'alignement pour des témoins vernaculaires parallèles."
+    doi: "10.1234/jmts.2025.192"
+    preprintUrl: "https://arxiv.org/"
+    bibtex: "@article{eulises2025alignment,\n  author = {Eulises and Marchetti, Elena},\n  title = {Cross-Lingual Variant Alignment in Early Modern Port Chronicles},\n  journal = {Journal of Mediterranean Textual Studies},\n  volume = {19},\n  number = {2},\n  pages = {114--142},\n  year = {2025}\n}"
+    featured: true
+
+  - id: "eulises-2024-sustainable-editions"
+    title: "Minimal Computing for Multilingual Scholarly Editions"
+    authors: "Eulises, Lucas Moreau"
+    venue: "Proceedings of the International Conference on Digital Humanities (DH 2024)"
+    year: 2024
+    type: "conference"
+    summary:
+      en: "Evaluates static-site architectures for long-term preservation of annotated archival corpora."
+      es: "Evalúa arquitecturas de sitios estáticos para la preservación a largo plazo de corpus archivísticos anotados."
+      it: "Valuta architetture statiche per la conservazione a lungo termine di corpora archivistici annotati."
+      fr: "Évalue les architectures de sites statiques pour la préservation à long terme de corpus annotés."
+    doi: "10.1234/dh.2024.088"
+    preprintUrl: "https://hal.science/"
+    bibtex: "@inproceedings{eulises2024minimal,\n  author = {Eulises and Moreau, Lucas},\n  title = {Minimal Computing for Multilingual Scholarly Editions},\n  booktitle = {Proceedings of Digital Humanities 2024},\n  year = {2024}\n}"
+    featured: true
+
+  - id: "eulises-2023-glossaries"
+    title: "Merchant Phrasebooks as Instruments of Cultural Diplomacy"
+    authors: "Eulises"
+    venue: "In: Languages in Motion in Early Modern Europe, pp. 87–112"
+    year: 2023
+    type: "chapter"
+    doi: "10.1234/lme.2023.005"
+    bibtex: "@incollection{eulises2023phrasebooks,\n  author = {Eulises},\n  title = {Merchant Phrasebooks as Instruments of Cultural Diplomacy},\n  booktitle = {Languages in Motion in Early Modern Europe},\n  pages = {87--112},\n  year = {2023}\n}"
+    featured: false
+
+  - id: "eulises-2026-preprint-ocr"
+    title: "Benchmarks for Handwritten Romance Glosses in Mixed-Script Folios"
+    authors: "Eulises, Sofía Delgado, Lucas Moreau"
+    venue: "Working Paper / Humanities Commons Preprint"
+    year: 2026
+    type: "preprint"
+    preprintUrl: "https://hcommons.org/"
+    bibtex: "@misc{eulises2026benchmarks,\n  author = {Eulises and Delgado, Sof{\\'i}a and Moreau, Lucas},\n  title = {Benchmarks for Handwritten Romance Glosses in Mixed-Script Folios},\n  year = {2026}\n}"
+    featured: false
+
+projects:
+  - id: "med-open-archive"
+    title:
+      en: "MED-OPEN: Federated Multilingual Civic Archives"
+      es: "MED-OPEN: Archivos Cívicos Multilingües Federados"
+      it: "MED-OPEN: Archivi Civici Multilingue Federati"
+      fr: "MED-OPEN : Archives Civiques Multilingues Fédérées"
+    funder: "European Humanities Research Grant (#EH-2024-419)"
+    period: "2024 – 2028"
+    role:
+      en: "Principal Investigator"
+      es: "Investigador Principal"
+      it: "Responsabile Scientifico (PI)"
+      fr: "Chercheur Principal (PI)"
+    description:
+      en: "Building an interoperable, open-licensed corpus of multilingual municipal statutes and correspondence across four Mediterranean partner archives."
+      es: "Construcción de un corpus interoperable y de licencia abierta de estatutos municipales y correspondencia multilingüe en cuatro archivos mediterráneos."
+      it: "Realizzazione di un corpus interoperabile con licenza aperta di statuti comunali e corrispondenza multilingue tra quattro archivi partner."
+      fr: "Constitution d'un corpus interopérable sous licence ouverte de statuts municipaux et de correspondances multilingues entre quatre archives partenaires."
+
+  - id: "gloss-lab"
+    title:
+      en: "GlossLab: Collaborative Annotation Framework"
+      es: "GlossLab: Marco Colaborativo de Anotación"
+      it: "GlossLab: Piattaforma Collaborativa di Annotazione"
+      fr: "GlossLab : Cadre Collaboratif d'Annotation"
+    funder: "National Digital Scholarship Initiative"
+    period: "2022 – 2025"
+    role:
+      en: "Co-Investigator"
+      es: "Co-investigador"
+      it: "Co-responsabile"
+      fr: "Co-chercheur"
+    description:
+      en: "Open-source workflows for student-assisted transcription and parallel translation of archival booklets."
+      es: "Flujos de trabajo de código abierto para la transcripción asistida por estudiantes y la traducción paralela de cuadernos de archivo."
+      it: "Flussi open-source per la trascrizione assistita da studenti e la traduzione parallela di fascicoli d'archivio."
+      fr: "Chaînes open-source pour la transcription participative et la traduction parallèle de cahiers d'archives."
+
+collaborators:
+  - name: "Prof. Chiara Conti"
+    affiliation: "Università di Bologna"
+    url: "https://www.unibo.it/"
+  - name: "Dr. Antoine Lefèvre"
+    affiliation: "CNRS / Institut de Recherche et d'Histoire des Textes"
+    url: "https://www.irht.cnrs.fr/"
+  - name: "Prof. Javier Morales"
+    affiliation: "Universidad de Salamanca"
+    url: "https://www.usal.es/"

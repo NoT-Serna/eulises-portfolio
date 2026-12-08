@@ -1,0 +1,136 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HeroSlider from '@components/HeroSlider.astro';
+import HomeSectionCard from '@components/HomeSectionCard.astro';
+import type { Locale } from '@i18n/config';
+import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
+import {
+  getCoursesData,
+  getHeroSlides,
+  getPublicationsData,
+  getServiceData,
+  getSiteProfile,
+} from '@utils/content';
+import { sortPublicationsByYear } from '@utils/publications';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const currentPath = getLocalizedPath('/', locale);
+const [profile, slides, coursesData, serviceData, publicationsData] = await Promise.all([
+  getSiteProfile(),
+  getHeroSlides(),
+  getCoursesData(),
+  getServiceData(),
+  getPublicationsData(),
+]);
+
+const currentCourses = coursesData.courses
+  .filter((c) => c.current)
+  .slice(0, 3)
+  .map((c) => ({
+    title: `${c.code} — ${getLocalizedText(c.title, locale).text}`,
+    meta: `${getLocalizedText(c.term, locale).text} · ${t(locale, `teaching.levels.${c.level}` as const)}`,
+  }));
+
+const featuredService = [
+  ...serviceData.committees
+    .filter((c) => c.featured)
+    .map((c) => ({
+      title: getLocalizedText(c.role, locale).text,
+      meta: `${getLocalizedText(c.body, locale).text} · ${c.period}`,
+    })),
+  ...serviceData.editorial
+    .filter((e) => e.featured)
+    .map((e) => ({
+      title: `${getLocalizedText(e.role, locale).text} — ${e.journal}`,
+      meta: e.period,
+    })),
+].slice(0, 3);
+
+const latestPublications = sortPublicationsByYear(publicationsData.publications)
+  .slice(0, 3)
+  .map((p) => ({
+    title: p.title,
+    meta: `${p.year} · ${p.venue}`,
+  }));
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: getLocalizedText(profile.honorificTitle, locale).text,
+  affiliation: {
+    '@type': 'Organization',
+    name: getLocalizedText(profile.university, locale).text,
+  },
+  email: `mailto:${profile.email}`,
+  sameAs: profile.profiles.map((p) => p.url),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'nav.home')}
+  description={getLocalizedText(profile.shortBio, locale).text}
+  currentPath={currentPath}
+  structuredData={personSchema}
+  isHome
+>
+  <HeroSlider locale={locale} slides={slides} />
+
+  <!-- Subtle Academic Identity Strip -->
+  <section class="border-b border-taupe/70 bg-surface/55">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div>
+        <p class="font-serif text-lg font-medium text-ink">
+          {getLocalizedText(profile.honorificTitle, locale).text}
+        </p>
+        <p class="text-sm text-ink-muted">
+          {getLocalizedText(profile.department, locale).text} · {getLocalizedText(profile.university, locale).text}
+        </p>
+      </div>
+      <a
+        href={getLocalizedPath('/bio', locale)}
+        class="inline-flex w-fit items-center gap-1.5 rounded-md border border-taupe bg-canvas px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink no-underline hover:border-accent hover:text-accent"
+      >
+        <span>{t(locale, 'nav.bio')}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Three Required Heading 2 Summary Sections: Teaching, Service, Research -->
+  <div class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-3 lg:gap-8">
+      <HomeSectionCard
+        title={t(locale, 'home.teachingTitle')}
+        intro={t(locale, 'home.teachingIntro')}
+        listLabel={t(locale, 'home.currentCoursesLabel')}
+        items={currentCourses}
+        ctaLabel={t(locale, 'home.teachingCta')}
+        ctaHref={getLocalizedPath('/teaching', locale)}
+      />
+
+      <HomeSectionCard
+        title={t(locale, 'home.serviceTitle')}
+        intro={t(locale, 'home.serviceIntro')}
+        listLabel={t(locale, 'home.keyRolesLabel')}
+        items={featuredService}
+        ctaLabel={t(locale, 'home.serviceCta')}
+        ctaHref={getLocalizedPath('/service', locale)}
+      />
+
+      <HomeSectionCard
+        title={t(locale, 'home.researchTitle')}
+        intro={t(locale, 'home.researchIntro')}
+        listLabel={t(locale, 'home.selectedWorksLabel')}
+        items={latestPublications}
+        ctaLabel={t(locale, 'home.researchCta')}
+        ctaHref={getLocalizedPath('/research', locale)}
+      />
+    </div>
+  </div>
+</BaseLayout>

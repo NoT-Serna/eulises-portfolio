@@ -1,0 +1,152 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/PageHeader.astro';
+import FallbackNotice from '@components/FallbackNotice.astro';
+import type { Locale } from '@i18n/config';
+import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
+import { getCoursesData, getLocalizedPage } from '@utils/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const currentPath = getLocalizedPath('/teaching', locale);
+const [{ entry, isFallback }, coursesData] = await Promise.all([
+  getLocalizedPage('teaching', locale),
+  getCoursesData(),
+]);
+const { Content } = await render(entry);
+
+const currentCourses = coursesData.courses.filter((c) => c.current);
+const pastCourses = coursesData.courses.filter((c) => !c.current);
+---
+
+<BaseLayout
+  locale={locale}
+  title={entry.data.title}
+  description={entry.data.description}
+  currentPath={currentPath}
+>
+  <PageHeader
+    eyebrow={t(locale, 'teaching.eyebrow')}
+    title={entry.data.title}
+    lead={entry.data.lead}
+  />
+
+  <div class="mx-auto max-w-6xl space-y-14 px-4 pt-10 sm:px-6 sm:pt-12 lg:px-8">
+    {isFallback && <FallbackNotice locale={locale} />}
+
+    <!-- Current Courses -->
+    <section>
+      <h2 class="border-b border-taupe pb-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
+        {t(locale, 'teaching.currentHeading')}
+      </h2>
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        {currentCourses.map((course) => (
+          <article class="flex flex-col justify-between rounded-xl border border-taupe bg-surface p-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded bg-ink px-2.5 py-0.5 text-xs font-semibold text-canvas">
+                  {course.code}
+                </span>
+                <span class="rounded border border-taupe bg-surface-alt px-2.5 py-0.5 text-xs font-medium text-ink">
+                  {t(locale, `teaching.levels.${course.level}` as const)}
+                </span>
+                <span class="text-xs font-medium text-ink-subtle">
+                  {getLocalizedText(course.term, locale).text}
+                </span>
+              </div>
+
+              <h3 class="mt-3 font-serif text-xl font-medium text-ink">
+                {getLocalizedText(course.title, locale).text}
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                {getLocalizedText(course.description, locale).text}
+              </p>
+            </div>
+
+            {course.syllabusUrl && (
+              <div class="mt-5 pt-3 border-t border-taupe/70">
+                <a
+                  href={course.syllabusUrl}
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent no-underline hover:text-accent-hover"
+                >
+                  <span class="underline decoration-taupe underline-offset-4 hover:decoration-accent">
+                    {t(locale, 'teaching.syllabusLink')} (PDF)
+                  </span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Past Courses -->
+    <section>
+      <h2 class="border-b border-taupe pb-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
+        {t(locale, 'teaching.pastHeading')}
+      </h2>
+      <ul class="mt-6 space-y-4">
+        {pastCourses.map((course) => (
+          <li class="rounded-xl border border-taupe bg-surface/80 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded bg-surface-alt px-2 py-0.5 text-xs font-semibold text-ink">
+                  {course.code}
+                </span>
+                <span class="text-xs font-medium text-ink-subtle">
+                  {t(locale, `teaching.levels.${course.level}` as const)}
+                </span>
+              </div>
+              <span class="text-xs font-semibold text-ink-muted">
+                {getLocalizedText(course.term, locale).text}
+              </span>
+            </div>
+            <h3 class="mt-2 font-serif text-lg font-medium text-ink">
+              {getLocalizedText(course.title, locale).text}
+            </h3>
+            <p class="mt-1.5 text-sm text-ink-muted">
+              {getLocalizedText(course.description, locale).text}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Student Supervision -->
+    <section>
+      <h2 class="border-b border-taupe pb-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
+        {t(locale, 'teaching.supervisionHeading')}
+      </h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        {coursesData.supervision.map((item) => (
+          <li class="rounded-xl border border-taupe bg-surface p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-accent">
+              {getLocalizedText(item.level, locale).text}
+            </p>
+            <h3 class="mt-1.5 font-serif text-lg font-medium text-ink">{item.student}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              {getLocalizedText(item.topic, locale).text}
+            </p>
+            <p class="mt-3 text-xs font-medium text-ink-subtle">{item.period}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Teaching Philosophy -->
+    <section class="rounded-xl border border-taupe bg-surface p-6 sm:p-8">
+      <h2 class="font-serif text-2xl font-medium text-ink sm:text-3xl">
+        {t(locale, 'teaching.philosophyHeading')}
+      </h2>
+      <div class="academic-prose mt-4">
+        <Content />
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,118 @@
+committees:
+  - role:
+      en: "Chair, Graduate Studies & Curriculum Committee"
+      es: "Presidente, Comité de Posgrado y Plan de Estudios"
+      it: "Presidente, Commissione Dottorato e Didattica"
+      fr: "Président, Commission des Études Doctorales"
+    body:
+      en: "Department of Comparative Humanities"
+      es: "Departamento de Humanidades Comparadas"
+      it: "Dipartimento di Studi Umanistici Comparati"
+      fr: "Département d'Humanités Comparées"
+    period: "2024 – Present"
+    featured: true
+
+  - role:
+      en: "Member, University Open Science & Library Board"
+      es: "Miembro, Junta Universitaria de Ciencia Abierta y Bibliotecas"
+      it: "Membro, Comitato di Ateneo per la Scienza Aperta e le Biblioteche"
+      fr: "Membre, Conseil Universitaire de la Science Ouverte"
+    body:
+      en: "Mediterranean Institute of Higher Studies"
+      es: "Instituto Mediterráneo de Estudios Superiores"
+      it: "Istituto Mediterraneo di Studi Superiori"
+      fr: "Institut Méditerranéen des Hautes Études"
+    period: "2022 – Present"
+    featured: true
+
+  - role:
+      en: "Faculty Representative, Academic Senate"
+      es: "Representante Docente, Senado Académico"
+      it: "Rappresentante dei Docenti, Senato Accademico"
+      fr: "Représentant des Enseignants, Sénat Académique"
+    body:
+      en: "Mediterranean Institute of Higher Studies"
+      es: "Instituto Mediterráneo de Estudios Superiores"
+      it: "Istituto Mediterraneo di Studi Superiori"
+      fr: "Institut Méditerranéen des Hautes Études"
+    period: "2020 – 2024"
+    featured: false
+
+editorial:
+  - role:
+      en: "Associate Editor"
+      es: "Editor Asociado"
+      it: "Redattore Associato"
+      fr: "Rédacteur Associé"
+    journal: "Journal of Mediterranean Textual Studies"
+    period: "2022 – Present"
+    featured: true
+
+  - role:
+      en: "Editorial Board Member"
+      es: "Miembro del Consejo Editorial"
+      it: "Membro del Comitato Editoriale"
+      fr: "Membre du Comité de Rédaction"
+    journal: "Digital Philology & Archival Review"
+    period: "2019 – Present"
+    featured: false
+
+reviewing:
+  - venue: "Comparative Literature Studies"
+    type:
+      en: "Peer Reviewer"
+      es: "Evaluador por pares"
+      it: "Revisore paritario"
+      fr: "Évaluateur par les pairs"
+    period: "2018 – Present"
+
+  - venue: "Alliance of Digital Humanities Organizations (ADHO)"
+    type:
+      en: "Program Committee"
+      es: "Comité de Programa"
+      it: "Comitato di Programma"
+      fr: "Comité de Programme"
+    period: "2021 – Present"
+
+  - venue: "European Research Council (ERC)"
+    type:
+      en: "External Grant Reviewer"
+      es: "Evaluador Externo de Proyectos"
+      it: "Valutatore Esterno di Progetti"
+      fr: "Expert Évaluateur Externe"
+    period: "2023 – Present"
+
+outreach:
+  - title:
+      en: "Civic Archive Digitization Workshops"
+      es: "Talleres de Digitalización de Archivos Cívicos"
+      it: "Laboratori di Digitalizzazione degli Archivi Civici"
+      fr: "Ateliers de Numérisation des Archives Civiques"
+    organization:
+      en: "Municipal Library Network"
+      es: "Red de Bibliotecas Municipales"
+      it: "Rete delle Biblioteche Comunali"
+      fr: "Réseau des Bibliothèques Municipales"
+    year: "2024 – 2026"
+    description:
+      en: "Annual public workshops training local librarians and students in archival preservation and bilingual cataloguing."
+      es: "Talleres públicos anuales para formar a bibliotecarios locales y estudiantes en preservación archivística y catalogación bilingüe."
+      it: "Laboratori pubblici annuali dedicati a bibliotecari e studenti su conservazione archivistica e catalogazione bilingue."
+      fr: "Ateliers publics annuels formant bibliothécaires locaux et étudiants à la conservation et au catalogage bilingue."
+
+  - title:
+      en: "Radio & Podcast Series: Voices of the Archive"
+      es: "Serie de Radio y Pódcast: Voces del Archivo"
+      it: "Serie Radio e Podcast: Voci dall'Archivio"
+      fr: "Série Radio et Podcast : Voix de l'Archive"
+    organization:
+      en: "Public Humanities Broadcast"
+      es: "Emisora de Humanidades Públicas"
+      it: "Emittente di Public Humanities"
+      fr: "Radio des Humanités Publiques"
+    year: "2023"
+    description:
+      en: "Six-part multilingual conversation exploring overlooked historical correspondence with museum curators."
+      es: "Serie multilingüe de seis episodios sobre correspondencia histórica poco estudiada junto a comisarios de museos."
+      it: "Ciclo multilingue in sei puntate dedicato alla corrispondenza storica dimenticata con curatori museali."
+      fr: "Série multilingue en six épisodes explorant des correspondances historiques méconnues avec des conservateurs."

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 740" width="600" height="740" role="img" aria-label="Editorial academic portrait placeholder for Professor Eulises">
+  <defs>
+    <linearGradient id="port-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DED6C1"/>
+      <stop offset="100%" stop-color="#CFC6B1"/>
+    </linearGradient>
+    <linearGradient id="port-arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EBE2CC"/>
+      <stop offset="100%" stop-color="#DED6C1"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="740" fill="url(#port-bg)"/>
+  <rect x="24" y="24" width="552" height="692" fill="none" stroke="#B7B09E" stroke-width="2"/>
+
+  <!-- Warm Arch Frame -->
+  <path d="M 85 670 L 85 260 A 215 215 0 0 1 515 260 L 515 670 Z" fill="url(#port-arch)" stroke="#B7B09E" stroke-width="2"/>
+
+  <!-- Subtle Library Lines Behind -->
+  <g stroke="#CFC6B1" stroke-width="1.5">
+    <line x1="120" y1="220" x2="480" y2="220"/>
+    <line x1="110" y1="340" x2="490" y2="340"/>
+    <line x1="110" y1="460" x2="490" y2="460"/>
+  </g>
+
+  <!-- Refined Academic Portrait Silhouette -->
+  <g fill="#4F493F">
+    <circle cx="300" cy="285" r="76"/>
+    <path d="M 148 670 C 154 520 210 432 300 432 C 390 432 446 520 452 670 Z"/>
+  </g>
+  <!-- Lapel / Collar Editorial Detail -->
+  <polygon points="274,434 300,510 326,434" fill="#EBE2CC"/>
+  <polygon points="292,456 300,516 308,456" fill="#6B3F2E"/>
+
+  <!-- Monogram Seal -->
+  <circle cx="300" cy="612" r="24" fill="#EBE2CC" stroke="#B7B09E" stroke-width="1.5"/>
+  <text x="300" y="621" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#23201B">E</text>
+</svg>

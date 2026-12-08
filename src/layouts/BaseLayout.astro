@@ -1,0 +1,130 @@
+---
+import '@styles/global.css';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import { LOCALE_META, type Locale } from '@i18n/config';
+import { getAlternateLinks, getLocalizedText, t } from '@i18n/utils';
+import { getSiteProfile } from '@utils/content';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  currentPath: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  isHome?: boolean;
+}
+
+const {
+  locale,
+  title,
+  description,
+  currentPath,
+  structuredData,
+  isHome = false,
+} = Astro.props;
+
+const profile = await getSiteProfile();
+const siteUrl = (Astro.site?.toString() || 'https://eulises-academic.example.edu').replace(/\/+$/, '');
+const canonicalUrl = `${siteUrl}${currentPath}`;
+const alternateLinks = getAlternateLinks(currentPath, siteUrl);
+const metaDescription = description || t(locale, 'site.defaultDescription');
+const fullTitle = isHome ? `${profile.name} — ${getLocalizedText(profile.honorificTitle, locale).text}` : `${title} — ${profile.name}`;
+const ogLocale = LOCALE_META[locale].ogLocale;
+
+const jsonLdList = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {alternateLinks.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:site_name" content={profile.name} />
+
+    <!-- Twitter / Summary Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+
+    {jsonLdList.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    {isHome && locale === 'en' && (
+      <script is:inline>
+        (function () {
+          try {
+            if (window.location.pathname !== '/' && window.location.pathname !== '/index.html') return;
+            var stored = window.localStorage.getItem('preferred-locale');
+            var supported = ['es', 'it', 'fr'];
+            if (stored) {
+              if (supported.indexOf(stored) !== -1) {
+                window.location.replace('/' + stored + '/');
+              }
+              return;
+            }
+            var langs = navigator.languages || [navigator.language || 'en'];
+            for (var i = 0; i < langs.length; i++) {
+              var code = String(langs[i]).slice(0, 2).toLowerCase();
+              if (code === 'en') return;
+              if (supported.indexOf(code) !== -1) {
+                window.location.replace('/' + code + '/');
+                return;
+              }
+            }
+          } catch (e) {
+            /* ignore storage access errors */
+          }
+        })();
+      </script>
+    )}
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-surface-alt selection:text-ink">
+    <a href="#main-content" class="skip-link">
+      {t(locale, 'site.skipToContent')}
+    </a>
+
+    <Header locale={locale} currentPath={currentPath} profile={profile} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer locale={locale} currentPath={currentPath} profile={profile} />
+
+    <script is:inline>
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest && event.target.closest('[data-locale-choice]');
+        if (!link) return;
+        var chosen = link.getAttribute('data-locale-choice');
+        if (chosen) {
+          try {
+            window.localStorage.setItem('preferred-locale', chosen);
+          } catch (e) {
+            /* ignore storage errors */
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,153 @@
+---
+import LanguageSelector from './LanguageSelector.astro';
+import { PAGE_SLUGS, type Locale } from '@i18n/config';
+import { getLocalizedPath, getLocalizedText, stripLocalePrefix, t } from '@i18n/utils';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+  profile: CollectionEntry<'profile'>['data'];
+}
+
+const { locale, currentPath, profile } = Astro.props;
+const activeBase = stripLocalePrefix(currentPath);
+const homeHref = getLocalizedPath('/', locale);
+const navItems = PAGE_SLUGS.map((slug) => ({
+  slug,
+  label: t(locale, `nav.${slug}` as const),
+  href: getLocalizedPath(`/${slug}`, locale),
+  isActive: activeBase === `/${slug}`,
+}));
+const deptShort = getLocalizedText(profile.department, locale).text;
+---
+
+<header class="sticky top-0 z-40 border-b border-taupe bg-canvas/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+    <!-- Brand / Professor Name -->
+    <a
+      href={homeHref}
+      class="group flex items-baseline gap-2.5 text-ink no-underline hover:text-ink"
+    >
+      <span class="font-serif text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+        {profile.name}
+      </span>
+      <span class="hidden border-l border-taupe pl-2.5 text-xs font-medium text-ink-muted lg:inline-block">
+        {deptShort}
+      </span>
+    </a>
+
+    <!-- Desktop Navigation + Language Selector -->
+    <div class="hidden items-center gap-6 md:flex">
+      <nav aria-label={t(locale, 'nav.mainNavigation')}>
+        <ul class="flex items-center gap-1 lg:gap-2">
+          {navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={item.isActive ? 'page' : undefined}
+                class:list={[
+                  'relative inline-block rounded-md px-3 py-1.5 text-sm font-medium no-underline transition-colors',
+                  item.isActive
+                    ? 'bg-surface text-ink after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-accent'
+                    : 'text-ink-muted hover:bg-surface/70 hover:text-ink',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <LanguageSelector locale={locale} currentPath={currentPath} compact />
+    </div>
+
+    <!-- Mobile Controls -->
+    <div class="flex items-center gap-2.5 md:hidden">
+      <LanguageSelector locale={locale} currentPath={currentPath} compact />
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe bg-surface text-ink hover:bg-surface-alt"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label={t(locale, 'nav.openMenu')}
+        data-open-label={t(locale, 'nav.openMenu')}
+        data-close-label={t(locale, 'nav.closeMenu')}
+      >
+        <svg class="h-5 w-5" data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg class="hidden h-5 w-5" data-icon-close viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="6" y1="18" x2="18" y2="6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden border-t border-taupe bg-surface md:hidden"
+  >
+    <nav aria-label={t(locale, 'nav.mainNavigation')} class="mx-auto max-w-6xl px-4 py-3">
+      <ul class="flex flex-col gap-1">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={item.isActive ? 'page' : undefined}
+              class:list={[
+                'block rounded-md px-3.5 py-2.5 text-base font-medium no-underline transition-colors',
+                item.isActive
+                  ? 'border-l-2 border-accent bg-surface-alt text-ink'
+                  : 'text-ink-muted hover:bg-surface-alt/70 hover:text-ink',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  if (toggleBtn && drawer) {
+    const openIcon = toggleBtn.querySelector('[data-icon-open]');
+    const closeIcon = toggleBtn.querySelector('[data-icon-close]');
+
+    const setExpanded = (expanded: boolean) => {
+      toggleBtn.setAttribute('aria-expanded', String(expanded));
+      toggleBtn.setAttribute(
+        'aria-label',
+        expanded
+          ? toggleBtn.getAttribute('data-close-label') || 'Close menu'
+          : toggleBtn.getAttribute('data-open-label') || 'Open menu',
+      );
+      drawer.classList.toggle('hidden', !expanded);
+      openIcon?.classList.toggle('hidden', expanded);
+      closeIcon?.classList.toggle('hidden', !expanded);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const current = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setExpanded(!current);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setExpanded(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>

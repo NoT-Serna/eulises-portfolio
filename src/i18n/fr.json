@@ -1,0 +1,129 @@
+{
+  "site": {
+    "skipToContent": "Aller au contenu principal",
+    "defaultDescription": "Site académique du Professeur Eulises — biographie, enseignement, service universitaire, recherche et contact."
+  },
+  "nav": {
+    "home": "Accueil",
+    "bio": "Biographie",
+    "teaching": "Enseignement",
+    "service": "Service",
+    "research": "Recherche",
+    "contact": "Contact",
+    "mainNavigation": "Navigation principale",
+    "openMenu": "Ouvrir le menu de navigation",
+    "closeMenu": "Fermer le menu de navigation",
+    "languageLabel": "Langue"
+  },
+  "hero": {
+    "carouselLabel": "Actualités académiques",
+    "previousSlide": "Diapositive précédente",
+    "nextSlide": "Diapositive suivante",
+    "pauseAutoplay": "Mettre en pause le diaporama",
+    "resumeAutoplay": "Reprendre le diaporama",
+    "goToSlide": "Aller à la diapositive {number}",
+    "slideStatus": "Diapositive {current} sur {total}"
+  },
+  "home": {
+    "teachingTitle": "Enseignement",
+    "teachingIntro": "Cours de licence, séminaires de master et direction de recherche fondés sur l'analyse critique et la rigueur méthodologique.",
+    "teachingCta": "Voir tout l'enseignement",
+    "serviceTitle": "Service",
+    "serviceIntro": "Commissions universitaires, comités éditoriaux, évaluation par les pairs et médiation scientifique.",
+    "serviceCta": "Voir tout le service",
+    "researchTitle": "Recherche",
+    "researchIntro": "Publications évaluées par les pairs, projets financés et initiatives d'archives en libre accès.",
+    "researchCta": "Voir toute la recherche",
+    "currentCoursesLabel": "Cours actuels",
+    "keyRolesLabel": "Responsabilités clés",
+    "selectedWorksLabel": "Publications choisies"
+  },
+  "bio": {
+    "eyebrow": "Profil Académique",
+    "downloadCv": "Télécharger le CV (PDF)",
+    "shortBioHeading": "En bref",
+    "educationHeading": "Formation",
+    "appointmentsHeading": "Parcours Académique",
+    "awardsHeading": "Prix et Bourses"
+  },
+  "teaching": {
+    "eyebrow": "Pédagogie et Cours",
+    "currentHeading": "Cours Actuels et à Venir",
+    "pastHeading": "Cours Précédents Sélectionnés",
+    "supervisionHeading": "Direction de Recherche",
+    "philosophyHeading": "Philosophie d'Enseignement",
+    "syllabusLink": "Syllabus",
+    "levels": {
+      "undergraduate": "Licence",
+      "graduate": "Master / Doctorat",
+      "seminar": "Séminaire"
+    }
+  },
+  "service": {
+    "eyebrow": "Engagement Universitaire",
+    "committeesHeading": "Commissions Départementales et Universitaires",
+    "editorialHeading": "Fonctions Éditoriales",
+    "reviewingHeading": "Évaluation de Revues et Colloques",
+    "outreachHeading": "Médiation Scientifique et Société"
+  },
+  "research": {
+    "eyebrow": "Recherche et Publications",
+    "interestsHeading": "Axes de Recherche",
+    "publicationsHeading": "Publications",
+    "projectsHeading": "Projets et Financements",
+    "collaboratorsHeading": "Collaborateurs",
+    "filterAllYears": "Toutes les années",
+    "filterAllTypes": "Tous les types",
+    "filterYearLabel": "Filtrer par année",
+    "filterTypeLabel": "Filtrer par type de publication",
+    "resultsCount": "Affichage de {count} sur {total} publications",
+    "noResults": "Aucune publication ne correspond aux filtres sélectionnés.",
+    "resetFilters": "Réinitialiser les filtres",
+    "doiLabel": "DOI",
+    "preprintLabel": "Prépublication / PDF",
+    "bibtexLabel": "BibTeX",
+    "copyBibtex": "Copier BibTeX",
+    "copied": "Copié",
+    "types": {
+      "journal": "Article de Revue",
+      "conference": "Actes de Colloque",
+      "book": "Ouvrage / Monographie",
+      "chapter": "Chapitre d'Ouvrage",
+      "preprint": "Prépublication"
+    }
+  },
+  "contact": {
+    "eyebrow": "Prendre Contact",
+    "formHeading": "Envoyer un Message",
+    "infoHeading": "Bureau et Coordonnées",
+    "profilesHeading": "Profils Académiques",
+    "nameLabel": "Nom complet",
+    "namePlaceholder": "Dre Claire Martin",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "vous@universite.edu",
+    "subjectLabel": "Objet",
+    "subjectPlaceholder": "Demande de recherche, permanence ou invitation",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Écrivez votre message ici...",
+    "submitButton": "Envoyer le message",
+    "sendingButton": "Envoi en cours...",
+    "directEmailLabel": "E-mail",
+    "officeLabel": "Adresse du bureau",
+    "officeHoursLabel": "Permanences",
+    "mapLinkLabel": "Voir le campus sur la carte",
+    "successMessage": "Merci — votre message a bien été envoyé. Je vous répondrai dès que possible.",
+    "demoMessage": "Mode aperçu : formulaire validé avec succès. Configurez Formspree/Web3Forms dans .env ou écrivez directement par e-mail.",
+    "errorMessage": "Une erreur est survenue lors de l'envoi. Veuillez réessayer ou utiliser l'adresse e-mail directe.",
+    "validationError": "Veuillez remplir tous les champs obligatoires avec une adresse e-mail valide."
+  },
+  "fallback": {
+    "notice": "Cette section est actuellement affichée en anglais. Une version française sera ajoutée prochainement."
+  },
+  "footer": {
+    "quickLinks": "Navigation",
+    "contactHeading": "Contact",
+    "profilesHeading": "Profils Académiques",
+    "lastUpdated": "Dernière mise à jour",
+    "copyright": "Tous droits réservés."
+  }
+}

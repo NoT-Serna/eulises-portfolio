@@ -1,0 +1,116 @@
+items:
+  - id: "welcome"
+    imageKey: "hero-library"
+    eyebrow:
+      en: "Academic Portfolio"
+      es: "Portafolio Académico"
+      it: "Portfolio Accademico"
+      fr: "Portfolio Académique"
+    title:
+      en: "Prof. Eulises"
+      es: "Prof. Eulises"
+      it: "Prof. Eulises"
+      fr: "Prof. Eulises"
+    subtitle:
+      en: "Comparative Humanities, Archival Studies, and Open Multilingual Scholarship."
+      es: "Humanidades Comparadas, Estudios de Archivo e Investigación Multilingüe Abierta."
+      it: "Studi Umanistici Comparati, Archivistica e Ricerca Multilingue Aperta."
+      fr: "Humanités Comparées, Études Archivistiques et Recherche Multilingue Ouverte."
+    alt:
+      en: "Warm sunlit historic university library shelves lined with parchment-bound volumes"
+      es: "Biblioteca universitaria histórica iluminada con luz cálida y volúmenes encuadernados en pergamino"
+      it: "Storica biblioteca universitaria illuminata da luce calda con volumi rilegati in pergamena"
+      fr: "Bibliothèque universitaire historique baignée d'une lumière chaude et garnie d'ouvrages anciens"
+    ctaLabel:
+      en: "Read Biography"
+      es: "Leer biografía"
+      it: "Leggi la biografia"
+      fr: "Lire la biographie"
+    ctaRoute: "/bio"
+
+  - id: "publication"
+    imageKey: "hero-manuscripts"
+    eyebrow:
+      en: "Latest Monograph"
+      es: "Última Monografía"
+      it: "Ultima Monografia"
+      fr: "Dernière Monographie"
+    title:
+      en: "Margins of the Mediterranean"
+      es: "Márgenes del Mediterráneo"
+      it: "Margini del Mediterraneo"
+      fr: "Marges de la Méditerranée"
+    subtitle:
+      en: "Now available in open access: multilingual glosses, circulation of knowledge, and early modern civic archives."
+      es: "Disponible en acceso abierto: glosas multilingües, circulación del saber y archivos cívicos modernos."
+      it: "Disponibile in accesso aperto: glosse multilingue, circolazione del sapere e archivi civici moderni."
+      fr: "Disponible en libre accès : gloses multilingues, circulation des savoirs et archives civiques modernes."
+    alt:
+      en: "Open antique manuscript folios resting on a warm oak study desk beside a brass reading lamp"
+      es: "Folios manuscritos antiguos abiertos sobre un escritorio de roble cálido junto a una lámpara de latón"
+      it: "Fogli manoscritti antichi aperti su una scrivania in rovere accanto a una lampada in ottone"
+      fr: "Feuillets manuscrits anciens ouverts sur un bureau en chêne chaleureux près d'une lampe en laiton"
+    ctaLabel:
+      en: "View Publications"
+      es: "Ver publicaciones"
+      it: "Esplora le pubblicazioni"
+      fr: "Voir les publications"
+    ctaRoute: "/research"
+
+  - id: "teaching"
+    imageKey: "hero-cloister"
+    eyebrow:
+      en: "Academic Year 2026–2027"
+      es: "Curso Académico 2026–2027"
+      it: "Anno Accademico 2026–2027"
+      fr: "Année Universitaire 2026–2027"
+    title:
+      en: "Current Courses & Seminars"
+      es: "Cursos y Seminarios Actuales"
+      it: "Corsi e Seminari Attuali"
+      fr: "Cours et Séminaires Actuels"
+    subtitle:
+      en: "Explore syllabi, reading lists, and graduate advising hours for this semester."
+      es: "Consulte programas, bibliografías y horarios de tutoría de grado y posgrado."
+      it: "Consulta programmi, bibliografie e orari di ricevimento per il semestre in corso."
+      fr: "Consultez les syllabus, bibliographies et permanences pour le semestre en cours."
+    alt:
+      en: "Sunlit limestone university cloister courtyard with serene arches in warm sand tones"
+      es: "Claustro universitario de piedra caliza bañado por el sol con arcos en tonos arena"
+      it: "Chiostro universitario in pietra calcarea illuminato dal sole con archi in tonalità sabbia"
+      fr: "Cloître universitaire en pierre calcaire baigné de soleil aux nuances sable chaleureuses"
+    ctaLabel:
+      en: "Explore Teaching"
+      es: "Ver docencia"
+      it: "Scopri la didattica"
+      fr: "Découvrir l'enseignement"
+    ctaRoute: "/teaching"
+
+  - id: "keynote"
+    imageKey: "hero-lecture"
+    eyebrow:
+      en: "Upcoming Lecture & Collaboration"
+      es: "Próxima Conferencia y Colaboración"
+      it: "Prossima Conferenza e Collaborazione"
+      fr: "Prochaine Conférence et Collaboration"
+    title:
+      en: "Open Archives Symposium"
+      es: "Simposio de Archivos Abiertos"
+      it: "Simposio sugli Archivi Aperti"
+      fr: "Colloque Archives Ouvertes"
+    subtitle:
+      en: "Keynote address on sustainable multilingual editions. Reach out for academic collaborations or press inquiries."
+      es: "Conferencia inaugural sobre ediciones multilingües sostenibles. Contacto para colaboraciones académicas o prensa."
+      it: "Lezione inaugurale sulle edizioni multilingue sostenibili. Contatti per collaborazioni accademiche o stampa."
+      fr: "Conférence inaugurale sur les éditions multilingues durables. Contact pour collaborations ou presse."
+    alt:
+      en: "Classical travertine university lecture hall with warm architectural lighting"
+      es: "Salón de actos universitario de travertino clásico con iluminación arquitectónica cálida"
+      it: "Aula magna universitaria in travertino classico con illuminazione architettonica calda"
+      fr: "Amphithéâtre universitaire classique en travertin baigné d'une lumière architecturale douce"
+    ctaLabel:
+      en: "Contact Me"
+      es: "Contactar"
+      it: "Contattami"
+      fr: "Me contacter"
+    ctaRoute: "/contact"

@@ -1,0 +1,195 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const localizedString = z.object({
+  en: z.string(),
+  es: z.string().optional(),
+  it: z.string().optional(),
+  fr: z.string().optional(),
+});
+
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    lead: z.string().optional(),
+    updatedDate: z.string().optional(),
+  }),
+});
+
+const profile = defineCollection({
+  loader: glob({ pattern: 'profile.yaml', base: './src/content/data' }),
+  schema: z.object({
+    name: z.string(),
+    shortName: z.string(),
+    honorificTitle: localizedString,
+    department: localizedString,
+    university: localizedString,
+    shortBio: localizedString,
+    email: z.string().email(),
+    officeAddress: localizedString,
+    officeHours: localizedString,
+    mapUrl: z.string().url(),
+    cvPath: z.string(),
+    lastUpdated: z.string(),
+    profiles: z.array(
+      z.object({
+        label: z.string(),
+        url: z.string().url(),
+        icon: z.enum(['scholar', 'orcid', 'linkedin', 'github', 'website']),
+      }),
+    ),
+    education: z.array(
+      z.object({
+        degree: localizedString,
+        institution: z.string(),
+        year: z.string(),
+        notes: localizedString.optional(),
+      }),
+    ),
+    appointments: z.array(
+      z.object({
+        role: localizedString,
+        institution: z.string(),
+        period: z.string(),
+      }),
+    ),
+    awards: z.array(
+      z.object({
+        title: localizedString,
+        organization: z.string(),
+        year: z.string(),
+      }),
+    ),
+  }),
+});
+
+const slides = defineCollection({
+  loader: glob({ pattern: 'slides.yaml', base: './src/content/data' }),
+  schema: z.object({
+    items: z.array(
+      z.object({
+        id: z.string(),
+        imageKey: z.enum(['hero-library', 'hero-manuscripts', 'hero-cloister', 'hero-lecture']),
+        eyebrow: localizedString,
+        title: localizedString,
+        subtitle: localizedString,
+        alt: localizedString,
+        ctaLabel: localizedString.optional(),
+        ctaRoute: z.string().optional(),
+      }),
+    ),
+  }),
+});
+
+const courses = defineCollection({
+  loader: glob({ pattern: 'courses.yaml', base: './src/content/data' }),
+  schema: z.object({
+    courses: z.array(
+      z.object({
+        id: z.string(),
+        code: z.string(),
+        title: localizedString,
+        term: localizedString,
+        year: z.number(),
+        level: z.enum(['undergraduate', 'graduate', 'seminar']),
+        current: z.boolean().default(false),
+        description: localizedString,
+        syllabusUrl: z.string().optional(),
+      }),
+    ),
+    supervision: z.array(
+      z.object({
+        student: z.string(),
+        level: localizedString,
+        topic: localizedString,
+        period: z.string(),
+      }),
+    ),
+  }),
+});
+
+const service = defineCollection({
+  loader: glob({ pattern: 'service.yaml', base: './src/content/data' }),
+  schema: z.object({
+    committees: z.array(
+      z.object({
+        role: localizedString,
+        body: localizedString,
+        period: z.string(),
+        featured: z.boolean().default(false),
+      }),
+    ),
+    editorial: z.array(
+      z.object({
+        role: localizedString,
+        journal: z.string(),
+        period: z.string(),
+        featured: z.boolean().default(false),
+      }),
+    ),
+    reviewing: z.array(
+      z.object({
+        venue: z.string(),
+        type: localizedString,
+        period: z.string(),
+      }),
+    ),
+    outreach: z.array(
+      z.object({
+        title: localizedString,
+        organization: localizedString,
+        year: z.string(),
+        description: localizedString,
+      }),
+    ),
+  }),
+});
+
+const publications = defineCollection({
+  loader: glob({ pattern: 'publications.yaml', base: './src/content/data' }),
+  schema: z.object({
+    publications: z.array(
+      z.object({
+        id: z.string(),
+        title: z.string(),
+        authors: z.string(),
+        venue: z.string(),
+        year: z.number(),
+        type: z.enum(['journal', 'conference', 'book', 'chapter', 'preprint']),
+        summary: localizedString.optional(),
+        doi: z.string().optional(),
+        preprintUrl: z.string().optional(),
+        bibtex: z.string().optional(),
+        featured: z.boolean().default(false),
+      }),
+    ),
+    projects: z.array(
+      z.object({
+        id: z.string(),
+        title: localizedString,
+        funder: z.string(),
+        period: z.string(),
+        role: localizedString,
+        description: localizedString,
+      }),
+    ),
+    collaborators: z.array(
+      z.object({
+        name: z.string(),
+        affiliation: z.string(),
+        url: z.string().url().optional(),
+      }),
+    ),
+  }),
+});
+
+export const collections = {
+  pages,
+  profile,
+  slides,
+  courses,
+  service,
+  publications,
+};

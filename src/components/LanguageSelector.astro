@@ -1,0 +1,45 @@
+---
+import { LOCALES, LOCALE_META, type Locale } from '@i18n/config';
+import { getLocalizedPath, t } from '@i18n/utils';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+  compact?: boolean;
+}
+
+const { locale, currentPath, compact = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    'inline-flex items-center rounded-md border border-taupe bg-surface p-0.5',
+    compact ? 'text-xs' : 'text-xs sm:text-sm',
+  ]}
+  role="group"
+  aria-label={t(locale, 'nav.languageLabel')}
+>
+  {LOCALES.map((loc) => {
+    const isActive = loc === locale;
+    const href = getLocalizedPath(currentPath, loc);
+    const meta = LOCALE_META[loc];
+    return (
+      <a
+        href={href}
+        hreflang={loc}
+        lang={loc}
+        data-locale-choice={loc}
+        aria-current={isActive ? 'true' : undefined}
+        title={meta.nativeName}
+        class:list={[
+          'rounded px-2 py-1 font-medium tracking-wide transition-colors no-underline',
+          isActive
+            ? 'bg-ink text-canvas hover:text-canvas'
+            : 'text-ink-muted hover:bg-surface-alt hover:text-ink',
+        ]}
+      >
+        {meta.shortLabel}
+      </a>
+    );
+  })}
+</div>

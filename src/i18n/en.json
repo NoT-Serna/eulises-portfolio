@@ -1,0 +1,129 @@
+{
+  "site": {
+    "skipToContent": "Skip to main content",
+    "defaultDescription": "Academic portfolio of Professor Eulises — biography, teaching, academic service, research publications, and contact information."
+  },
+  "nav": {
+    "home": "Home",
+    "bio": "Bio",
+    "teaching": "Teaching",
+    "service": "Service",
+    "research": "Research",
+    "contact": "Contact",
+    "mainNavigation": "Main navigation",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "languageLabel": "Language"
+  },
+  "hero": {
+    "carouselLabel": "Featured academic highlights",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "pauseAutoplay": "Pause slideshow",
+    "resumeAutoplay": "Resume slideshow",
+    "goToSlide": "Go to slide {number}",
+    "slideStatus": "Slide {current} of {total}"
+  },
+  "home": {
+    "teachingTitle": "Teaching",
+    "teachingIntro": "Undergraduate seminars, graduate colloquia, and thesis supervision rooted in close reading and critical methodology.",
+    "teachingCta": "See all teaching",
+    "serviceTitle": "Service",
+    "serviceIntro": "University governance, editorial boards, peer reviewing, and public humanities partnerships.",
+    "serviceCta": "See all service",
+    "researchTitle": "Research",
+    "researchIntro": "Peer-reviewed scholarship, ongoing collaborative grants, and open-access archival initiatives.",
+    "researchCta": "See all research",
+    "currentCoursesLabel": "Current Courses",
+    "keyRolesLabel": "Key Roles",
+    "selectedWorksLabel": "Selected Publications"
+  },
+  "bio": {
+    "eyebrow": "Academic Profile",
+    "downloadCv": "Download CV (PDF)",
+    "shortBioHeading": "At a Glance",
+    "educationHeading": "Education",
+    "appointmentsHeading": "Academic Appointments",
+    "awardsHeading": "Awards & Fellowships"
+  },
+  "teaching": {
+    "eyebrow": "Pedagogy & Courses",
+    "currentHeading": "Current & Upcoming Courses",
+    "pastHeading": "Selected Past Courses",
+    "supervisionHeading": "Student Supervision",
+    "philosophyHeading": "Teaching Philosophy",
+    "syllabusLink": "Syllabus",
+    "levels": {
+      "undergraduate": "Undergraduate",
+      "graduate": "Graduate",
+      "seminar": "Seminar"
+    }
+  },
+  "service": {
+    "eyebrow": "Academic Citizenship",
+    "committeesHeading": "Department & University Committees",
+    "editorialHeading": "Editorial Roles",
+    "reviewingHeading": "Journal & Conference Reviewing",
+    "outreachHeading": "Public Outreach & Community"
+  },
+  "research": {
+    "eyebrow": "Scholarship & Inquiry",
+    "interestsHeading": "Research Interests",
+    "publicationsHeading": "Publications",
+    "projectsHeading": "Projects & Grants",
+    "collaboratorsHeading": "Collaborators",
+    "filterAllYears": "All years",
+    "filterAllTypes": "All types",
+    "filterYearLabel": "Filter by year",
+    "filterTypeLabel": "Filter by publication type",
+    "resultsCount": "Showing {count} of {total} publications",
+    "noResults": "No publications match the selected filters.",
+    "resetFilters": "Reset filters",
+    "doiLabel": "DOI",
+    "preprintLabel": "Preprint / PDF",
+    "bibtexLabel": "BibTeX",
+    "copyBibtex": "Copy BibTeX",
+    "copied": "Copied",
+    "types": {
+      "journal": "Journal Article",
+      "conference": "Conference Paper",
+      "book": "Book / Monograph",
+      "chapter": "Book Chapter",
+      "preprint": "Preprint"
+    }
+  },
+  "contact": {
+    "eyebrow": "Get in Touch",
+    "formHeading": "Send a Message",
+    "infoHeading": "Office & Direct Contact",
+    "profilesHeading": "Academic Profiles",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Dr. Jane Doe",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "you@university.edu",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "Research inquiry, advising, or speaking invitation",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Write your message here...",
+    "submitButton": "Send Message",
+    "sendingButton": "Sending...",
+    "directEmailLabel": "Email",
+    "officeLabel": "Office Address",
+    "officeHoursLabel": "Office Hours",
+    "mapLinkLabel": "View campus location on map",
+    "successMessage": "Thank you — your message has been sent. I will respond as soon as possible.",
+    "demoMessage": "Preview mode: form validated successfully. Connect a Formspree/Web3Forms endpoint in .env or email directly.",
+    "errorMessage": "Something went wrong while sending your message. Please try again or use the direct email address.",
+    "validationError": "Please complete all required fields with a valid email address."
+  },
+  "fallback": {
+    "notice": "This section is currently available in English. A translated version will be added soon."
+  },
+  "footer": {
+    "quickLinks": "Navigation",
+    "contactHeading": "Contact",
+    "profilesHeading": "Academic Profiles",
+    "lastUpdated": "Last updated",
+    "copyright": "All rights reserved."
+  }
+}

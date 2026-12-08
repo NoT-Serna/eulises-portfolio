@@ -1,0 +1,129 @@
+{
+  "site": {
+    "skipToContent": "Vai al contenuto principale",
+    "defaultDescription": "Sito accademico del Professor Eulises — biografia, didattica, servizio accademico, ricerca e contatti."
+  },
+  "nav": {
+    "home": "Home",
+    "bio": "Biografia",
+    "teaching": "Didattica",
+    "service": "Servizio",
+    "research": "Ricerca",
+    "contact": "Contatti",
+    "mainNavigation": "Navigazione principale",
+    "openMenu": "Apri menu di navigazione",
+    "closeMenu": "Chiudi menu di navigazione",
+    "languageLabel": "Lingua"
+  },
+  "hero": {
+    "carouselLabel": "In evidenza",
+    "previousSlide": "Diapositiva precedente",
+    "nextSlide": "Diapositiva successiva",
+    "pauseAutoplay": "Metti in pausa la presentazione",
+    "resumeAutoplay": "Riprendi la presentazione",
+    "goToSlide": "Vai alla diapositiva {number}",
+    "slideStatus": "Diapositiva {current} di {total}"
+  },
+  "home": {
+    "teachingTitle": "Didattica",
+    "teachingIntro": "Corsi triennali, seminari magistrali e supervisione di tesi fondati sull'analisi critica e sul rigore metodologico.",
+    "teachingCta": "Vedi tutta la didattica",
+    "serviceTitle": "Servizio",
+    "serviceIntro": "Commissioni accademiche, comitati editoriali, revisione paritaria e iniziative di divulgazione pubblica.",
+    "serviceCta": "Vedi tutto il servizio",
+    "researchTitle": "Ricerca",
+    "researchIntro": "Pubblicazioni sottoposte a revisione, progetti finanziati e archivi digitali ad accesso aperto.",
+    "researchCta": "Vedi tutta la ricerca",
+    "currentCoursesLabel": "Corsi attuali",
+    "keyRolesLabel": "Incarichi principali",
+    "selectedWorksLabel": "Pubblicazioni selezionate"
+  },
+  "bio": {
+    "eyebrow": "Profilo Accademico",
+    "downloadCv": "Scarica CV (PDF)",
+    "shortBioHeading": "In sintesi",
+    "educationHeading": "Formazione",
+    "appointmentsHeading": "Incarichi Accademici",
+    "awardsHeading": "Premi e Borse di Studio"
+  },
+  "teaching": {
+    "eyebrow": "Didattica e Corsi",
+    "currentHeading": "Corsi Attuali e Prossimi",
+    "pastHeading": "Corsi Precedenti Selezionati",
+    "supervisionHeading": "Supervisione Studenti",
+    "philosophyHeading": "Filosofia Didattica",
+    "syllabusLink": "Programma",
+    "levels": {
+      "undergraduate": "Laurea Triennale",
+      "graduate": "Laurea Magistrale / Dottorato",
+      "seminar": "Seminario"
+    }
+  },
+  "service": {
+    "eyebrow": "Servizio alla Comunità Accademica",
+    "committeesHeading": "Commissioni di Dipartimento e Ateneo",
+    "editorialHeading": "Ruoli Editoriali",
+    "reviewingHeading": "Revisione per Riviste e Convegni",
+    "outreachHeading": "Divulgazione e Territorio"
+  },
+  "research": {
+    "eyebrow": "Ricerca e Pubblicazioni",
+    "interestsHeading": "Interessi di Ricerca",
+    "publicationsHeading": "Pubblicazioni",
+    "projectsHeading": "Progetti e Finanziamenti",
+    "collaboratorsHeading": "Collaboratori",
+    "filterAllYears": "Tutti gli anni",
+    "filterAllTypes": "Tutti i tipi",
+    "filterYearLabel": "Filtra per anno",
+    "filterTypeLabel": "Filtra per tipo di pubblicazione",
+    "resultsCount": "Mostrate {count} di {total} pubblicazioni",
+    "noResults": "Nessuna pubblicazione corrisponde ai filtri selezionati.",
+    "resetFilters": "Reimposta filtri",
+    "doiLabel": "DOI",
+    "preprintLabel": "Preprint / PDF",
+    "bibtexLabel": "BibTeX",
+    "copyBibtex": "Copia BibTeX",
+    "copied": "Copiato",
+    "types": {
+      "journal": "Articolo su Rivista",
+      "conference": "Atti di Convegno",
+      "book": "Monografia / Libro",
+      "chapter": "Capitolo di Libro",
+      "preprint": "Preprint"
+    }
+  },
+  "contact": {
+    "eyebrow": "Contatti",
+    "formHeading": "Invia un Messaggio",
+    "infoHeading": "Ufficio e Contatto Diretto",
+    "profilesHeading": "Profili Accademici",
+    "nameLabel": "Nome e cognome",
+    "namePlaceholder": "Dott.ssa Giulia Rossi",
+    "emailLabel": "Indirizzo email",
+    "emailPlaceholder": "nome@universita.edu",
+    "subjectLabel": "Oggetto",
+    "subjectPlaceholder": "Richiesta di ricerca, ricevimento o invito",
+    "messageLabel": "Messaggio",
+    "messagePlaceholder": "Scrivi qui il tuo messaggio...",
+    "submitButton": "Invia messaggio",
+    "sendingButton": "Invio in corso...",
+    "directEmailLabel": "Email",
+    "officeLabel": "Indirizzo dell'ufficio",
+    "officeHoursLabel": "Orario di ricevimento",
+    "mapLinkLabel": "Visualizza la sede del campus sulla mappa",
+    "successMessage": "Grazie — il tuo messaggio è stato inviato. Risponderò al più presto.",
+    "demoMessage": "Modalità anteprima: modulo convalidato correttamente. Configura Formspree/Web3Forms in .env oppure scrivi via email.",
+    "errorMessage": "Si è verificato un errore durante l'invio. Riprova o usa l'indirizzo email diretto.",
+    "validationError": "Compila tutti i campi obbligatori con un indirizzo email valido."
+  },
+  "fallback": {
+    "notice": "Questa sezione è attualmente disponibile in inglese. La traduzione italiana sarà aggiunta a breve."
+  },
+  "footer": {
+    "quickLinks": "Navigazione",
+    "contactHeading": "Contatti",
+    "profilesHeading": "Profili Accademici",
+    "lastUpdated": "Ultimo aggiornamento",
+    "copyright": "Tutti i diritti riservati."
+  }
+}

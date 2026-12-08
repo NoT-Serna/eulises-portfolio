@@ -1,0 +1,348 @@
+---
+import { Image } from 'astro:assets';
+import { HERO_IMAGES } from '@assets/images/index';
+import type { Locale } from '@i18n/config';
+import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  locale: Locale;
+  slides: CollectionEntry<'slides'>['data']['items'];
+}
+
+const { locale, slides } = Astro.props;
+const total = slides.length;
+---
+
+<section
+  class="relative w-full overflow-hidden border-b border-taupe bg-ink text-canvas"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={t(locale, 'hero.carouselLabel')}
+  data-hero-carousel
+  data-total-slides={total}
+  data-status-template={t(locale, 'hero.slideStatus')}
+>
+  <!-- Live region for screen readers when manually navigating -->
+  <p class="sr-only" aria-live="polite" data-hero-status></p>
+
+  <div class="relative min-h-[420px] sm:min-h-[480px] lg:min-h-[530px]">
+    {slides.map((slide, index) => {
+      const imageAsset = HERO_IMAGES[slide.imageKey];
+      const eyebrow = getLocalizedText(slide.eyebrow, locale).text;
+      const title = getLocalizedText(slide.title, locale).text;
+      const subtitle = getLocalizedText(slide.subtitle, locale).text;
+      const alt = getLocalizedText(slide.alt, locale).text;
+      const ctaLabel = slide.ctaLabel ? getLocalizedText(slide.ctaLabel, locale).text : undefined;
+      const ctaHref = slide.ctaRoute ? getLocalizedPath(slide.ctaRoute, locale) : undefined;
+      const isFirst = index === 0;
+
+      return (
+        <article
+          class:list={[
+            'hero-slide absolute inset-0 transition-opacity duration-500 ease-out motion-reduce:transition-none',
+            isFirst ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0',
+          ]}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={t(locale, 'hero.slideStatus', { current: index + 1, total })}
+          aria-hidden={isFirst ? 'false' : 'true'}
+          data-hero-slide
+          data-index={index}
+        >
+          <Image
+            src={imageAsset}
+            alt={alt}
+            width={1600}
+            height={760}
+            loading={isFirst ? 'eager' : 'lazy'}
+            fetchpriority={isFirst ? 'high' : 'auto'}
+            class="h-full w-full object-cover"
+          />
+
+          <!-- Warm dark readability gradient scrim -->
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-[#23201B]/92 via-[#23201B]/72 to-[#23201B]/25"
+            aria-hidden="true"
+          />
+
+          <div class="absolute inset-0 flex items-center">
+            <div class="mx-auto w-full max-w-6xl px-4 pb-12 pt-8 sm:px-6 lg:px-8">
+              <div class="max-w-2xl space-y-4">
+                <p class="inline-block rounded-full border border-taupe/50 bg-[#23201B]/60 px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-canvas">
+                  {eyebrow}
+                </p>
+
+                {isFirst ? (
+                  <h1 class="font-serif text-3xl font-medium leading-tight tracking-tight text-canvas sm:text-5xl lg:text-[3.35rem]">
+                    {title}
+                  </h1>
+                ) : (
+                  <h2 class="font-serif text-3xl font-medium leading-tight tracking-tight text-canvas sm:text-5xl lg:text-[3.35rem]">
+                    {title}
+                  </h2>
+                )}
+
+                <p class="max-w-xl text-base leading-relaxed text-surface sm:text-lg">
+                  {subtitle}
+                </p>
+
+                {ctaLabel && ctaHref && (
+                  <div class="pt-2">
+                    <a
+                      href={ctaHref}
+                      tabindex={isFirst ? 0 : -1}
+                      data-slide-cta
+                      class="inline-flex items-center gap-2 rounded-md border border-canvas bg-canvas px-5 py-2.5 text-sm font-semibold text-ink no-underline shadow-sm transition-colors hover:bg-surface hover:text-ink"
+                    >
+                      <span>{ctaLabel}</span>
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M5 12h14M13 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <!-- Carousel Controls Bar -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <!-- Dots -->
+      <div class="pointer-events-auto flex items-center gap-2" role="tablist" aria-label={t(locale, 'hero.carouselLabel')}>
+        {slides.map((_, index) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-label={t(locale, 'hero.goToSlide', { number: index + 1 })}
+            data-hero-dot
+            data-index={index}
+            class:list={[
+              'h-2.5 rounded-full transition-all motion-reduce:transition-none',
+              index === 0 ? 'w-8 bg-canvas' : 'w-2.5 bg-taupe/70 hover:bg-surface',
+            ]}
+          />
+        ))}
+      </div>
+
+      <!-- Prev / Pause / Next Controls -->
+      <div class="pointer-events-auto flex items-center gap-2">
+        <button
+          type="button"
+          data-hero-toggle
+          aria-pressed="false"
+          aria-label={t(locale, 'hero.pauseAutoplay')}
+          data-pause-label={t(locale, 'hero.pauseAutoplay')}
+          data-resume-label={t(locale, 'hero.resumeAutoplay')}
+          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-[#23201B]/75 text-canvas backdrop-blur-sm hover:bg-[#23201B]"
+        >
+          <svg class="h-4 w-4" data-icon-pause viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </svg>
+          <svg class="hidden h-4 w-4" data-icon-play viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6,4 20,12 6,20" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          data-hero-prev
+          aria-label={t(locale, 'hero.previousSlide')}
+          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-[#23201B]/75 text-canvas backdrop-blur-sm hover:bg-[#23201B]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          data-hero-next
+          aria-label={t(locale, 'hero.nextSlide')}
+          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-[#23201B]/75 text-canvas backdrop-blur-sm hover:bg-[#23201B]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hero-carousel]').forEach((carousel) => {
+    const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+    const prevBtn = carousel.querySelector<HTMLButtonElement>('[data-hero-prev]');
+    const nextBtn = carousel.querySelector<HTMLButtonElement>('[data-hero-next]');
+    const toggleBtn = carousel.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+    const statusEl = carousel.querySelector<HTMLElement>('[data-hero-status]');
+    const statusTemplate = carousel.dataset.statusTemplate || 'Slide {current} of {total}';
+
+    if (slides.length <= 1) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeIndex = 0;
+    let isManuallyPaused = prefersReducedMotion;
+    let isHoveredOrFocused = false;
+    let timerId: number | undefined;
+    let touchStartX = 0;
+
+    const updateToggleUI = () => {
+      if (!toggleBtn) return;
+      const pauseIcon = toggleBtn.querySelector('[data-icon-pause]');
+      const playIcon = toggleBtn.querySelector('[data-icon-play]');
+      toggleBtn.setAttribute('aria-pressed', String(isManuallyPaused));
+      toggleBtn.setAttribute(
+        'aria-label',
+        isManuallyPaused
+          ? toggleBtn.dataset.resumeLabel || 'Resume slideshow'
+          : toggleBtn.dataset.pauseLabel || 'Pause slideshow',
+      );
+      pauseIcon?.classList.toggle('hidden', isManuallyPaused);
+      playIcon?.classList.toggle('hidden', !isManuallyPaused);
+    };
+
+    const goTo = (nextIndex: number, announce = false) => {
+      activeIndex = (nextIndex + slides.length) % slides.length;
+
+      slides.forEach((slide, idx) => {
+        const isCurrent = idx === activeIndex;
+        slide.classList.toggle('opacity-100', isCurrent);
+        slide.classList.toggle('z-10', isCurrent);
+        slide.classList.toggle('opacity-0', !isCurrent);
+        slide.classList.toggle('z-0', !isCurrent);
+        slide.classList.toggle('pointer-events-none', !isCurrent);
+        slide.setAttribute('aria-hidden', String(!isCurrent));
+
+        const cta = slide.querySelector<HTMLAnchorElement>('[data-slide-cta]');
+        if (cta) {
+          cta.tabIndex = isCurrent ? 0 : -1;
+        }
+      });
+
+      dots.forEach((dot, idx) => {
+        const isCurrent = idx === activeIndex;
+        dot.setAttribute('aria-selected', String(isCurrent));
+        dot.classList.toggle('w-8', isCurrent);
+        dot.classList.toggle('bg-canvas', isCurrent);
+        dot.classList.toggle('w-2.5', !isCurrent);
+        dot.classList.toggle('bg-taupe/70', !isCurrent);
+      });
+
+      if (announce && statusEl) {
+        statusEl.textContent = statusTemplate
+          .replace('{current}', String(activeIndex + 1))
+          .replace('{total}', String(slides.length));
+      }
+    };
+
+    const stopTimer = () => {
+      if (timerId !== undefined) {
+        window.clearInterval(timerId);
+        timerId = undefined;
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      if (isManuallyPaused || isHoveredOrFocused || prefersReducedMotion) return;
+      timerId = window.setInterval(() => {
+        goTo(activeIndex + 1, false);
+      }, 6500);
+    };
+
+    prevBtn?.addEventListener('click', () => {
+      goTo(activeIndex - 1, true);
+      startTimer();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      goTo(activeIndex + 1, true);
+      startTimer();
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        goTo(idx, true);
+        startTimer();
+      });
+    });
+
+    toggleBtn?.addEventListener('click', () => {
+      isManuallyPaused = !isManuallyPaused;
+      updateToggleUI();
+      if (isManuallyPaused) {
+        stopTimer();
+      } else {
+        startTimer();
+      }
+    });
+
+    carousel.addEventListener('mouseenter', () => {
+      isHoveredOrFocused = true;
+      stopTimer();
+    });
+
+    carousel.addEventListener('mouseleave', () => {
+      isHoveredOrFocused = false;
+      startTimer();
+    });
+
+    carousel.addEventListener('focusin', () => {
+      isHoveredOrFocused = true;
+      stopTimer();
+    });
+
+    carousel.addEventListener('focusout', (event) => {
+      if (!carousel.contains(event.relatedTarget as Node | null)) {
+        isHoveredOrFocused = false;
+        startTimer();
+      }
+    });
+
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goTo(activeIndex - 1, true);
+        startTimer();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(activeIndex + 1, true);
+        startTimer();
+      }
+    });
+
+    carousel.addEventListener(
+      'touchstart',
+      (event) => {
+        touchStartX = event.changedTouches[0]?.clientX ?? 0;
+      },
+      { passive: true },
+    );
+
+    carousel.addEventListener(
+      'touchend',
+      (event) => {
+        const endX = event.changedTouches[0]?.clientX ?? 0;
+        const delta = endX - touchStartX;
+        if (Math.abs(delta) > 45) {
+          goTo(delta < 0 ? activeIndex + 1 : activeIndex - 1, true);
+          startTimer();
+        }
+      },
+      { passive: true },
+    );
+
+    updateToggleUI();
+    startTimer();
+  });
+</script>

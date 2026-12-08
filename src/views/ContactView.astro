@@ -1,0 +1,114 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/PageHeader.astro';
+import ContactForm from '@components/ContactForm.astro';
+import type { Locale } from '@i18n/config';
+import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
+import { getSiteProfile } from '@utils/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const currentPath = getLocalizedPath('/contact', locale);
+const profile = await getSiteProfile();
+const officeAddress = getLocalizedText(profile.officeAddress, locale).text;
+const officeHours = getLocalizedText(profile.officeHours, locale).text;
+const department = getLocalizedText(profile.department, locale).text;
+const university = getLocalizedText(profile.university, locale).text;
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'nav.contact')}
+  description={`${t(locale, 'nav.contact')} — ${profile.name}, ${department}, ${university}.`}
+  currentPath={currentPath}
+>
+  <PageHeader
+    eyebrow={t(locale, 'contact.eyebrow')}
+    title={t(locale, 'nav.contact')}
+    lead={`${department} · ${university}`}
+  />
+
+  <div class="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-12 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-7">
+        <ContactForm locale={locale} />
+      </div>
+
+      <aside class="space-y-6 lg:col-span-5">
+        <section class="rounded-xl border border-taupe bg-surface p-6 sm:p-7">
+          <h2 class="font-serif text-2xl font-medium text-ink">
+            {t(locale, 'contact.infoHeading')}
+          </h2>
+
+          <dl class="mt-5 space-y-5 text-sm">
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                {t(locale, 'contact.directEmailLabel')}
+              </dt>
+              <dd class="mt-1">
+                <a
+                  href={`mailto:${profile.email}`}
+                  class="font-medium text-accent underline decoration-taupe hover:decoration-accent"
+                >
+                  {profile.email}
+                </a>
+              </dd>
+            </div>
+
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                {t(locale, 'contact.officeLabel')}
+              </dt>
+              <dd class="mt-1 text-ink">{officeAddress}</dd>
+            </div>
+
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                {t(locale, 'contact.officeHoursLabel')}
+              </dt>
+              <dd class="mt-1 text-ink">{officeHours}</dd>
+            </div>
+          </dl>
+
+          <div class="mt-6 border-t border-taupe/70 pt-4">
+            <a
+              href={profile.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent no-underline hover:text-accent-hover"
+            >
+              <span class="underline decoration-taupe underline-offset-4 hover:decoration-accent">
+                {t(locale, 'contact.mapLinkLabel')}
+              </span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="rounded-xl border border-taupe bg-surface p-6 sm:p-7">
+          <h2 class="font-serif text-xl font-medium text-ink">
+            {t(locale, 'contact.profilesHeading')}
+          </h2>
+          <ul class="mt-4 grid grid-cols-2 gap-2.5">
+            {profile.profiles.map((item) => (
+              <li>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-between rounded-md border border-taupe bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink no-underline hover:border-accent hover:text-accent"
+                >
+                  <span>{item.label}</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

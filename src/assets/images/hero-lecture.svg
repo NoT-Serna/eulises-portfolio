@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" width="1600" height="760" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="lec-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#29241E"/>
+      <stop offset="55%" stop-color="#3F372E"/>
+      <stop offset="100%" stop-color="#221E19"/>
+    </linearGradient>
+    <radialGradient id="lec-halo" cx="76%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#EBE2CC" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#CFC6B1" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#23201B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="760" fill="url(#lec-bg)"/>
+  <rect width="1600" height="760" fill="url(#lec-halo)"/>
+
+  <!-- Architectural Amphitheater Concentric Arcs -->
+  <g fill="none" stroke="#DED6C1" stroke-opacity="0.24">
+    <path d="M 780 760 A 420 420 0 0 1 1580 760" stroke-width="2"/>
+    <path d="M 850 760 A 350 350 0 0 1 1510 760" stroke-width="2"/>
+    <path d="M 920 760 A 280 280 0 0 1 1440 760" stroke-width="2"/>
+    <path d="M 990 760 A 210 210 0 0 1 1370 760" stroke-width="2"/>
+  </g>
+
+  <!-- Classical Symposium Rosette / Globe Geometry -->
+  <g transform="translate(1180, 310)" fill="none" stroke="#EBE2CC">
+    <circle cx="0" cy="0" r="180" stroke-opacity="0.28" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="138" stroke-opacity="0.38" stroke-width="1"/>
+    <ellipse cx="0" cy="0" rx="180" ry="64" stroke-opacity="0.28" stroke-width="1.2"/>
+    <ellipse cx="0" cy="0" rx="64" ry="180" stroke-opacity="0.28" stroke-width="1.2"/>
+    <line x1="-210" y1="0" x2="210" y2="0" stroke-opacity="0.22" stroke-width="1"/>
+    <line x1="0" y1="-210" x2="0" y2="210" stroke-opacity="0.22" stroke-width="1"/>
+    <circle cx="0" cy="0" r="8" fill="#6B3F2E" stroke="#EBE2CC" stroke-width="2"/>
+  </g>
+
+  <!-- Minimal Timber Lectern Silhouette -->
+  <g transform="translate(1124, 520)">
+    <polygon points="0,0 112,0 98,28 14,28" fill="#DED6C1" opacity="0.82"/>
+    <rect x="44" y="28" width="24" height="190" fill="#B7B09E" opacity="0.72"/>
+    <rect x="20" y="210" width="72" height="14" rx="2" fill="#CFC6B1" opacity="0.78"/>
+  </g>
+</svg>
