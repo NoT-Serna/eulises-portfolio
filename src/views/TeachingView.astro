@@ -72,10 +72,11 @@ const pastCourses = coursesData.courses.filter((c) => !c.current);
               <div class="mt-5 pt-3 border-t border-taupe/70">
                 <a
                   href={course.syllabusUrl}
+                  download={course.syllabusUrl.split('/').pop()}
                   class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent no-underline hover:text-accent-hover"
                 >
                   <span class="underline decoration-taupe underline-offset-4 hover:decoration-accent">
-                    {t(locale, 'teaching.syllabusLink')} (PDF)
+                    {t(locale, 'teaching.syllabusLink')}
                   </span>
                   <span aria-hidden="true">&rarr;</span>
                 </a>

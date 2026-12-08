@@ -74,7 +74,7 @@ const personSchema = {
           <div class="mt-5">
             <a
               href={profile.cvPath}
-              download
+              download={profile.cvPath.split('/').pop() || 'CV.docx'}
               class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-canvas no-underline transition-colors hover:bg-accent-hover hover:text-canvas"
             >
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
