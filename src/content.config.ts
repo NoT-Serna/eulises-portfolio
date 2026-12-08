@@ -71,7 +71,7 @@ const slides = defineCollection({
     items: z.array(
       z.object({
         id: z.string(),
-        imageKey: z.enum(['hero-library', 'hero-manuscripts', 'hero-cloister', 'hero-lecture']),
+        imageKey: z.enum(['hero-img1', 'hero-img2', 'hero-library', 'hero-manuscripts', 'hero-cloister', 'hero-lecture']),
         eyebrow: localizedString,
         title: localizedString,
         subtitle: localizedString,

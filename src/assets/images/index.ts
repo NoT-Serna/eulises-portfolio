@@ -1,10 +1,14 @@
+import heroImg1 from './hero-img1.jpg';
+import heroImg2 from './hero-img2.jpg';
 import heroLibrary from './hero-library.svg';
 import heroManuscripts from './hero-manuscripts.svg';
 import heroCloister from './hero-cloister.svg';
 import heroLecture from './hero-lecture.svg';
-import portraitEulises from './portrait-eulises.svg';
+import portraitEulises from './portrait-img1.jpg';
 
 export const HERO_IMAGES = {
+  'hero-img1': heroImg1,
+  'hero-img2': heroImg2,
   'hero-library': heroLibrary,
   'hero-manuscripts': heroManuscripts,
   'hero-cloister': heroCloister,

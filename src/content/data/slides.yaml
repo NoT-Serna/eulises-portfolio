@@ -1,6 +1,6 @@
 items:
   - id: "welcome"
-    imageKey: "hero-library"
+    imageKey: "hero-img1"
     eyebrow:
       en: "Academic Portfolio"
       es: "Portafolio Académico"
@@ -17,16 +17,45 @@ items:
       it: "Studi Umanistici Comparati, Archivistica e Ricerca Multilingue Aperta."
       fr: "Humanités Comparées, Études Archivistiques et Recherche Multilingue Ouverte."
     alt:
-      en: "Warm sunlit historic university library shelves lined with parchment-bound volumes"
-      es: "Biblioteca universitaria histórica iluminada con luz cálida y volúmenes encuadernados en pergamino"
-      it: "Storica biblioteca universitaria illuminata da luce calda con volumi rilegati in pergamena"
-      fr: "Bibliothèque universitaire historique baignée d'une lumière chaude et garnie d'ouvrages anciens"
+      en: "Portrait of Dr. Avellaneda in a crimson shirt in his academic office"
+      es: "Retrato del Dr. Avellaneda con camisa carmesí en su despacho académico"
+      it: "Ritratto del Dr. Avellaneda in camicia cremisi nel suo studio accademico"
+      fr: "Portrait du Dr. Avellaneda en chemise cramoisie dans son bureau universitaire"
     ctaLabel:
       en: "Read Biography"
       es: "Leer biografía"
       it: "Leggi la biografia"
       fr: "Lire la biographie"
     ctaRoute: "/bio"
+
+  - id: "udc-service"
+    imageKey: "hero-img2"
+    eyebrow:
+      en: "University of the District of Columbia"
+      es: "University of the District of Columbia"
+      it: "University of the District of Columbia"
+      fr: "University of the District of Columbia"
+    title:
+      en: "Leadership, Service & Public Impact"
+      es: "Liderazgo, Servicio e Impacto Público"
+      it: "Leadership, Servizio e Impatto Pubblico"
+      fr: "Leadership, Service et Impact Public"
+    subtitle:
+      en: "Advancing university governance, academic mentorship, and community-engaged scholarship."
+      es: "Impulsando la gobernanza universitaria, la mentoría académica y el compromiso comunitario."
+      it: "Promozione della governance universitaria, del tutorato accademico e dell'impegno pubblico."
+      fr: "Promouvoir la gouvernance universitaire, le mentorat académique et l'engagement public."
+    alt:
+      en: "Dr. Avellaneda in doctoral regalia beside the University of the District of Columbia emblem"
+      es: "El Dr. Avellaneda con toga doctoral junto al emblema de la University of the District of Columbia"
+      it: "Il Dr. Avellaneda in toga dottorale accanto allo stemma della University of the District of Columbia"
+      fr: "Le Dr. Avellaneda en tenue doctorale devant l'emblème de l'University of the District of Columbia"
+    ctaLabel:
+      en: "Explore Service"
+      es: "Ver servicio"
+      it: "Scopri il servizio"
+      fr: "Découvrir le service"
+    ctaRoute: "/service"
 
   - id: "publication"
     imageKey: "hero-manuscripts"
