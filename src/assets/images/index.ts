@@ -5,6 +5,7 @@ import heroManuscripts from './hero-manuscripts.svg';
 import heroCloister from './hero-cloister.svg';
 import heroLecture from './hero-lecture.svg';
 import portraitEulises from './portrait-img1.jpg';
+import udcLogo from './udc-logo.png';
 
 export const HERO_IMAGES = {
   'hero-img1': heroImg1,
@@ -17,4 +18,4 @@ export const HERO_IMAGES = {
 
 export type HeroImageKey = keyof typeof HERO_IMAGES;
 
-export { portraitEulises };
+export { portraitEulises, udcLogo };

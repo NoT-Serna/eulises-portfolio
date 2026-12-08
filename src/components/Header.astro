@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import { udcLogo } from '@assets/images/index';
 import LanguageSelector from './LanguageSelector.astro';
 import { PAGE_SLUGS, type Locale } from '@i18n/config';
 import { getLocalizedPath, getLocalizedText, stripLocalePrefix, t } from '@i18n/utils';
@@ -24,16 +26,27 @@ const deptShort = getLocalizedText(profile.department, locale).text;
 
 <header class="sticky top-0 z-40 border-b border-taupe border-t-[3px] border-t-accent bg-canvas/95 backdrop-blur-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-    <!-- Brand / Professor Name -->
+    <!-- Brand / UDC Logo + Professor Name -->
     <a
       href={homeHref}
-      class="group flex items-baseline gap-2.5 text-ink no-underline hover:text-ink"
+      class="group flex items-center gap-2.5 text-ink no-underline hover:text-ink sm:gap-3"
     >
-      <span class="font-serif text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-        {profile.name}
-      </span>
-      <span class="hidden border-l border-taupe pl-2.5 text-xs font-medium text-ink-muted lg:inline-block">
-        {deptShort}
+      <Image
+        src={udcLogo}
+        alt="University of the District of Columbia — 1851"
+        width={280}
+        height={94}
+        loading="eager"
+        class="h-8 w-auto shrink-0 sm:h-10"
+      />
+      <span class="h-6 w-px shrink-0 bg-taupe/80" aria-hidden="true" />
+      <span class="flex flex-col leading-tight">
+        <span class="font-serif text-lg font-semibold tracking-tight text-ink sm:text-xl">
+          {profile.name}
+        </span>
+        <span class="hidden text-[11px] font-medium text-ink-muted xl:inline-block">
+          {deptShort}
+        </span>
       </span>
     </a>
 
