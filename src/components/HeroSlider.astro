@@ -26,7 +26,7 @@ const total = slides.length;
   <!-- Live region for screen readers when manually navigating -->
   <p class="sr-only" aria-live="polite" data-hero-status></p>
 
-  <div class="relative min-h-[420px] sm:min-h-[480px] lg:min-h-[530px]">
+  <div class="relative min-h-[520px] sm:min-h-[600px] lg:min-h-[680px] xl:min-h-[720px]">
     {slides.map((slide, index) => {
       const imageAsset = HERO_IMAGES[slide.imageKey];
       const eyebrow = getLocalizedText(slide.eyebrow, locale).text;
