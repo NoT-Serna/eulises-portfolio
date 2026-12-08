@@ -15,7 +15,7 @@ This guide explains how to update text, publications, courses, slides, translati
 | Publications, projects, grants, collaborators | `src/content/data/publications.yaml` |
 | Long-form page prose (Bio, Teaching philosophy, Service intro, Research interests) | `src/content/pages/{en,es,it,fr}/*.md` |
 | Interface labels (buttons, menu items, headings) | `src/i18n/{en,es,it,fr}.json` |
-| Downloadable CV PDF | `public/cv/Eulises_CV.pdf` |
+| Downloadable CV | `public/cv/CV.docx` |
 | Hero & portrait images | `src/assets/images/` |
 
 ---
@@ -45,7 +45,7 @@ Open `src/content/data/publications.yaml` and add a new entry under `publication
 The Research page automatically sorts publications newest-first and updates the Year and Type filters.
 
 ### 3. Updating Your CV PDF
-Replace `public/cv/Eulises_CV.pdf` with your latest PDF file (keeping the same filename), or update `cvPath` in `src/content/data/profile.yaml`.
+Replace `public/cv/CV.docx` with your latest file (keeping the same filename), or add a new file (e.g. `CV.pdf`) and update `cvPath` in `src/content/data/profile.yaml`.
 
 ### 4. Replacing Placeholder Photos
 Replace the files in `src/assets/images/` (`portrait-eulises.svg`, `hero-library.svg`, etc.) with `.jpg` or `.png` photos, and update the import extensions in `src/assets/images/index.ts`. Astro automatically converts them into fast, responsive WebP/AVIF images at build time.

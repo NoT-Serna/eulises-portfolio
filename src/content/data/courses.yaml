@@ -19,7 +19,7 @@ courses:
       es: "Analiza cómo glosarios multilingües, relatos de viaje y crónicas cívicas circularon entre puertos ibéricos, italianos y franceses entre 1450 y 1700."
       it: "Esamina la circolazione di glossari multilingue, resoconti di viaggio e cronache civiche tra porti iberici, italiani e francesi dal 1450 al 1700."
       fr: "Examine la circulation des glossaires multilingues, récits de voyage et chroniques civiques entre ports ibériques, italiens et français de 1450 à 1700."
-    syllabusUrl: "/cv/Eulises_CV.pdf"
+    syllabusUrl: "/cv/CV.docx"
 
   - id: "hum-612"
     code: "HUM 612"
@@ -41,7 +41,7 @@ courses:
       es: "Seminario doctoral práctico sobre codificación TEI-XML, flujos archivísticos sostenibles y diseño de aparatos críticos."
       it: "Seminario dottorale pratico su codifica TEI-XML, flussi archivistici sostenibili e progettazione di apparati critici."
       fr: "Séminaire doctoral pratique consacré à l'encodage TEI-XML, aux chaînes archivistiques pérennes et à la conception d'apparats critiques."
-    syllabusUrl: "/cv/Eulises_CV.pdf"
+    syllabusUrl: "/cv/CV.docx"
 
   - id: "hum-418"
     code: "HUM 418"
