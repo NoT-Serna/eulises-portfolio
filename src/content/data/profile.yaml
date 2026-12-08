@@ -1,5 +1,5 @@
-name: "Prof. Eulises"
-shortName: "Prof. Eulises"
+name: "Dr. Avellaneda"
+shortName: "Dr. Avellaneda"
 honorificTitle:
   en: "Professor of Comparative Humanities & Archival Studies"
   es: "Catedrático de Humanidades Comparadas y Estudios de Archivo"
@@ -16,10 +16,10 @@ university:
   it: "Istituto Mediterraneo di Studi Superiori"
   fr: "Institut Méditerranéen des Hautes Études"
 shortBio:
-  en: "Professor Eulises investigates Mediterranean textual transmission, multilingual historiography, and open-access digital archives. His scholarship bridges philological traditions across Romance languages and contemporary computational humanities."
-  es: "El Profesor Eulises investiga la transmisión textual mediterránea, la historiografía multilingüe y los archivos digitales en acceso abierto. Su trabajo une las tradiciones filológicas románicas con las humanidades digitales contemporáneas."
-  it: "Il Professor Eulises studia la trasmissione testuale nel Mediterraneo, la storiografia multilingue e gli archivi digitali ad accesso aperto. La sua ricerca collega le tradizioni filologiche romanze alle digital humanities."
-  fr: "Le Professeur Eulises étudie la transmission textuelle en Méditerranée, l'historiographie multilingue et les archives numériques en libre accès. Ses travaux relient les traditions philologiques romanes aux humanités numériques."
+  en: "Dr. Avellaneda investigates Mediterranean textual transmission, multilingual historiography, and open-access digital archives. His scholarship bridges philological traditions across Romance languages and contemporary computational humanities."
+  es: "El Dr. Avellaneda investiga la transmisión textual mediterránea, la historiografía multilingüe y los archivos digitales en acceso abierto. Su trabajo une las tradiciones filológicas románicas con las humanidades digitales contemporáneas."
+  it: "Il Dr. Avellaneda studia la trasmissione testuale nel Mediterraneo, la storiografia multilingue e gli archivi digitali ad accesso aperto. La sua ricerca collega le tradizioni filologiche romanze alle digital humanities."
+  fr: "Le Dr. Avellaneda étudie la transmission textuelle en Méditerranée, l'historiographie multilingue et les archives numériques en libre accès. Ses travaux relient les traditions philologiques romanes aux humanités numériques."
 email: "eulises@academic-institute.example.edu"
 officeAddress:
   en: "Humanities Hall, Room 314 — 42 Via degli Studi, Campus Nord"

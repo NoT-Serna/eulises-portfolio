@@ -1,6 +1,6 @@
 ---
 title: "Service Universitaire"
-description: "Commissions départementales et universitaires, comités éditoriaux, évaluation par les pairs et médiation scientifique du Professeur Eulises."
+description: "Commissions départementales et universitaires, comités éditoriaux, évaluation par les pairs et médiation scientifique du Dr. Avellaneda."
 lead: "Engagement pour la gouvernance collégiale, l'édition scientifique ouverte et la médiation archivistique."
 updatedDate: "2026-12-07"
 ---

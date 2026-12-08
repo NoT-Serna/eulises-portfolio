@@ -1,6 +1,6 @@
 ---
 title: "Servizio Accademico"
-description: "Commissioni di dipartimento e ateneo, comitati editoriali, revisione paritaria e divulgazione pubblica del Professor Eulises."
+description: "Commissioni di dipartimento e ateneo, comitati editoriali, revisione paritaria e divulgazione pubblica del Dr. Avellaneda."
 lead: "Impegno per la governance universitaria condivisa, l'editoria scientifica aperta e la valorizzazione degli archivi civici."
 updatedDate: "2026-12-07"
 ---

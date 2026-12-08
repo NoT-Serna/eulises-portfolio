@@ -1,6 +1,6 @@
 ---
 title: "Teaching"
-description: "Undergraduate and graduate courses, syllabi, student supervision, and teaching philosophy of Professor Eulises."
+description: "Undergraduate and graduate courses, syllabi, student supervision, and teaching philosophy of Dr. Avellaneda."
 lead: "Fostering attentive reading, archival curiosity, and collaborative scholarly writing across undergraduate and doctoral classrooms."
 updatedDate: "2026-12-07"
 ---

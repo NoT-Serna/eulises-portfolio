@@ -1,6 +1,6 @@
 ---
 title: "Didattica"
-description: "Corsi triennali e magistrali, programmi, supervisione tesi e filosofia didattica del Professor Eulises."
+description: "Corsi triennali e magistrali, programmi, supervisione tesi e filosofia didattica del Dr. Avellaneda."
 lead: "Coltivare la lettura attenta, la curiosità archivistica e la scrittura scientifica collaborativa in aula e nei seminari."
 updatedDate: "2026-12-07"
 ---

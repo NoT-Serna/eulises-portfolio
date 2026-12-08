@@ -1,7 +1,7 @@
 publications:
   - id: "eulises-2026-margins"
     title: "Margins of the Mediterranean: Multilingual Glosses and Civic Memory (1480–1640)"
-    authors: "Eulises"
+    authors: "Eulises Avellaneda"
     venue: "Mediterranean University Press"
     year: 2026
     type: "book"
@@ -12,12 +12,12 @@ publications:
       fr: "Monographie comparée retraçant les annotations marginales dans les codex municipaux espagnols, italiens et français."
     doi: "10.1234/mup.2026.001"
     preprintUrl: "https://doi.org/10.1234/mup.2026.001"
-    bibtex: "@book{eulises2026margins,\n  author = {Eulises},\n  title = {Margins of the Mediterranean: Multilingual Glosses and Civic Memory (1480--1640)},\n  publisher = {Mediterranean University Press},\n  year = {2026}\n}"
+    bibtex: "@book{eulises2026margins,\n  author = {Avellaneda, Eulises},\n  title = {Margins of the Mediterranean: Multilingual Glosses and Civic Memory (1480--1640)},\n  publisher = {Mediterranean University Press},\n  year = {2026}\n}"
     featured: true
 
   - id: "eulises-2025-archival-alignment"
     title: "Cross-Lingual Variant Alignment in Early Modern Port Chronicles"
-    authors: "Eulises, Elena Marchetti"
+    authors: "Eulises Avellaneda, Elena Marchetti"
     venue: "Journal of Mediterranean Textual Studies, 19(2), 114–142"
     year: 2025
     type: "journal"
@@ -28,12 +28,12 @@ publications:
       fr: "Présente une méthode philologique légère d'alignement pour des témoins vernaculaires parallèles."
     doi: "10.1234/jmts.2025.192"
     preprintUrl: "https://arxiv.org/"
-    bibtex: "@article{eulises2025alignment,\n  author = {Eulises and Marchetti, Elena},\n  title = {Cross-Lingual Variant Alignment in Early Modern Port Chronicles},\n  journal = {Journal of Mediterranean Textual Studies},\n  volume = {19},\n  number = {2},\n  pages = {114--142},\n  year = {2025}\n}"
+    bibtex: "@article{eulises2025alignment,\n  author = {Avellaneda, Eulises and Marchetti, Elena},\n  title = {Cross-Lingual Variant Alignment in Early Modern Port Chronicles},\n  journal = {Journal of Mediterranean Textual Studies},\n  volume = {19},\n  number = {2},\n  pages = {114--142},\n  year = {2025}\n}"
     featured: true
 
   - id: "eulises-2024-sustainable-editions"
     title: "Minimal Computing for Multilingual Scholarly Editions"
-    authors: "Eulises, Lucas Moreau"
+    authors: "Eulises Avellaneda, Lucas Moreau"
     venue: "Proceedings of the International Conference on Digital Humanities (DH 2024)"
     year: 2024
     type: "conference"
@@ -44,27 +44,27 @@ publications:
       fr: "Évalue les architectures de sites statiques pour la préservation à long terme de corpus annotés."
     doi: "10.1234/dh.2024.088"
     preprintUrl: "https://hal.science/"
-    bibtex: "@inproceedings{eulises2024minimal,\n  author = {Eulises and Moreau, Lucas},\n  title = {Minimal Computing for Multilingual Scholarly Editions},\n  booktitle = {Proceedings of Digital Humanities 2024},\n  year = {2024}\n}"
+    bibtex: "@inproceedings{eulises2024minimal,\n  author = {Avellaneda, Eulises and Moreau, Lucas},\n  title = {Minimal Computing for Multilingual Scholarly Editions},\n  booktitle = {Proceedings of Digital Humanities 2024},\n  year = {2024}\n}"
     featured: true
 
   - id: "eulises-2023-glossaries"
     title: "Merchant Phrasebooks as Instruments of Cultural Diplomacy"
-    authors: "Eulises"
+    authors: "Eulises Avellaneda"
     venue: "In: Languages in Motion in Early Modern Europe, pp. 87–112"
     year: 2023
     type: "chapter"
     doi: "10.1234/lme.2023.005"
-    bibtex: "@incollection{eulises2023phrasebooks,\n  author = {Eulises},\n  title = {Merchant Phrasebooks as Instruments of Cultural Diplomacy},\n  booktitle = {Languages in Motion in Early Modern Europe},\n  pages = {87--112},\n  year = {2023}\n}"
+    bibtex: "@incollection{eulises2023phrasebooks,\n  author = {Avellaneda, Eulises},\n  title = {Merchant Phrasebooks as Instruments of Cultural Diplomacy},\n  booktitle = {Languages in Motion in Early Modern Europe},\n  pages = {87--112},\n  year = {2023}\n}"
     featured: false
 
   - id: "eulises-2026-preprint-ocr"
     title: "Benchmarks for Handwritten Romance Glosses in Mixed-Script Folios"
-    authors: "Eulises, Sofía Delgado, Lucas Moreau"
+    authors: "Eulises Avellaneda, Sofía Delgado, Lucas Moreau"
     venue: "Working Paper / Humanities Commons Preprint"
     year: 2026
     type: "preprint"
     preprintUrl: "https://hcommons.org/"
-    bibtex: "@misc{eulises2026benchmarks,\n  author = {Eulises and Delgado, Sof{\\'i}a and Moreau, Lucas},\n  title = {Benchmarks for Handwritten Romance Glosses in Mixed-Script Folios},\n  year = {2026}\n}"
+    bibtex: "@misc{eulises2026benchmarks,\n  author = {Avellaneda, Eulises and Delgado, Sof{\\'i}a and Moreau, Lucas},\n  title = {Benchmarks for Handwritten Romance Glosses in Mixed-Script Folios},\n  year = {2026}\n}"
     featured: false
 
 projects:

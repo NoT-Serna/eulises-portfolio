@@ -1,6 +1,6 @@
 ---
 title: "Investigación"
-description: "Líneas de investigación, publicaciones arbitradas, proyectos financiados y colaboradores del Profesor Eulises."
+description: "Líneas de investigación, publicaciones arbitradas, proyectos financiados y colaboradores del Dr. Avellaneda."
 lead: "Investigación sobre circulación textual multilingüe, marginalia y ediciones académicas digitales en acceso abierto."
 updatedDate: "2026-12-07"
 ---

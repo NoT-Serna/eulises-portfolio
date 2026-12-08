@@ -1,6 +1,6 @@
 ---
 title: "Recherche"
-description: "Axes de recherche, publications évaluées par les pairs, projets financés et collaborateurs du Professeur Eulises."
+description: "Axes de recherche, publications évaluées par les pairs, projets financés et collaborateurs du Dr. Avellaneda."
 lead: "Étude de la circulation textuelle multilingue, des marginalia et des éditions savantes numériques pérennes."
 updatedDate: "2026-12-07"
 ---

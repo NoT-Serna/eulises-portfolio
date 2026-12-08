@@ -1,6 +1,6 @@
 ---
 title: "Ricerca"
-description: "Interessi di ricerca, pubblicazioni sottoposte a revisione, progetti finanziati e collaboratori del Professor Eulises."
+description: "Interessi di ricerca, pubblicazioni sottoposte a revisione, progetti finanziati e collaboratori del Dr. Avellaneda."
 lead: "Indagini sulla circolazione testuale multilingue, sui marginalia e sulle edizioni scientifiche digitali sostenibili."
 updatedDate: "2026-12-07"
 ---

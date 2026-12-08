@@ -1,6 +1,6 @@
 ---
 title: "Docencia"
-description: "Cursos de grado y posgrado, programas, dirección de estudiantes y filosofía docente del Profesor Eulises."
+description: "Cursos de grado y posgrado, programas, dirección de estudiantes y filosofía docente del Dr. Avellaneda."
 lead: "Fomentando la lectura atenta, la curiosidad archivística y la escritura académica colaborativa en grado y posgrado."
 updatedDate: "2026-12-07"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Research"
-description: "Research interests, peer-reviewed publications, funded projects, grants, and collaborators of Professor Eulises."
+description: "Research interests, peer-reviewed publications, funded projects, grants, and collaborators of Dr. Avellaneda."
 lead: "Investigating multilingual textual circulation, marginalia, and durable open-access scholarly editions."
 updatedDate: "2026-12-07"
 ---

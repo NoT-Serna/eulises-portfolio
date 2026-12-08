@@ -1,6 +1,6 @@
 ---
 title: "Academic Service"
-description: "Departmental and university committees, editorial boards, peer reviewing, and public outreach led by Professor Eulises."
+description: "Departmental and university committees, editorial boards, peer reviewing, and public outreach led by Dr. Avellaneda."
 lead: "Supporting shared university governance, open scholarly publishing, and community archival literacy."
 updatedDate: "2026-12-07"
 ---

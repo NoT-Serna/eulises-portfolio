@@ -1,6 +1,6 @@
 ---
 title: "Servicio Académico"
-description: "Comités departamentales y universitarios, consejos editoriales, evaluación por pares y divulgación pública del Profesor Eulises."
+description: "Comités departamentales y universitarios, consejos editoriales, evaluación por pares y divulgación pública del Dr. Avellaneda."
 lead: "Compromiso con la gobernanza universitaria compartida, la edición científica abierta y la divulgación archivística."
 updatedDate: "2026-12-07"
 ---

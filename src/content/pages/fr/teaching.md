@@ -1,6 +1,6 @@
 ---
 title: "Enseignement"
-description: "Cours de licence et master, syllabus, direction de recherche et philosophie d'enseignement du Professeur Eulises."
+description: "Cours de licence et master, syllabus, direction de recherche et philosophie d'enseignement du Dr. Avellaneda."
 lead: "Cultiver la lecture attentive, la curiosité archivistique et l'écriture scientifique collaborative de la licence au doctorat."
 updatedDate: "2026-12-07"
 ---
