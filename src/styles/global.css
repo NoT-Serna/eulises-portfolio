@@ -3,18 +3,20 @@
 @import "@fontsource-variable/inter";
 
 @theme {
-  /* Requested warm parchment color palette */
-  --color-canvas: #EBE2CC;
-  --color-surface: #DED6C1;
-  --color-surface-alt: #CFC6B1;
-  --color-taupe: #B7B09E;
+  /* UDC (udc.edu) clean neutral surfaces & official PMS 422 support gray */
+  --color-canvas: #FAF9F7;
+  --color-surface: #F2F2F0;
+  --color-surface-alt: #E6E7E6;
+  --color-taupe: #A2A4A3;
 
-  /* WCAG 2.1 AA/AAA harmonizing dark ink & academic accent tones */
-  --color-ink: #23201B;
-  --color-ink-muted: #4F493F;
-  --color-ink-subtle: #5C5549;
-  --color-accent: #6B3F2E;
-  --color-accent-hover: #4E2C1F;
+  /* WCAG 2.1 AA/AAA charcoal ink & official UDC Red (PMS 7620) / UDC Gold (PMS 142) */
+  --color-ink: #1B1D1D;
+  --color-ink-muted: #464A49;
+  --color-ink-subtle: #5A5F5E;
+  --color-accent: #B7312C;
+  --color-accent-hover: #8F221E;
+  --color-gold: #EFBD47;
+  --color-gold-hover: #DDA82E;
 
   /* Editorial academic typography */
   --font-serif: "Newsreader Variable", Georgia, Cambria, "Times New Roman", serif;

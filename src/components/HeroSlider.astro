@@ -60,16 +60,16 @@ const total = slides.length;
             class="h-full w-full object-cover"
           />
 
-          <!-- Warm dark readability gradient scrim -->
+          <!-- Dark charcoal readability gradient scrim -->
           <div
-            class="absolute inset-0 bg-gradient-to-r from-[#23201B]/92 via-[#23201B]/72 to-[#23201B]/25"
+            class="absolute inset-0 bg-gradient-to-r from-ink/92 via-ink/75 to-ink/30"
             aria-hidden="true"
           />
 
           <div class="absolute inset-0 flex items-center">
             <div class="mx-auto w-full max-w-6xl px-4 pb-12 pt-8 sm:px-6 lg:px-8">
               <div class="max-w-2xl space-y-4">
-                <p class="inline-block rounded-full border border-taupe/50 bg-[#23201B]/60 px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-canvas">
+                <p class="inline-block rounded-full border border-gold/60 bg-ink/70 px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-gold">
                   {eyebrow}
                 </p>
 
@@ -93,7 +93,7 @@ const total = slides.length;
                       href={ctaHref}
                       tabindex={isFirst ? 0 : -1}
                       data-slide-cta
-                      class="inline-flex items-center gap-2 rounded-md border border-canvas bg-canvas px-5 py-2.5 text-sm font-semibold text-ink no-underline shadow-sm transition-colors hover:bg-surface hover:text-ink"
+                      class="inline-flex items-center gap-2 rounded-md border border-gold bg-gold px-5 py-2.5 text-sm font-semibold text-ink no-underline shadow-sm transition-colors hover:border-gold-hover hover:bg-gold-hover hover:text-ink"
                     >
                       <span>{ctaLabel}</span>
                       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -125,7 +125,7 @@ const total = slides.length;
             data-index={index}
             class:list={[
               'h-2.5 rounded-full transition-all motion-reduce:transition-none',
-              index === 0 ? 'w-8 bg-canvas' : 'w-2.5 bg-taupe/70 hover:bg-surface',
+              index === 0 ? 'w-8 bg-gold' : 'w-2.5 bg-taupe/70 hover:bg-surface',
             ]}
           />
         ))}
@@ -140,7 +140,7 @@ const total = slides.length;
           aria-label={t(locale, 'hero.pauseAutoplay')}
           data-pause-label={t(locale, 'hero.pauseAutoplay')}
           data-resume-label={t(locale, 'hero.resumeAutoplay')}
-          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-[#23201B]/75 text-canvas backdrop-blur-sm hover:bg-[#23201B]"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-ink/75 text-canvas backdrop-blur-sm hover:bg-ink"
         >
           <svg class="h-4 w-4" data-icon-pause viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <rect x="6" y="4" width="4" height="16" rx="1" />
@@ -155,7 +155,7 @@ const total = slides.length;
           type="button"
           data-hero-prev
           aria-label={t(locale, 'hero.previousSlide')}
-          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-[#23201B]/75 text-canvas backdrop-blur-sm hover:bg-[#23201B]"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-ink/75 text-canvas backdrop-blur-sm hover:bg-ink"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M15 18l-6-6 6-6" />
@@ -166,7 +166,7 @@ const total = slides.length;
           type="button"
           data-hero-next
           aria-label={t(locale, 'hero.nextSlide')}
-          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-[#23201B]/75 text-canvas backdrop-blur-sm hover:bg-[#23201B]"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-ink/75 text-canvas backdrop-blur-sm hover:bg-ink"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M9 18l6-6-6-6" />
@@ -233,7 +233,7 @@ const total = slides.length;
         const isCurrent = idx === activeIndex;
         dot.setAttribute('aria-selected', String(isCurrent));
         dot.classList.toggle('w-8', isCurrent);
-        dot.classList.toggle('bg-canvas', isCurrent);
+        dot.classList.toggle('bg-gold', isCurrent);
         dot.classList.toggle('w-2.5', !isCurrent);
         dot.classList.toggle('bg-taupe/70', !isCurrent);
       });
