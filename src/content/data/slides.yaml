@@ -28,35 +28,6 @@ items:
       fr: "Lire la biographie"
     ctaRoute: "/bio"
 
-  - id: "udc-service"
-    imageKey: "hero-img2"
-    eyebrow:
-      en: "University of the District of Columbia"
-      es: "University of the District of Columbia"
-      it: "University of the District of Columbia"
-      fr: "University of the District of Columbia"
-    title:
-      en: "Leadership, Service & Public Impact"
-      es: "Liderazgo, Servicio e Impacto Público"
-      it: "Leadership, Servizio e Impatto Pubblico"
-      fr: "Leadership, Service et Impact Public"
-    subtitle:
-      en: "Advancing university governance, academic mentorship, and community-engaged scholarship."
-      es: "Impulsando la gobernanza universitaria, la mentoría académica y el compromiso comunitario."
-      it: "Promozione della governance universitaria, del tutorato accademico e dell'impegno pubblico."
-      fr: "Promouvoir la gouvernance universitaire, le mentorat académique et l'engagement public."
-    alt:
-      en: "Dr. Avellaneda in doctoral regalia beside the University of the District of Columbia emblem"
-      es: "El Dr. Avellaneda con toga doctoral junto al emblema de la University of the District of Columbia"
-      it: "Il Dr. Avellaneda in toga dottorale accanto allo stemma della University of the District of Columbia"
-      fr: "Le Dr. Avellaneda en tenue doctorale devant l'emblème de l'University of the District of Columbia"
-    ctaLabel:
-      en: "Explore Service"
-      es: "Ver servicio"
-      it: "Scopri il servizio"
-      fr: "Découvrir le service"
-    ctaRoute: "/service"
-
   - id: "publication"
     imageKey: "hero-manuscripts"
     eyebrow:

@@ -1,0 +1,120 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/PageHeader.astro';
+import type { Locale } from '@i18n/config';
+import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
+import { getSiteProfile, getTripsData } from '@utils/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const currentPath = getLocalizedPath('/trips', locale);
+const [profile, tripsData] = await Promise.all([getSiteProfile(), getTripsData()]);
+
+const trips = tripsData.entries.map((entry) => ({
+  id: entry.id,
+  country: getLocalizedText(entry.country, locale).text,
+  city: getLocalizedText(entry.city, locale).text,
+  region: getLocalizedText(entry.region, locale).text,
+  year: entry.year,
+  purpose: getLocalizedText(entry.purpose, locale).text,
+  title: getLocalizedText(entry.title, locale).text,
+  reflection: getLocalizedText(entry.reflection, locale).text,
+  highlight: entry.highlight ? getLocalizedText(entry.highlight, locale).text : undefined,
+}));
+
+const uniqueRegions = new Set(trips.map((item) => item.region)).size;
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, 'trips.title')}
+  description={`${t(locale, 'trips.title')} — ${profile.name}: ${t(locale, 'trips.lead')}`}
+  currentPath={currentPath}
+>
+  <PageHeader
+    eyebrow={t(locale, 'trips.eyebrow')}
+    title={t(locale, 'trips.title')}
+    lead={t(locale, 'trips.lead')}
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <!-- UDC-style Crimson Summary & Country Jump Bar -->
+    <section class="border-t-[6px] border-t-gold bg-accent p-6 text-white shadow-[0_1px_6px_1px_rgba(0,0,0,0.16)] sm:p-8">
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div class="flex flex-wrap items-center gap-8">
+          <div>
+            <p class="font-serif text-3xl font-semibold text-gold sm:text-4xl">{trips.length}</p>
+            <p class="mt-0.5 text-xs font-semibold uppercase tracking-[0.14em] text-white/90">
+              {t(locale, 'trips.countriesLabel')}
+            </p>
+          </div>
+          <div class="h-10 w-px bg-white/30" aria-hidden="true" />
+          <div>
+            <p class="font-serif text-3xl font-semibold text-gold sm:text-4xl">{uniqueRegions}</p>
+            <p class="mt-0.5 text-xs font-semibold uppercase tracking-[0.14em] text-white/90">
+              {t(locale, 'trips.regionsLabel')}
+            </p>
+          </div>
+        </div>
+
+        <nav aria-label={t(locale, 'trips.jumpToCountry')}>
+          <ul class="flex flex-wrap gap-2">
+            {trips.map((trip) => (
+              <li>
+                <a
+                  href={`#${trip.id}`}
+                  class="inline-block bg-white/12 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-white no-underline transition-colors hover:bg-gold hover:text-ink"
+                >
+                  {trip.country}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Countries & Professor Reflections -->
+    <div class="mt-12 space-y-8">
+      {trips.map((trip) => (
+        <article
+          id={trip.id}
+          class="scroll-mt-32 border-l-4 border-l-accent border-y border-r border-taupe/60 bg-surface p-6 sm:p-8"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-taupe/60 pb-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                {trip.region} · {trip.purpose}
+              </p>
+              <h2 class="mt-1 font-serif text-2xl font-medium text-ink sm:text-3xl">
+                {trip.country} <span class="text-ink-muted">— {trip.city}</span>
+              </h2>
+            </div>
+            <span class="bg-gold px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+              {trip.year}
+            </span>
+          </div>
+
+          <div class="mt-5 space-y-4">
+            <h3 class="font-serif text-xl font-medium text-accent">
+              {trip.title}
+            </h3>
+
+            <p class="text-base leading-relaxed text-ink">
+              {trip.reflection}
+            </p>
+
+            {trip.highlight && (
+              <blockquote class="border-l-4 border-l-gold bg-canvas px-5 py-4 font-serif text-base italic text-ink-muted">
+                &ldquo;{trip.highlight}&rdquo;
+              </blockquote>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

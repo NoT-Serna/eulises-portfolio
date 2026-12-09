@@ -9,6 +9,7 @@
     "teaching": "Teaching",
     "service": "Service",
     "research": "Research",
+    "trips": "My Trips",
     "contact": "Contact",
     "mainNavigation": "Main navigation",
     "openMenu": "Open navigation menu",
@@ -92,6 +93,15 @@
       "chapter": "Book Chapter",
       "preprint": "Preprint"
     }
+  },
+  "trips": {
+    "eyebrow": "Global Perspectives",
+    "title": "My Trips",
+    "lead": "Countries visited through academic exchanges, archival fellowships, international symposia, and personal reflections from the road.",
+    "countriesLabel": "Countries Featured",
+    "regionsLabel": "Regions",
+    "jumpToCountry": "Countries Visited",
+    "reflectionLabel": "Professor's Reflection"
   },
   "contact": {
     "eyebrow": "Get in Touch",

@@ -9,6 +9,7 @@
     "teaching": "Didattica",
     "service": "Servizio",
     "research": "Ricerca",
+    "trips": "I Miei Viaggi",
     "contact": "Contatti",
     "mainNavigation": "Navigazione principale",
     "openMenu": "Apri menu di navigazione",
@@ -92,6 +93,15 @@
       "chapter": "Capitolo di Libro",
       "preprint": "Preprint"
     }
+  },
+  "trips": {
+    "eyebrow": "Prospettive Globali",
+    "title": "I Miei Viaggi",
+    "lead": "Paesi visitati attraverso scambi accademici, ricerche d'archivio, simposi internazionali e riflessioni personali raccolte in viaggio.",
+    "countriesLabel": "Paesi Presentati",
+    "regionsLabel": "Regioni",
+    "jumpToCountry": "Paesi Visitati",
+    "reflectionLabel": "Riflessione del Professore"
   },
   "contact": {
     "eyebrow": "Contatti",

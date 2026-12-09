@@ -17,8 +17,8 @@ const { locale, currentPath, profile, isHome = false } = Astro.props;
 const activeBase = stripLocalePrefix(currentPath);
 const homeHref = getLocalizedPath('/', locale);
 
-// Top utility bar links: ONLY Bio and Contact (matching UDC top bar layout)
-const topLinks = (['bio', 'contact'] as const).map((slug) => ({
+// Top utility bar links: ONLY My Trips and Contact (matching UDC top bar layout)
+const topLinks = (['trips', 'contact'] as const).map((slug) => ({
   slug,
   label: t(locale, `nav.${slug}` as const),
   href: getLocalizedPath(`/${slug}`, locale),
@@ -61,7 +61,7 @@ const deptShort = getLocalizedText(profile.department, locale).text;
       />
     </a>
 
-    <!-- Center: Top Bar Links (Only Bio & Contact, matching UDC utility links) -->
+    <!-- Center: Top Bar Links (Only My Trips & Contact, matching UDC utility links) -->
     <nav
       aria-label={t(locale, 'nav.mainNavigation')}
       class="hidden items-center pt-5 md:flex sm:pt-7"
@@ -159,7 +159,7 @@ const deptShort = getLocalizedText(profile.department, locale).text;
       </div>
 
       <nav aria-label={t(locale, 'nav.mainNavigation')}>
-        <ul class="grid gap-1 sm:grid-cols-2 lg:grid-cols-5">
+        <ul class="grid gap-1 sm:grid-cols-2 lg:grid-cols-6">
           {navItems.map((item) => (
             <li>
               <a

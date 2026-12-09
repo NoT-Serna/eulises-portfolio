@@ -46,3 +46,9 @@ export async function getPublicationsData() {
   if (!entry) throw new Error('Missing src/content/data/publications.yaml');
   return entry.data;
 }
+
+export async function getTripsData() {
+  const entry = await getEntry('trips', 'trips');
+  if (!entry) throw new Error('Missing src/content/data/trips.yaml');
+  return entry.data;
+}

@@ -1,0 +1,190 @@
+entries:
+  - id: "italy-bologna-venice"
+    country:
+      en: "Italy"
+      es: "Italia"
+      fr: "Italie"
+      it: "Italia"
+    city:
+      en: "Bologna & Venice"
+      es: "Bolonia y Venecia"
+      fr: "Bologne et Venise"
+      it: "Bologna e Venezia"
+    region:
+      en: "Europe"
+      es: "Europa"
+      fr: "Europe"
+      it: "Europa"
+    year: "2025"
+    purpose:
+      en: "Archival Research & Visiting Seminar"
+      es: "Investigación de Archivo y Seminario Invitado"
+      fr: "Recherche Archivistique et Séminaire Invité"
+      it: "Ricerca d'Archivio e Seminario Ospite"
+    title:
+      en: "Reading Living Cities Alongside Their Archives"
+      es: "Leer las ciudades vivas junto a sus archivos"
+      fr: "Lire les villes vivantes aux côtés de leurs archives"
+      it: "Leggere le città vive accanto ai loro archivi"
+    reflection:
+      en: "Returning to Bologna's porticoes and the state archives of Venice reminded me that scholarship is never purely abstract. Walking through neighborhoods where centuries-old legal and literary manuscripts were first copied sharpens how we read every margin note and civic record."
+      es: "Regresar a los pórticos de Bolonia y a los archivos estatales de Venecia me recordó que la investigación nunca es puramente abstracta. Caminar por los barrios donde se copiaron manuscritos centenarios transforma la manera en que leemos cada glosa y documento cívico."
+      fr: "Revenir sous les portiques de Bologne et aux archives d'État de Venise m'a rappelé que la recherche n'est jamais purement abstraite. Parcourir les quartiers où ces manuscrits séculaires furent copiés affine notre lecture de chaque note marginale."
+      it: "Tornare sotto i portici di Bologna e negli archivi di Stato di Venezia mi ha ricordato che la ricerca non è mai puramente astratta. Camminare nei quartieri in cui furono copiati questi manoscritti secolari affina il nostro sguardo su ogni glossa e documento civico."
+    highlight:
+      en: "Every archive makes more sense once you have listened to the rhythm of the streets outside its doors."
+      es: "Todo archivo cobra mayor sentido cuando escuchas el ritmo de las calles que lo rodean."
+      fr: "Chaque archive prend tout son sens une fois que l'on a écouté le rythme des rues alentour."
+      it: "Ogni archivio acquisisce più senso dopo aver ascoltato il ritmo delle strade che lo circondano."
+
+  - id: "spain-madrid-seville"
+    country:
+      en: "Spain"
+      es: "España"
+      fr: "Espagne"
+      it: "Spagna"
+    city:
+      en: "Madrid & Seville"
+      es: "Madrid y Sevilla"
+      fr: "Madrid et Séville"
+      it: "Madrid e Siviglia"
+    region:
+      en: "Europe"
+      es: "Europa"
+      fr: "Europe"
+      it: "Europa"
+    year: "2024"
+    purpose:
+      en: "International Symposium & Keynote"
+      es: "Simposio Internacional y Conferencia Inaugural"
+      fr: "Colloque International et Conférence Inaugurale"
+      it: "Simposio Internazionale e Lezione Inaugurale"
+    title:
+      en: "Crossroads of Language, Memory, and Atlantic Exchange"
+      es: "Encrucijadas de lengua, memoria e intercambio atlántico"
+      fr: "Carrefours de langues, de mémoire et d'échanges atlantiques"
+      it: "Crocevia di lingue, memoria e scambi atlantici"
+    reflection:
+      en: "Conversations with colleagues and graduate students in Madrid and Seville underscored how deeply Mediterranean and transatlantic histories are intertwined. Sharing open-access digital methods with archivists working on early modern correspondence sparked collaborations that continue in our classrooms today."
+      es: "Las conversaciones con colegas y estudiantes de posgrado en Madrid y Sevilla subrayaron cuán profundamente se entrelazan las historias mediterránea y transatlántica. Compartir métodos digitales en acceso abierto con archiveros dio origen a colaboraciones que hoy enriquecen nuestras aulas."
+      fr: "Les échanges avec des collègues et doctorants à Madrid et Séville ont souligné à quel point les histoires méditerranéenne et transatlantique sont liées. Partager des méthodes numériques en libre accès avec des archivistes a fait naître des collaborations toujours actives."
+      it: "I dialoghi con colleghi e dottorandi a Madrid e Siviglia hanno mostrato quanto siano intrecciate le storie mediterranea e transatlantica. Condividere metodi digitali ad accesso aperto con gli archivisti ha avviato collaborazioni tuttora vive nelle nostre aule."
+    highlight:
+      en: "Travel turns footnotes into colleagues and turns solitary questions into shared inquiries."
+      es: "Viajar convierte las notas al pie en colegas y transforma las preguntas solitarias en búsquedas compartidas."
+      fr: "Voyager transforme les notes de bas de page en collègues et les questions solitaires en enquêtes partagées."
+      it: "Viaggiare trasforma le note a piè di pagina in colleghi e le domande solitarie in ricerche condivise."
+
+  - id: "france-paris"
+    country:
+      en: "France"
+      es: "Francia"
+      fr: "France"
+      it: "Francia"
+    city:
+      en: "Paris"
+      es: "París"
+      fr: "Paris"
+      it: "Parigi"
+    region:
+      en: "Europe"
+      es: "Europa"
+      fr: "Europe"
+      it: "Europa"
+    year: "2023"
+    purpose:
+      en: "Visiting Scholar Exchange"
+      es: "Estancia de Profesor Visitante"
+      fr: "Séjour de Professeur Invité"
+      it: "Soggiorno da Visiting Scholar"
+    title:
+      en: "Mentorship, Translation, and Intellectual Generosity"
+      es: "Mentoría, traducción y generosidad intelectual"
+      fr: "Mentorat, traduction et générosité intellectuelle"
+      it: "Tutorato, traduzione e generosità intellettuale"
+    reflection:
+      en: "Revisiting libraries and seminar rooms in Paris brought back the formative years of my postdoctoral work. Sitting across the table from young researchers translating texts between French, Spanish, and English reaffirmed why multilingual mentorship remains the heart of higher education."
+      es: "Volver a las bibliotecas y seminarios de París evocó los años formativos de mi etapa postdoctoral. Sentarme frente a jóvenes investigadores que traducen textos entre francés, español e inglés reafirmó por qué la mentoría multilingüe es el corazón de la universidad."
+      fr: "Retrouver les bibliothèques et salles de séminaire parisiennes m'a replongé dans les années fondatrices de mon postdoctorat. Échanger avec de jeunes chercheurs traduisant entre français, espagnol et anglais a réaffirmé le rôle central du mentorat multilingue."
+      it: "Tornare nelle biblioteche e nelle aule di seminario di Parigi ha riportato alla mente gli anni formativi del mio post-dottorato. Confrontarmi con giovani ricercatori impegnati tra francese, spagnolo e inglese ha confermato la centralità del tutorato multilingue."
+    highlight:
+      en: "Every language we learn opens another window through which our students can see the world."
+      es: "Cada lengua que aprendemos abre una nueva ventana desde la cual nuestros estudiantes pueden mirar el mundo."
+      fr: "Chaque langue apprise ouvre une nouvelle fenêtre par laquelle nos étudiants peuvent observer le monde."
+      it: "Ogni lingua che impariamo apre una nuova finestra attraverso cui i nostri studenti possono osservare il mondo."
+
+  - id: "colombia-bogota-cartagena"
+    country:
+      en: "Colombia"
+      es: "Colombia"
+      fr: "Colombie"
+      it: "Colombia"
+    city:
+      en: "Bogotá & Cartagena"
+      es: "Bogotá y Cartagena"
+      fr: "Bogotá et Carthagène"
+      it: "Bogotá e Cartagena"
+    region:
+      en: "Latin America"
+      es: "América Latina"
+      fr: "Amérique Latine"
+      it: "America Latina"
+    year: "2022"
+    purpose:
+      en: "Public Humanities & University Partnership"
+      es: "Humanidades Públicas y Alianza Universitaria"
+      fr: "Humanités Publiques et Partenariat Universitaire"
+      it: "Public Humanities e Collaborazione Universitaria"
+    title:
+      en: "Community Voices and the Public Mission of Education"
+      es: "Voces comunitarias y la misión pública de la educación"
+      fr: "Voix communautaires et mission publique de l'éducation"
+      it: "Voci della comunità e missione pubblica dell'istruzione"
+    reflection:
+      en: "Working alongside educators and local historians in Bogotá and Cartagena deepened my commitment to public-serving universities. Seeing how community archives empower first-generation students reinforced the values I carry into my teaching and leadership every day."
+      es: "Trabajar junto a docentes e historiadores locales en Bogotá y Cartagena profundizó mi compromiso con la universidad pública. Ver cómo los archivos comunitarios empoderan a estudiantes de primera generación reforzó los valores que llevo cada día a mi docencia."
+      fr: "Collaborer avec des enseignants et historiens locaux à Bogotá et Carthagène a renforcé mon engagement envers l'université publique. Observer comment les archives communautaires soutiennent les étudiants de première génération nourrit mon enseignement au quotidien."
+      it: "Lavorare con docenti e storici locali a Bogotá e Cartagena ha rafforzato il mio impegno verso l'università pubblica. Vedere come gli archivi di comunità valorizzino gli studenti di prima generazione guida ogni giorno la mia didattica."
+    highlight:
+      en: "Education reaches its highest purpose when scholarship stays rooted in the communities it serves."
+      es: "La educación alcanza su propósito más alto cuando la investigación permanece arraigada en la comunidad a la que sirve."
+      fr: "L'éducation atteint sa plus haute vocation lorsque le savoir reste ancré dans les communautés qu'il sert."
+      it: "L'istruzione raggiunge il suo scopo più alto quando la ricerca resta radicata nelle comunità che serve."
+
+  - id: "united-states-washington-dc"
+    country:
+      en: "United States"
+      es: "Estados Unidos"
+      fr: "États-Unis"
+      it: "Stati Uniti"
+    city:
+      en: "Washington, D.C."
+      es: "Washington, D.C."
+      fr: "Washington, D.C."
+      it: "Washington, D.C."
+    region:
+      en: "North America"
+      es: "Norteamérica"
+      fr: "Amérique du Nord"
+      it: "Nord America"
+    year: "2026"
+    purpose:
+      en: "Academic Leadership & Civic Engagement"
+      es: "Liderazgo Académico y Compromiso Cívico"
+      fr: "Leadership Académique et Engagement Civique"
+      it: "Leadership Accademica e Impegno Civico"
+    title:
+      en: "Bringing Global Perspectives Home to the Capital"
+      es: "Traer perspectivas globales a la capital"
+      fr: "Apporter des perspectives mondiales au cœur de la capitale"
+      it: "Portare prospettive globali nel cuore della capitale"
+    reflection:
+      en: "Washington, D.C. brings together global diplomacy, public institutions, and vibrant local neighborhoods in one city. Every journey abroad ultimately returns here—shaping new courses, international partnerships, and opportunities for students to see themselves as global scholars."
+      es: "Washington, D.C. reúne en una sola ciudad diplomacia global, instituciones públicas y barrios vibrantes. Cada viaje internacional regresa aquí para inspirar nuevos cursos, alianzas y oportunidades para que nuestros estudiantes se reconozcan como investigadores globales."
+      fr: "Washington, D.C. réunit dans une même ville diplomatie mondiale, institutions publiques et quartiers dynamiques. Chaque voyage à l'étranger revient ici pour inspirer de nouveaux cours, des partenariats internationaux et de nouvelles perspectives pour les étudiants."
+      it: "Washington, D.C. unisce in un'unica città diplomazia globale, istituzioni pubbliche e quartieri vivaci. Ogni viaggio all'estero torna qui per ispirare nuovi corsi, collaborazioni internazionali e nuove opportunità per gli studenti."
+    highlight:
+      en: "The best part of traveling the world is bringing its lessons back to the students waiting in your classroom."
+      es: "Lo mejor de recorrer el mundo es traer sus aprendizajes de vuelta a los estudiantes que esperan en el aula."
+      fr: "Le plus beau dans le voyage est de rapporter ses enseignements aux étudiants qui vous attendent en classe."
+      it: "La parte più bella del viaggiare è riportare le sue lezioni agli studenti che ti aspettano in aula."

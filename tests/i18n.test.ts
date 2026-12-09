@@ -61,8 +61,8 @@ describe('i18n routing helpers', () => {
     expect(links).toEqual([
       { hreflang: 'en', href: 'https://example.edu/bio' },
       { hreflang: 'es', href: 'https://example.edu/es/bio' },
-      { hreflang: 'it', href: 'https://example.edu/it/bio' },
       { hreflang: 'fr', href: 'https://example.edu/fr/bio' },
+      { hreflang: 'it', href: 'https://example.edu/it/bio' },
       { hreflang: 'x-default', href: 'https://example.edu/bio' },
     ]);
   });

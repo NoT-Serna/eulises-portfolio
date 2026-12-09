@@ -187,6 +187,25 @@ const publications = defineCollection({
   }),
 });
 
+const trips = defineCollection({
+  loader: glob({ pattern: 'trips.yaml', base: './src/content/data' }),
+  schema: z.object({
+    entries: z.array(
+      z.object({
+        id: z.string(),
+        country: localizedString,
+        city: localizedString,
+        region: localizedString,
+        year: z.string(),
+        purpose: localizedString,
+        title: localizedString,
+        reflection: localizedString,
+        highlight: localizedString.optional(),
+      }),
+    ),
+  }),
+});
+
 export const collections = {
   pages,
   profile,
@@ -194,4 +213,5 @@ export const collections = {
   courses,
   service,
   publications,
+  trips,
 };
