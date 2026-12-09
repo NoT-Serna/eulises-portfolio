@@ -58,6 +58,38 @@ const university = getLocalizedText(profile.university, locale).text;
               </dd>
             </div>
 
+            {profile.personalEmail && (
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                  {t(locale, 'contact.personalEmailLabel')}
+                </dt>
+                <dd class="mt-1">
+                  <a
+                    href={`mailto:${profile.personalEmail}`}
+                    class="font-medium text-accent underline decoration-taupe hover:decoration-accent"
+                  >
+                    {profile.personalEmail}
+                  </a>
+                </dd>
+              </div>
+            )}
+
+            {profile.phone && (
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                  {t(locale, 'contact.phoneLabel')}
+                </dt>
+                <dd class="mt-1">
+                  <a
+                    href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}
+                    class="font-medium text-accent underline decoration-taupe hover:decoration-accent"
+                  >
+                    {profile.phone}
+                  </a>
+                </dd>
+              </div>
+            )}
+
             <div>
               <dt class="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 {t(locale, 'contact.officeLabel')}

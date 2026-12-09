@@ -28,6 +28,8 @@ const profile = defineCollection({
     university: localizedString,
     shortBio: localizedString,
     email: z.string().email(),
+    personalEmail: z.string().email().optional(),
+    phone: z.string().optional(),
     officeAddress: localizedString,
     officeHours: localizedString,
     mapUrl: z.string().url(),

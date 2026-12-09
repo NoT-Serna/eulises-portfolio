@@ -78,6 +78,26 @@ const quickLinks = PAGE_SLUGS.map((slug) => ({
               {profile.email}
             </a>
           </p>
+          {profile.personalEmail && (
+            <p>
+              <a
+                href={`mailto:${profile.personalEmail}`}
+                class="text-white/90 underline decoration-white/35 hover:text-gold hover:decoration-gold"
+              >
+                {profile.personalEmail}
+              </a>
+            </p>
+          )}
+          {profile.phone && (
+            <p>
+              <a
+                href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}
+                class="text-white/90 no-underline hover:text-gold hover:underline"
+              >
+                {profile.phone}
+              </a>
+            </p>
+          )}
           <p>{officeAddress}</p>
         </address>
       </div>
