@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { udcLogo } from '@assets/images/index';
+import { udcLogoWhite } from '@assets/images/index';
 import LanguageSelector from './LanguageSelector.astro';
 import { PAGE_SLUGS, type Locale } from '@i18n/config';
 import { getLocalizedPath, getLocalizedText, stripLocalePrefix, t } from '@i18n/utils';
@@ -10,115 +10,76 @@ interface Props {
   locale: Locale;
   currentPath: string;
   profile: CollectionEntry<'profile'>['data'];
+  isHome?: boolean;
 }
 
-const { locale, currentPath, profile } = Astro.props;
+const { locale, currentPath, profile, isHome = false } = Astro.props;
 const activeBase = stripLocalePrefix(currentPath);
 const homeHref = getLocalizedPath('/', locale);
+
+// Top utility bar links: ONLY Bio and Contact (matching UDC top bar layout)
+const topLinks = (['bio', 'contact'] as const).map((slug) => ({
+  slug,
+  label: t(locale, `nav.${slug}` as const),
+  href: getLocalizedPath(`/${slug}`, locale),
+  isActive: activeBase === `/${slug}`,
+}));
+
+// Full navigation items for the slide-out drawer & interior sub-bar
 const navItems = PAGE_SLUGS.map((slug) => ({
   slug,
   label: t(locale, `nav.${slug}` as const),
   href: getLocalizedPath(`/${slug}`, locale),
   isActive: activeBase === `/${slug}`,
 }));
+
 const deptShort = getLocalizedText(profile.department, locale).text;
 ---
 
-<header class="sticky top-0 z-40 border-b border-taupe border-t-[3px] border-t-accent bg-canvas/95 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-    <!-- Brand / UDC Logo + Professor Name -->
+<header
+  class:list={[
+    'z-50 w-full',
+    isHome
+      ? 'fixed inset-x-0 top-0 bg-gradient-to-b from-accent-dark/90 via-accent-dark/45 to-transparent'
+      : 'sticky top-0 bg-accent-dark shadow-sm',
+  ]}
+>
+  <div class="mx-auto flex max-w-[1440px] items-start justify-between gap-4 px-3 sm:px-5">
+    <!-- Left: UDC Hanging Crimson Logo Badge -->
     <a
       href={homeHref}
-      class="group flex items-center gap-2.5 text-ink no-underline hover:text-ink sm:gap-3"
+      aria-label={`${profile.name} — University of the District of Columbia`}
+      class="group relative z-10 block shrink-0 bg-accent px-4 py-3.5 text-white no-underline shadow-[3px_3px_6px_rgba(0,0,0,0.26)] transition-colors hover:bg-accent-hover sm:px-6 sm:py-5"
     >
       <Image
-        src={udcLogo}
+        src={udcLogoWhite}
         alt="University of the District of Columbia — 1851"
-        width={280}
-        height={94}
+        width={240}
+        height={80}
         loading="eager"
-        class="h-8 w-auto shrink-0 sm:h-10"
+        class="h-10 w-auto sm:h-14"
       />
-      <span class="h-6 w-px shrink-0 bg-taupe/80" aria-hidden="true" />
-      <span class="flex flex-col leading-tight">
-        <span class="font-serif text-lg font-semibold tracking-tight text-ink sm:text-xl">
-          {profile.name}
-        </span>
-        <span class="hidden text-[11px] font-medium text-ink-muted xl:inline-block">
-          {deptShort}
-        </span>
-      </span>
     </a>
 
-    <!-- Desktop Navigation + Language Selector -->
-    <div class="hidden items-center gap-6 md:flex">
-      <nav aria-label={t(locale, 'nav.mainNavigation')}>
-        <ul class="flex items-center gap-1 lg:gap-2">
-          {navItems.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={item.isActive ? 'page' : undefined}
-                class:list={[
-                  'relative inline-block rounded-md px-3 py-1.5 text-sm font-medium no-underline transition-colors',
-                  item.isActive
-                    ? 'bg-surface text-ink after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-accent'
-                    : 'text-ink-muted hover:bg-surface/70 hover:text-ink',
-                ]}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <LanguageSelector locale={locale} currentPath={currentPath} compact />
-    </div>
-
-    <!-- Mobile Controls -->
-    <div class="flex items-center gap-2.5 md:hidden">
-      <LanguageSelector locale={locale} currentPath={currentPath} compact />
-      <button
-        type="button"
-        id="mobile-menu-toggle"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe bg-surface text-ink hover:bg-surface-alt"
-        aria-expanded="false"
-        aria-controls="mobile-nav-drawer"
-        aria-label={t(locale, 'nav.openMenu')}
-        data-open-label={t(locale, 'nav.openMenu')}
-        data-close-label={t(locale, 'nav.closeMenu')}
-      >
-        <svg class="h-5 w-5" data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="4" y1="7" x2="20" y2="7" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="4" y1="17" x2="20" y2="17" />
-        </svg>
-        <svg class="hidden h-5 w-5" data-icon-close viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="6" y1="6" x2="18" y2="18" />
-          <line x1="6" y1="18" x2="18" y2="6" />
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Mobile Navigation Drawer -->
-  <div
-    id="mobile-nav-drawer"
-    class="hidden border-t border-taupe bg-surface md:hidden"
-  >
-    <nav aria-label={t(locale, 'nav.mainNavigation')} class="mx-auto max-w-6xl px-4 py-3">
-      <ul class="flex flex-col gap-1">
-        {navItems.map((item) => (
-          <li>
+    <!-- Center: Top Bar Links (Only Bio & Contact, matching UDC utility links) -->
+    <nav
+      aria-label={t(locale, 'nav.mainNavigation')}
+      class="hidden items-center pt-5 md:flex sm:pt-7"
+    >
+      <ul class="flex items-center">
+        {topLinks.map((item, idx) => (
+          <li
+            class:list={[
+              'px-8 lg:px-14',
+              idx < topLinks.length - 1 && 'border-r border-white/50',
+            ]}
+          >
             <a
               href={item.href}
               aria-current={item.isActive ? 'page' : undefined}
               class:list={[
-                'block rounded-md px-3.5 py-2.5 text-base font-medium no-underline transition-colors',
-                item.isActive
-                  ? 'border-l-2 border-accent bg-surface-alt text-ink'
-                  : 'text-ink-muted hover:bg-surface-alt/70 hover:text-ink',
+                'relative inline-block py-2 text-sm font-semibold uppercase tracking-[0.1em] no-underline transition-transform duration-200 hover:-translate-y-0.5 sm:text-base',
+                item.isActive ? 'text-gold' : 'text-white hover:text-gold',
               ]}
             >
               {item.label}
@@ -127,6 +88,97 @@ const deptShort = getLocalizedText(profile.department, locale).text;
         ))}
       </ul>
     </nav>
+
+    <!-- Right: Language Selector + UDC-style Menu Drawer Trigger -->
+    <div class="flex items-center gap-2.5 pt-4 sm:gap-3 sm:pt-6">
+      <div class="hidden sm:block">
+        <LanguageSelector locale={locale} currentPath={currentPath} compact tone="dark" />
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="inline-flex h-10 w-10 items-center justify-center border border-white/40 bg-accent-dark/45 text-white transition-colors hover:border-gold hover:text-gold"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label={t(locale, 'nav.openMenu')}
+        data-open-label={t(locale, 'nav.openMenu')}
+        data-close-label={t(locale, 'nav.closeMenu')}
+      >
+        <svg class="h-6 w-6" data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg class="hidden h-6 w-6" data-icon-close viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="5" y1="19" x2="19" y2="5" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Interior Pages: Lowered Crimson Sub-Bar for Quick Section Access -->
+  {!isHome && (
+    <div class="border-t border-white/15 bg-accent">
+      <nav aria-label={t(locale, 'nav.mainNavigation')} class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <ul class="flex flex-wrap items-center justify-center divide-x divide-white/35 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] sm:text-sm">
+          {navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={item.isActive ? 'page' : undefined}
+                class:list={[
+                  'inline-block px-4 py-1 no-underline transition-colors sm:px-6',
+                  item.isActive ? 'text-gold' : 'text-white hover:text-gold',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  )}
+
+  <!-- UDC-style White Slide-Out Menu Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden border-t-4 border-t-gold border-b border-taupe bg-canvas text-ink shadow-xl"
+  >
+    <div class="mx-auto max-w-6xl px-5 py-6 sm:px-8">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-taupe/70 pb-4">
+        <div>
+          <p class="font-serif text-xl font-semibold text-ink">{profile.name}</p>
+          <p class="text-xs text-ink-muted">{deptShort}</p>
+        </div>
+        <div class="sm:hidden">
+          <LanguageSelector locale={locale} currentPath={currentPath} compact tone="light" />
+        </div>
+      </div>
+
+      <nav aria-label={t(locale, 'nav.mainNavigation')}>
+        <ul class="grid gap-1 sm:grid-cols-2 lg:grid-cols-5">
+          {navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={item.isActive ? 'page' : undefined}
+                class:list={[
+                  'block border-b border-taupe/60 py-3 font-serif text-lg font-semibold no-underline transition-colors sm:border-b-0 sm:px-3',
+                  item.isActive
+                    ? 'bg-surface text-accent border-l-4 border-l-accent pl-3'
+                    : 'text-accent hover:bg-surface hover:text-accent-hover',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
   </div>
 </header>
 

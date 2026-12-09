@@ -15,7 +15,7 @@ const total = slides.length;
 ---
 
 <section
-  class="relative w-full overflow-hidden border-b border-taupe bg-ink text-canvas"
+  class="relative w-full overflow-hidden bg-accent-dark text-white"
   role="region"
   aria-roledescription="carousel"
   aria-label={t(locale, 'hero.carouselLabel')}
@@ -26,7 +26,7 @@ const total = slides.length;
   <!-- Live region for screen readers when manually navigating -->
   <p class="sr-only" aria-live="polite" data-hero-status></p>
 
-  <div class="relative min-h-[520px] sm:min-h-[600px] lg:min-h-[680px] xl:min-h-[720px]">
+  <div class="relative min-h-[600px] sm:min-h-[680px] lg:min-h-[760px]">
     {slides.map((slide, index) => {
       const imageAsset = HERO_IMAGES[slide.imageKey];
       const eyebrow = getLocalizedText(slide.eyebrow, locale).text;
@@ -60,30 +60,30 @@ const total = slides.length;
             class="h-full w-full object-cover object-right-top"
           />
 
-          <!-- Dark charcoal readability gradient scrim -->
+          <!-- UDC Crimson red degraded gradient scrim -->
           <div
-            class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 to-ink/10"
+            class="absolute inset-0 bg-gradient-to-r from-accent-dark/90 via-accent/55 to-accent/10"
             aria-hidden="true"
           />
 
           <div class="absolute inset-0 flex items-center">
-            <div class="mx-auto w-full max-w-6xl px-4 pb-12 pt-8 sm:px-6 lg:px-8">
+            <div class="mx-auto w-full max-w-6xl px-4 pb-28 pt-28 sm:px-6 sm:pb-32 sm:pt-32 lg:px-8">
               <div class="max-w-2xl space-y-4">
-                <p class="inline-block rounded-full border border-gold/60 bg-ink/70 px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-gold">
+                <p class="inline-block border-l-2 border-gold pl-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
                   {eyebrow}
                 </p>
 
                 {isFirst ? (
-                  <h1 class="font-serif text-3xl font-medium leading-tight tracking-tight text-canvas sm:text-5xl lg:text-[3.35rem]">
+                  <h1 class="font-serif text-4xl font-medium leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
                     {title}
                   </h1>
                 ) : (
-                  <h2 class="font-serif text-3xl font-medium leading-tight tracking-tight text-canvas sm:text-5xl lg:text-[3.35rem]">
+                  <h2 class="font-serif text-4xl font-medium leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
                     {title}
                   </h2>
                 )}
 
-                <p class="max-w-xl text-base leading-relaxed text-surface sm:text-lg">
+                <p class="max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
                   {subtitle}
                 </p>
 
@@ -93,7 +93,7 @@ const total = slides.length;
                       href={ctaHref}
                       tabindex={isFirst ? 0 : -1}
                       data-slide-cta
-                      class="inline-flex items-center gap-2 rounded-md border border-gold bg-gold px-5 py-2.5 text-sm font-semibold text-ink no-underline shadow-sm transition-colors hover:border-gold-hover hover:bg-gold-hover hover:text-ink"
+                      class="inline-flex items-center gap-2 bg-gold px-7 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-ink no-underline shadow-sm transition-colors hover:bg-gold-hover hover:text-ink"
                     >
                       <span>{ctaLabel}</span>
                       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -110,9 +110,9 @@ const total = slides.length;
     })}
   </div>
 
-  <!-- Carousel Controls Bar -->
-  <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+  <!-- Carousel Controls Bar (positioned above the lowered crimson bar) -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-20 z-20 sm:bottom-24">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
       <!-- Dots -->
       <div class="pointer-events-auto flex items-center gap-2" role="tablist" aria-label={t(locale, 'hero.carouselLabel')}>
         {slides.map((_, index) => (
@@ -125,13 +125,13 @@ const total = slides.length;
             data-index={index}
             class:list={[
               'h-2.5 rounded-full transition-all motion-reduce:transition-none',
-              index === 0 ? 'w-8 bg-gold' : 'w-2.5 bg-taupe/70 hover:bg-surface',
+              index === 0 ? 'w-8 bg-gold' : 'w-2.5 bg-white/55 hover:bg-white',
             ]}
           />
         ))}
       </div>
 
-      <!-- Prev / Pause / Next Controls -->
+      <!-- Prev / Pause / Next Controls (UDC circular white outline style) -->
       <div class="pointer-events-auto flex items-center gap-2">
         <button
           type="button"
@@ -140,7 +140,7 @@ const total = slides.length;
           aria-label={t(locale, 'hero.pauseAutoplay')}
           data-pause-label={t(locale, 'hero.pauseAutoplay')}
           data-resume-label={t(locale, 'hero.resumeAutoplay')}
-          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-ink/75 text-canvas backdrop-blur-sm hover:bg-ink"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/75 bg-accent-dark/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:bg-accent"
         >
           <svg class="h-4 w-4" data-icon-pause viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <rect x="6" y="4" width="4" height="16" rx="1" />
@@ -155,7 +155,7 @@ const total = slides.length;
           type="button"
           data-hero-prev
           aria-label={t(locale, 'hero.previousSlide')}
-          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-ink/75 text-canvas backdrop-blur-sm hover:bg-ink"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/75 bg-accent-dark/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:bg-accent"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M15 18l-6-6 6-6" />
@@ -166,7 +166,7 @@ const total = slides.length;
           type="button"
           data-hero-next
           aria-label={t(locale, 'hero.nextSlide')}
-          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-taupe/50 bg-ink/75 text-canvas backdrop-blur-sm hover:bg-ink"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/75 bg-accent-dark/55 text-white backdrop-blur-sm transition-colors hover:border-gold hover:bg-accent"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M9 18l6-6-6-6" />
@@ -235,7 +235,7 @@ const total = slides.length;
         dot.classList.toggle('w-8', isCurrent);
         dot.classList.toggle('bg-gold', isCurrent);
         dot.classList.toggle('w-2.5', !isCurrent);
-        dot.classList.toggle('bg-taupe/70', !isCurrent);
+        dot.classList.toggle('bg-white/55', !isCurrent);
       });
 
       if (announce && statusEl) {

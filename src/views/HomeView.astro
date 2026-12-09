@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import HeroSlider from '@components/HeroSlider.astro';
-import HomeSectionCard from '@components/HomeSectionCard.astro';
-import type { Locale } from '@i18n/config';
+import { type Locale } from '@i18n/config';
 import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
 import {
   getCoursesData,
@@ -27,11 +26,20 @@ const [profile, slides, coursesData, serviceData, publicationsData] = await Prom
   getPublicationsData(),
 ]);
 
+// Lowered crimson bar navigation links (mirrors UDC's CHOOSE YOUR PATH bar)
+const loweredBarLinks = (['teaching', 'service', 'research', 'bio', 'contact'] as const).map((slug) => ({
+  slug,
+  label: t(locale, `nav.${slug}` as const),
+  href: getLocalizedPath(`/${slug}`, locale),
+}));
+
 const currentCourses = coursesData.courses
   .filter((c) => c.current)
   .slice(0, 3)
   .map((c) => ({
-    title: `${c.code} — ${getLocalizedText(c.title, locale).text}`,
+    code: c.code,
+    title: getLocalizedText(c.title, locale).text,
+    description: getLocalizedText(c.description, locale).text,
     meta: `${getLocalizedText(c.term, locale).text} · ${t(locale, `teaching.levels.${c.level}` as const)}`,
   }));
 
@@ -39,23 +47,20 @@ const featuredService = [
   ...serviceData.committees
     .filter((c) => c.featured)
     .map((c) => ({
-      title: getLocalizedText(c.role, locale).text,
+      role: getLocalizedText(c.role, locale).text,
       meta: `${getLocalizedText(c.body, locale).text} · ${c.period}`,
     })),
   ...serviceData.editorial
     .filter((e) => e.featured)
     .map((e) => ({
-      title: `${getLocalizedText(e.role, locale).text} — ${e.journal}`,
+      role: `${getLocalizedText(e.role, locale).text} — ${e.journal}`,
       meta: e.period,
     })),
-].slice(0, 3);
+].slice(0, 4);
 
-const latestPublications = sortPublicationsByYear(publicationsData.publications)
-  .slice(0, 3)
-  .map((p) => ({
-    title: p.title,
-    meta: `${p.year} · ${p.venue}`,
-  }));
+const sortedPubs = sortPublicationsByYear(publicationsData.publications);
+const featuredPub = sortedPubs[0];
+const recentPubs = sortedPubs.slice(1, 4);
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -81,36 +86,252 @@ const personSchema = {
 >
   <HeroSlider locale={locale} slides={slides} />
 
-  <!-- Three Required Heading 2 Summary Sections: Teaching, Service, Research -->
-  <section class="border-b border-accent/20 bg-accent/12 py-12 sm:py-16">
+  <!-- Lowered Main Crimson Navigation Bar (mirrors UDC's CHOOSE YOUR PATH bar) -->
+  <section
+    aria-label={t(locale, 'nav.mainNavigation')}
+    class="relative z-30 mx-auto -mt-14 max-w-[1385px] px-4 sm:-mt-16 sm:px-5"
+  >
+    <p class="mb-2.5 inline-block border-l-2 border-white pl-2.5 text-xs font-medium uppercase tracking-[0.16em] text-white sm:text-sm">
+      {t(locale, 'home.exploreBarLabel')}
+    </p>
+    <nav class="bg-accent shadow-[0_1px_6px_1px_rgba(0,0,0,0.22)]">
+      <ul class="grid grid-cols-2 sm:grid-cols-5 sm:divide-x sm:divide-white/45">
+        {loweredBarLinks.map((item, idx) => (
+          <li
+            class:list={[
+              'border-b border-white/25 sm:border-b-0',
+              idx === loweredBarLinks.length - 1 && 'col-span-2 sm:col-span-1',
+            ]}
+          >
+            <a
+              href={item.href}
+              class="flex min-h-[72px] items-center justify-center px-4 py-4 text-center text-sm font-semibold uppercase tracking-[0.08em] text-white no-underline transition-colors hover:bg-accent-hover hover:text-gold sm:min-h-[112px] sm:text-base"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+
+  <!-- UDC-style Solid Gold Identity Band tucked beneath the lowered crimson bar -->
+  <section class="-mt-10 bg-gold pb-4 pt-14 text-center sm:-mt-12 sm:pt-16">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="grid gap-6 md:grid-cols-3 lg:gap-8">
-        <HomeSectionCard
-          title={t(locale, 'home.teachingTitle')}
-          intro={t(locale, 'home.teachingIntro')}
-          listLabel={t(locale, 'home.currentCoursesLabel')}
-          items={currentCourses}
-          ctaLabel={t(locale, 'home.teachingCta')}
-          ctaHref={getLocalizedPath('/teaching', locale)}
-        />
+      <p class="text-sm font-medium text-ink sm:text-[0.95rem]">
+        <strong class="font-semibold">{profile.name}</strong> — {getLocalizedText(profile.honorificTitle, locale).text} · {getLocalizedText(profile.department, locale).text}.{' '}
+        <a
+          href={profile.cvPath}
+          download={profile.cvPath.split('/').pop() || 'CV.docx'}
+          class="font-semibold text-accent underline underline-offset-4 hover:text-accent-dark"
+        >
+          {t(locale, 'bio.downloadCv')}
+        </a>
+      </p>
+    </div>
+  </section>
 
-        <HomeSectionCard
-          title={t(locale, 'home.serviceTitle')}
-          intro={t(locale, 'home.serviceIntro')}
-          listLabel={t(locale, 'home.keyRolesLabel')}
-          items={featuredService}
-          ctaLabel={t(locale, 'home.serviceCta')}
-          ctaHref={getLocalizedPath('/service', locale)}
-        />
+  <!-- Section 1: Research (UDC White Editorial Section with Crimson Serif H2 + Gold Chevron) -->
+  <section class="bg-canvas py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 class="font-serif text-3xl font-normal text-accent sm:text-[2.6rem]">
+          {t(locale, 'home.researchTitle')}
+        </h2>
+        <a
+          href={getLocalizedPath('/research', locale)}
+          class="group inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.08em] text-ink-muted no-underline hover:text-accent sm:text-base"
+        >
+          <span>{t(locale, 'home.researchCta')}</span>
+          <span
+            class="inline-flex h-5 w-5 items-center justify-center bg-gold text-xs font-bold text-ink transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          >
+            &rsaquo;
+          </span>
+        </a>
+      </div>
 
-        <HomeSectionCard
-          title={t(locale, 'home.researchTitle')}
-          intro={t(locale, 'home.researchIntro')}
-          listLabel={t(locale, 'home.selectedWorksLabel')}
-          items={latestPublications}
-          ctaLabel={t(locale, 'home.researchCta')}
-          ctaHref={getLocalizedPath('/research', locale)}
-        />
+      {featuredPub && (
+        <div class="mt-8 grid items-center gap-8 lg:grid-cols-12">
+          <!-- Featured Publication Spotlight Panel -->
+          <div class="border-t-4 border-t-accent bg-surface p-7 sm:p-9 lg:col-span-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+              {featuredPub.year} · {t(locale, `research.types.${featuredPub.type}` as const)}
+            </p>
+            <p class="mt-3 font-serif text-2xl font-medium leading-snug text-ink sm:text-[1.75rem]">
+              {featuredPub.title}
+            </p>
+            <p class="mt-3 text-sm text-ink-muted">
+              {featuredPub.authors} — <em>{featuredPub.venue}</em>
+            </p>
+          </div>
+
+          <div class="space-y-4 lg:col-span-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
+              {t(locale, 'home.selectedWorksLabel')}
+            </p>
+            <h3 class="font-serif text-2xl font-normal leading-snug text-accent sm:text-3xl">
+              {featuredPub.title}
+            </h3>
+            <p class="text-base leading-relaxed text-ink-muted">
+              {featuredPub.summary
+                ? getLocalizedText(featuredPub.summary, locale).text
+                : t(locale, 'home.researchIntro')}
+            </p>
+            <div class="pt-2">
+              <a
+                href={getLocalizedPath('/research', locale)}
+                class="inline-block bg-gold px-7 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink sm:text-sm"
+              >
+                {t(locale, 'home.researchCta')}
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <hr class="my-10 border-taupe/50" />
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {recentPubs.map((pub) => (
+          <article class="flex flex-col justify-between border-t-2 border-t-accent bg-surface p-5 transition-colors hover:bg-surface-alt/70">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+                {pub.year} · {t(locale, `research.types.${pub.type}` as const)}
+              </p>
+              <h3 class="mt-2 font-serif text-lg font-medium leading-snug text-ink">
+                {pub.title}
+              </h3>
+              <p class="mt-2 text-xs text-ink-muted">{pub.venue}</p>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <a
+                href={getLocalizedPath('/research', locale)}
+                aria-label={`${pub.title} — ${t(locale, 'home.researchCta')}`}
+                class="inline-flex h-6 w-6 items-center justify-center bg-gold text-sm font-bold text-ink no-underline transition-colors hover:bg-gold-hover"
+              >
+                &rsaquo;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Teaching (UDC Contained Crimson Band + 10px Solid Gold Top Bar) -->
+  <section class="bg-canvas px-4 py-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[1440px] border-t-[10px] border-t-gold bg-accent px-6 py-14 text-white shadow-[0_1px_6px_1px_rgba(0,0,0,0.18)] sm:px-10 sm:py-16">
+      <div class="mx-auto max-w-6xl">
+        <div class="flex flex-wrap items-baseline justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-3xl font-normal text-white sm:text-[2.6rem]">
+              {t(locale, 'home.teachingTitle')}
+            </h2>
+            <div class="mt-2.5 h-[3px] w-16 bg-gold" aria-hidden="true" />
+          </div>
+          <a
+            href={getLocalizedPath('/teaching', locale)}
+            class="group inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.08em] text-white no-underline hover:text-gold sm:text-base"
+          >
+            <span>{t(locale, 'home.teachingCta')}</span>
+            <span
+              class="inline-flex h-5 w-5 items-center justify-center bg-gold text-xs font-bold text-ink transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            >
+              &rsaquo;
+            </span>
+          </a>
+        </div>
+
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
+          {t(locale, 'home.teachingIntro')}
+        </p>
+
+        <div class="mt-10 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/30">
+          {currentCourses.map((course, idx) => (
+            <article class:list={[idx > 0 && 'md:pl-8', idx < currentCourses.length - 1 && 'md:pr-8']}>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+                {course.code}
+              </p>
+              <h3 class="mt-2 font-serif text-xl font-medium leading-snug text-white">
+                {course.title}
+              </h3>
+              <p class="mt-2 text-xs font-medium uppercase tracking-[0.08em] text-white/75">
+                {course.meta}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-white/90">
+                {course.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Service & Profile (UDC Asymmetric Split: White Left / Solid Crimson Right) -->
+  <section class="mt-12 grid lg:grid-cols-12">
+    <!-- Left White Column: Academic Service -->
+    <div class="bg-canvas px-4 py-14 sm:px-8 sm:py-20 lg:col-span-7 lg:pl-12 lg:pr-14 xl:pl-24">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 class="font-serif text-3xl font-normal text-accent sm:text-[2.6rem]">
+          {t(locale, 'home.serviceTitle')}
+        </h2>
+        <a
+          href={getLocalizedPath('/service', locale)}
+          class="group inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.08em] text-ink-muted no-underline hover:text-accent sm:text-base"
+        >
+          <span>{t(locale, 'home.serviceCta')}</span>
+          <span
+            class="inline-flex h-5 w-5 items-center justify-center bg-gold text-xs font-bold text-ink transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          >
+            &rsaquo;
+          </span>
+        </a>
+      </div>
+
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {t(locale, 'home.serviceIntro')}
+      </p>
+
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {featuredService.map((item) => (
+          <li class="border-l-4 border-l-accent bg-surface p-5">
+            <p class="font-serif text-lg font-medium leading-snug text-ink">{item.role}</p>
+            <p class="mt-1.5 text-xs text-ink-muted">{item.meta}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Right Solid Crimson Column: Dr. Avellaneda Spotlight (mirrors UDC's Gold Serif on Crimson Split) -->
+    <div class="flex flex-col items-center justify-center bg-accent px-6 py-16 text-center text-white sm:px-12 lg:col-span-5 lg:py-20">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white/95 sm:text-sm">
+        {t(locale, 'bio.eyebrow')}
+      </p>
+      <div class="my-4 h-[2px] w-14 bg-gold" aria-hidden="true" />
+      <h2 class="font-serif text-3xl font-semibold text-gold sm:text-[2.65rem]">
+        {profile.name}
+      </h2>
+      <p class="mt-5 max-w-md text-sm leading-relaxed text-white/95 sm:text-base">
+        {getLocalizedText(profile.shortBio, locale).text}
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={getLocalizedPath('/bio', locale)}
+          class="bg-gold px-7 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink sm:text-sm"
+        >
+          {t(locale, 'nav.bio')}
+        </a>
+        <a
+          href={getLocalizedPath('/contact', locale)}
+          class="bg-gold px-7 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink sm:text-sm"
+        >
+          {t(locale, 'nav.contact')}
+        </a>
       </div>
     </div>
   </section>

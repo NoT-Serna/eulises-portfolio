@@ -3,18 +3,19 @@
 @import "@fontsource-variable/inter";
 
 @theme {
-  /* UDC (udc.edu) clean neutral surfaces & official PMS 422 support gray */
-  --color-canvas: #FAF9F7;
-  --color-surface: #F2F2F0;
-  --color-surface-alt: #E6E7E6;
+  /* Live UDC (udc.edu) :root neutral surfaces & official PMS 422 support gray */
+  --color-canvas: #FFFFFF;
+  --color-surface: #F4F4F4;
+  --color-surface-alt: #E8E8E8;
   --color-taupe: #A2A4A3;
 
-  /* WCAG 2.1 AA/AAA charcoal ink & official UDC Red (PMS 7620) / UDC Gold (PMS 142) */
-  --color-ink: #1B1D1D;
-  --color-ink-muted: #464A49;
-  --color-ink-subtle: #5A5F5E;
+  /* Live UDC :root charcoal ink & official UDC Red (PMS 7620) / UDC Gold (PMS 142) */
+  --color-ink: #303030;
+  --color-ink-muted: #4C4C4C;
+  --color-ink-subtle: #5F5F5F;
   --color-accent: #B7312C;
   --color-accent-hover: #8F221E;
+  --color-accent-dark: #6E1512;
   --color-gold: #EFBD47;
   --color-gold-hover: #DDA82E;
 

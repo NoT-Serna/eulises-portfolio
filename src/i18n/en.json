@@ -36,7 +36,8 @@
     "researchCta": "See all research",
     "currentCoursesLabel": "Current Courses",
     "keyRolesLabel": "Key Roles",
-    "selectedWorksLabel": "Selected Publications"
+    "selectedWorksLabel": "Selected Publications",
+    "exploreBarLabel": "Explore Portfolio"
   },
   "bio": {
     "eyebrow": "Academic Profile",

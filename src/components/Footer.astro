@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import { udcLogoWhite } from '@assets/images/index';
 import LanguageSelector from './LanguageSelector.astro';
 import { PAGE_SLUGS, type Locale } from '@i18n/config';
 import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
@@ -22,45 +24,56 @@ const quickLinks = PAGE_SLUGS.map((slug) => ({
 }));
 ---
 
-<footer class="mt-16 border-t-2 border-t-accent bg-surface text-ink">
-  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- Professor Identity & Affiliation -->
-      <div class="space-y-2.5">
-        <p class="font-serif text-xl font-semibold text-ink">{profile.name}</p>
-        <p class="text-sm text-ink-muted">{department}</p>
-        <p class="text-sm text-ink-muted">{university}</p>
-      </div>
+<footer class="border-t-4 border-t-accent bg-ink text-white">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+    <!-- Top Centered UDC Reverse Logo + Sharp Gold CTA Row (mirrors udc.edu footer) -->
+    <div class="flex flex-col items-center border-b border-white/15 pb-10 text-center">
+      <Image
+        src={udcLogoWhite}
+        alt="University of the District of Columbia — 1851"
+        width={280}
+        height={94}
+        loading="lazy"
+        class="h-12 w-auto opacity-95 sm:h-16"
+      />
+      <p class="mt-4 font-serif text-xl font-medium text-white">{profile.name}</p>
+      <p class="mt-1 text-sm text-white/75">{department} · {university}</p>
 
-      <!-- Quick Links to the 5 Main Pages -->
-      <div>
-        <h2 class="font-sans text-xs font-semibold uppercase tracking-widest text-ink-subtle">
-          {t(locale, 'footer.quickLinks')}
-        </h2>
-        <ul class="mt-3 space-y-2 text-sm">
-          {quickLinks.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class="text-ink-muted no-underline hover:text-accent hover:underline"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={getLocalizedPath('/bio', locale)}
+          class="min-w-[140px] bg-gold px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink"
+        >
+          {t(locale, 'nav.bio')}
+        </a>
+        <a
+          href={profile.cvPath}
+          download={profile.cvPath.split('/').pop() || 'CV.docx'}
+          class="min-w-[140px] bg-gold px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink"
+        >
+          {t(locale, 'bio.downloadCv')}
+        </a>
+        <a
+          href={getLocalizedPath('/contact', locale)}
+          class="min-w-[140px] bg-gold px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink"
+        >
+          {t(locale, 'nav.contact')}
+        </a>
       </div>
+    </div>
 
+    <!-- Lower Multi-Column Institutional Links & Contact Block -->
+    <div class="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
       <!-- Contact Details -->
       <div>
-        <h2 class="font-sans text-xs font-semibold uppercase tracking-widest text-ink-subtle">
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-gold">
           {t(locale, 'footer.contactHeading')}
         </h2>
-        <address class="mt-3 space-y-2 text-sm not-italic text-ink-muted">
+        <address class="mt-3 space-y-2 text-sm not-italic text-white/85">
           <p>
             <a
               href={`mailto:${profile.email}`}
-              class="text-accent underline decoration-taupe hover:decoration-accent"
+              class="text-white underline decoration-gold/70 hover:text-gold hover:decoration-gold"
             >
               {profile.email}
             </a>
@@ -69,10 +82,29 @@ const quickLinks = PAGE_SLUGS.map((slug) => ({
         </address>
       </div>
 
-      <!-- Academic Profiles & Language Switcher Repeat -->
-      <div class="space-y-4">
+      <!-- Quick Links to the 5 Main Pages -->
+      <div>
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+          {t(locale, 'footer.quickLinks')}
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {quickLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-white/85 no-underline hover:text-gold hover:underline"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Academic Profiles & Language Switcher -->
+      <div class="space-y-5">
         <div>
-          <h2 class="font-sans text-xs font-semibold uppercase tracking-widest text-ink-subtle">
+          <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-gold">
             {t(locale, 'footer.profilesHeading')}
           </h2>
           <ul class="mt-3 flex flex-wrap gap-2">
@@ -82,10 +114,10 @@ const quickLinks = PAGE_SLUGS.map((slug) => ({
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 rounded-md border border-taupe bg-surface-alt/80 px-2.5 py-1 text-xs font-medium text-ink no-underline hover:border-accent hover:bg-canvas"
+                  class="inline-flex items-center gap-1 border border-white/25 bg-white/5 px-2.5 py-1 text-xs font-medium text-white no-underline transition-colors hover:border-gold hover:text-gold"
                 >
                   <span>{item.label}</span>
-                  <svg class="h-3 w-3 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <svg class="h-3 w-3 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M7 17L17 7M7 7h10v10" />
                   </svg>
                 </a>
@@ -94,13 +126,13 @@ const quickLinks = PAGE_SLUGS.map((slug) => ({
           </ul>
         </div>
 
-        <div class="pt-1">
-          <LanguageSelector locale={locale} currentPath={currentPath} compact />
+        <div>
+          <LanguageSelector locale={locale} currentPath={currentPath} compact tone="dark" />
         </div>
       </div>
     </div>
 
-    <div class="mt-10 flex flex-col gap-2 border-t border-taupe pt-6 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
       <p>
         &copy; {year} {profile.name}. {t(locale, 'footer.copyright')}
       </p>

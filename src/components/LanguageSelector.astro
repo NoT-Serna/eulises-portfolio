@@ -6,14 +6,19 @@ interface Props {
   locale: Locale;
   currentPath: string;
   compact?: boolean;
+  tone?: 'light' | 'dark';
 }
 
-const { locale, currentPath, compact = false } = Astro.props;
+const { locale, currentPath, compact = false, tone = 'light' } = Astro.props;
+const isDark = tone === 'dark';
 ---
 
 <div
   class:list={[
-    'inline-flex items-center rounded-md border border-taupe bg-surface p-0.5',
+    'inline-flex items-center p-0.5',
+    isDark
+      ? 'border border-white/35 bg-black/20'
+      : 'border border-taupe bg-surface',
     compact ? 'text-xs' : 'text-xs sm:text-sm',
   ]}
   role="group"
@@ -32,10 +37,14 @@ const { locale, currentPath, compact = false } = Astro.props;
         aria-current={isActive ? 'true' : undefined}
         title={meta.nativeName}
         class:list={[
-          'rounded px-2 py-1 font-medium tracking-wide transition-colors no-underline',
-          isActive
-            ? 'bg-ink text-canvas hover:text-canvas'
-            : 'text-ink-muted hover:bg-surface-alt hover:text-ink',
+          'px-2 py-1 font-semibold tracking-wide transition-colors no-underline',
+          isDark
+            ? isActive
+              ? 'bg-gold text-ink hover:text-ink'
+              : 'text-white/90 hover:bg-white/15 hover:text-white'
+            : isActive
+              ? 'bg-accent text-canvas hover:text-canvas'
+              : 'text-ink-muted hover:bg-surface-alt hover:text-ink',
         ]}
       >
         {meta.shortLabel}

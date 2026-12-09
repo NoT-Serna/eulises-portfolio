@@ -36,7 +36,8 @@
     "researchCta": "Ver toda la investigación",
     "currentCoursesLabel": "Cursos actuales",
     "keyRolesLabel": "Cargos principales",
-    "selectedWorksLabel": "Publicaciones destacadas"
+    "selectedWorksLabel": "Publicaciones destacadas",
+    "exploreBarLabel": "Explorar Portafolio"
   },
   "bio": {
     "eyebrow": "Perfil Académico",
