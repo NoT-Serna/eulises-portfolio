@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PageHeader from '@components/PageHeader.astro';
 import FallbackNotice from '@components/FallbackNotice.astro';
-import { portraitEulises } from '@assets/images/index';
+import { portraitEulises, UNIVERSITY_LOGOS } from '@assets/images/index';
 import type { Locale } from '@i18n/config';
 import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
 import { getLocalizedPage, getSiteProfile } from '@utils/content';
@@ -109,24 +109,41 @@ const personSchema = {
             {t(locale, 'bio.educationHeading')}
           </h2>
           <ul class="mt-5 space-y-4">
-            {profile.education.map((item) => (
-              <li class="rounded-xl border border-taupe bg-surface p-5">
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 class="font-serif text-lg font-medium text-ink">
-                    {getLocalizedText(item.degree, locale).text}
-                  </h3>
-                  <span class="rounded bg-surface-alt px-2.5 py-0.5 text-xs font-semibold text-ink">
-                    {item.year}
-                  </span>
-                </div>
-                <p class="mt-1 text-sm text-ink-muted">{item.institution}</p>
-                {item.notes && (
-                  <p class="mt-2 text-xs text-ink-subtle">
-                    {getLocalizedText(item.notes, locale).text}
-                  </p>
-                )}
-              </li>
-            ))}
+            {profile.education.map((item) => {
+              const logo = item.logoKey ? UNIVERSITY_LOGOS[item.logoKey] : undefined;
+              return (
+                <li class="flex items-start gap-4 rounded-xl border border-taupe bg-surface p-5">
+                  {logo && (
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-taupe/70 bg-canvas p-1.5 sm:h-16 sm:w-16">
+                      <Image
+                        src={logo}
+                        alt={item.institution}
+                        width={128}
+                        height={128}
+                        loading="lazy"
+                        class="h-full w-full object-contain"
+                      />
+                    </div>
+                  )}
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 class="font-serif text-lg font-medium text-ink">
+                        {getLocalizedText(item.degree, locale).text}
+                      </h3>
+                      <span class="rounded bg-surface-alt px-2.5 py-0.5 text-xs font-semibold text-ink">
+                        {item.year}
+                      </span>
+                    </div>
+                    <p class="mt-1 text-sm text-ink-muted">{item.institution}</p>
+                    {item.notes && (
+                      <p class="mt-2 text-xs text-ink-subtle">
+                        {getLocalizedText(item.notes, locale).text}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </section>
 

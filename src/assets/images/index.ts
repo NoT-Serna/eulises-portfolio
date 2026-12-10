@@ -7,6 +7,9 @@ import heroLecture from './hero-lecture.svg';
 import portraitEulises from './portrait-img1.jpg';
 import udcLogo from './udc-logo.png';
 import udcLogoWhite from './udc-logo-white.png';
+import logoUsf from './USF.png';
+import logoUsm from './USM.jpeg';
+import logoUnal from './UNAL.jpeg';
 
 export const HERO_IMAGES = {
   'hero-img1': heroImg1,
@@ -18,5 +21,13 @@ export const HERO_IMAGES = {
 } as const;
 
 export type HeroImageKey = keyof typeof HERO_IMAGES;
+
+export const UNIVERSITY_LOGOS = {
+  usf: logoUsf,
+  usm: logoUsm,
+  unal: logoUnal,
+} as const;
+
+export type UniversityLogoKey = keyof typeof UNIVERSITY_LOGOS;
 
 export { portraitEulises, udcLogo, udcLogoWhite };

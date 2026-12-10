@@ -47,6 +47,7 @@ const profile = defineCollection({
         degree: localizedString,
         institution: z.string(),
         year: z.string(),
+        logoKey: z.enum(['usf', 'usm', 'unal']).optional(),
         notes: localizedString.optional(),
       }),
     ),
