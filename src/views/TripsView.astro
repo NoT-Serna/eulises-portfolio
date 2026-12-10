@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PageHeader from '@components/PageHeader.astro';
+import TripsWorldMap, { type LocalizedTrip } from '@components/TripsWorldMap.astro';
 import type { Locale } from '@i18n/config';
 import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
 import { getSiteProfile, getTripsData } from '@utils/content';
@@ -13,19 +14,54 @@ const { locale } = Astro.props;
 const currentPath = getLocalizedPath('/trips', locale);
 const [profile, tripsData] = await Promise.all([getSiteProfile(), getTripsData()]);
 
-const trips = tripsData.entries.map((entry) => ({
+const trips: LocalizedTrip[] = tripsData.entries.map((entry) => ({
   id: entry.id,
+  isoNumeric: entry.isoNumeric,
   country: getLocalizedText(entry.country, locale).text,
-  city: getLocalizedText(entry.city, locale).text,
   region: getLocalizedText(entry.region, locale).text,
   year: entry.year,
   purpose: getLocalizedText(entry.purpose, locale).text,
   title: getLocalizedText(entry.title, locale).text,
   reflection: getLocalizedText(entry.reflection, locale).text,
   highlight: entry.highlight ? getLocalizedText(entry.highlight, locale).text : undefined,
+  photos: (entry.photos ?? []).map((photo) => ({
+    src: photo.src,
+    caption: getLocalizedText(photo.caption, locale).text,
+  })),
+  cities: entry.cities.map((city) => ({
+    id: city.id,
+    name: getLocalizedText(city.name, locale).text,
+    lat: city.lat,
+    lng: city.lng,
+    year: city.year,
+    purpose: getLocalizedText(city.purpose, locale).text,
+    reflection: getLocalizedText(city.reflection, locale).text,
+    highlight: city.highlight ? getLocalizedText(city.highlight, locale).text : undefined,
+    photos: (city.photos ?? []).map((photo) => ({
+      src: photo.src,
+      caption: getLocalizedText(photo.caption, locale).text,
+    })),
+  })),
 }));
 
+const totalCities = trips.reduce((acc, item) => acc + item.cities.length, 0);
 const uniqueRegions = new Set(trips.map((item) => item.region)).size;
+
+const mapLabels = {
+  mapTitle: t(locale, 'trips.mapTitle'),
+  mapHint: t(locale, 'trips.mapHint'),
+  visitedLegend: t(locale, 'trips.visitedLegend'),
+  cityLegend: t(locale, 'trips.cityLegend'),
+  unvisitedLegend: t(locale, 'trips.unvisitedLegend'),
+  resetView: t(locale, 'trips.resetView'),
+  zoomIn: t(locale, 'trips.zoomIn'),
+  zoomOut: t(locale, 'trips.zoomOut'),
+  citiesVisitedHeading: t(locale, 'trips.citiesVisitedHeading'),
+  backToCountry: t(locale, 'trips.backToCountry'),
+  photosComingSoon: t(locale, 'trips.photosComingSoon'),
+  reflectionLabel: t(locale, 'trips.reflectionLabel'),
+  closeLightbox: t(locale, 'trips.closeLightbox'),
+};
 ---
 
 <BaseLayout
@@ -40,15 +76,22 @@ const uniqueRegions = new Set(trips.map((item) => item.region)).size;
     lead={t(locale, 'trips.lead')}
   />
 
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-    <!-- UDC-style Crimson Summary & Country Jump Bar -->
+  <div class="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <!-- UDC-style Crimson Summary & Interactive Country Bar -->
     <section class="border-t-[6px] border-t-gold bg-accent p-6 text-white shadow-[0_1px_6px_1px_rgba(0,0,0,0.16)] sm:p-8">
-      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div class="flex flex-wrap items-center gap-8">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex flex-wrap items-center gap-6 sm:gap-8">
           <div>
             <p class="font-serif text-3xl font-semibold text-gold sm:text-4xl">{trips.length}</p>
             <p class="mt-0.5 text-xs font-semibold uppercase tracking-[0.14em] text-white/90">
               {t(locale, 'trips.countriesLabel')}
+            </p>
+          </div>
+          <div class="h-10 w-px bg-white/30" aria-hidden="true" />
+          <div>
+            <p class="font-serif text-3xl font-semibold text-gold sm:text-4xl">{totalCities}</p>
+            <p class="mt-0.5 text-xs font-semibold uppercase tracking-[0.14em] text-white/90">
+              {t(locale, 'trips.citiesLabel')}
             </p>
           </div>
           <div class="h-10 w-px bg-white/30" aria-hidden="true" />
@@ -64,12 +107,13 @@ const uniqueRegions = new Set(trips.map((item) => item.region)).size;
           <ul class="flex flex-wrap gap-2">
             {trips.map((trip) => (
               <li>
-                <a
-                  href={`#${trip.id}`}
-                  class="inline-block bg-white/12 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-white no-underline transition-colors hover:bg-gold hover:text-ink"
+                <button
+                  type="button"
+                  data-focus-country={trip.id}
+                  class="inline-block bg-white/12 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-gold hover:text-ink"
                 >
                   {trip.country}
-                </a>
+                </button>
               </li>
             ))}
           </ul>
@@ -77,8 +121,11 @@ const uniqueRegions = new Set(trips.map((item) => item.region)).size;
       </div>
     </section>
 
-    <!-- Countries & Professor Reflections -->
-    <div class="mt-12 space-y-8">
+    <!-- Dynamic Interactive World Map + Place Detail Panel -->
+    <TripsWorldMap trips={trips} labels={mapLabels} />
+
+    <!-- Full Editorial Country & City Reflections Directory -->
+    <div class="space-y-8 pt-2">
       {trips.map((trip) => (
         <article
           id={trip.id}
@@ -90,12 +137,21 @@ const uniqueRegions = new Set(trips.map((item) => item.region)).size;
                 {trip.region} · {trip.purpose}
               </p>
               <h2 class="mt-1 font-serif text-2xl font-medium text-ink sm:text-3xl">
-                {trip.country} <span class="text-ink-muted">— {trip.city}</span>
+                {trip.country}
               </h2>
             </div>
-            <span class="bg-gold px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-ink">
-              {trip.year}
-            </span>
+            <div class="flex items-center gap-2.5">
+              <span class="bg-gold px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+                {trip.year}
+              </span>
+              <button
+                type="button"
+                data-focus-country={trip.id}
+                class="border border-accent bg-canvas px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-accent transition-colors hover:bg-accent hover:text-white"
+              >
+                {t(locale, 'trips.viewOnMap')}
+              </button>
+            </div>
           </div>
 
           <div class="mt-5 space-y-4">
@@ -112,9 +168,40 @@ const uniqueRegions = new Set(trips.map((item) => item.region)).size;
                 &ldquo;{trip.highlight}&rdquo;
               </blockquote>
             )}
+
+            <div class="pt-2">
+              <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+                {t(locale, 'trips.citiesVisitedHeading')}
+              </p>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                {trip.cities.map((city) => (
+                  <button
+                    type="button"
+                    data-focus-country={trip.id}
+                    data-focus-city={city.id}
+                    class="inline-flex items-center gap-1.5 border border-taupe/80 bg-canvas px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <span class="inline-block h-2 w-2 rounded-full bg-gold ring-1 ring-accent-dark" aria-hidden="true" />
+                    <span>{city.name}</span>
+                    <span class="text-ink-subtle">({city.year})</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </article>
       ))}
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-focus-country]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const countryId = btn.dataset.focusCountry;
+      const cityId = btn.dataset.focusCity;
+      if (!countryId) return;
+      window.dispatchEvent(new CustomEvent('trips:focus', { detail: { countryId, cityId } }));
+    });
+  });
+</script>

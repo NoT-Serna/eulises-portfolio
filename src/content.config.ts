@@ -189,20 +189,39 @@ const publications = defineCollection({
   }),
 });
 
+const tripPhoto = z.object({
+  src: z.string(),
+  caption: localizedString,
+});
+
 const trips = defineCollection({
   loader: glob({ pattern: 'trips.yaml', base: './src/content/data' }),
   schema: z.object({
     entries: z.array(
       z.object({
         id: z.string(),
+        isoNumeric: z.string(),
         country: localizedString,
-        city: localizedString,
         region: localizedString,
         year: z.string(),
         purpose: localizedString,
         title: localizedString,
         reflection: localizedString,
         highlight: localizedString.optional(),
+        photos: z.array(tripPhoto).optional(),
+        cities: z.array(
+          z.object({
+            id: z.string(),
+            name: localizedString,
+            lat: z.number(),
+            lng: z.number(),
+            year: z.string(),
+            purpose: localizedString,
+            reflection: localizedString,
+            highlight: localizedString.optional(),
+            photos: z.array(tripPhoto).optional(),
+          }),
+        ),
       }),
     ),
   }),

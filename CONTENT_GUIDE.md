@@ -13,6 +13,7 @@ This guide explains how to update text, publications, courses, slides, translati
 | Courses & student supervision | `src/content/data/courses.yaml` |
 | Committees, editorial roles, reviewing, outreach | `src/content/data/service.yaml` |
 | Publications, projects, grants, collaborators | `src/content/data/publications.yaml` |
+| My Trips interactive world map (countries, cities, reflections, photos) | `src/content/data/trips.yaml` + `public/images/trips/` |
 | Long-form page prose (Bio, Teaching philosophy, Service intro, Research interests) | `src/content/pages/{en,es,it,fr}/*.md` |
 | Interface labels (buttons, menu items, headings) | `src/i18n/{en,es,it,fr}.json` |
 | Downloadable CV | `public/cv/CV.docx` |

@@ -1,0 +1,795 @@
+---
+export interface LocalizedPhoto {
+  src: string;
+  caption: string;
+}
+
+export interface LocalizedCity {
+  id: string;
+  name: string;
+  lat: number;
+  lng: number;
+  year: string;
+  purpose: string;
+  reflection: string;
+  highlight?: string;
+  photos: LocalizedPhoto[];
+}
+
+export interface LocalizedTrip {
+  id: string;
+  isoNumeric: string;
+  country: string;
+  region: string;
+  year: string;
+  purpose: string;
+  title: string;
+  reflection: string;
+  highlight?: string;
+  photos: LocalizedPhoto[];
+  cities: LocalizedCity[];
+}
+
+interface Props {
+  trips: LocalizedTrip[];
+  labels: {
+    mapTitle: string;
+    mapHint: string;
+    visitedLegend: string;
+    cityLegend: string;
+    unvisitedLegend: string;
+    resetView: string;
+    zoomIn: string;
+    zoomOut: string;
+    citiesVisitedHeading: string;
+    backToCountry: string;
+    photosComingSoon: string;
+    reflectionLabel: string;
+    closeLightbox: string;
+  };
+}
+
+const { trips, labels } = Astro.props;
+const initialTrip = trips[0];
+const payload = JSON.stringify({ trips, labels });
+---
+
+<section
+  id="trips-world-map"
+  data-trips-map-root
+  class="scroll-mt-28 border border-taupe/70 bg-canvas shadow-[0_2px_10px_rgba(0,0,0,0.06)]"
+>
+  <!-- Map Header Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-taupe/60 bg-surface px-5 py-4 sm:px-6">
+    <div>
+      <h2 class="font-serif text-xl font-medium text-ink sm:text-2xl">
+        {labels.mapTitle}
+      </h2>
+      <p class="mt-0.5 text-xs text-ink-muted sm:text-sm">
+        {labels.mapHint}
+      </p>
+    </div>
+
+    <!-- Legend -->
+    <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-ink-muted">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-3 w-3 bg-accent" aria-hidden="true" />
+        <span>{labels.visitedLegend}</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-3 w-3 rounded-full border-2 border-accent-dark bg-gold" aria-hidden="true" />
+        <span>{labels.cityLegend}</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-3 w-3 border border-taupe/60 bg-[#E6E7E6]" aria-hidden="true" />
+        <span>{labels.unvisitedLegend}</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Split Interactive Map + Detail Panel -->
+  <div class="grid lg:grid-cols-12">
+    <!-- Left: Interactive SVG World Map -->
+    <div class="relative min-h-[340px] overflow-hidden border-b border-taupe/60 bg-[#F4F6F8] sm:min-h-[440px] lg:col-span-7 lg:min-h-[540px] lg:border-b-0 lg:border-r xl:col-span-8">
+      <svg
+        data-map-svg
+        viewBox="0 0 960 500"
+        class="h-full w-full select-none touch-none"
+        role="img"
+        aria-label={labels.mapTitle}
+      ></svg>
+
+      <!-- Floating Tooltip -->
+      <div
+        data-map-tooltip
+        class="pointer-events-none absolute left-0 top-0 z-20 hidden max-w-[220px] -translate-x-1/2 -translate-y-full border border-gold bg-ink px-3 py-1.5 text-xs font-semibold text-white shadow-md"
+      ></div>
+
+      <!-- Zoom & Reset Controls -->
+      <div class="absolute right-3 top-3 z-10 flex flex-col gap-1.5">
+        <button
+          type="button"
+          data-map-zoom-in
+          aria-label={labels.zoomIn}
+          title={labels.zoomIn}
+          class="inline-flex h-9 w-9 items-center justify-center border border-taupe/80 bg-canvas text-base font-bold text-ink shadow-xs transition-colors hover:border-accent hover:bg-accent hover:text-white"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          data-map-zoom-out
+          aria-label={labels.zoomOut}
+          title={labels.zoomOut}
+          class="inline-flex h-9 w-9 items-center justify-center border border-taupe/80 bg-canvas text-base font-bold text-ink shadow-xs transition-colors hover:border-accent hover:bg-accent hover:text-white"
+        >
+          &minus;
+        </button>
+        <button
+          type="button"
+          data-map-reset
+          aria-label={labels.resetView}
+          title={labels.resetView}
+          class="inline-flex h-9 w-9 items-center justify-center border border-taupe/80 bg-canvas text-xs font-semibold text-ink shadow-xs transition-colors hover:border-accent hover:bg-accent hover:text-white"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Clickable Place Detail Panel (Photos + Reflection + Cities) -->
+    <aside
+      data-map-panel
+      aria-live="polite"
+      class="flex flex-col justify-between bg-canvas p-5 sm:p-6 lg:col-span-5 xl:col-span-4"
+    >
+      {initialTrip && (
+        <div data-panel-body class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-taupe/60 pb-3">
+            <div>
+              <p class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-accent">
+                {initialTrip.region}
+              </p>
+              <h3 class="mt-0.5 font-serif text-2xl font-medium text-ink">
+                {initialTrip.country}
+              </h3>
+            </div>
+            <span class="bg-gold px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-ink">
+              {initialTrip.year}
+            </span>
+          </div>
+
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+            {initialTrip.purpose}
+          </p>
+
+          <p class="text-sm leading-relaxed text-ink">
+            {initialTrip.reflection}
+          </p>
+        </div>
+      )}
+    </aside>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div
+    data-map-lightbox
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 p-4"
+  >
+    <div class="relative max-h-[90vh] max-w-4xl bg-ink p-3 shadow-2xl">
+      <button
+        type="button"
+        data-lightbox-close
+        aria-label={labels.closeLightbox}
+        class="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center bg-accent text-white hover:bg-accent-hover"
+      >
+        &times;
+      </button>
+      <img
+        data-lightbox-img
+        src=""
+        alt=""
+        class="max-h-[76vh] w-auto max-w-full object-contain"
+      />
+      <p data-lightbox-caption class="mt-2.5 px-1 text-center text-sm text-white/90"></p>
+    </div>
+  </div>
+
+  <script type="application/json" data-trips-payload set:html={payload}></script>
+</section>
+
+<script>
+  import { geoNaturalEarth1, geoPath, geoGraticule10 } from 'd3-geo';
+  import { select } from 'd3-selection';
+  import 'd3-transition';
+  import { zoom, zoomIdentity } from 'd3-zoom';
+  import { feature } from 'topojson-client';
+  import type { Topology, GeometryCollection } from 'topojson-specification';
+  import worldAtlas from 'world-atlas/countries-110m.json';
+
+  interface PhotoItem {
+    src: string;
+    caption: string;
+  }
+
+  interface CityItem {
+    id: string;
+    name: string;
+    lat: number;
+    lng: number;
+    year: string;
+    purpose: string;
+    reflection: string;
+    highlight?: string;
+    photos: PhotoItem[];
+  }
+
+  interface TripItem {
+    id: string;
+    isoNumeric: string;
+    country: string;
+    region: string;
+    year: string;
+    purpose: string;
+    title: string;
+    reflection: string;
+    highlight?: string;
+    photos: PhotoItem[];
+    cities: CityItem[];
+  }
+
+  interface MapLabels {
+    mapTitle: string;
+    mapHint: string;
+    visitedLegend: string;
+    cityLegend: string;
+    unvisitedLegend: string;
+    resetView: string;
+    zoomIn: string;
+    zoomOut: string;
+    citiesVisitedHeading: string;
+    backToCountry: string;
+    photosComingSoon: string;
+    reflectionLabel: string;
+    closeLightbox: string;
+  }
+
+  const escapeHtml = (value: string) =>
+    value
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+
+  const root = document.querySelector<HTMLElement>('[data-trips-map-root]');
+  const payloadEl = root?.querySelector<HTMLScriptElement>('[data-trips-payload]');
+  const svgEl = root?.querySelector<SVGSVGElement>('[data-map-svg]');
+  const panelEl = root?.querySelector<HTMLElement>('[data-map-panel]');
+  const tooltipEl = root?.querySelector<HTMLElement>('[data-map-tooltip]');
+  const lightboxEl = root?.querySelector<HTMLElement>('[data-map-lightbox]');
+  const lightboxImg = root?.querySelector<HTMLImageElement>('[data-lightbox-img]');
+  const lightboxCaption = root?.querySelector<HTMLElement>('[data-lightbox-caption]');
+  const lightboxClose = root?.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+
+  if (root && payloadEl?.textContent && svgEl && panelEl) {
+    const { trips, labels } = JSON.parse(payloadEl.textContent) as {
+      trips: TripItem[];
+      labels: MapLabels;
+    };
+
+    const WIDTH = 960;
+    const HEIGHT = 500;
+
+    const topology = worldAtlas as unknown as Topology<{
+      countries: GeometryCollection<{ name?: string }>;
+    }>;
+    const countriesGeo = feature(topology, topology.objects.countries);
+
+    const visitedByIso = new Map<string, TripItem>();
+    const tripById = new Map<string, TripItem>();
+    trips.forEach((trip) => {
+      visitedByIso.set(trip.isoNumeric.padStart(3, '0'), trip);
+      tripById.set(trip.id, trip);
+    });
+
+    const projection = geoNaturalEarth1().fitExtent(
+      [
+        [16, 16],
+        [WIDTH - 16, HEIGHT - 16],
+      ],
+      countriesGeo,
+    );
+    const pathGen = geoPath(projection);
+
+    const svg = select(svgEl);
+    const mapLayer = svg.append('g').attr('data-map-layer', 'true');
+
+    // Subtle ocean graticule
+    mapLayer
+      .append('path')
+      .datum(geoGraticule10())
+      .attr('d', pathGen)
+      .attr('fill', 'none')
+      .attr('stroke', '#DCE1E7')
+      .attr('stroke-width', 0.5);
+
+    const countryLayer = mapLayer.append('g').attr('data-country-layer', 'true');
+    const pinLayer = mapLayer.append('g').attr('data-pin-layer', 'true');
+
+    let selectedCountryId: string | null = trips[0]?.id ?? null;
+    let selectedCityId: string | null = null;
+    let currentScale = 1;
+
+    const showTooltip = (text: string, event: MouseEvent) => {
+      if (!tooltipEl) return;
+      const bounds = svgEl.getBoundingClientRect();
+      tooltipEl.textContent = text;
+      tooltipEl.style.left = `${event.clientX - bounds.left}px`;
+      tooltipEl.style.top = `${event.clientY - bounds.top - 10}px`;
+      tooltipEl.classList.remove('hidden');
+    };
+
+    const hideTooltip = () => {
+      tooltipEl?.classList.add('hidden');
+    };
+
+    const openLightbox = (src: string, caption: string) => {
+      if (!lightboxEl || !lightboxImg || !lightboxCaption) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightboxEl.classList.remove('hidden');
+      lightboxEl.classList.add('flex');
+    };
+
+    const closeLightbox = () => {
+      if (!lightboxEl) return;
+      lightboxEl.classList.add('hidden');
+      lightboxEl.classList.remove('flex');
+    };
+
+    lightboxClose?.addEventListener('click', closeLightbox);
+    lightboxEl?.addEventListener('click', (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    const zoomBehavior = zoom<SVGSVGElement, unknown>()
+      .scaleExtent([1, 9])
+      .translateExtent([
+        [-120, -80],
+        [WIDTH + 120, HEIGHT + 80],
+      ])
+      .on('zoom', (event) => {
+        currentScale = event.transform.k;
+        mapLayer.attr('transform', event.transform.toString());
+        updatePinScaling();
+      });
+
+    svg.call(zoomBehavior);
+
+    const zoomToFeature = (feat: (typeof countriesGeo.features)[number]) => {
+      const [[x0, y0], [x1, y1]] = pathGen.bounds(feat);
+      const dx = Math.max(20, x1 - x0);
+      const dy = Math.max(20, y1 - y0);
+      const x = (x0 + x1) / 2;
+      const y = (y0 + y1) / 2;
+      const scale = Math.max(1.4, Math.min(6.2, 0.72 / Math.max(dx / WIDTH, dy / HEIGHT)));
+      const transform = zoomIdentity
+        .translate(WIDTH / 2 - scale * x, HEIGHT / 2 - scale * y)
+        .scale(scale);
+      svg.transition().duration(550).call(zoomBehavior.transform, transform);
+    };
+
+    const zoomToCoords = (lng: number, lat: number, scale = 4.6) => {
+      const pt = projection([lng, lat]);
+      if (!pt) return;
+      const transform = zoomIdentity
+        .translate(WIDTH / 2 - scale * pt[0], HEIGHT / 2 - scale * pt[1])
+        .scale(scale);
+      svg.transition().duration(550).call(zoomBehavior.transform, transform);
+    };
+
+    const resetZoom = () => {
+      svg.transition().duration(500).call(zoomBehavior.transform, zoomIdentity);
+    };
+
+    const featureByTripId = new Map<string, (typeof countriesGeo.features)[number]>();
+
+    // Draw country polygons
+    const countryPaths = countryLayer
+      .selectAll<SVGPathElement, (typeof countriesGeo.features)[number]>('path')
+      .data(countriesGeo.features)
+      .join('path')
+      .attr('d', (d) => pathGen(d) || '')
+      .attr('data-visited', (d) => {
+        const iso = String(d.id ?? '').padStart(3, '0');
+        return visitedByIso.has(iso) ? 'true' : 'false';
+      })
+      .attr('fill', (d) => {
+        const iso = String(d.id ?? '').padStart(3, '0');
+        const trip = visitedByIso.get(iso);
+        if (trip) {
+          featureByTripId.set(trip.id, d);
+          return '#B7312C';
+        }
+        return '#E5E7E9';
+      })
+      .attr('stroke', '#FFFFFF')
+      .attr('stroke-width', 0.75)
+      .style('cursor', (d) => {
+        const iso = String(d.id ?? '').padStart(3, '0');
+        return visitedByIso.has(iso) ? 'pointer' : 'default';
+      })
+      .attr('tabindex', (d) => {
+        const iso = String(d.id ?? '').padStart(3, '0');
+        return visitedByIso.has(iso) ? '0' : null;
+      })
+      .attr('role', (d) => {
+        const iso = String(d.id ?? '').padStart(3, '0');
+        return visitedByIso.has(iso) ? 'button' : null;
+      })
+      .attr('aria-label', (d) => {
+        const iso = String(d.id ?? '').padStart(3, '0');
+        const trip = visitedByIso.get(iso);
+        return trip ? `${trip.country} (${trip.cities.length})` : null;
+      })
+      .on('mousemove', function (event, d) {
+        const iso = String(d.id ?? '').padStart(3, '0');
+        const trip = visitedByIso.get(iso);
+        if (trip) {
+          showTooltip(trip.country, event);
+        }
+      })
+      .on('mouseenter', function (_event, d) {
+        const iso = String(d.id ?? '').padStart(3, '0');
+        const trip = visitedByIso.get(iso);
+        if (trip && trip.id !== selectedCountryId) {
+          select(this).attr('fill', '#8F221E');
+        }
+      })
+      .on('mouseleave', function (_event, d) {
+        hideTooltip();
+        const iso = String(d.id ?? '').padStart(3, '0');
+        const trip = visitedByIso.get(iso);
+        if (trip) {
+          select(this).attr('fill', trip.id === selectedCountryId ? '#6E1512' : '#B7312C');
+        }
+      })
+      .on('click', (_event, d) => {
+        const iso = String(d.id ?? '').padStart(3, '0');
+        const trip = visitedByIso.get(iso);
+        if (trip) {
+          selectCountry(trip.id, true);
+        }
+      })
+      .on('keydown', (event: KeyboardEvent, d) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          const iso = String(d.id ?? '').padStart(3, '0');
+          const trip = visitedByIso.get(iso);
+          if (trip) {
+            event.preventDefault();
+            selectCountry(trip.id, true);
+          }
+        }
+      });
+
+    // Flatten cities with parent country reference
+    const allCities = trips.flatMap((trip) =>
+      trip.cities.map((city) => ({
+        trip,
+        city,
+        coords: projection([city.lng, city.lat]),
+      })),
+    );
+
+    const cityGroups = pinLayer
+      .selectAll<SVGGElement, (typeof allCities)[number]>('g')
+      .data(allCities.filter((item) => Boolean(item.coords)))
+      .join('g')
+      .attr('transform', (d) => `translate(${d.coords![0]}, ${d.coords![1]})`)
+      .style('cursor', 'pointer')
+      .attr('tabindex', '0')
+      .attr('role', 'button')
+      .attr('aria-label', (d) => `${d.city.name}, ${d.trip.country}`)
+      .on('mousemove', (event, d) => {
+        showTooltip(`${d.city.name}, ${d.trip.country}`, event);
+      })
+      .on('mouseleave', hideTooltip)
+      .on('click', (event, d) => {
+        event.stopPropagation();
+        selectCity(d.trip.id, d.city.id, true);
+      })
+      .on('keydown', (event: KeyboardEvent, d) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          selectCity(d.trip.id, d.city.id, true);
+        }
+      });
+
+    cityGroups
+      .append('circle')
+      .attr('data-pin-halo', 'true')
+      .attr('r', 8)
+      .attr('fill', '#EFBD47')
+      .attr('fill-opacity', 0.25);
+
+    cityGroups
+      .append('circle')
+      .attr('data-pin-dot', 'true')
+      .attr('r', 4.5)
+      .attr('fill', '#EFBD47')
+      .attr('stroke', '#6E1512')
+      .attr('stroke-width', 1.6);
+
+    function updatePinScaling() {
+      const inv = 1 / Math.sqrt(Math.max(1, currentScale));
+      cityGroups.each(function (d) {
+        const isActive = d.city.id === selectedCityId;
+        const g = select(this);
+        g.select('[data-pin-halo]')
+          .attr('r', (isActive ? 11 : 7) * inv)
+          .attr('fill-opacity', isActive ? 0.45 : 0.2);
+        g.select('[data-pin-dot]')
+          .attr('r', (isActive ? 6 : 4.2) * inv)
+          .attr('fill', isActive ? '#FFFFFF' : '#EFBD47')
+          .attr('stroke', isActive ? '#B7312C' : '#6E1512')
+          .attr('stroke-width', (isActive ? 2.4 : 1.5) * inv);
+      });
+    }
+
+    function updateMapHighlights() {
+      countryPaths
+        .attr('fill', (d) => {
+          const iso = String(d.id ?? '').padStart(3, '0');
+          const trip = visitedByIso.get(iso);
+          if (!trip) return '#E5E7E9';
+          return trip.id === selectedCountryId ? '#6E1512' : '#B7312C';
+        })
+        .attr('stroke', (d) => {
+          const iso = String(d.id ?? '').padStart(3, '0');
+          const trip = visitedByIso.get(iso);
+          if (trip && trip.id === selectedCountryId) return '#EFBD47';
+          return '#FFFFFF';
+        })
+        .attr('stroke-width', (d) => {
+          const iso = String(d.id ?? '').padStart(3, '0');
+          const trip = visitedByIso.get(iso);
+          if (trip && trip.id === selectedCountryId) return 1.4;
+          return 0.75;
+        });
+
+      updatePinScaling();
+    }
+
+    function renderPhotosHtml(photos: PhotoItem[], placeLabel: string): string {
+      if (photos.length === 0) {
+        return `
+          <div class="flex flex-col items-center justify-center border border-dashed border-taupe/80 bg-surface px-4 py-6 text-center">
+            <svg class="h-7 w-7 text-accent/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            <p class="mt-2 text-xs font-medium text-ink-muted">${escapeHtml(labels.photosComingSoon)}</p>
+          </div>
+        `;
+      }
+
+      const first = photos[0];
+      const thumbs =
+        photos.length > 1
+          ? `<div class="mt-2 grid grid-cols-4 gap-1.5">${photos
+              .map(
+                (photo, idx) => `
+                  <button
+                    type="button"
+                    data-thumb-idx="${idx}"
+                    class="overflow-hidden border-2 ${idx === 0 ? 'border-accent' : 'border-transparent'} bg-surface"
+                  >
+                    <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.caption)}" class="h-12 w-full object-cover" loading="lazy" />
+                  </button>
+                `,
+              )
+              .join('')}</div>`
+          : '';
+
+      return `
+        <div>
+          <button
+            type="button"
+            data-main-photo-btn
+            data-src="${escapeHtml(first.src)}"
+            data-caption="${escapeHtml(first.caption || placeLabel)}"
+            class="group relative block w-full overflow-hidden border border-taupe/60 bg-surface text-left"
+          >
+            <img
+              data-main-photo-img
+              src="${escapeHtml(first.src)}"
+              alt="${escapeHtml(first.caption || placeLabel)}"
+              class="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+            <span class="absolute bottom-2 right-2 bg-ink/80 px-2 py-0.5 text-[11px] font-medium text-white">
+              ${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}
+            </span>
+          </button>
+          <p data-main-photo-caption class="mt-1.5 text-xs italic text-ink-muted">${escapeHtml(first.caption)}</p>
+          ${thumbs}
+        </div>
+      `;
+    }
+
+    function renderPanel() {
+      if (!panelEl) return;
+      const trip = selectedCountryId ? tripById.get(selectedCountryId) : trips[0];
+      if (!trip) return;
+
+      const activeCity = selectedCityId
+        ? trip.cities.find((c) => c.id === selectedCityId) ?? null
+        : null;
+
+      const photos = activeCity ? activeCity.photos : trip.photos;
+      const heading = activeCity ? activeCity.name : trip.country;
+      const subline = activeCity ? `${trip.country} · ${trip.region}` : trip.region;
+      const year = activeCity ? activeCity.year : trip.year;
+      const purpose = activeCity ? activeCity.purpose : trip.purpose;
+      const reflection = activeCity ? activeCity.reflection : trip.reflection;
+      const highlight = activeCity ? activeCity.highlight : trip.highlight;
+
+      const backButton = activeCity
+        ? `<button type="button" data-back-country class="mb-2 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.1em] text-accent hover:text-accent-hover">&larr; ${escapeHtml(labels.backToCountry)} ${escapeHtml(trip.country)}</button>`
+        : '';
+
+      const cityChipsHtml = trip.cities
+        .map((city) => {
+          const isCurrent = city.id === selectedCityId;
+          return `
+            <button
+              type="button"
+              data-panel-city="${escapeHtml(city.id)}"
+              class="px-2.5 py-1 text-xs font-semibold transition-colors ${
+                isCurrent
+                  ? 'bg-accent text-white'
+                  : 'border border-taupe/70 bg-surface text-ink hover:border-accent hover:text-accent'
+              }"
+            >
+              ${escapeHtml(city.name)}
+            </button>
+          `;
+        })
+        .join('');
+
+      panelEl.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            ${backButton}
+            <div class="flex flex-wrap items-start justify-between gap-2 border-b border-taupe/60 pb-3">
+              <div>
+                <p class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-accent">${escapeHtml(subline)}</p>
+                <h3 class="mt-0.5 font-serif text-2xl font-medium text-ink">${escapeHtml(heading)}</h3>
+              </div>
+              <span class="bg-gold px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-ink">${escapeHtml(year)}</span>
+            </div>
+          </div>
+
+          ${renderPhotosHtml(photos, heading)}
+
+          <div>
+            <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink-subtle">${escapeHtml(purpose)}</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink">${escapeHtml(reflection)}</p>
+          </div>
+
+          ${
+            highlight
+              ? `<blockquote class="border-l-4 border-l-gold bg-surface px-4 py-3 font-serif text-sm italic text-ink-muted">&ldquo;${escapeHtml(highlight)}&rdquo;</blockquote>`
+              : ''
+          }
+        </div>
+
+        <div class="mt-5 border-t border-taupe/60 pt-4">
+          <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink-subtle">${escapeHtml(labels.citiesVisitedHeading)}</p>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            ${cityChipsHtml}
+          </div>
+        </div>
+      `;
+
+      // Bind panel interactions
+      panelEl.querySelector<HTMLButtonElement>('[data-back-country]')?.addEventListener('click', () => {
+        selectCountry(trip.id, true);
+      });
+
+      panelEl.querySelectorAll<HTMLButtonElement>('[data-panel-city]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cId = btn.dataset.panelCity;
+          if (cId) selectCity(trip.id, cId, true);
+        });
+      });
+
+      const mainPhotoBtn = panelEl.querySelector<HTMLButtonElement>('[data-main-photo-btn]');
+      const mainPhotoImg = panelEl.querySelector<HTMLImageElement>('[data-main-photo-img]');
+      const mainPhotoCaption = panelEl.querySelector<HTMLElement>('[data-main-photo-caption]');
+
+      mainPhotoBtn?.addEventListener('click', () => {
+        if (mainPhotoBtn.dataset.src) {
+          openLightbox(mainPhotoBtn.dataset.src, mainPhotoBtn.dataset.caption || heading);
+        }
+      });
+
+      panelEl.querySelectorAll<HTMLButtonElement>('[data-thumb-idx]').forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          const idx = Number(thumb.dataset.thumbIdx ?? 0);
+          const photo = photos[idx];
+          if (!photo || !mainPhotoBtn || !mainPhotoImg || !mainPhotoCaption) return;
+          mainPhotoImg.src = photo.src;
+          mainPhotoImg.alt = photo.caption;
+          mainPhotoBtn.dataset.src = photo.src;
+          mainPhotoBtn.dataset.caption = photo.caption;
+          mainPhotoCaption.textContent = photo.caption;
+          panelEl.querySelectorAll<HTMLButtonElement>('[data-thumb-idx]').forEach((el) => {
+            el.classList.toggle('border-accent', el === thumb);
+            el.classList.toggle('border-transparent', el !== thumb);
+          });
+        });
+      });
+    }
+
+    function selectCountry(countryId: string, shouldZoom: boolean) {
+      selectedCountryId = countryId;
+      selectedCityId = null;
+      updateMapHighlights();
+      renderPanel();
+      if (shouldZoom) {
+        const feat = featureByTripId.get(countryId);
+        if (feat) zoomToFeature(feat);
+      }
+    }
+
+    function selectCity(countryId: string, cityId: string, shouldZoom: boolean) {
+      const trip = tripById.get(countryId);
+      const city = trip?.cities.find((c) => c.id === cityId);
+      if (!trip || !city) return;
+      selectedCountryId = countryId;
+      selectedCityId = cityId;
+      updateMapHighlights();
+      renderPanel();
+      if (shouldZoom) {
+        zoomToCoords(city.lng, city.lat, 4.6);
+      }
+    }
+
+    // Zoom buttons
+    root.querySelector<HTMLButtonElement>('[data-map-zoom-in]')?.addEventListener('click', () => {
+      svg.transition().duration(300).call(zoomBehavior.scaleBy, 1.5);
+    });
+    root.querySelector<HTMLButtonElement>('[data-map-zoom-out]')?.addEventListener('click', () => {
+      svg.transition().duration(300).call(zoomBehavior.scaleBy, 1 / 1.5);
+    });
+    root.querySelector<HTMLButtonElement>('[data-map-reset]')?.addEventListener('click', () => {
+      resetZoom();
+    });
+
+    // External focus events from country cards & summary bar
+    window.addEventListener('trips:focus', (event) => {
+      const detail = (event as CustomEvent<{ countryId?: string; cityId?: string }>).detail;
+      if (!detail?.countryId) return;
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (detail.cityId) {
+        selectCity(detail.countryId, detail.cityId, true);
+      } else {
+        selectCountry(detail.countryId, true);
+      }
+    });
+
+    // Initial render
+    updateMapHighlights();
+    renderPanel();
+  }
+</script>

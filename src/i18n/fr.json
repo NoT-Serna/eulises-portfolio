@@ -97,11 +97,25 @@
   "trips": {
     "eyebrow": "Perspectives Mondiales",
     "title": "Mes Voyages",
-    "lead": "Pays visités lors d'échanges académiques, de séjours d'archives, de colloques internationaux et réflexions personnelles au fil des voyages.",
-    "countriesLabel": "Pays Présentés",
+    "lead": "Explorez les pays et villes visités au fil du parcours universitaire, des échanges académiques et des voyages internationaux du Dr. Avellaneda ; cliquez sur un pays coloré ou une ville pour découvrir photos et réflexions.",
+    "countriesLabel": "Pays Visités",
+    "citiesLabel": "Villes",
     "regionsLabel": "Régions",
     "jumpToCountry": "Pays Visités",
-    "reflectionLabel": "Réflexion du Professeur"
+    "reflectionLabel": "Réflexion du Professeur",
+    "mapTitle": "Carte du Monde Interactive",
+    "mapHint": "Cliquez sur un pays en rouge ou un repère doré de ville pour explorer réflexions et photos. Glissez pour déplacer ou utilisez +/- pour zoomer.",
+    "visitedLegend": "Pays Visité",
+    "cityLegend": "Ville",
+    "unvisitedLegend": "Autres Pays",
+    "resetView": "Réinitialiser la vue",
+    "zoomIn": "Zoomer",
+    "zoomOut": "Dézoomer",
+    "citiesVisitedHeading": "Villes Visitées",
+    "backToCountry": "Retour à",
+    "photosComingSoon": "Photos de ce lieu bientôt disponibles",
+    "closeLightbox": "Fermer la photo",
+    "viewOnMap": "Voir sur la carte"
   },
   "contact": {
     "eyebrow": "Prendre Contact",

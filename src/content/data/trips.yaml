@@ -1,91 +1,490 @@
 entries:
-  - id: "italy-bologna-venice"
+  - id: "colombia"
+    isoNumeric: "170"
     country:
-      en: "Italy"
-      es: "Italia"
-      fr: "Italie"
-      it: "Italia"
-    city:
-      en: "Bologna & Venice"
-      es: "Bolonia y Venecia"
-      fr: "Bologne et Venise"
-      it: "Bologna e Venezia"
+      en: "Colombia"
+      es: "Colombia"
+      fr: "Colombie"
+      it: "Colombia"
     region:
-      en: "Europe"
-      es: "Europa"
-      fr: "Europe"
-      it: "Europa"
-    year: "2025"
+      en: "Latin America"
+      es: "América Latina"
+      fr: "Amérique Latine"
+      it: "America Latina"
+    year: "1989 – 2022"
     purpose:
-      en: "Archival Research & Visiting Seminar"
-      es: "Investigación de Archivo y Seminario Invitado"
-      fr: "Recherche Archivistique et Séminaire Invité"
-      it: "Ricerca d'Archivio e Seminario Ospite"
+      en: "Origins, Higher Education & Academic Exchange"
+      es: "Orígenes, Formación Universitaria e Intercambio Académico"
+      fr: "Origines, Formation Universitaire et Échanges Académiques"
+      it: "Origini, Formazione Universitaria e Scambi Accademici"
     title:
-      en: "Reading Living Cities Alongside Their Archives"
-      es: "Leer las ciudades vivas junto a sus archivos"
-      fr: "Lire les villes vivantes aux côtés de leurs archives"
-      it: "Leggere le città vive accanto ai loro archivi"
+      en: "Roots, Community Voices, and the Public Mission of Education"
+      es: "Raíces, voces comunitarias y la misión pública de la educación"
+      fr: "Racines, voix communautaires et mission publique de l'éducation"
+      it: "Radici, voci della comunità e missione pubblica dell'istruzione"
     reflection:
-      en: "Returning to Bologna's porticoes and the state archives of Venice reminded me that scholarship is never purely abstract. Walking through neighborhoods where centuries-old legal and literary manuscripts were first copied sharpens how we read every margin note and civic record."
-      es: "Regresar a los pórticos de Bolonia y a los archivos estatales de Venecia me recordó que la investigación nunca es puramente abstracta. Caminar por los barrios donde se copiaron manuscritos centenarios transforma la manera en que leemos cada glosa y documento cívico."
-      fr: "Revenir sous les portiques de Bologne et aux archives d'État de Venise m'a rappelé que la recherche n'est jamais purement abstraite. Parcourir les quartiers où ces manuscrits séculaires furent copiés affine notre lecture de chaque note marginale."
-      it: "Tornare sotto i portici di Bologna e negli archivi di Stato di Venezia mi ha ricordato che la ricerca non è mai puramente astratta. Camminare nei quartieri in cui furono copiati questi manoscritti secolari affina il nostro sguardo su ogni glossa e documento civico."
+      en: "Growing up in a Colombian mining town before moving to Bogotá at 17 shaped my deepest belief that education is a catalyst for social mobility and equity. Returning to collaborate with Colombian universities and local educators continually renews my commitment to public-serving education."
+      es: "Crecer en un pueblo minero de Colombia antes de mudarme a Bogotá a los 17 años forjó mi convicción de que la educación es un motor de movilidad social y equidad. Volver a colaborar con universidades y docentes colombianos renueva mi compromiso con la universidad pública."
+      fr: "Grandir dans une ville minière colombienne avant de partir à Bogotá à 17 ans a forgé ma conviction que l'éducation est un levier de mobilité sociale et d'équité. Revenir collaborer avec des universités colombiennes renouvelle cet engagement."
+      it: "Crescere in una cittadina mineraria colombiana prima di trasferirmi a Bogotá a 17 anni ha formato la mia convinzione che l'istruzione sia motore di mobilità sociale ed equità. Tornare a collaborare con università colombiane rinnova questo impegno."
     highlight:
-      en: "Every archive makes more sense once you have listened to the rhythm of the streets outside its doors."
-      es: "Todo archivo cobra mayor sentido cuando escuchas el ritmo de las calles que lo rodean."
-      fr: "Chaque archive prend tout son sens une fois que l'on a écouté le rythme des rues alentour."
-      it: "Ogni archivio acquisisce più senso dopo aver ascoltato il ritmo delle strade che lo circondano."
+      en: "Education reaches its highest purpose when scholarship stays rooted in the communities it serves."
+      es: "La educación alcanza su propósito más alto cuando la investigación permanece arraigada en la comunidad a la que sirve."
+      fr: "L'éducation atteint sa plus haute vocation lorsque le savoir reste ancré dans les communautés qu'il sert."
+      it: "L'istruzione raggiunge il suo scopo più alto quando la ricerca resta radicata nelle comunità che serve."
+    cities:
+      - id: "colombia-bogota"
+        name:
+          en: "Bogotá"
+          es: "Bogotá"
+          fr: "Bogotá"
+          it: "Bogotá"
+        lat: 4.711
+        lng: -74.0721
+        year: "1989 – 2019"
+        purpose:
+          en: "Universidad Nacional de Colombia, Centro Colombo Americano & Conferences"
+          es: "Universidad Nacional de Colombia, Centro Colombo Americano y Conferencias"
+          fr: "Universidad Nacional de Colombia, Centro Colombo Americano et Conférences"
+          it: "Universidad Nacional de Colombia, Centro Colombo Americano e Conferenze"
+        reflection:
+          en: "Moving to Bogotá at 17 to study Philology and Languages at the Universidad Nacional de Colombia opened the world of linguistics and teaching to me. Years later, returning to present on Web 2.0 and vblogging pedagogy at Universidad de La Salle and Universidad de la Sabana felt like coming full circle."
+          es: "Mudarme a Bogotá a los 17 años para estudiar Filología e Idiomas en la Universidad Nacional de Colombia me abrió las puertas de la lingüística y la docencia. Regresar años después como conferencista a la Universidad de La Salle y la Universidad de la Sabana fue cerrar un círculo lleno de gratitud."
+          fr: "Arriver à Bogotá à 17 ans pour étudier la philologie et les langues à l'Universidad Nacional de Colombia m'a ouvert l'univers de la linguistique. Y revenir comme conférencier à l'Universidad de La Salle et à l'Universidad de la Sabana fut un moment profondément symbolique."
+          it: "Trasferirmi a Bogotá a 17 anni per studiare Filologia e Lingue all'Universidad Nacional de Colombia mi ha aperto il mondo della linguistica. Tornarci anni dopo come relatore all'Universidad de La Salle e all'Universidad de la Sabana è stato come chiudere un cerchio."
+        highlight:
+          en: "Moving from welding in a mining town to lecture halls in Bogotá taught me that origin never defines the horizon."
+          es: "Pasar de estudiar soldadura en un pueblo minero a las aulas de Bogotá me enseñó que el origen nunca define el horizonte."
+          fr: "Passer de la soudure dans une ville minière aux amphithéâtres de Bogotá m'a appris que nos origines ne limitent jamais notre horizon."
+          it: "Passare dalla saldatura in una cittadina mineraria alle aule di Bogotá mi ha insegnato che le origini non limitano mai l'orizzonte."
+      - id: "colombia-cartagena"
+        name:
+          en: "Cartagena"
+          es: "Cartagena"
+          fr: "Carthagène"
+          it: "Cartagena"
+        lat: 10.391
+        lng: -75.4794
+        year: "2022"
+        purpose:
+          en: "Public Humanities & Cultural Heritage Exchange"
+          es: "Humanidades Públicas e Intercambio de Patrimonio Cultural"
+          fr: "Humanités Publiques et Échange Culturel"
+          it: "Public Humanities e Scambio Culturale"
+        reflection:
+          en: "Walking Cartagena's historic streets and conversing with local educators highlighted how Caribbean heritage, oral histories, and multilingual identity enrich every classroom when treated as intellectual assets."
+          es: "Recorrer las calles históricas de Cartagena y dialogar con educadores locales puso de relieve cómo el patrimonio caribeño y la identidad multilingüe enriquecen el aula cuando se valoran como activos intelectuales."
+          fr: "Parcourir les rues historiques de Carthagène et échanger avec des enseignants locaux a illustré combien le patrimoine caribéen et l'identité multilingue enrichissent la classe."
+          it: "Camminare per le strade storiche di Cartagena e dialogare con docenti locali ha mostrato quanto il patrimonio caraibico e l'identità multilingue arricchiscano ogni aula."
 
-  - id: "spain-madrid-seville"
+  - id: "united-states"
+    isoNumeric: "840"
     country:
-      en: "Spain"
-      es: "España"
-      fr: "Espagne"
-      it: "Spagna"
-    city:
-      en: "Madrid & Seville"
-      es: "Madrid y Sevilla"
-      fr: "Madrid et Séville"
-      it: "Madrid e Siviglia"
+      en: "United States"
+      es: "Estados Unidos"
+      fr: "États-Unis"
+      it: "Stati Uniti"
     region:
-      en: "Europe"
-      es: "Europa"
-      fr: "Europe"
-      it: "Europa"
-    year: "2024"
+      en: "North America"
+      es: "Norteamérica"
+      fr: "Amérique du Nord"
+      it: "Nord America"
+    year: "1999 – Present"
     purpose:
-      en: "International Symposium & Keynote"
-      es: "Simposio Internacional y Conferencia Inaugural"
-      fr: "Colloque International et Conférence Inaugurale"
-      it: "Simposio Internazionale e Lezione Inaugurale"
+      en: "Graduate Studies, Faculty Appointments & Teacher Preparation"
+      es: "Estudios de Posgrado, Cátedras Universitarias y Formación Docente"
+      fr: "Études Supérieures, Postes Universitaires et Formation des Enseignants"
+      it: "Studi Post-Laurea, Incarichi Accademici e Formazione Docente"
     title:
-      en: "Crossroads of Language, Memory, and Atlantic Exchange"
-      es: "Encrucijadas de lengua, memoria e intercambio atlántico"
-      fr: "Carrefours de langues, de mémoire et d'échanges atlantiques"
-      it: "Crocevia di lingue, memoria e scambi atlantici"
+      en: "A Journey Across Eight Academic Communities"
+      es: "Un recorrido por ocho comunidades académicas"
+      fr: "Un parcours à travers huit communautés universitaires"
+      it: "Un percorso attraverso otto comunità accademiche"
     reflection:
-      en: "Conversations with colleagues and graduate students in Madrid and Seville underscored how deeply Mediterranean and transatlantic histories are intertwined. Sharing open-access digital methods with archivists working on early modern correspondence sparked collaborations that continue in our classrooms today."
-      es: "Las conversaciones con colegas y estudiantes de posgrado en Madrid y Sevilla subrayaron cuán profundamente se entrelazan las historias mediterránea y transatlántica. Compartir métodos digitales en acceso abierto con archiveros dio origen a colaboraciones que hoy enriquecen nuestras aulas."
-      fr: "Les échanges avec des collègues et doctorants à Madrid et Séville ont souligné à quel point les histoires méditerranéenne et transatlantique sont liées. Partager des méthodes numériques en libre accès avec des archivistes a fait naître des collaborations toujours actives."
-      it: "I dialoghi con colleghi e dottorandi a Madrid e Siviglia hanno mostrato quanto siano intrecciate le storie mediterranea e transatlantica. Condividere metodi digitali ad accesso aperto con gli archivisti ha avviato collaborazioni tuttora vive nelle nostre aule."
+      en: "From graduate school in Mississippi and doctoral research in Tampa to faculty appointments in North Carolina, Indiana, Texas, Delaware, and Washington, D.C., each campus broadened my perspective on how culturally and linguistically responsive education empowers diverse learners."
+      es: "Desde mi maestría en Misisipi y el doctorado en Tampa hasta mis cargos docentes en Carolina del Norte, Indiana, Texas, Delaware y Washington, D.C., cada campus amplió mi visión sobre cómo la educación cultural y lingüísticamente receptiva transforma vidas."
+      fr: "De mon master dans le Mississippi et mon doctorat à Tampa jusqu'aux postes universitaires en Caroline du Nord, Indiana, Texas, Delaware et Washington, D.C., chaque campus a enrichi ma vision de l'éducation inclusive."
+      it: "Dal master in Mississippi e il dottorato a Tampa agli incarichi accademici in North Carolina, Indiana, Texas, Delaware e Washington, D.C., ogni ateneo ha ampliato la mia visione sull'educazione inclusiva."
     highlight:
-      en: "Travel turns footnotes into colleagues and turns solitary questions into shared inquiries."
-      es: "Viajar convierte las notas al pie en colegas y transforma las preguntas solitarias en búsquedas compartidas."
-      fr: "Voyager transforme les notes de bas de page en collègues et les questions solitaires en enquêtes partagées."
-      it: "Viaggiare trasforma le note a piè di pagina in colleghi e le domande solitarie in ricerche condivise."
+      en: "The best part of traveling across institutions is bringing every lesson back to the students waiting in your classroom."
+      es: "Lo mejor de recorrer diversas instituciones es traer cada aprendizaje de vuelta a los estudiantes que esperan en el aula."
+      fr: "Le plus beau dans ce parcours est de rapporter chaque enseignement aux étudiants qui vous attendent en classe."
+      it: "La parte più bella di questo percorso è riportare ogni lezione agli studenti che ti aspettano in aula."
+    cities:
+      - id: "us-washington-dc"
+        name:
+          en: "Washington, D.C."
+          es: "Washington, D.C."
+          fr: "Washington, D.C."
+          it: "Washington, D.C."
+        lat: 38.9072
+        lng: -77.0369
+        year: "2022 – Present"
+        purpose:
+          en: "Assistant Professor of Teacher Education — UDC"
+          es: "Profesor Asistente de Formación Docente — UDC"
+          fr: "Professeur adjoint en formation des enseignants — UDC"
+          it: "Assistant Professor di Formazione degli Insegnanti — UDC"
+        reflection:
+          en: "At the University of the District of Columbia, I prepare preservice and in-service educators for diverse urban schools while researching generative AI as a pedagogical co-design partner. Washington, D.C. unites global perspectives and community-centered public education in one vibrant city."
+          es: "En la University of the District of Columbia formo a futuros docentes para escuelas urbanas diversas e investigo la IA generativa como socia pedagógica de codiseño. Washington, D.C. reúne perspectivas globales y educación pública comunitaria."
+          fr: "À l'University of the District of Columbia, je forme des enseignants pour les écoles urbaines diverses et j'étudie l'IA générative comme partenaire pédagogique de co-conception."
+          it: "Alla University of the District of Columbia formo docenti per scuole urbane multiculturali e studio l'IA generativa come partner pedagogico di co-progettazione."
+      - id: "us-newark-de"
+        name:
+          en: "Newark, Delaware"
+          es: "Newark, Delaware"
+          fr: "Newark, Delaware"
+          it: "Newark, Delaware"
+        lat: 39.6837
+        lng: -75.7497
+        year: "2021 – 2022"
+        purpose:
+          en: "Assistant Professor — University of Delaware"
+          es: "Profesor Asistente — University of Delaware"
+          fr: "Professeur adjoint — University of Delaware"
+          it: "Assistant Professor — University of Delaware"
+        reflection:
+          en: "Teaching upper-level Spanish, conversation, and graduate syllabus design at the University of Delaware deepened my focus on aligning communicative pedagogy with World-Readiness Standards."
+          es: "Enseñar español avanzado, conversación y diseño de programas de maestría en la University of Delaware profundizó mi enfoque en la pedagogía comunicativa."
+          fr: "Enseigner l'espagnol avancé et la conception de programmes de master à l'University of Delaware a approfondi mon travail sur la pédagogie communicative."
+          it: "Insegnare spagnolo avanzato e progettazione curricolare magistrale alla University of Delaware ha approfondito il mio lavoro sulla didattica comunicativa."
+      - id: "us-houston-tx"
+        name:
+          en: "Houston, Texas"
+          es: "Houston, Texas"
+          fr: "Houston, Texas"
+          it: "Houston, Texas"
+        lat: 29.7604
+        lng: -95.3698
+        year: "2017 – 2020"
+        purpose:
+          en: "Clinical Assistant Professor — University of Houston"
+          es: "Profesor Asistente Clínico — University of Houston"
+          fr: "Professeur adjoint clinique — University of Houston"
+          it: "Clinical Assistant Professor — University of Houston"
+        reflection:
+          en: "Leading the Bilingual and Second Language Program in one of America's most linguistically diverse cities showed me firsthand how vblogging, instructional technology, and culturally responsive curricula transform teacher preparation."
+          es: "Dirigir el Programa Bilingüe y de Segundas Lenguas en una de las ciudades con mayor diversidad lingüística de Estados Unidos demostró cómo la tecnología educativa y el currículo culturalmente receptivo transforman la formación docente."
+          fr: "Diriger le programme bilingue dans l'une des villes les plus multilingues des États-Unis a confirmé l'impact de la technologie éducative dans la formation des enseignants."
+          it: "Guidare il programma bilingue in una delle città più linguisticamente diverse degli Stati Uniti ha dimostrato il valore delle tecnologie didattiche nella formazione docente."
+      - id: "us-fort-wayne-in"
+        name:
+          en: "Fort Wayne, Indiana"
+          es: "Fort Wayne, Indiana"
+          fr: "Fort Wayne, Indiana"
+          it: "Fort Wayne, Indiana"
+        lat: 41.0793
+        lng: -85.1394
+        year: "2016 – 2017"
+        purpose:
+          en: "Continuous Lecturer — Indiana–Purdue University Fort Wayne"
+          es: "Profesor Titular de Cátedra — IPFW"
+          fr: "Chargé d'enseignement permanent — IPFW"
+          it: "Docente Continuativo — IPFW"
+        reflection:
+          en: "Co-coordinating the first-year Spanish program in Fort Wayne strengthened my interest in curriculum coherence, faculty collaboration, and active student engagement."
+          es: "Co-coordinar el programa de español de primer año en Fort Wayne fortaleció mi interés en la coherencia curricular y la colaboración entre docentes."
+          fr: "Co-coordonner le programme d'espagnol de première année à Fort Wayne a renforcé mon engagement pour la cohérence curriculaire."
+          it: "Co-coordinare il programma di spagnolo del primo anno a Fort Wayne ha rafforzato il mio interesse per la coerenza curricolare."
+      - id: "us-davidson-nc"
+        name:
+          en: "Davidson, North Carolina"
+          es: "Davidson, Carolina del Norte"
+          fr: "Davidson, Caroline du Nord"
+          it: "Davidson, North Carolina"
+        lat: 35.4993
+        lng: -80.8487
+        year: "2014 – 2016"
+        purpose:
+          en: "Visiting Lecturer — Davidson College"
+          es: "Profesor Visitante — Davidson College"
+          fr: "Chargé d'enseignement invité — Davidson College"
+          it: "Docente Visitatore — Davidson College"
+        reflection:
+          en: "Teaching in Davidson College's close-knit liberal arts community highlighted the power of small, dialogue-driven seminars where every student's voice is heard."
+          es: "Enseñar en la comunidad académica de Davidson College reafirmó el valor de los seminarios participativos donde cada estudiante tiene voz."
+          fr: "Enseigner au sein de Davidson College a mis en lumière la richesse des séminaires en petits groupes fondés sur le dialogue."
+          it: "Insegnare a Davidson College ha confermato il valore dei seminari partecipativi in cui ogni studente trova la propria voce."
+      - id: "us-tampa-fl"
+        name:
+          en: "Tampa, Florida"
+          es: "Tampa, Florida"
+          fr: "Tampa, Floride"
+          it: "Tampa, Florida"
+        lat: 27.9506
+        lng: -82.4572
+        year: "2010 – 2016"
+        purpose:
+          en: "Ph.D. & Senior Instructor — University of South Florida"
+          es: "Doctorado e Instructor Senior — University of South Florida"
+          fr: "Doctorat et Instructeur Principal — University of South Florida"
+          it: "Dottorato e Istruttore Senior — University of South Florida"
+        reflection:
+          en: "Six transformative years at USF—completing my Ph.D. in Second Language Acquisition and Instructional Technology while teaching international graduate students and preservice teachers—anchored my research identity."
+          es: "Seis años transformadores en USF, completando mi doctorado en Adquisición de Segundas Lenguas y Tecnología Instruccional mientras enseñaba a estudiantes internacionales y futuros docentes."
+          fr: "Six années décisives à l'USF, entre mon doctorat en acquisition des langues secondes et l'accompagnement d'étudiants internationaux et futurs enseignants."
+          it: "Sei anni decisivi alla USF, completando il dottorato in Second Language Acquisition and Instructional Technology accanto all'insegnamento universitario."
+      - id: "us-miami-fl"
+        name:
+          en: "Miami & Hollywood, Florida"
+          es: "Miami y Hollywood, Florida"
+          fr: "Miami et Hollywood, Floride"
+          it: "Miami e Hollywood, Florida"
+        lat: 25.7617
+        lng: -80.1918
+        year: "2001 – 2014"
+        purpose:
+          en: "ESL Instructor & Heritage Spanish Educator — South Florida"
+          es: "Instructor de ESL y Docente de Español para Hablantes de Herencia"
+          fr: "Instructeur ESL et Enseignant d'Espagnol Langue d'Héritage"
+          it: "Istruttore ESL e Docente di Spagnolo per Parlanti di Eredità"
+        reflection:
+          en: "Over a decade teaching ESOL to new immigrants and heritage Spanish at Miami Dade College, Broward College, and South Broward High School taught me what authentic bilingual advocacy looks like every single day."
+          es: "Más de una década enseñando ESOL a nuevos inmigrantes y español de herencia en Miami Dade College, Broward College y South Broward High School me mostró el valor cotidiano de la educación bilingüe."
+          fr: "Plus d'une décennie à enseigner l'ESOL et l'espagnol langue d'héritage en Floride du Sud m'a appris le sens concret de l'éducation bilingue au quotidien."
+          it: "Oltre un decennio di insegnamento ESOL e spagnolo di eredità nel Sud della Florida mi ha insegnato il valore concreto dell'educazione bilingue."
+      - id: "us-hattiesburg-ms"
+        name:
+          en: "Hattiesburg, Mississippi"
+          es: "Hattiesburg, Misisipi"
+          fr: "Hattiesburg, Mississippi"
+          it: "Hattiesburg, Mississippi"
+        lat: 31.3271
+        lng: -89.2903
+        year: "1999 – 2001"
+        purpose:
+          en: "M.A. in TESOL / Spanish — University of Southern Mississippi"
+          es: "Maestría en TESOL / Español — University of Southern Mississippi"
+          fr: "Master TESOL / Espagnol — University of Southern Mississippi"
+          it: "Laurea Magistrale TESOL / Spagnolo — University of Southern Mississippi"
+        reflection:
+          en: "My first academic home in the United States, where graduate study in TESOL and Spanish laid the scholarly foundation for my career in multilingual teacher education."
+          es: "Mi primer hogar académico en Estados Unidos, donde la maestría en TESOL y Español sentó las bases de mi carrera en la formación docente multilingüe."
+          fr: "Mon premier foyer universitaire aux États-Unis, où mon master en TESOL et espagnol a posé les fondations de ma carrière."
+          it: "La mia prima casa accademica negli Stati Uniti, dove la laurea magistrale in TESOL e Spagnolo ha posto le basi della mia carriera."
 
-  - id: "france-paris"
+  - id: "france"
+    isoNumeric: "250"
     country:
       en: "France"
       es: "Francia"
       fr: "France"
       it: "Francia"
-    city:
-      en: "Paris"
-      es: "París"
-      fr: "Paris"
-      it: "Parigi"
+    region:
+      en: "Europe"
+      es: "Europa"
+      fr: "Europe"
+      it: "Europa"
+    year: "2018 – 2019"
+    purpose:
+      en: "International Conferences & French Language Immersion"
+      es: "Conferencias Internacionales e Inmersión en Francés"
+      fr: "Colloques Internationaux et Immersion Linguistique"
+      it: "Conferenze Internazionali e Immersione Linguistica"
+    title:
+      en: "Language Immersion, Web 2.0 Pedagogy, and Global Dialogue"
+      es: "Inmersión lingüística, pedagogía Web 2.0 y diálogo global"
+      fr: "Immersion linguistique, pédagogie Web 2.0 et dialogue mondial"
+      it: "Immersione linguistica, pedagogia Web 2.0 e dialogo globale"
+    reflection:
+      en: "Presenting research in Paris and Grenoble while continuing my own French studies in Toulouse reminded me that remaining a language learner myself is the surest way to stay empathetic toward my students."
+      es: "Presentar investigaciones en París y Grenoble mientras perfeccionaba mi francés en Toulouse me recordó que seguir siendo aprendiz de idiomas mantiene viva la empatía hacia mis estudiantes."
+      fr: "Présenter mes recherches à Paris et Grenoble tout en poursuivant l'étude du français à Toulouse m'a rappelé combien rester apprenant nourrit l'empathie pédagogique."
+      it: "Presentare ricerche a Parigi e Grenoble mentre approfondivo il francese a Tolosa mi ha ricordato quanto restare studente di lingue nutra l'empatia verso i propri studenti."
+    highlight:
+      en: "Every language we learn opens another window through which our students can see the world."
+      es: "Cada lengua que aprendemos abre una nueva ventana desde la cual nuestros estudiantes pueden mirar el mundo."
+      fr: "Chaque langue apprise ouvre une nouvelle fenêtre par laquelle nos étudiants peuvent observer le monde."
+      it: "Ogni lingua che impariamo apre una nuova finestra attraverso cui i nostri studenti possono osservare il mondo."
+    cities:
+      - id: "france-paris"
+        name:
+          en: "Paris"
+          es: "París"
+          fr: "Paris"
+          it: "Parigi"
+        lat: 48.8566
+        lng: 2.3522
+        year: "2019"
+        purpose:
+          en: "Conference Presentation — Université Paris Diderot"
+          es: "Ponencia — Université Paris Diderot"
+          fr: "Communication — Université Paris Diderot"
+          it: "Relazione — Université Paris Diderot"
+        reflection:
+          en: "Presenting my study on how vblogs develop Spanish language skills among bilingual teacher candidates at Université Paris Diderot sparked rich transatlantic conversations on digital pedagogy."
+          es: "Presentar en la Université Paris Diderot mi estudio sobre el uso de vblogs para desarrollar habilidades en español en futuras docentes bilingües generó valiosos diálogos internacionales."
+          fr: "Présenter à l'Université Paris Diderot mes travaux sur les vblogs et les compétences en espagnol des futures enseignantes bilingues a suscité de riches échanges."
+          it: "Presentare all'Université Paris Diderot lo studio sui vblog nello sviluppo delle competenze in spagnolo per future docenti bilingui ha avviato proficui dialoghi internazionali."
+      - id: "france-grenoble"
+        name:
+          en: "Grenoble"
+          es: "Grenoble"
+          fr: "Grenoble"
+          it: "Grenoble"
+        lat: 45.1885
+        lng: 5.7245
+        year: "2018"
+        purpose:
+          en: "Research Presentation — University of Grenoble"
+          es: "Ponencia de Investigación — Universidad de Grenoble"
+          fr: "Communication Scientifique — Université de Grenoble"
+          it: "Presentazione di Ricerca — Università di Grenoble"
+        reflection:
+          en: "Sharing mixed-methods research on Web 2.0 technologies in college foreign language achievement against the backdrop of the French Alps confirmed how universally educators seek meaningful, human-centered technology."
+          es: "Compartir investigación sobre tecnologías Web 2.0 en el aprendizaje universitario de lenguas en los Alpes franceses confirmó la búsqueda global de una tecnología educativa centrada en el ser humano."
+          fr: "Partager mes résultats sur les technologies Web 2.0 dans l'apprentissage universitaire des langues à Grenoble a confirmé l'intérêt mondial pour une technologie centrée sur l'humain."
+          it: "Condividere la ricerca sulle tecnologie Web 2.0 nell'apprendimento linguistico universitario a Grenoble ha confermato la ricerca globale di tecnologie centrate sulla persona."
+      - id: "france-toulouse"
+        name:
+          en: "Toulouse"
+          es: "Toulouse"
+          fr: "Toulouse"
+          it: "Tolosa"
+        lat: 43.6047
+        lng: 1.4442
+        year: "2018"
+        purpose:
+          en: "French Immersion — Alliance Française de Toulouse"
+          es: "Inmersión en Francés — Alliance Française de Toulouse"
+          fr: "Immersion Linguistique — Alliance Française de Toulouse"
+          it: "Immersione Linguistica — Alliance Française di Tolosa"
+        reflection:
+          en: "Stepping back into the learner's seat at Alliance Française in Toulouse deepened both my French fluency and my appreciation for the vulnerability and courage language learning requires."
+          es: "Volver a sentarme como estudiante en la Alliance Française de Toulouse fortaleció mi francés y mi admiración por la valentía que exige aprender una nueva lengua."
+          fr: "Reprendre la place d'apprenant à l'Alliance Française de Toulouse a enrichi mon français et mon admiration pour le courage qu'exige l'apprentissage d'une langue."
+          it: "Tornare sui banchi come studente all'Alliance Française di Tolosa ha rafforzato il mio francese e il rispetto per il coraggio richiesto dall'apprendimento linguistico."
+
+  - id: "moldova"
+    isoNumeric: "498"
+    country:
+      en: "Moldova"
+      es: "Moldavia"
+      fr: "Moldavie"
+      it: "Moldavia"
+    region:
+      en: "Europe"
+      es: "Europa"
+      fr: "Europe"
+      it: "Europa"
+    year: "2022"
+    purpose:
+      en: "U.S. Department of State TESOL Pre-Service Training"
+      es: "Formación TESOL — Departamento de Estado de EE. UU."
+      fr: "Formation TESOL — Département d'État des États-Unis"
+      it: "Formazione TESOL — Dipartimento di Stato USA"
+    title:
+      en: "Preparing Future English Educators Across Borders"
+      es: "Formando futuros docentes de inglés más allá de las fronteras"
+      fr: "Former de futurs enseignants d'anglais au-delà des frontières"
+      it: "Formare futuri docenti di inglese oltre i confini"
+    reflection:
+      en: "Collaborating with preservice English teachers in Moldova through the U.S. Department of State demonstrated how shared dedication to student learning bridges geography, language, and cultural context."
+      es: "Colaborar con futuros docentes de inglés en Moldavia a través del Departamento de Estado de EE. UU. demostró cómo la vocación educativa tiende puentes entre culturas y geografías."
+      fr: "Collaborer avec de futurs enseignants d'anglais en Moldavie via le Département d'État américain a montré comment la passion d'enseigner relie les cultures."
+      it: "Collaborare con futuri docenti di inglese in Moldavia attraverso il Dipartimento di Stato USA ha mostrato come la dedizione all'insegnamento unisca culture diverse."
+    highlight:
+      en: "Great teaching is a universal language spoken with curiosity, rigor, and care."
+      es: "La buena docencia es un idioma universal que se habla con curiosidad, rigor y cuidado."
+      fr: "Le grand enseignement est une langue universelle portée par la curiosité, la rigueur et l'attention."
+      it: "Il buon insegnamento è una lingua universale fatta di curiosità, rigore e cura."
+    cities:
+      - id: "moldova-chisinau"
+        name:
+          en: "Chișinău"
+          es: "Chisináu"
+          fr: "Chișinău"
+          it: "Chișinău"
+        lat: 47.0105
+        lng: 28.8638
+        year: "2022"
+        purpose:
+          en: "TESOL Pre-Service Teacher Preparation"
+          es: "Formación de Docentes en TESOL"
+          fr: "Formation Initiale TESOL"
+          it: "Formazione Iniziale TESOL"
+        reflection:
+          en: "Working with aspiring teachers in Chișinău during autumn 2022 was an unforgettable exchange of communicative methodologies, resilience, and mutual learning."
+          es: "Trabajar con futuros docentes en Chisináu durante el otoño de 2022 fue un intercambio inolvidable de metodologías comunicativas, resiliencia y aprendizaje mutuo."
+          fr: "Travailler avec de futurs enseignants à Chișinău à l'automne 2022 fut un échange inoubliable de pédagogie communicative et d'apprentissage mutuel."
+          it: "Lavorare con futuri insegnanti a Chișinău nell'autunno 2022 è stato uno scambio indimenticabile di metodologie comunicative e crescita reciproca."
+
+  - id: "italy"
+    isoNumeric: "380"
+    country:
+      en: "Italy"
+      es: "Italia"
+      fr: "Italie"
+      it: "Italia"
+    region:
+      en: "Europe"
+      es: "Europa"
+      fr: "Europe"
+      it: "Europe"
+    year: "2024"
+    purpose:
+      en: "Cultural & Linguistic Exploration"
+      es: "Exploración Cultural y Lingüística"
+      fr: "Exploration Culturelle et Linguistique"
+      it: "Esplorazione Culturale e Linguistica"
+    title:
+      en: "Living Romance Languages in Their Historic Heartlands"
+      es: "Vivir las lenguas romances en sus centros históricos"
+      fr: "Vivre les langues romanes au cœur de leur histoire"
+      it: "Vivere le lingue romanze nel cuore della loro storia"
+    reflection:
+      en: "Experiencing Italy's university towns and daily conversations enriched my own Italian studies and reinforced how deeply language, architecture, and civic life inform one another."
+      es: "Recorrer ciudades universitarias italianas y participar en conversaciones cotidianas enriqueció mi estudio del italiano y confirmó el vínculo entre lengua, cultura y vida cívica."
+      fr: "Découvrir les villes universitaires italiennes a enrichi mon apprentissage de l'italien et confirmé le lien vivant entre langue et culture."
+      it: "Vivere le città universitarie italiane ha arricchito il mio studio dell'italiano e confermato il legame vivo tra lingua, cultura e vita civica."
+    cities:
+      - id: "italy-bologna"
+        name:
+          en: "Bologna"
+          es: "Bolonia"
+          fr: "Bologne"
+          it: "Bologna"
+        lat: 44.4949
+        lng: 11.3426
+        year: "2024"
+        purpose:
+          en: "Historic University City Visit"
+          es: "Visita a Ciudad Universitaria Histórica"
+          fr: "Visite de Ville Universitaire Historique"
+          it: "Visita a Città Universitaria Storica"
+        reflection:
+          en: "Walking beneath Bologna's porticoes—home to the Western world's oldest university—invites deep reflection on the enduring purpose of higher education across nearly a millennium."
+          es: "Caminar bajo los pórticos de Bolonia, sede de la universidad más antigua de Occidente, invita a reflexionar sobre el propósito perdurable de la educación superior."
+          fr: "Marcher sous les portiques de Bologne, berceau de la plus ancienne université d'Occident, invite à méditer sur la vocation durable de l'université."
+          it: "Camminare sotto i portici di Bologna, sede dell'università più antica d'Occidente, invita a riflettere sulla missione duratura dell'istruzione superiore."
+      - id: "italy-venice"
+        name:
+          en: "Venice"
+          es: "Venecia"
+          fr: "Venise"
+          it: "Venezia"
+        lat: 45.4408
+        lng: 12.3155
+        year: "2024"
+        purpose:
+          en: "Cultural Heritage & Multilingual History"
+          es: "Patrimonio Cultural e Historia Multilingüe"
+          fr: "Patrimoine Culturel et Histoire Multilingue"
+          it: "Patrimonio Culturale e Storia Multilingue"
+        reflection:
+          en: "Venice stands as a living testament to centuries of cross-cultural exchange, reminding educators that diversity has always been a wellspring of human creativity."
+          es: "Venecia es testimonio vivo de siglos de intercambio intercultural, recordándonos que la diversidad siempre ha sido fuente de creatividad humana."
+          fr: "Venise témoigne de siècles d'échanges interculturels, rappelant que la diversité a toujours été source de créativité."
+          it: "Venezia testimonia secoli di scambi interculturali, ricordando che la diversità è sempre stata fonte di creatività."
+
+  - id: "spain"
+    isoNumeric: "724"
+    country:
+      en: "Spain"
+      es: "España"
+      fr: "Espagne"
+      it: "Spagna"
     region:
       en: "Europe"
       es: "Europa"
@@ -93,98 +492,56 @@ entries:
       it: "Europa"
     year: "2023"
     purpose:
-      en: "Visiting Scholar Exchange"
-      es: "Estancia de Profesor Visitante"
-      fr: "Séjour de Professeur Invité"
-      it: "Soggiorno da Visiting Scholar"
+      en: "Hispanic Studies & Academic Dialogue"
+      es: "Estudios Hispánicos y Diálogo Académico"
+      fr: "Études Hispaniques et Dialogue Académique"
+      it: "Studi Ispanici e Dialogo Accademico"
     title:
-      en: "Mentorship, Translation, and Intellectual Generosity"
-      es: "Mentoría, traducción y generosidad intelectual"
-      fr: "Mentorat, traduction et générosité intellectuelle"
-      it: "Tutorato, traduzione e generosità intellettuale"
+      en: "Crossroads of Language, Memory, and Transatlantic Exchange"
+      es: "Encrucijadas de lengua, memoria e intercambio transatlántico"
+      fr: "Carrefours de langues, de mémoire et d'échanges transatlantiques"
+      it: "Crocevia di lingue, memoria e scambi transatlantici"
     reflection:
-      en: "Revisiting libraries and seminar rooms in Paris brought back the formative years of my postdoctoral work. Sitting across the table from young researchers translating texts between French, Spanish, and English reaffirmed why multilingual mentorship remains the heart of higher education."
-      es: "Volver a las bibliotecas y seminarios de París evocó los años formativos de mi etapa postdoctoral. Sentarme frente a jóvenes investigadores que traducen textos entre francés, español e inglés reafirmó por qué la mentoría multilingüe es el corazón de la universidad."
-      fr: "Retrouver les bibliothèques et salles de séminaire parisiennes m'a replongé dans les années fondatrices de mon postdoctorat. Échanger avec de jeunes chercheurs traduisant entre français, espagnol et anglais a réaffirmé le rôle central du mentorat multilingue."
-      it: "Tornare nelle biblioteche e nelle aule di seminario di Parigi ha riportato alla mente gli anni formativi del mio post-dottorato. Confrontarmi con giovani ricercatori impegnati tra francese, spagnolo e inglese ha confermato la centralità del tutorato multilingue."
-    highlight:
-      en: "Every language we learn opens another window through which our students can see the world."
-      es: "Cada lengua que aprendemos abre una nueva ventana desde la cual nuestros estudiantes pueden mirar el mundo."
-      fr: "Chaque langue apprise ouvre une nouvelle fenêtre par laquelle nos étudiants peuvent observer le monde."
-      it: "Ogni lingua che impariamo apre una nuova finestra attraverso cui i nostri studenti possono osservare il mondo."
-
-  - id: "colombia-bogota-cartagena"
-    country:
-      en: "Colombia"
-      es: "Colombia"
-      fr: "Colombie"
-      it: "Colombia"
-    city:
-      en: "Bogotá & Cartagena"
-      es: "Bogotá y Cartagena"
-      fr: "Bogotá et Carthagène"
-      it: "Bogotá e Cartagena"
-    region:
-      en: "Latin America"
-      es: "América Latina"
-      fr: "Amérique Latine"
-      it: "America Latina"
-    year: "2022"
-    purpose:
-      en: "Public Humanities & University Partnership"
-      es: "Humanidades Públicas y Alianza Universitaria"
-      fr: "Humanités Publiques et Partenariat Universitaire"
-      it: "Public Humanities e Collaborazione Universitaria"
-    title:
-      en: "Community Voices and the Public Mission of Education"
-      es: "Voces comunitarias y la misión pública de la educación"
-      fr: "Voix communautaires et mission publique de l'éducation"
-      it: "Voci della comunità e missione pubblica dell'istruzione"
-    reflection:
-      en: "Working alongside educators and local historians in Bogotá and Cartagena deepened my commitment to public-serving universities. Seeing how community archives empower first-generation students reinforced the values I carry into my teaching and leadership every day."
-      es: "Trabajar junto a docentes e historiadores locales en Bogotá y Cartagena profundizó mi compromiso con la universidad pública. Ver cómo los archivos comunitarios empoderan a estudiantes de primera generación reforzó los valores que llevo cada día a mi docencia."
-      fr: "Collaborer avec des enseignants et historiens locaux à Bogotá et Carthagène a renforcé mon engagement envers l'université publique. Observer comment les archives communautaires soutiennent les étudiants de première génération nourrit mon enseignement au quotidien."
-      it: "Lavorare con docenti e storici locali a Bogotá e Cartagena ha rafforzato il mio impegno verso l'università pubblica. Vedere come gli archivi di comunità valorizzino gli studenti di prima generazione guida ogni giorno la mia didattica."
-    highlight:
-      en: "Education reaches its highest purpose when scholarship stays rooted in the communities it serves."
-      es: "La educación alcanza su propósito más alto cuando la investigación permanece arraigada en la comunidad a la que sirve."
-      fr: "L'éducation atteint sa plus haute vocation lorsque le savoir reste ancré dans les communautés qu'il sert."
-      it: "L'istruzione raggiunge il suo scopo più alto quando la ricerca resta radicata nelle comunità che serve."
-
-  - id: "united-states-washington-dc"
-    country:
-      en: "United States"
-      es: "Estados Unidos"
-      fr: "États-Unis"
-      it: "Stati Uniti"
-    city:
-      en: "Washington, D.C."
-      es: "Washington, D.C."
-      fr: "Washington, D.C."
-      it: "Washington, D.C."
-    region:
-      en: "North America"
-      es: "Norteamérica"
-      fr: "Amérique du Nord"
-      it: "Nord America"
-    year: "2026"
-    purpose:
-      en: "Academic Leadership & Civic Engagement"
-      es: "Liderazgo Académico y Compromiso Cívico"
-      fr: "Leadership Académique et Engagement Civique"
-      it: "Leadership Accademica e Impegno Civico"
-    title:
-      en: "Bringing Global Perspectives Home to the Capital"
-      es: "Traer perspectivas globales a la capital"
-      fr: "Apporter des perspectives mondiales au cœur de la capitale"
-      it: "Portare prospettive globali nel cuore della capitale"
-    reflection:
-      en: "Washington, D.C. brings together global diplomacy, public institutions, and vibrant local neighborhoods in one city. Every journey abroad ultimately returns here—shaping new courses, international partnerships, and opportunities for students to see themselves as global scholars."
-      es: "Washington, D.C. reúne en una sola ciudad diplomacia global, instituciones públicas y barrios vibrantes. Cada viaje internacional regresa aquí para inspirar nuevos cursos, alianzas y oportunidades para que nuestros estudiantes se reconozcan como investigadores globales."
-      fr: "Washington, D.C. réunit dans une même ville diplomatie mondiale, institutions publiques et quartiers dynamiques. Chaque voyage à l'étranger revient ici pour inspirer de nouveaux cours, des partenariats internationaux et de nouvelles perspectives pour les étudiants."
-      it: "Washington, D.C. unisce in un'unica città diplomazia globale, istituzioni pubbliche e quartieri vivaci. Ogni viaggio all'estero torna qui per ispirare nuovi corsi, collaborazioni internazionali e nuove opportunità per gli studenti."
-    highlight:
-      en: "The best part of traveling the world is bringing its lessons back to the students waiting in your classroom."
-      es: "Lo mejor de recorrer el mundo es traer sus aprendizajes de vuelta a los estudiantes que esperan en el aula."
-      fr: "Le plus beau dans le voyage est de rapporter ses enseignements aux étudiants qui vous attendent en classe."
-      it: "La parte più bella del viaggiare è riportare le sue lezioni agli studenti che ti aspettano in aula."
+      en: "Visiting Spain reaffirmed the vibrant plurality of the Spanish-speaking world—a linguistic richness that I strive to celebrate in every bilingual and world-language classroom."
+      es: "Visitar España reafirmó la vibrante pluralidad del mundo hispanohablante, una riqueza lingüística que busco celebrar en cada aula bilingüe."
+      fr: "Visiter l'Espagne a réaffirmé la pluralité vivante du monde hispanophone, une richesse que je célèbre dans chaque cours."
+      it: "Visitare la Spagna ha confermato la vibrante pluralità del mondo ispanofono, una ricchezza che celebro in ogni aula."
+    cities:
+      - id: "spain-madrid"
+        name:
+          en: "Madrid"
+          es: "Madrid"
+          fr: "Madrid"
+          it: "Madrid"
+        lat: 40.4168
+        lng: -3.7038
+        year: "2023"
+        purpose:
+          en: "Academic & Cultural Exchange"
+          es: "Intercambio Académico y Cultural"
+          fr: "Échange Académique et Culturel"
+          it: "Scambio Accademico e Culturale"
+        reflection:
+          en: "Dialogues with colleagues and educators in Madrid reinforced how transatlantic partnerships enrich curriculum innovation and teacher preparation."
+          es: "Los diálogos con colegas y educadores en Madrid reforzaron cómo las alianzas transatlánticas enriquecen la innovación curricular."
+          fr: "Les échanges avec des collègues à Madrid ont confirmé la valeur des partenariats transatlantiques pour l'innovation curriculaire."
+          it: "I dialoghi con colleghi a Madrid hanno confermato il valore dei partenariati transatlantici per l'innovazione curricolare."
+      - id: "spain-seville"
+        name:
+          en: "Seville"
+          es: "Sevilla"
+          fr: "Séville"
+          it: "Siviglia"
+        lat: 37.3891
+        lng: -5.9845
+        year: "2023"
+        purpose:
+          en: "Historical & Linguistic Reflections"
+          es: "Reflexiones Históricas y Lingüísticas"
+          fr: "Réflexions Historiques et Linguistiques"
+          it: "Riflessioni Storiche e Linguistiche"
+        reflection:
+          en: "Seville's layered Moorish, Iberian, and Atlantic history offers a vivid reminder of how cultural encounters continually reshape language and identity."
+          es: "La historia multicultural de Sevilla ofrece un vívido recordatorio de cómo los encuentros culturales moldean continuamente la lengua y la identidad."
+          fr: "L'histoire multiculturelle de Séville rappelle avec force comment les rencontres culturelles façonnent la langue et l'identité."
+          it: "La storia multiculturale di Siviglia ricorda con forza come gli incontri culturali plasmino continuamente lingua e identità."
