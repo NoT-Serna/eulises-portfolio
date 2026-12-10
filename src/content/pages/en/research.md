@@ -1,12 +1,12 @@
 ---
 title: "Research"
-description: "Research interests, peer-reviewed publications, funded projects, grants, and collaborators of Dr. Avellaneda."
-lead: "Investigating multilingual textual circulation, marginalia, and durable open-access scholarly editions."
-updatedDate: "2026-12-07"
+description: "Research interests, ongoing AI and teacher preparation initiatives, publications, and collaborators of Dr. Eulises Avellaneda."
+lead: "Examining generative AI as a pedagogical co-design partner, culturally and linguistically responsive teacher preparation, educational psychology, and curriculum innovation."
+updatedDate: "2026-12-10"
 ---
 
-My research program sits at the intersection of comparative Romance philology, early modern archival history, and minimal-computing digital humanities. Current lines of inquiry include:
+Dr. Eulises Avellaneda's research sits at the intersection of culturally and linguistically responsive education, teacher preparation, educational psychology, curriculum design, and the pedagogical integration of artificial intelligence. A central focus of his work is conceptualizing generative AI as a pedagogical co-design partner whose educational value depends on human expertise, critical judgment, cultural knowledge, and ethical decision-making.
 
-- **Multilingual Marginalia & Civic Memory**: How glosses written in Spanish, Italian, French, and Latin shaped everyday legal and mercantile reading practices across Mediterranean ports.
-- **Cross-Lingual Variant Alignment**: Methodologies for comparing parallel vernacular manuscripts and printed editions without flattening local linguistic diversity.
-- **Sustainable Digital Editions**: Designing lightweight, standards-based archival websites and TEI corpora that remain maintainable by scholars and small libraries.
+- **Generative AI as a Pedagogical Co-Design Partner**: Examining how preservice and in-service educators collaborate with AI to design culturally and linguistically responsive learning experiences, develop instructional materials, assess student learning, and strengthen professional practice while preserving intellectual agency.
+- **Culturally & Linguistically Responsive Teacher Preparation**: Investigating how urban teacher education programs prepare educators to recognize students' cultural identities, linguistic repertoires, and lived experiences as vital assets for academic equity and social mobility.
+- **Faculty Modeling & Theory-to-Practice Innovation**: Studying how intentional faculty modeling, reflective practice, and purposeful technology integration across teacher preparation courses empower educators to become critical, responsible, and creative users of emerging technologies rather than passive consumers.
