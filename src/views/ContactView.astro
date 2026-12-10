@@ -102,6 +102,19 @@ const university = getLocalizedText(profile.university, locale).text;
                 {t(locale, 'contact.officeHoursLabel')}
               </dt>
               <dd class="mt-1 text-ink">{officeHours}</dd>
+              {profile.bookingUrl && (
+                <dd class="mt-2.5">
+                  <a
+                    href={profile.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 bg-gold px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink"
+                  >
+                    <span>{t(locale, 'contact.scheduleLabel')}</span>
+                    <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </dd>
+              )}
             </div>
           </dl>
 

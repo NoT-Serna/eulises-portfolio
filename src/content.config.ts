@@ -32,6 +32,7 @@ const profile = defineCollection({
     phone: z.string().optional(),
     officeAddress: localizedString,
     officeHours: localizedString,
+    bookingUrl: z.string().url().optional(),
     mapUrl: z.string().url(),
     cvPath: z.string(),
     lastUpdated: z.string(),

@@ -123,6 +123,7 @@
     "phoneLabel": "Teléfono",
     "officeLabel": "Dirección del despacho",
     "officeHoursLabel": "Horario de atención",
+    "scheduleLabel": "Agendar una cita",
     "mapLinkLabel": "Ver ubicación del campus en el mapa",
     "successMessage": "Gracias — su mensaje ha sido enviado. Responderé a la mayor brevedad.",
     "demoMessage": "Modo de vista previa: formulario validado correctamente. Configure Formspree/Web3Forms en .env o escriba por correo directo.",
