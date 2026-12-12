@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/PageHeader.astro';
+import CourseNotebook from '@components/CourseNotebook.astro';
+import type { Locale } from '@i18n/config';
+import { getLocalizedPath, t } from '@i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const currentPath = getLocalizedPath('/teaching/edpy-300-30', locale);
+const teachingHref = getLocalizedPath('/teaching', locale);
+
+const notebookLabels = {
+  progressLabel: t(locale, 'notebook.progressLabel'),
+  exportNotes: t(locale, 'notebook.exportNotes'),
+  copyNotes: t(locale, 'notebook.copyNotes'),
+  copied: t(locale, 'notebook.copied'),
+  printNotebook: t(locale, 'notebook.printNotebook'),
+  savedLocally: t(locale, 'notebook.savedLocally'),
+  writeReflectionPlaceholder: t(locale, 'notebook.writeReflectionPlaceholder'),
+  clickConceptHint: t(locale, 'notebook.clickConceptHint'),
+  markReviewed: t(locale, 'notebook.markReviewed'),
+  reviewed: t(locale, 'notebook.reviewed'),
+  clearNotes: t(locale, 'notebook.clearNotes'),
+  wordsLabel: t(locale, 'notebook.wordsLabel'),
+  previousPage: t(locale, 'notebook.previousPage'),
+  nextPage: t(locale, 'notebook.nextPage'),
+  pageOf: t(locale, 'notebook.pageOf'),
+  zoomInfographic: t(locale, 'notebook.zoomInfographic'),
+  closeZoom: t(locale, 'notebook.closeZoom'),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title="EDPY-300-30 — Educational Psychology (Spring 2027)"
+  description="Interactive Course Notebook for Spring 2027 Educational Psychology (EDPY-300-30), Module 1: Educational Psychology: A Foundation for Teaching."
+  currentPath={currentPath}
+>
+  <PageHeader
+    eyebrow="Spring 2027 · EDPY-300-30"
+    title="Educational Psychology — Interactive Course Book"
+    lead="Module 1: Educational Psychology: A Foundation for Teaching. Turn pages horizontally, explore the infographic and audio guide, reflect, and export your personal study notes."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div class="mb-6 print:hidden">
+      <a
+        href={teachingHref}
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent no-underline hover:text-accent-hover"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{t(locale, 'notebook.backToTeaching')}</span>
+      </a>
+    </div>
+
+    <CourseNotebook labels={notebookLabels} />
+  </div>
+</BaseLayout>

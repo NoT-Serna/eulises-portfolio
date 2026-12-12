@@ -55,11 +55,32 @@
     "supervisionHeading": "Direction de Recherche",
     "philosophyHeading": "Philosophie d'Enseignement",
     "syllabusLink": "Syllabus",
+    "openNotebook": "Ouvrir le Carnet Interactif",
     "levels": {
       "undergraduate": "Licence",
       "graduate": "Master / Doctorat",
       "seminar": "Séminaire"
     }
+  },
+  "notebook": {
+    "backToTeaching": "Retour à l'Enseignement",
+    "progressLabel": "Progression du Carnet",
+    "exportNotes": "Exporter les Notes (.txt)",
+    "copyNotes": "Copier les Notes",
+    "copied": "Copié !",
+    "printNotebook": "Imprimer",
+    "savedLocally": "Enregistré localement dans ce navigateur",
+    "writeReflectionPlaceholder": "Rédigez ici votre réflexion personnelle ou son lien avec la classe...",
+    "clickConceptHint": "Cliquez sur un concept pour explorer son application en classe et le marquer comme révisé.",
+    "markReviewed": "Marquer comme révisé",
+    "reviewed": "Révisé",
+    "clearNotes": "Réinitialiser",
+    "wordsLabel": "mots",
+    "previousPage": "Page Précédente",
+    "nextPage": "Page Suivante",
+    "pageOf": "Page {current} sur {total}",
+    "zoomInfographic": "Cliquer pour agrandir",
+    "closeZoom": "Fermer"
   },
   "service": {
     "eyebrow": "Engagement Universitaire",

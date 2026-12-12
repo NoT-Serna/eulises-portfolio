@@ -1,4 +1,26 @@
 courses:
+  - id: "edpy-300-30"
+    code: "EDPY-300-30"
+    title:
+      en: "Educational Psychology"
+      es: "Psicología Educativa"
+      fr: "Psychologie de l'Éducation"
+      it: "Psicologia dell'Educazione"
+    term:
+      en: "Spring 2027"
+      es: "Primavera 2027"
+      fr: "Printemps 2027"
+      it: "Primavera 2027"
+    year: 2027
+    level: "undergraduate"
+    current: true
+    description:
+      en: "Explores the foundations of educational psychology—how research, reflection, culturally and linguistically responsive teaching, and intentional decision-making shape effective classroom practices."
+      es: "Explora los fundamentos de la psicología educativa: cómo la investigación, la reflexión, la enseñanza cultural y lingüísticamente receptiva y la toma de decisiones intencional dan forma a la práctica docente."
+      fr: "Explore les fondements de la psychologie de l'éducation : comment la recherche, la pratique réflexive, l'enseignement culturellement inclusif et les décisions intentionnelles façonnent la classe."
+      it: "Esplora i fondamenti della psicologia dell'educazione: come la ricerca, la pratica riflessiva, la didattica culturalmente inclusiva e le scelte intenzionali guidino l'insegnamento efficace."
+    notebookRoute: "/teaching/edpy-300-30"
+
   - id: "hum-304"
     code: "HUM 304"
     title:

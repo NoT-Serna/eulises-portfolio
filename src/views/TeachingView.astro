@@ -68,18 +68,29 @@ const pastCourses = coursesData.courses.filter((c) => !c.current);
               </p>
             </div>
 
-            {course.syllabusUrl && (
-              <div class="mt-5 pt-3 border-t border-taupe/70">
-                <a
-                  href={course.syllabusUrl}
-                  download={course.syllabusUrl.split('/').pop()}
-                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent no-underline hover:text-accent-hover"
-                >
-                  <span class="underline decoration-taupe underline-offset-4 hover:decoration-accent">
-                    {t(locale, 'teaching.syllabusLink')}
-                  </span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
+            {(course.notebookRoute || course.syllabusUrl) && (
+              <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-taupe/70 pt-3">
+                {course.notebookRoute && (
+                  <a
+                    href={getLocalizedPath(course.notebookRoute, locale)}
+                    class="inline-flex items-center gap-2 rounded bg-gold px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink no-underline transition-colors hover:bg-gold-hover"
+                  >
+                    <span>{t(locale, 'teaching.openNotebook')}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                )}
+                {course.syllabusUrl && (
+                  <a
+                    href={course.syllabusUrl}
+                    download={course.syllabusUrl.split('/').pop()}
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent no-underline hover:text-accent-hover"
+                  >
+                    <span class="underline decoration-taupe underline-offset-4 hover:decoration-accent">
+                      {t(locale, 'teaching.syllabusLink')}
+                    </span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                )}
               </div>
             )}
           </article>

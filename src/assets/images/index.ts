@@ -10,6 +10,8 @@ import udcLogoWhite from './udc-logo-white.png';
 import logoUsf from './USF.png';
 import logoUsm from './USM.jpeg';
 import logoUnal from './UNAL.jpeg';
+import edpy300Ch1 from './edpy300-ch1.jpg';
+import edpy300M1P2Infographic from './edpy300-m1p2-infographic.jpg';
 
 export const HERO_IMAGES = {
   'hero-img1': heroImg1,
@@ -30,4 +32,4 @@ export const UNIVERSITY_LOGOS = {
 
 export type UniversityLogoKey = keyof typeof UNIVERSITY_LOGOS;
 
-export { portraitEulises, udcLogo, udcLogoWhite };
+export { portraitEulises, udcLogo, udcLogoWhite, edpy300Ch1, edpy300M1P2Infographic };

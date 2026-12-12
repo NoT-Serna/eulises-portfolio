@@ -55,11 +55,32 @@
     "supervisionHeading": "Student Supervision",
     "philosophyHeading": "Teaching Philosophy",
     "syllabusLink": "Syllabus",
+    "openNotebook": "Open Interactive Notebook",
     "levels": {
       "undergraduate": "Undergraduate",
       "graduate": "Graduate",
       "seminar": "Seminar"
     }
+  },
+  "notebook": {
+    "backToTeaching": "Back to Teaching",
+    "progressLabel": "Notebook Progress",
+    "exportNotes": "Export Notes (.txt)",
+    "copyNotes": "Copy Notes",
+    "copied": "Copied!",
+    "printNotebook": "Print",
+    "savedLocally": "Saved locally in this browser",
+    "writeReflectionPlaceholder": "Write your personal reflection or classroom connection here...",
+    "clickConceptHint": "Click any concept to explore its classroom application and mark it as reviewed.",
+    "markReviewed": "Mark as Reviewed",
+    "reviewed": "Reviewed",
+    "clearNotes": "Reset Progress",
+    "wordsLabel": "words",
+    "previousPage": "Previous Page",
+    "nextPage": "Next Page",
+    "pageOf": "Page {current} of {total}",
+    "zoomInfographic": "Click to zoom",
+    "closeZoom": "Close"
   },
   "service": {
     "eyebrow": "Academic Citizenship",

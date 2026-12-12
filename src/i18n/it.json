@@ -55,11 +55,32 @@
     "supervisionHeading": "Supervisione Studenti",
     "philosophyHeading": "Filosofia Didattica",
     "syllabusLink": "Programma",
+    "openNotebook": "Apri Quaderno Interattivo",
     "levels": {
       "undergraduate": "Laurea Triennale",
       "graduate": "Laurea Magistrale / Dottorato",
       "seminar": "Seminario"
     }
+  },
+  "notebook": {
+    "backToTeaching": "Torna alla Didattica",
+    "progressLabel": "Avanzamento del Quaderno",
+    "exportNotes": "Esporta Note (.txt)",
+    "copyNotes": "Copia Note",
+    "copied": "Copiato!",
+    "printNotebook": "Stampa",
+    "savedLocally": "Salvato localmente in questo browser",
+    "writeReflectionPlaceholder": "Scrivi qui la tua riflessione personale o il collegamento con la classe...",
+    "clickConceptHint": "Clicca su qualsiasi concetto per esplorarne l'applicazione in classe e segnarlo come rivisto.",
+    "markReviewed": "Segna come rivisto",
+    "reviewed": "Rivisto",
+    "clearNotes": "Ripristina avanzamento",
+    "wordsLabel": "parole",
+    "previousPage": "Pagina Precedente",
+    "nextPage": "Pagina Successiva",
+    "pageOf": "Pagina {current} di {total}",
+    "zoomInfographic": "Clicca per ingrandire",
+    "closeZoom": "Chiudi"
   },
   "service": {
     "eyebrow": "Servizio alla Comunità Accademica",

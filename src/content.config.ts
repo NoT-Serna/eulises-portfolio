@@ -101,6 +101,7 @@ const courses = defineCollection({
         current: z.boolean().default(false),
         description: localizedString,
         syllabusUrl: z.string().optional(),
+        notebookRoute: z.string().optional(),
       }),
     ),
     supervision: z.array(

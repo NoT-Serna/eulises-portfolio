@@ -55,11 +55,32 @@
     "supervisionHeading": "Dirección de Estudiantes",
     "philosophyHeading": "Filosofía Docente",
     "syllabusLink": "Programa",
+    "openNotebook": "Abrir Cuaderno Interactivo",
     "levels": {
       "undergraduate": "Grado",
       "graduate": "Posgrado",
       "seminar": "Seminario"
     }
+  },
+  "notebook": {
+    "backToTeaching": "Volver a Docencia",
+    "progressLabel": "Progreso del Cuaderno",
+    "exportNotes": "Exportar Notas (.txt)",
+    "copyNotes": "Copiar Notas",
+    "copied": "¡Copiado!",
+    "printNotebook": "Imprimir",
+    "savedLocally": "Guardado localmente en este navegador",
+    "writeReflectionPlaceholder": "Escribe aquí tu reflexión personal o conexión con el aula...",
+    "clickConceptHint": "Haz clic en cualquier concepto para explorar su aplicación en el aula y marcarlo como revisado.",
+    "markReviewed": "Marcar como revisado",
+    "reviewed": "Revisado",
+    "clearNotes": "Restablecer progreso",
+    "wordsLabel": "palabras",
+    "previousPage": "Página Anterior",
+    "nextPage": "Siguiente Página",
+    "pageOf": "Página {current} de {total}",
+    "zoomInfographic": "Clic para ampliar",
+    "closeZoom": "Cerrar"
   },
   "service": {
     "eyebrow": "Compromiso Académico",
