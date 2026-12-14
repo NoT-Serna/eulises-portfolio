@@ -9,6 +9,7 @@
     "teaching": "Docencia",
     "service": "Servicio",
     "research": "Investigación",
+    "narrative": "Narrativa",
     "trips": "Mis Viajes",
     "contact": "Contacto",
     "mainNavigation": "Navegación principal",
@@ -80,7 +81,11 @@
     "nextPage": "Siguiente Página",
     "pageOf": "Página {current} de {total}",
     "zoomInfographic": "Clic para ampliar",
-    "closeZoom": "Cerrar"
+    "closeZoom": "Cerrar",
+    "openBook": "Abrir Libro Interactivo",
+    "closeBook": "Cerrar Libro",
+    "focusMode": "Modo Enfoque",
+    "turnPageHint": "Clic para pasar página"
   },
   "service": {
     "eyebrow": "Compromiso Académico",
@@ -114,6 +119,11 @@
       "chapter": "Capítulo de Libro",
       "preprint": "Preprint"
     }
+  },
+  "narrative": {
+    "eyebrow": "Portafolio Académico",
+    "title": "Narrativa",
+    "description": "Narrativa — Dr. Avellaneda."
   },
   "trips": {
     "eyebrow": "Perspectivas Globales",

@@ -9,6 +9,7 @@
     "teaching": "Enseignement",
     "service": "Service",
     "research": "Recherche",
+    "narrative": "Récit",
     "trips": "Mes Voyages",
     "contact": "Contact",
     "mainNavigation": "Navigation principale",
@@ -80,7 +81,11 @@
     "nextPage": "Page Suivante",
     "pageOf": "Page {current} sur {total}",
     "zoomInfographic": "Cliquer pour agrandir",
-    "closeZoom": "Fermer"
+    "closeZoom": "Fermer",
+    "openBook": "Ouvrir le Livre Interactif",
+    "closeBook": "Fermer le Livre",
+    "focusMode": "Mode Lecture",
+    "turnPageHint": "Cliquer pour tourner la page"
   },
   "service": {
     "eyebrow": "Engagement Universitaire",
@@ -114,6 +119,11 @@
       "chapter": "Chapitre d'Ouvrage",
       "preprint": "Prépublication"
     }
+  },
+  "narrative": {
+    "eyebrow": "Portfolio Académique",
+    "title": "Récit",
+    "description": "Récit — Dr. Avellaneda."
   },
   "trips": {
     "eyebrow": "Perspectives Mondiales",

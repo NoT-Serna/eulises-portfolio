@@ -9,6 +9,7 @@
     "teaching": "Teaching",
     "service": "Service",
     "research": "Research",
+    "narrative": "Narrative",
     "trips": "My Trips",
     "contact": "Contact",
     "mainNavigation": "Main navigation",
@@ -80,7 +81,11 @@
     "nextPage": "Next Page",
     "pageOf": "Page {current} of {total}",
     "zoomInfographic": "Click to zoom",
-    "closeZoom": "Close"
+    "closeZoom": "Close",
+    "openBook": "Open Interactive Book",
+    "closeBook": "Close Book",
+    "focusMode": "Spotlight Mode",
+    "turnPageHint": "Click to turn page"
   },
   "service": {
     "eyebrow": "Academic Citizenship",
@@ -114,6 +119,11 @@
       "chapter": "Book Chapter",
       "preprint": "Preprint"
     }
+  },
+  "narrative": {
+    "eyebrow": "Academic Portfolio",
+    "title": "Narrative",
+    "description": "Narrative — Dr. Avellaneda."
   },
   "trips": {
     "eyebrow": "Global Perspectives",

@@ -3,75 +3,30 @@ import { Image } from 'astro:assets';
 import { edpy300Ch1, edpy300M1P2Infographic } from '@assets/images/index';
 
 interface Props {
+  mode?: 'inline' | 'modal';
   labels: {
-    progressLabel: string;
-    exportNotes: string;
-    copyNotes: string;
-    copied: string;
     printNotebook: string;
-    savedLocally: string;
-    writeReflectionPlaceholder: string;
     clickConceptHint: string;
     markReviewed: string;
     reviewed: string;
-    clearNotes: string;
-    wordsLabel: string;
     previousPage: string;
     nextPage: string;
     pageOf: string;
     zoomInfographic: string;
     closeZoom: string;
+    openBook: string;
+    closeBook: string;
+    focusMode: string;
+    turnPageHint: string;
   };
 }
 
-const { labels } = Astro.props;
+const { mode = 'inline', labels } = Astro.props;
 
 const bookPages = [
   { index: 0, number: 1, shortTitle: 'Module Overview', fullTitle: 'Educational Psychology: A Foundation for Teaching' },
   { index: 1, number: 2, shortTitle: 'Mapping the Module', fullTitle: 'Mapping the Module' },
 ];
-
-const guidingQuestions = [
-  {
-    id: 'q1',
-    page: 1,
-    prompt: 'What does an intentional teacher do differently from a teacher who relies on habit or intuition alone?',
-  },
-  {
-    id: 'q2',
-    page: 1,
-    prompt: 'How can research help a teacher choose between two classroom practices, and where does research fall short?',
-  },
-  {
-    id: 'q3',
-    page: 1,
-    prompt:
-      'Which of your own experiences as a learner shape your beliefs about teaching, and how might they help or limit you with students whose backgrounds differ from yours?',
-  },
-];
-
-const page2Prompts = [
-  {
-    id: 'p2q1',
-    page: 2,
-    prompt:
-      'A colleague says, “Good teaching is mostly common sense. Research doesn’t tell me anything my experience hasn’t.” Using research + common sense and research-driven decision making, how would you respond, and what kind of evidence would lead you to change a teaching decision?',
-  },
-  {
-    id: 'p2q2',
-    page: 2,
-    prompt:
-      'A new teacher knows her math content deeply, but her students tune out during long explanations. Which pillar—subject matter mastery, pedagogical skills, or intentionality—needs attention, and what would you change in tomorrow’s lesson?',
-  },
-  {
-    id: 'p2q3',
-    page: 2,
-    prompt:
-      'A multilingual newcomer stays silent during whole-class discussion, and a teammate says, “There’s not much we can do until his English improves.” How does teacher efficacy challenge that belief, and which InTASC area guides your next step?',
-  },
-];
-
-const allQuestions = [...guidingQuestions, ...page2Prompts];
 
 const conceptGroups = [
   {
@@ -143,131 +98,147 @@ const conceptGroups = [
 ];
 
 const allConcepts = conceptGroups.flatMap((g) => g.concepts);
-const totalItems = allQuestions.length + allConcepts.length;
 const notebookPayload = JSON.stringify({
-  guidingQuestions,
-  page2Prompts,
   concepts: allConcepts,
   labels,
   totalPages: bookPages.length,
+  mode,
 });
+
+const kalturaSrc =
+  'https://cdnapisec.kaltura.com/p/2189881/sp/218988100/embedIframeJs/uiconf_id/46891913/partner_id/2189881?iframeembed=true&playerId=kaltura_player&entry_id=1_upk1ww4a&flashvars[streamerType]=auto&flashvars[localizationCode]=en&flashvars[sideBarContainer.plugin]=true&flashvars[sideBarContainer.position]=left&flashvars[sideBarContainer.clickToClose]=true&flashvars[chapters.plugin]=true&flashvars[chapters.layout]=vertical&flashvars[chapters.thumbnailRotator]=false&flashvars[streamSelector.plugin]=true&flashvars[EmbedPlayer.SpinnerTarget]=videoHolder&flashvars[dualScreen.plugin]=true&flashvars[hotspots.plugin]=1&flashvars[Kaltura.addCrossoriginToIframe]=true&&wid=1_8elxxclg';
 ---
 
 <div
   data-course-notebook
+  data-notebook-mode={mode}
   data-storage-key="edpy-300-30-m1"
-  class="space-y-6"
+  class:list={[
+    mode === 'modal'
+      ? 'fixed inset-0 z-50 hidden overflow-y-auto bg-black/86 p-3 backdrop-blur-sm transition-opacity duration-300 sm:p-6 lg:p-10 print:static print:block print:bg-transparent print:p-0'
+      : 'relative',
+  ]}
+  role={mode === 'modal' ? 'dialog' : undefined}
+  aria-modal={mode === 'modal' ? 'true' : undefined}
+  aria-label={mode === 'modal' ? 'EDPY-300-30 Interactive Course Book' : undefined}
 >
-  <!-- Sticky Interactive Book Toolbar -->
-  <div class="sticky top-0 z-30 border border-taupe/70 bg-canvas/95 p-4 shadow-xs backdrop-blur-md sm:px-6 print:hidden">
-    <!-- Row 1: Horizontal Book Page Controls & Chapter Tabs -->
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-taupe/50 pb-3.5">
-      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Book pages">
-        {bookPages.map((p, idx) => (
+  {/* Dark opaque backdrop for inline Spotlight Mode on /teaching/edpy-300-30 */}
+  {mode === 'inline' && (
+    <div
+      data-spotlight-backdrop
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-40 bg-black/86 opacity-0 backdrop-blur-sm transition-opacity duration-300 print:hidden"
+    />
+  )}
+
+  <div
+    data-book-shell
+    class:list={[
+      'relative mx-auto w-full max-w-6xl space-y-5 transition-all duration-300',
+      mode === 'modal' ? 'my-2 sm:my-4' : 'z-10',
+    ]}
+  >
+    <!-- Sticky Interactive Book Toolbar -->
+    <div class="sticky top-0 z-30 border border-taupe/70 bg-canvas/95 p-3.5 shadow-md backdrop-blur-md sm:px-6 print:hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Chapter / Page Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Book pages">
+          {bookPages.map((p, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-book-tab={idx}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] transition-colors',
+                idx === 0
+                  ? 'bg-accent text-white'
+                  : 'border border-taupe bg-surface text-ink hover:border-accent hover:text-accent',
+              ]}
+            >
+              <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-ink">
+                {p.number}
+              </span>
+              <span>{p.shortTitle}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Horizontal Page-Turn Controls + Spotlight/Close + Print -->
+        <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            role="tab"
-            data-book-tab={idx}
-            aria-selected={idx === 0 ? 'true' : 'false'}
-            class:list={[
-              'inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] transition-colors',
-              idx === 0
-                ? 'bg-accent text-white'
-                : 'border border-taupe bg-surface text-ink hover:border-accent hover:text-accent',
-            ]}
+            data-book-prev
+            disabled
+            class="inline-flex items-center gap-1.5 border border-taupe bg-surface px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-ink">
-              {p.number}
-            </span>
-            <span>{p.shortTitle}</span>
+            <span aria-hidden="true">&larr;</span>
+            <span class="hidden sm:inline">{labels.previousPage}</span>
           </button>
-        ))}
-      </div>
 
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          data-book-prev
-          disabled
-          class="inline-flex items-center gap-1.5 border border-taupe bg-surface px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <span aria-hidden="true">&larr;</span>
-          <span class="hidden sm:inline">{labels.previousPage}</span>
-        </button>
+          <span
+            data-book-indicator
+            class="px-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted"
+          >
+            {labels.pageOf.replace('{current}', '1').replace('{total}', String(bookPages.length))}
+          </span>
 
-        <span
-          data-book-indicator
-          class="px-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted"
-        >
-          {labels.pageOf.replace('{current}', '1').replace('{total}', String(bookPages.length))}
-        </span>
+          <button
+            type="button"
+            data-book-next
+            class="inline-flex items-center gap-1.5 bg-gold px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-gold-hover disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <span class="hidden sm:inline">{labels.nextPage}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
 
-        <button
-          type="button"
-          data-book-next
-          class="inline-flex items-center gap-1.5 bg-gold px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-gold-hover disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <span class="hidden sm:inline">{labels.nextPage}</span>
-          <span aria-hidden="true">&rarr;</span>
-        </button>
+          <button
+            type="button"
+            data-notebook-print
+            class="border border-taupe bg-surface px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            {labels.printNotebook}
+          </button>
+
+          {mode === 'inline' ? (
+            <button
+              type="button"
+              data-spotlight-toggle
+              aria-pressed="false"
+              class="inline-flex items-center gap-1.5 bg-accent px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent-hover"
+            >
+              <span data-spotlight-label>{labels.focusMode}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              data-book-close
+              class="inline-flex items-center gap-1.5 bg-accent px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent-hover"
+            >
+              <span>{labels.closeBook}</span>
+              <span aria-hidden="true">&times;</span>
+            </button>
+          )}
+        </div>
       </div>
     </div>
 
-    <!-- Row 2: Completion Progress + Study Export Controls -->
-    <div class="mt-3.5 flex flex-wrap items-center justify-between gap-4">
-      <div class="min-w-[220px] flex-1">
-        <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
-          <span>{labels.progressLabel}</span>
-          <span data-progress-text class="text-accent">0 / {totalItems} (0%)</span>
-        </div>
-        <div class="mt-1.5 h-2 w-full overflow-hidden bg-surface-alt">
-          <div
-            data-progress-bar
-            class="h-full w-0 bg-accent transition-all duration-300"
-          />
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          data-notebook-copy
-          class="border border-taupe bg-surface px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent"
-        >
-          {labels.copyNotes}
-        </button>
-        <button
-          type="button"
-          data-notebook-export
-          class="bg-gold px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-gold-hover"
-        >
-          {labels.exportNotes}
-        </button>
-        <button
-          type="button"
-          data-notebook-print
-          class="bg-accent px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent-hover"
-        >
-          {labels.printNotebook}
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Horizontal Interactive Book Frame -->
-  <div
-    data-book-viewport
-    class="relative overflow-hidden border border-taupe/80 border-l-[6px] border-l-accent-dark bg-surface shadow-[4px_4px_0_#E5E7E9,8px_8px_0_#D8D9DA,0_12px_28px_rgba(0,0,0,0.08)] transition-[height] duration-500 ease-out print:overflow-visible print:border-l print:shadow-none"
-  >
+    <!-- 3D Interactive Book Frame -->
     <div
-      data-book-track
-      class="flex items-start transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none print:block print:transform-none!"
+      data-book-viewport
+      class="book-stage relative overflow-hidden border border-taupe/80 border-l-[8px] border-l-accent-dark bg-surface shadow-[4px_4px_0_#E5E7E9,8px_8px_0_#D8D9DA,0_18px_42px_rgba(0,0,0,0.22)] transition-[height] duration-500 ease-out print:overflow-visible print:border-l print:shadow-none"
     >
+      <!-- Realistic Book Spine Crease Shadow -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-y-0 left-0 z-30 w-6 bg-gradient-to-r from-black/22 via-black/6 to-transparent print:hidden"
+      />
+
       <!-- ==================== PAGE 1: MODULE OVERVIEW ==================== -->
       <article
-        id="m1p1"
+        id={`${mode}-m1p1`}
         data-book-page="0"
-        class="w-full min-w-full shrink-0 bg-surface print:max-h-none! print:overflow-visible! print:break-after-page"
+        class="book-page relative z-10 w-full bg-surface print:static! print:block! print:break-after-page"
       >
         <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 text-white sm:px-10 sm:py-9">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -335,61 +306,14 @@ const notebookPayload = JSON.stringify({
                   alt="Opening page of Chapter 1, Educational Psychology: A Foundation for Teaching. A teacher sits at a round table in a school library and reads aloud from a book to a small group of attentive elementary students, with colorful bookshelves behind them."
                   width={640}
                   height={733}
-                  loading="eager"
+                  loading="lazy"
                   class="w-full border-4 border-white shadow-md"
                 />
               </figure>
             </aside>
           </div>
 
-          <!-- Row 2: Interactive "Read with a Purpose" Reflection Journal -->
-          <section class="border border-taupe/60 border-l-4 border-l-accent bg-canvas p-6 sm:p-8">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <h3 class="font-serif text-2xl font-medium text-accent-dark">
-                  Read with a Purpose
-                </h3>
-                <p class="mt-1 text-xs font-medium text-ink-muted">
-                  {labels.savedLocally}
-                </p>
-              </div>
-              <button
-                type="button"
-                data-notebook-clear
-                class="text-xs font-semibold uppercase tracking-[0.1em] text-ink-subtle underline hover:text-accent print:hidden"
-              >
-                {labels.clearNotes}
-              </button>
-            </div>
-
-            <div class="mt-6 space-y-5">
-              {guidingQuestions.map((q, index) => (
-                <div class="border border-taupe/60 bg-surface p-4 sm:p-5">
-                  <label for={`reflection-${q.id}`} class="flex items-start gap-2.5 text-sm font-semibold leading-snug text-ink sm:text-base">
-                    <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center bg-accent text-xs font-bold text-white">
-                      {index + 1}
-                    </span>
-                    <span>{q.prompt}</span>
-                  </label>
-                  <textarea
-                    id={`reflection-${q.id}`}
-                    data-reflection-input={q.id}
-                    rows="3"
-                    placeholder={labels.writeReflectionPlaceholder}
-                    class="mt-3 w-full border border-taupe/80 bg-canvas px-3.5 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-subtle/75 focus:border-accent focus:outline-none"
-                  />
-                  <div class="mt-1.5 flex items-center justify-between text-[11px] text-ink-subtle">
-                    <span data-word-count={q.id}>0 {labels.wordsLabel}</span>
-                    <span data-saved-badge={q.id} class="hidden font-semibold text-accent">
-                      &#10003; {labels.savedLocally}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <!-- Row 3: Interactive Key Concepts Explorer -->
+          <!-- Row 2: Interactive Key Concepts Explorer -->
           <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
             <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
               Key Concepts
@@ -452,7 +376,7 @@ const notebookPayload = JSON.stringify({
           </section>
 
           <!-- Page 1 Footer Page-Turn Control -->
-          <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 print:hidden">
+          <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 pr-12 print:hidden">
             <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
               {labels.pageOf.replace('{current}', '1').replace('{total}', String(bookPages.length))}
             </span>
@@ -466,13 +390,22 @@ const notebookPayload = JSON.stringify({
             </button>
           </footer>
         </div>
+
+        <!-- Tactile Folded Page-Corner Curl (Bottom-Right -> Next Page) -->
+        <button
+          type="button"
+          data-book-goto="1"
+          title={labels.turnPageHint}
+          aria-label={`${labels.nextPage}: Mapping the Module`}
+          class="book-corner-next print:hidden"
+        />
       </article>
 
       <!-- ==================== PAGE 2: MAPPING THE MODULE ==================== -->
       <article
-        id="m1p2"
+        id={`${mode}-m1p2`}
         data-book-page="1"
-        class="w-full min-w-full shrink-0 bg-surface print:max-h-none! print:overflow-visible!"
+        class="book-page hidden w-full bg-surface print:static! print:block!"
       >
         <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 text-white sm:px-10 sm:py-9">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -566,8 +499,7 @@ const notebookPayload = JSON.stringify({
               </p>
               <div class="mt-3 overflow-hidden bg-black">
                 <iframe
-                  id="kaltura_player"
-                  src="https://cdnapisec.kaltura.com/p/2189881/sp/218988100/embedIframeJs/uiconf_id/46891913/partner_id/2189881?iframeembed=true&playerId=kaltura_player&entry_id=1_upk1ww4a&flashvars[streamerType]=auto&flashvars[localizationCode]=en&flashvars[sideBarContainer.plugin]=true&flashvars[sideBarContainer.position]=left&flashvars[sideBarContainer.clickToClose]=true&flashvars[chapters.plugin]=true&flashvars[chapters.layout]=vertical&flashvars[chapters.thumbnailRotator]=false&flashvars[streamSelector.plugin]=true&flashvars[EmbedPlayer.SpinnerTarget]=videoHolder&flashvars[dualScreen.plugin]=true&flashvars[hotspots.plugin]=1&flashvars[Kaltura.addCrossoriginToIframe]=true&&wid=1_8elxxclg"
+                  data-lazy-iframe={kalturaSrc}
                   class="block h-[70px] w-full border-0"
                   allowfullscreen
                   allow="autoplay *; fullscreen *; encrypted-media *"
@@ -644,55 +576,8 @@ const notebookPayload = JSON.stringify({
             </div>
           </section>
 
-          <!-- Interactive "As You Listen, Notice" Scenario Reflections -->
-          <section class="border border-taupe/60 border-l-4 border-l-accent bg-canvas p-6 sm:p-8">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
-                  As You Listen, Notice
-                </h3>
-                <p class="mt-1 text-xs font-medium text-ink-muted">
-                  {labels.savedLocally}
-                </p>
-              </div>
-              <button
-                type="button"
-                data-notebook-clear
-                class="text-xs font-semibold uppercase tracking-[0.1em] text-ink-subtle underline hover:text-accent print:hidden"
-              >
-                {labels.clearNotes}
-              </button>
-            </div>
-
-            <div class="mt-6 space-y-5">
-              {page2Prompts.map((q, index) => (
-                <div class="border border-taupe/60 bg-surface p-4 sm:p-5">
-                  <label for={`reflection-${q.id}`} class="flex items-start gap-2.5 text-sm font-semibold leading-snug text-ink sm:text-base">
-                    <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center bg-accent text-xs font-bold text-white">
-                      {index + 1}
-                    </span>
-                    <span>{q.prompt}</span>
-                  </label>
-                  <textarea
-                    id={`reflection-${q.id}`}
-                    data-reflection-input={q.id}
-                    rows="3"
-                    placeholder={labels.writeReflectionPlaceholder}
-                    class="mt-3 w-full border border-taupe/80 bg-canvas px-3.5 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-subtle/75 focus:border-accent focus:outline-none"
-                  />
-                  <div class="mt-1.5 flex items-center justify-between text-[11px] text-ink-subtle">
-                    <span data-word-count={q.id}>0 {labels.wordsLabel}</span>
-                    <span data-saved-badge={q.id} class="hidden font-semibold text-accent">
-                      &#10003; {labels.savedLocally}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
           <!-- Page 2 Footer Page-Turn Control -->
-          <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 print:hidden">
+          <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 pl-12 print:hidden">
             <button
               type="button"
               data-book-goto="0"
@@ -706,17 +591,26 @@ const notebookPayload = JSON.stringify({
             </span>
           </footer>
         </div>
+
+        <!-- Tactile Folded Page-Corner Curl (Bottom-Left -> Previous Page) -->
+        <button
+          type="button"
+          data-book-goto="0"
+          title={labels.turnPageHint}
+          aria-label={`${labels.previousPage}: Module Overview`}
+          class="book-corner-prev print:hidden"
+        />
       </article>
     </div>
   </div>
 
-  <!-- Infographic Full-Screen Zoom Lightbox -->
+  <!-- Infographic Full-Screen Zoom Lightbox (z-[60] above spotlight book overlay) -->
   <div
     data-infographic-lightbox
     role="dialog"
     aria-modal="true"
     aria-label="The Foundation of Effective Teaching Infographic"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/90 p-4 backdrop-blur-xs sm:p-8 print:hidden"
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/92 p-4 backdrop-blur-xs sm:p-8 print:hidden"
   >
     <div class="relative max-h-[92vh] w-full max-w-6xl overflow-auto border border-white/20 bg-surface p-3 shadow-2xl">
       <div class="mb-2 flex items-center justify-between gap-3 px-1">
@@ -745,13 +639,111 @@ const notebookPayload = JSON.stringify({
   <script type="application/json" data-notebook-payload set:html={notebookPayload}></script>
 </div>
 
-<script>
-  interface QuestionItem {
-    id: string;
-    page: number;
-    prompt: string;
+<style>
+  .book-stage {
+    perspective: 2200px;
+    transform-style: preserve-3d;
   }
 
+  .book-page {
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+  }
+
+  .book-page-turning-out {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 25;
+    transform-origin: left center;
+    animation: bookFlipOut 680ms cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    pointer-events: none;
+  }
+
+  .book-page-turning-in {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 25;
+    transform-origin: left center;
+    animation: bookFlipIn 680ms cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    pointer-events: none;
+  }
+
+  @keyframes bookFlipOut {
+    0% {
+      transform: rotateY(0deg);
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      opacity: 1;
+    }
+    45% {
+      box-shadow: 22px 0 44px rgba(0, 0, 0, 0.34);
+      opacity: 0.96;
+    }
+    100% {
+      transform: rotateY(-108deg);
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.14);
+      opacity: 0.15;
+    }
+  }
+
+  @keyframes bookFlipIn {
+    0% {
+      transform: rotateY(-108deg);
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.14);
+      opacity: 0.15;
+    }
+    55% {
+      box-shadow: 22px 0 44px rgba(0, 0, 0, 0.34);
+      opacity: 0.96;
+    }
+    100% {
+      transform: rotateY(0deg);
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      opacity: 1;
+    }
+  }
+
+  /* Folded paper corner curl hints */
+  .book-corner-next,
+  .book-corner-prev {
+    position: absolute;
+    bottom: 0;
+    z-index: 20;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    transition: width 220ms ease, height 220ms ease, filter 220ms ease;
+  }
+
+  .book-corner-next {
+    right: 0;
+    background: linear-gradient(315deg, #d8d9da 48%, #b7312c 50%, #efbd47 54%, #f4f4f4 86%);
+    box-shadow: -3px -3px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  .book-corner-prev {
+    left: 0;
+    background: linear-gradient(45deg, #d8d9da 48%, #b7312c 50%, #efbd47 54%, #f4f4f4 86%);
+    box-shadow: 3px -3px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  .book-corner-next:hover,
+  .book-corner-prev:hover {
+    width: 58px;
+    height: 58px;
+    filter: brightness(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book-page-turning-out,
+    .book-page-turning-in {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
   interface ConceptItem {
     id: string;
     name: string;
@@ -760,43 +752,38 @@ const notebookPayload = JSON.stringify({
   }
 
   interface NotebookState {
-    notes: Record<string, string>;
     reviewed: string[];
   }
 
-  const root = document.querySelector<HTMLElement>('[data-course-notebook]');
-  const payloadEl = root?.querySelector<HTMLScriptElement>('[data-notebook-payload]');
+  const initNotebook = (root: HTMLElement) => {
+    const payloadEl = root.querySelector<HTMLScriptElement>('[data-notebook-payload]');
+    if (!payloadEl?.textContent) return;
 
-  if (root && payloadEl?.textContent) {
     const storageKey = root.dataset.storageKey || 'edpy-300-30-m1';
-    const { guidingQuestions, page2Prompts, concepts, labels, totalPages } = JSON.parse(payloadEl.textContent) as {
-      guidingQuestions: QuestionItem[];
-      page2Prompts: QuestionItem[];
+    const { concepts, labels, totalPages, mode } = JSON.parse(payloadEl.textContent) as {
       concepts: ConceptItem[];
       labels: Record<string, string>;
       totalPages: number;
+      mode: 'inline' | 'modal';
     };
 
-    const allQuestions = [...guidingQuestions, ...page2Prompts];
     const conceptMap = new Map<string, ConceptItem>(concepts.map((c) => [c.id, c]));
     let activeConceptId: string | null = concepts[0]?.id ?? null;
 
-    // Migrate any earlier Page 1 notes seamlessly if present
     const loadState = (): NotebookState => {
       try {
-        const raw = window.localStorage.getItem(storageKey) || window.localStorage.getItem('edpy-300-30-m1p1');
-        if (!raw) return { notes: {}, reviewed: [] };
+        const raw = window.localStorage.getItem(storageKey);
+        if (!raw) return { reviewed: [] };
         const parsed = JSON.parse(raw) as Partial<NotebookState>;
         return {
-          notes: parsed.notes ?? {},
           reviewed: Array.isArray(parsed.reviewed) ? parsed.reviewed : [],
         };
       } catch {
-        return { notes: {}, reviewed: [] };
+        return { reviewed: [] };
       }
     };
 
-    let state = loadState();
+    const state = loadState();
 
     const saveState = () => {
       try {
@@ -806,9 +793,91 @@ const notebookPayload = JSON.stringify({
       }
     };
 
-    // ==================== HORIZONTAL INTERACTIVE BOOK ENGINE ====================
+    // ==================== SPOTLIGHT / MODAL OVERLAY ====================
+    const shell = root.querySelector<HTMLElement>('[data-book-shell]');
+    const spotlightBackdrop = root.querySelector<HTMLElement>('[data-spotlight-backdrop]');
+    const spotlightToggle = root.querySelector<HTMLButtonElement>('[data-spotlight-toggle]');
+    const spotlightLabel = root.querySelector<HTMLElement>('[data-spotlight-label]');
+    const closeModalBtn = root.querySelector<HTMLButtonElement>('[data-book-close]');
+    const lazyIframes = Array.from(root.querySelectorAll<HTMLIFrameElement>('[data-lazy-iframe]'));
+
+    let isModalOpen = mode === 'inline';
+    let isSpotlightActive = false;
+
+    const hydrateIframes = () => {
+      lazyIframes.forEach((iframe) => {
+        if (!iframe.src && iframe.dataset.lazyIframe) {
+          iframe.src = iframe.dataset.lazyIframe;
+        }
+      });
+    };
+
+    const openModal = () => {
+      if (mode !== 'modal') return;
+      isModalOpen = true;
+      root.classList.remove('hidden');
+      root.classList.add('block');
+      document.body.style.overflow = 'hidden';
+      root.scrollTop = 0;
+      if (currentPage === 1) hydrateIframes();
+    };
+
+    const closeModal = () => {
+      if (mode !== 'modal') return;
+      isModalOpen = false;
+      root.classList.add('hidden');
+      root.classList.remove('block');
+      document.body.style.overflow = '';
+    };
+
+    const setInlineSpotlight = (active: boolean) => {
+      if (mode !== 'inline' || !spotlightBackdrop || !shell) return;
+      isSpotlightActive = active;
+      spotlightBackdrop.classList.toggle('opacity-0', !active);
+      spotlightBackdrop.classList.toggle('opacity-100', active);
+      spotlightBackdrop.classList.toggle('pointer-events-none', !active);
+      spotlightBackdrop.classList.toggle('pointer-events-auto', active);
+      shell.classList.toggle('z-50', active);
+      shell.classList.toggle('z-10', !active);
+      spotlightToggle?.setAttribute('aria-pressed', String(active));
+      if (spotlightLabel) {
+        spotlightLabel.textContent = active ? `${labels.closeBook} ×` : labels.focusMode;
+      }
+      if (active) {
+        const top = root.getBoundingClientRect().top + window.scrollY - 24;
+        window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    };
+
+    if (mode === 'modal') {
+      // Trigger buttons anywhere on the page (e.g. TeachingView EDPY-300-30 card)
+      document.querySelectorAll<HTMLElement>('[data-open-book-modal]').forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+          const me = e as MouseEvent;
+          if (me.metaKey || me.ctrlKey || me.shiftKey || me.altKey || me.button !== 0) return;
+          e.preventDefault();
+          openModal();
+        });
+      });
+
+      closeModalBtn?.addEventListener('click', closeModal);
+      root.addEventListener('click', (e) => {
+        if (e.target === root) closeModal();
+      });
+    } else {
+      spotlightToggle?.addEventListener('click', () => setInlineSpotlight(!isSpotlightActive));
+      spotlightBackdrop?.addEventListener('click', () => setInlineSpotlight(false));
+      // Clicking the book viewport while not in spotlight mode gently activates spotlight
+      root.querySelector<HTMLElement>('[data-book-viewport]')?.addEventListener('click', (e) => {
+        if (isSpotlightActive) return;
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('button, a, summary, iframe, details')) return;
+        setInlineSpotlight(true);
+      });
+    }
+
+    // ==================== 3D BOOK PAGE-TURN ENGINE ====================
     const viewport = root.querySelector<HTMLElement>('[data-book-viewport]');
-    const track = root.querySelector<HTMLElement>('[data-book-track]');
     const pages = Array.from(root.querySelectorAll<HTMLElement>('[data-book-page]'));
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-book-tab]'));
     const prevBtn = root.querySelector<HTMLButtonElement>('[data-book-prev]');
@@ -816,7 +885,7 @@ const notebookPayload = JSON.stringify({
     const indicatorEl = root.querySelector<HTMLElement>('[data-book-indicator]');
 
     let currentPage = 0;
-    let settleTimer: number | undefined;
+    let isTurning = false;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const updateBookControls = () => {
@@ -839,60 +908,93 @@ const notebookPayload = JSON.stringify({
       });
     };
 
-    const collapseInactivePages = () => {
-      pages.forEach((page, idx) => {
-        const inactive = idx !== currentPage;
-        page.classList.toggle('max-h-0', inactive);
-        page.classList.toggle('overflow-hidden', inactive);
-        page.setAttribute('aria-hidden', String(inactive));
+    const showOnlyPage = (idx: number) => {
+      pages.forEach((page, i) => {
+        const active = i === idx;
+        page.classList.remove('book-page-turning-out', 'book-page-turning-in', 'z-10', 'z-20');
+        page.classList.toggle('hidden', !active);
+        page.classList.toggle('relative', active);
+        if (active) page.classList.add('z-10');
+        page.setAttribute('aria-hidden', String(!active));
       });
       if (viewport) viewport.style.height = '';
     };
 
     const goToPage = (targetIndex: number, options: { animate?: boolean; scroll?: boolean } = {}) => {
       const clamped = Math.max(0, Math.min(totalPages - 1, targetIndex));
+      if (clamped === currentPage && pages[clamped] && !pages[clamped].classList.contains('hidden')) return;
+      if (isTurning) return;
+
       const animate = options.animate ?? !prefersReducedMotion;
       const shouldScroll = options.scroll ?? true;
+      const outgoing = pages[currentPage];
+      const incoming = pages[clamped];
 
-      if (settleTimer) window.clearTimeout(settleTimer);
+      if (!viewport || !outgoing || !incoming) return;
 
-      if (!track || !viewport || pages.length === 0) return;
+      if (clamped === 1) hydrateIframes();
 
       if (animate && clamped !== currentPage) {
-        // Reveal all pages during horizontal slide so both are visible side-by-side
-        pages.forEach((p) => {
-          p.classList.remove('max-h-0', 'overflow-hidden');
-          p.setAttribute('aria-hidden', 'false');
-        });
-        const startHeight = pages[currentPage]?.offsetHeight || viewport.offsetHeight;
-        const endHeight = pages[clamped]?.offsetHeight || startHeight;
-        viewport.style.height = `${startHeight}px`;
-        void viewport.offsetHeight;
+        isTurning = true;
+        const goingForward = clamped > currentPage;
+        const startHeight = outgoing.offsetHeight;
+
+        if (goingForward) {
+          // Incoming page sits beneath while outgoing leaf swings open to the left
+          incoming.classList.remove('hidden');
+          incoming.classList.add('relative', 'z-10');
+          incoming.setAttribute('aria-hidden', 'false');
+
+          const endHeight = incoming.offsetHeight;
+          viewport.style.height = `${startHeight}px`;
+
+          outgoing.classList.remove('relative', 'z-10');
+          outgoing.classList.add('book-page-turning-out');
+
+          void viewport.offsetHeight;
+          viewport.style.height = `${endHeight}px`;
+        } else {
+          // Outgoing page stays beneath while incoming leaf swings closed from the left
+          outgoing.classList.remove('hidden');
+          outgoing.classList.add('relative', 'z-10');
+
+          incoming.classList.remove('hidden', 'relative', 'z-10');
+          incoming.classList.add('book-page-turning-in');
+          incoming.setAttribute('aria-hidden', 'false');
+
+          const endHeight = incoming.offsetHeight;
+          viewport.style.height = `${startHeight}px`;
+          void viewport.offsetHeight;
+          viewport.style.height = `${endHeight}px`;
+        }
 
         currentPage = clamped;
-        track.style.transform = `translateX(-${currentPage * 100}%)`;
-        viewport.style.height = `${endHeight}px`;
+        updateBookControls();
 
-        settleTimer = window.setTimeout(() => {
-          collapseInactivePages();
-        }, 520);
+        window.setTimeout(() => {
+          showOnlyPage(currentPage);
+          isTurning = false;
+        }, 700);
       } else {
         currentPage = clamped;
-        track.style.transform = `translateX(-${currentPage * 100}%)`;
-        collapseInactivePages();
+        showOnlyPage(currentPage);
+        updateBookControls();
       }
 
-      updateBookControls();
-
-      // Sync URL hash cleanly without jumping scroll
-      const newHash = `#page-${currentPage + 1}`;
-      if (window.location.hash !== newHash) {
-        window.history.replaceState(null, '', newHash);
+      if (mode === 'inline') {
+        const newHash = `#page-${currentPage + 1}`;
+        if (window.location.hash !== newHash) {
+          window.history.replaceState(null, '', newHash);
+        }
       }
 
       if (shouldScroll) {
-        const top = root.getBoundingClientRect().top + window.scrollY - 24;
-        window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        if (mode === 'modal') {
+          root.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        } else {
+          const top = root.getBoundingClientRect().top + window.scrollY - 24;
+          window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
       }
     };
 
@@ -951,7 +1053,9 @@ const notebookPayload = JSON.stringify({
       if (!lightbox) return;
       lightbox.classList.add('hidden');
       lightbox.classList.remove('flex');
-      document.body.style.overflow = '';
+      if (!isModalOpen || mode === 'inline') {
+        document.body.style.overflow = '';
+      }
     };
 
     root.querySelectorAll<HTMLButtonElement>('[data-infographic-open]').forEach((btn) => {
@@ -962,12 +1066,23 @@ const notebookPayload = JSON.stringify({
       if (e.target === lightbox) closeLightbox();
     });
 
-    // Keyboard navigation (ArrowLeft / ArrowRight for book pages, Escape for lightbox)
+    // Keyboard navigation
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
-        closeLightbox();
-        return;
+      if (e.key === 'Escape') {
+        if (lightbox && !lightbox.classList.contains('hidden')) {
+          closeLightbox();
+          return;
+        }
+        if (mode === 'modal' && isModalOpen) {
+          closeModal();
+          return;
+        }
+        if (mode === 'inline' && isSpotlightActive) {
+          setInlineSpotlight(false);
+          return;
+        }
       }
+      if (!isModalOpen) return;
       const tag = (document.activeElement?.tagName || '').toLowerCase();
       if (tag === 'textarea' || tag === 'input' || tag === 'select') return;
       if (lightbox && !lightbox.classList.contains('hidden')) return;
@@ -975,29 +1090,12 @@ const notebookPayload = JSON.stringify({
       if (e.key === 'ArrowLeft' && currentPage > 0) goToPage(currentPage - 1);
     });
 
-    // ==================== PROGRESS, REFLECTIONS & CONCEPTS ====================
-    const progressBar = root.querySelector<HTMLElement>('[data-progress-bar]');
-    const progressText = root.querySelector<HTMLElement>('[data-progress-text]');
+    // ==================== KEY CONCEPTS EXPLORER ====================
     const conceptCard = root.querySelector<HTMLElement>('[data-concept-card]');
     const conceptTitle = root.querySelector<HTMLElement>('[data-concept-title]');
     const conceptDef = root.querySelector<HTMLElement>('[data-concept-definition]');
     const conceptApp = root.querySelector<HTMLElement>('[data-concept-application]');
     const reviewToggleBtn = root.querySelector<HTMLButtonElement>('[data-concept-review-toggle]');
-
-    const countWords = (text: string) => {
-      const trimmed = text.trim();
-      return trimmed ? trimmed.split(/\s+/).length : 0;
-    };
-
-    const updateProgress = () => {
-      const totalItems = allQuestions.length + concepts.length;
-      const answeredCount = allQuestions.filter((q) => (state.notes[q.id] || '').trim().length >= 10).length;
-      const reviewedCount = state.reviewed.length;
-      const completed = answeredCount + reviewedCount;
-      const pct = Math.round((completed / totalItems) * 100);
-      if (progressBar) progressBar.style.width = `${pct}%`;
-      if (progressText) progressText.textContent = `${completed} / ${totalItems} (${pct}%)`;
-    };
 
     const renderConceptButtons = () => {
       root.querySelectorAll<HTMLButtonElement>('[data-concept-btn]').forEach((btn) => {
@@ -1031,25 +1129,6 @@ const notebookPayload = JSON.stringify({
       renderConceptButtons();
     };
 
-    // Hydrate reflection textareas across both pages
-    root.querySelectorAll<HTMLTextAreaElement>('[data-reflection-input]').forEach((textarea) => {
-      const qId = textarea.dataset.reflectionInput || '';
-      const wordEl = root.querySelector<HTMLElement>(`[data-word-count="${qId}"]`);
-      const badgeEl = root.querySelector<HTMLElement>(`[data-saved-badge="${qId}"]`);
-
-      const initialVal = state.notes[qId] || '';
-      textarea.value = initialVal;
-      if (wordEl) wordEl.textContent = `${countWords(initialVal)} ${labels.wordsLabel}`;
-
-      textarea.addEventListener('input', () => {
-        state.notes[qId] = textarea.value;
-        saveState();
-        if (wordEl) wordEl.textContent = `${countWords(textarea.value)} ${labels.wordsLabel}`;
-        if (badgeEl) badgeEl.classList.toggle('hidden', textarea.value.trim().length === 0);
-        updateProgress();
-      });
-    });
-
     root.querySelectorAll<HTMLButtonElement>('[data-concept-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeConceptId = btn.dataset.conceptBtn || null;
@@ -1066,90 +1145,20 @@ const notebookPayload = JSON.stringify({
       }
       saveState();
       renderActiveConcept();
-      updateProgress();
-    });
-
-    const buildStudySheet = () => {
-      const lines = [
-        'EDPY-300-30 (Spring 2027) — Educational Psychology',
-        'Module 1 Interactive Course Book (Pages 1–2)',
-        'Reading: Robert E. Slavin (2021), Chapter 1',
-        '===================================================================',
-        '',
-        'PAGE 1 — READ WITH A PURPOSE (REFLECTION NOTES)',
-        '',
-      ];
-      guidingQuestions.forEach((q, idx) => {
-        lines.push(`${idx + 1}. ${q.prompt}`);
-        lines.push(`   ${(state.notes[q.id] || '(No notes yet)').trim()}`);
-        lines.push('');
-      });
-      lines.push('PAGE 1 — KEY CONCEPTS REVIEWED:');
-      concepts.forEach((c) => {
-        const mark = state.reviewed.includes(c.id) ? '[x]' : '[ ]';
-        lines.push(`  ${mark} ${c.name}`);
-      });
-      lines.push('');
-      lines.push('PAGE 2 — AS YOU LISTEN, NOTICE (SCENARIO REFLECTIONS)');
-      lines.push('');
-      page2Prompts.forEach((q, idx) => {
-        lines.push(`${idx + 1}. ${q.prompt}`);
-        lines.push(`   ${(state.notes[q.id] || '(No notes yet)').trim()}`);
-        lines.push('');
-      });
-      return lines.join('\n');
-    };
-
-    const copyBtn = root.querySelector<HTMLButtonElement>('[data-notebook-copy]');
-    copyBtn?.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(buildStudySheet());
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = labels.copied;
-        setTimeout(() => {
-          copyBtn.textContent = prev;
-        }, 2000);
-      } catch {
-        /* clipboard unavailable */
-      }
-    });
-
-    root.querySelector<HTMLButtonElement>('[data-notebook-export]')?.addEventListener('click', () => {
-      const blob = new Blob([buildStudySheet()], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'EDPY-300-30-Module1-Book-Notes.txt';
-      a.click();
-      URL.revokeObjectURL(url);
     });
 
     root.querySelector<HTMLButtonElement>('[data-notebook-print]')?.addEventListener('click', () => {
       window.print();
     });
 
-    root.querySelectorAll<HTMLButtonElement>('[data-notebook-clear]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state = { notes: {}, reviewed: [] };
-        saveState();
-        root.querySelectorAll<HTMLTextAreaElement>('[data-reflection-input]').forEach((textarea) => {
-          textarea.value = '';
-          const qId = textarea.dataset.reflectionInput || '';
-          const wordEl = root.querySelector<HTMLElement>(`[data-word-count="${qId}"]`);
-          const badgeEl = root.querySelector<HTMLElement>(`[data-saved-badge="${qId}"]`);
-          if (wordEl) wordEl.textContent = `0 ${labels.wordsLabel}`;
-          if (badgeEl) badgeEl.classList.add('hidden');
-        });
-        renderActiveConcept();
-        updateProgress();
-      });
-    });
-
-    // Initialize starting page from URL hash (#page-2) if provided
-    const hashMatch = window.location.hash.match(/^#page-(\d+)$/);
-    const initialPage = hashMatch ? Number(hashMatch[1]) - 1 : 0;
-    goToPage(initialPage, { animate: false, scroll: false });
+    const hashMatch = mode === 'inline' ? window.location.hash.match(/^#page-(\d+)$/) : null;
+    const initialPage = hashMatch ? Math.max(0, Math.min(totalPages - 1, Number(hashMatch[1]) - 1)) : 0;
+    currentPage = initialPage;
+    showOnlyPage(currentPage);
+    if (mode === 'inline' && currentPage === 1) hydrateIframes();
+    updateBookControls();
     renderActiveConcept();
-    updateProgress();
-  }
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-course-notebook]').forEach(initNotebook);
 </script>

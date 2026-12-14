@@ -16,7 +16,7 @@ export const LOCALE_META: Record<
   it: { code: 'it', shortLabel: 'IT', nativeName: 'Italiano', ogLocale: 'it_IT' },
 };
 
-export const PAGE_SLUGS = ['bio', 'teaching', 'service', 'research', 'trips', 'contact'] as const;
+export const PAGE_SLUGS = ['bio', 'teaching', 'service', 'research', 'narrative', 'trips', 'contact'] as const;
 export type PageSlug = (typeof PAGE_SLUGS)[number];
 
 export function isLocale(value: string | undefined): value is Locale {
