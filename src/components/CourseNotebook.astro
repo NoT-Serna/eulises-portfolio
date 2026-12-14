@@ -231,7 +231,7 @@ const kalturaSrc =
         data-book-page="0"
         class="book-page relative z-10 w-full bg-surface print:static! print:block! print:break-after-page"
       >
-        <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 text-white sm:px-10 sm:py-9">
+        <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
               Module 1 · EDPY-300-30
@@ -367,7 +367,7 @@ const kalturaSrc =
           </section>
 
           <!-- Page 1 Footer Page-Turn Control -->
-          <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 pr-12 print:hidden">
+          <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
             <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
               {labels.pageOf.replace('{current}', '1').replace('{total}', String(bookPages.length))}
             </span>
@@ -382,7 +382,7 @@ const kalturaSrc =
           </footer>
         </div>
 
-        <!-- Tactile Folded Page-Corner Curl (Bottom-Right -> Next Page) -->
+        <!-- Tactile Folded Page-Corner Curl (Top-Right -> Next Page) -->
         <button
           type="button"
           data-book-goto="1"
@@ -398,7 +398,7 @@ const kalturaSrc =
         data-book-page="1"
         class="book-page hidden w-full bg-surface print:static! print:block!"
       >
-        <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 text-white sm:px-10 sm:py-9">
+        <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
               Module 1 · EDPY-300-30
@@ -568,7 +568,7 @@ const kalturaSrc =
           </section>
 
           <!-- Page 2 Footer Page-Turn Control -->
-          <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 pl-12 print:hidden">
+          <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
             <button
               type="button"
               data-book-goto="0"
@@ -583,7 +583,7 @@ const kalturaSrc =
           </footer>
         </div>
 
-        <!-- Tactile Folded Page-Corner Curl (Bottom-Left -> Previous Page) -->
+        <!-- Tactile Folded Page-Corner Curl (Top-Right -> Previous Page) -->
         <button
           type="button"
           data-book-goto="0"
@@ -693,30 +693,21 @@ const kalturaSrc =
     }
   }
 
-  /* Folded paper corner curl hints */
+  /* Folded paper corner curl hints (top-right corner) */
   .book-corner-next,
   .book-corner-prev {
     position: absolute;
-    bottom: 0;
+    top: 0;
+    right: 0;
     z-index: 20;
     width: 44px;
     height: 44px;
     cursor: pointer;
     border: 0;
     padding: 0;
+    background: linear-gradient(225deg, #d8d9da 48%, #b7312c 50%, #efbd47 54%, #f4f4f4 86%);
+    box-shadow: -3px 3px 8px rgba(0, 0, 0, 0.22);
     transition: width 220ms ease, height 220ms ease, filter 220ms ease;
-  }
-
-  .book-corner-next {
-    right: 0;
-    background: linear-gradient(315deg, #d8d9da 48%, #b7312c 50%, #efbd47 54%, #f4f4f4 86%);
-    box-shadow: -3px -3px 8px rgba(0, 0, 0, 0.12);
-  }
-
-  .book-corner-prev {
-    left: 0;
-    background: linear-gradient(45deg, #d8d9da 48%, #b7312c 50%, #efbd47 54%, #f4f4f4 86%);
-    box-shadow: 3px -3px 8px rgba(0, 0, 0, 0.12);
   }
 
   .book-corner-next:hover,
