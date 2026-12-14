@@ -27,7 +27,7 @@ const [profile, slides, coursesData, serviceData, publicationsData] = await Prom
 ]);
 
 // Lowered crimson bar navigation links (mirrors UDC's CHOOSE YOUR PATH bar)
-const loweredBarLinks = (['teaching', 'service', 'research', 'bio', 'narrative'] as const).map((slug) => ({
+const loweredBarLinks = (['narrative', 'teaching', 'service', 'research', 'bio'] as const).map((slug) => ({
   slug,
   label: t(locale, `nav.${slug}` as const),
   href: getLocalizedPath(`/${slug}`, locale),
