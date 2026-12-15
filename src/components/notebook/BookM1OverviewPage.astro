@@ -1,0 +1,187 @@
+---
+import { Image } from 'astro:assets';
+import { edpy300Ch1 } from '@assets/images/index';
+import { MODULE_1_CONCEPT_GROUPS, NOTEBOOK_PAGES, type NotebookLabels } from '@data/notebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = NOTEBOOK_PAGES.length;
+---
+
+<article
+  id={`${mode}-m1p1`}
+  data-book-page="3"
+  class="book-page hidden w-full bg-surface print:static! print:block! print:break-after-page"
+>
+  <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
+        Module 1 · EDPY-300-30
+      </span>
+      <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+        Module 1 · Page 1
+      </span>
+    </div>
+    <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
+      Educational Psychology: A Foundation for Teaching
+    </h2>
+    <p class="mt-2 font-serif text-xl text-white/85 sm:text-2xl">
+      Module 1 Overview
+    </p>
+  </header>
+
+  <div class="space-y-8 p-6 sm:p-10">
+    <!-- Row 1: Module Overview + Assigned Reading Sidebar -->
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+      <!-- Left Card: Module Overview -->
+      <section class="border border-taupe/60 bg-canvas p-6 sm:p-8 lg:col-span-7">
+        <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+          Module Overview
+        </h3>
+        <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+        <div class="mt-4 space-y-4 text-base leading-relaxed text-ink">
+          <p>
+            Welcome to Module 1. In this module, you will explore the foundations of educational psychology and examine how research, reflection, and intentional decision-making shape effective teaching practices. As future educators, it is important to understand that teaching is not simply delivering information. Teaching requires critical thinking, reflection, responsiveness, and the ability to make informed decisions that support diverse learners academically, socially, emotionally, and culturally.
+          </p>
+          <p>
+            Throughout this module, you will examine the characteristics of effective teachers and explore how educational psychology helps educators understand how students learn and develop. You will also learn how research informs classroom practices and how intentional teachers use evidence, reflection, and knowledge of students to design meaningful learning experiences.
+          </p>
+          <p>
+            This module will encourage you to reflect on your own experiences as a learner and consider how your beliefs, values, and educational experiences influence your developing teaching identity. You will begin building connections between educational psychology theory and real classroom practice while exploring the importance of culturally and linguistically responsive teaching.
+          </p>
+          <p>
+            By the end of the module, you will have a stronger understanding of how educational psychology supports effective instruction, student engagement, classroom decision-making, and professional growth. You will also begin developing the habits of reflective and intentional educators who continuously seek ways to improve teaching and learning for all students.
+          </p>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Assigned Reading + Chapter 1 Opener Image -->
+      <aside class="flex flex-col justify-between bg-accent p-6 text-white sm:p-7 lg:col-span-5">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+            Reading for this module
+          </p>
+          <h3 class="mt-1.5 font-serif text-2xl font-medium leading-snug text-white">
+            Educational Psychology: Theory and Practice
+          </h3>
+          <div class="mt-4 border-l-4 border-l-gold bg-white/12 px-4 py-3 text-sm">
+            <p class="font-semibold text-white">Robert E. Slavin (2021)</p>
+            <p class="mt-0.5 text-white/90">
+              Chapter 1: Educational Psychology: A Foundation for Teaching
+            </p>
+          </div>
+        </div>
+
+        <figure class="mt-6">
+          <Image
+            src={edpy300Ch1}
+            alt="Opening page of Chapter 1, Educational Psychology: A Foundation for Teaching. A teacher sits at a round table in a school library and reads aloud from a book to a small group of attentive elementary students, with colorful bookshelves behind them."
+            width={640}
+            height={733}
+            loading="lazy"
+            class="w-full border-4 border-white shadow-md"
+          />
+        </figure>
+      </aside>
+    </div>
+
+    <!-- Row 2: Interactive Key Concepts Explorer -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Key Concepts
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+      <p class="text-base text-ink-muted">
+        The concepts follow the path of this module: from the science behind teaching, to the learners in your classroom, to the teacher you are becoming. <span class="font-medium text-accent">{labels.clickConceptHint}</span>
+      </p>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-3">
+        {MODULE_1_CONCEPT_GROUPS.map((group) => (
+          <div class:list={['border border-taupe/60 border-t-4 bg-surface p-5', group.accentClass]}>
+            <h4 class="font-serif text-lg font-semibold text-accent-dark">
+              {group.pillar}
+            </h4>
+            <div class="mt-3.5 flex flex-wrap gap-2">
+              {group.concepts.map((concept) => (
+                <button
+                  type="button"
+                  data-concept-btn={concept.id}
+                  aria-pressed="false"
+                  class="inline-flex items-center gap-1.5 border border-accent/40 bg-canvas px-3.5 py-1.5 text-sm font-medium text-accent-dark transition-colors hover:border-accent hover:bg-accent hover:text-white"
+                >
+                  <span data-concept-check={concept.id} class="hidden text-gold" aria-hidden="true">&#10003;</span>
+                  <span>{concept.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Dynamic Concept Study Drawer -->
+      <div
+        data-concept-card
+        aria-live="polite"
+        class="mt-6 hidden border-y border-r border-l-4 border-taupe/60 border-l-gold bg-surface p-5 sm:p-6"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-accent">
+              Key Concept Study Card
+            </p>
+            <h4 data-concept-title class="mt-1 font-serif text-xl font-medium text-ink"></h4>
+          </div>
+          <button
+            type="button"
+            data-concept-review-toggle
+            class="bg-gold px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
+          >
+            {labels.markReviewed}
+          </button>
+        </div>
+        <p data-concept-definition class="mt-3 text-sm leading-relaxed text-ink"></p>
+        <p class="mt-3 border-t border-taupe/50 pt-3 text-sm text-ink-muted">
+          <strong class="font-semibold text-ink">Classroom Connection:</strong>{' '}
+          <span data-concept-application></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer Page-Turn Controls -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="2"
+        class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: Featured Scholars</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+        {labels.pageOf.replace('{current}', '4').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="4"
+        class="inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
+      >
+        <span>{labels.nextPage}: Mapping the Module</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Tactile Folded Page-Corner Curl (Top-Right -> Next Page) -->
+  <button
+    type="button"
+    data-book-goto="4"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Mapping the Module`}
+    class="book-corner-next print:hidden"
+  />
+</article>

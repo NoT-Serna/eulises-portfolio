@@ -1,111 +1,37 @@
 ---
 import { Image } from 'astro:assets';
-import { edpy300Ch1, edpy300M1P2Infographic } from '@assets/images/index';
+import { edpy300M1P2Infographic } from '@assets/images/index';
+import {
+  MODULE_1_CONCEPT_GROUPS,
+  NOTEBOOK_PAGES,
+  type NotebookLabels,
+} from '@data/notebookPages';
+import BookIndexPage from './notebook/BookIndexPage.astro';
+import BookIntroPage from './notebook/BookIntroPage.astro';
+import BookScholarsPage from './notebook/BookScholarsPage.astro';
+import BookM1OverviewPage from './notebook/BookM1OverviewPage.astro';
+import BookM1MappingPage from './notebook/BookM1MappingPage.astro';
+import BookM1ObjectivesPage from './notebook/BookM1ObjectivesPage.astro';
+import BookM1MaterialsPage from './notebook/BookM1MaterialsPage.astro';
+import BookM1TimePage from './notebook/BookM1TimePage.astro';
 
 interface Props {
   mode?: 'inline' | 'modal';
-  labels: {
-    clickConceptHint: string;
-    markReviewed: string;
-    reviewed: string;
-    previousPage: string;
-    nextPage: string;
-    pageOf: string;
-    zoomInfographic: string;
-    closeZoom: string;
-    openBook: string;
-    closeBook: string;
-    focusMode: string;
-    turnPageHint: string;
-  };
+  labels: NotebookLabels;
 }
 
 const { mode = 'inline', labels } = Astro.props;
 
-const bookPages = [
-  { index: 0, number: 1, shortTitle: 'Module Overview', fullTitle: 'Educational Psychology: A Foundation for Teaching' },
-  { index: 1, number: 2, shortTitle: 'Mapping the Module', fullTitle: 'Mapping the Module' },
-];
+const startHerePages = NOTEBOOK_PAGES.filter((p) => p.section === 'start-here');
+const module1Pages = NOTEBOOK_PAGES.filter((p) => p.section === 'module-1');
+const allConcepts = MODULE_1_CONCEPT_GROUPS.flatMap((g) => g.concepts);
 
-const conceptGroups = [
-  {
-    pillar: 'The Science Behind Teaching',
-    accentClass: 'border-t-accent-dark',
-    concepts: [
-      {
-        id: 'educational-psychology',
-        name: 'Educational Psychology',
-        definition:
-          'The systematic study of how learners think, develop, and acquire knowledge, skills, and dispositions across diverse educational settings.',
-        application:
-          'Use developmental and cognitive principles to scaffold lessons rather than assuming every student learns through the same pathway.',
-      },
-      {
-        id: 'educational-research',
-        name: 'Educational Research',
-        definition:
-          'Empirical inquiry—experimental, correlational, and descriptive—that helps educators evaluate instructional strategies and distinguish evidence from assumptions.',
-        application:
-          'Weigh peer-reviewed findings alongside your own classroom data and students’ lived contexts before adopting a new instructional routine.',
-      },
-    ],
-  },
-  {
-    pillar: 'Knowing Your Learners',
-    accentClass: 'border-t-accent',
-    concepts: [
-      {
-        id: 'student-development',
-        name: 'Student Development',
-        definition:
-          'The cognitive, social, emotional, and linguistic growth trajectories that shape how students engage with academic tasks and classroom communities.',
-        application:
-          'Observe where students are developmentally and design tasks that stretch their thinking with appropriate social and instructional supports.',
-      },
-      {
-        id: 'culturally-responsive-teaching',
-        name: 'Culturally Responsive Teaching',
-        definition:
-          'Pedagogy that honors students’ cultural identities, linguistic repertoires, and lived experiences as intellectual assets for rigorous learning.',
-        application:
-          'Connect curriculum examples, texts, and classroom participation norms directly to the cultural and linguistic strengths of your learners.',
-      },
-    ],
-  },
-  {
-    pillar: 'Becoming an Intentional Teacher',
-    accentClass: 'border-t-gold',
-    concepts: [
-      {
-        id: 'intentional-teaching',
-        name: 'Intentional Teaching',
-        definition:
-          'Purposeful, goal-directed instruction in which teachers continuously evaluate the outcomes of their decisions and adapt to meet every learner’s needs.',
-        application:
-          'Before each lesson, articulate why a strategy fits your specific learners—and gather tangible classroom evidence of whether it worked.',
-      },
-      {
-        id: 'reflective-practice',
-        name: 'Reflective Practice',
-        definition:
-          'The ongoing habit of questioning established routines, examining personal biases, and revising one’s teaching in light of new evidence and student feedback.',
-        application:
-          'Keep brief post-lesson notes on what surprised you, whose voices were centered, and one concrete adjustment for your next class.',
-      },
-    ],
-  },
-];
-
-const allConcepts = conceptGroups.flatMap((g) => g.concepts);
 const notebookPayload = JSON.stringify({
   concepts: allConcepts,
   labels,
-  totalPages: bookPages.length,
+  totalPages: NOTEBOOK_PAGES.length,
   mode,
 });
-
-const kalturaSrc =
-  'https://cdnapisec.kaltura.com/p/2189881/sp/218988100/embedIframeJs/uiconf_id/46891913/partner_id/2189881?iframeembed=true&playerId=kaltura_player&entry_id=1_upk1ww4a&flashvars[streamerType]=auto&flashvars[localizationCode]=en&flashvars[sideBarContainer.plugin]=true&flashvars[sideBarContainer.position]=left&flashvars[sideBarContainer.clickToClose]=true&flashvars[chapters.plugin]=true&flashvars[chapters.layout]=vertical&flashvars[chapters.thumbnailRotator]=false&flashvars[streamSelector.plugin]=true&flashvars[EmbedPlayer.SpinnerTarget]=videoHolder&flashvars[dualScreen.plugin]=true&flashvars[hotspots.plugin]=1&flashvars[Kaltura.addCrossoriginToIframe]=true&&wid=1_8elxxclg';
 ---
 
 <div
@@ -140,30 +66,52 @@ const kalturaSrc =
     <!-- Sticky Interactive Book Toolbar -->
     <div class="sticky top-0 z-30 border border-taupe/70 bg-canvas/95 p-3.5 shadow-md backdrop-blur-md sm:px-6 print:hidden">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Chapter / Page Tabs -->
-        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Book pages">
-          {bookPages.map((p, idx) => (
-            <button
-              type="button"
-              role="tab"
-              data-book-tab={idx}
-              aria-selected={idx === 0 ? 'true' : 'false'}
-              class:list={[
-                'inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] transition-colors',
-                idx === 0
-                  ? 'bg-accent text-white'
-                  : 'border border-taupe bg-surface text-ink hover:border-accent hover:text-accent',
-              ]}
-            >
-              <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-ink">
-                {p.number}
-              </span>
-              <span>{p.shortTitle}</span>
-            </button>
-          ))}
+        <!-- Left: Contents Index Button + Grouped Page Jump Selector -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-book-index-btn
+            data-book-goto="0"
+            aria-current="page"
+            class="inline-flex items-center gap-2 bg-accent px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none" />
+              <circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none" />
+              <circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+            <span>{labels.contents}</span>
+          </button>
+
+          <label class="sr-only" for={`${mode}-book-select`}>{labels.jumpToPage}</label>
+          <select
+            id={`${mode}-book-select`}
+            data-book-select
+            aria-label={labels.jumpToPage}
+            class="max-w-[230px] border border-taupe bg-surface px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-accent focus:border-accent focus:outline-none sm:max-w-[290px]"
+          >
+            <option value="0">1. {labels.contents} (Index)</option>
+            <optgroup label="Start Here">
+              {startHerePages.map((p) => (
+                <option value={p.index}>
+                  {p.index + 1}. {p.shortTitle}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Module 1: A Foundation for Teaching">
+              {module1Pages.map((p) => (
+                <option value={p.index}>
+                  {p.index + 1}. {p.shortTitle}
+                </option>
+              ))}
+            </optgroup>
+          </select>
         </div>
 
-        <!-- Horizontal Page-Turn Controls + Spotlight/Close + Print -->
+        <!-- Right: Horizontal Page-Turn Controls + Spotlight/Close -->
         <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -179,7 +127,7 @@ const kalturaSrc =
             data-book-indicator
             class="px-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted"
           >
-            {labels.pageOf.replace('{current}', '1').replace('{total}', String(bookPages.length))}
+            {labels.pageOf.replace('{current}', '1').replace('{total}', String(NOTEBOOK_PAGES.length))}
           </span>
 
           <button
@@ -225,373 +173,14 @@ const kalturaSrc =
         class="pointer-events-none absolute inset-y-0 left-0 z-30 w-6 bg-gradient-to-r from-black/22 via-black/6 to-transparent print:hidden"
       />
 
-      <!-- ==================== PAGE 1: MODULE OVERVIEW ==================== -->
-      <article
-        id={`${mode}-m1p1`}
-        data-book-page="0"
-        class="book-page relative z-10 w-full bg-surface print:static! print:block! print:break-after-page"
-      >
-        <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
-          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
-              Module 1 · EDPY-300-30
-            </span>
-            <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
-              Page 1 · Spring 2027
-            </span>
-          </div>
-          <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
-            Educational Psychology: A Foundation for Teaching
-          </h2>
-          <p class="mt-2 font-serif text-xl text-white/85 sm:text-2xl">
-            Module 1 Overview
-          </p>
-        </header>
-
-        <div class="space-y-8 p-6 sm:p-10">
-          <!-- Row 1: Module Overview + Assigned Reading Sidebar -->
-          <div class="grid gap-6 lg:grid-cols-12 lg:items-stretch">
-            <!-- Left Card: Module Overview -->
-            <section class="border border-taupe/60 bg-canvas p-6 sm:p-8 lg:col-span-7">
-              <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
-                Module Overview
-              </h3>
-              <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
-
-              <div class="mt-4 space-y-4 text-base leading-relaxed text-ink">
-                <p>
-                  Welcome to Module 1. In this module, you will explore the foundations of educational psychology and examine how research, reflection, and intentional decision-making shape effective teaching practices. As future educators, it is important to understand that teaching is not simply delivering information. Teaching requires critical thinking, reflection, responsiveness, and the ability to make informed decisions that support diverse learners academically, socially, emotionally, and culturally.
-                </p>
-                <p>
-                  Throughout this module, you will examine the characteristics of effective teachers and explore how educational psychology helps educators understand how students learn and develop. You will also learn how research informs classroom practices and how intentional teachers use evidence, reflection, and knowledge of students to design meaningful learning experiences.
-                </p>
-                <p>
-                  This module will encourage you to reflect on your own experiences as a learner and consider how your beliefs, values, and educational experiences influence your developing teaching identity. You will begin building connections between educational psychology theory and real classroom practice while exploring the importance of culturally and linguistically responsive teaching.
-                </p>
-                <p>
-                  By the end of the module, you will have a stronger understanding of how educational psychology supports effective instruction, student engagement, classroom decision-making, and professional growth. You will also begin developing the habits of reflective and intentional educators who continuously seek ways to improve teaching and learning for all students.
-                </p>
-              </div>
-            </section>
-
-            <!-- Right Sidebar: Assigned Reading + Chapter 1 Opener Image -->
-            <aside class="flex flex-col justify-between bg-accent p-6 text-white sm:p-7 lg:col-span-5">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
-                  Reading for this module
-                </p>
-                <h3 class="mt-1.5 font-serif text-2xl font-medium leading-snug text-white">
-                  Educational Psychology: Theory and Practice
-                </h3>
-                <div class="mt-4 border-l-4 border-l-gold bg-white/12 px-4 py-3 text-sm">
-                  <p class="font-semibold text-white">Robert E. Slavin (2021)</p>
-                  <p class="mt-0.5 text-white/90">
-                    Chapter 1: Educational Psychology: A Foundation for Teaching
-                  </p>
-                </div>
-              </div>
-
-              <figure class="mt-6">
-                <Image
-                  src={edpy300Ch1}
-                  alt="Opening page of Chapter 1, Educational Psychology: A Foundation for Teaching. A teacher sits at a round table in a school library and reads aloud from a book to a small group of attentive elementary students, with colorful bookshelves behind them."
-                  width={640}
-                  height={733}
-                  loading="lazy"
-                  class="w-full border-4 border-white shadow-md"
-                />
-              </figure>
-            </aside>
-          </div>
-
-          <!-- Row 2: Interactive Key Concepts Explorer -->
-          <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
-            <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
-              Key Concepts
-            </h3>
-            <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
-            <p class="text-base text-ink-muted">
-              The concepts follow the path of this module: from the science behind teaching, to the learners in your classroom, to the teacher you are becoming. <span class="font-medium text-accent">{labels.clickConceptHint}</span>
-            </p>
-
-            <div class="mt-6 grid gap-5 md:grid-cols-3">
-              {conceptGroups.map((group) => (
-                <div class:list={['border border-taupe/60 border-t-4 bg-surface p-5', group.accentClass]}>
-                  <h4 class="font-serif text-lg font-semibold text-accent-dark">
-                    {group.pillar}
-                  </h4>
-                  <div class="mt-3.5 flex flex-wrap gap-2">
-                    {group.concepts.map((concept) => (
-                      <button
-                        type="button"
-                        data-concept-btn={concept.id}
-                        aria-pressed="false"
-                        class="inline-flex items-center gap-1.5 border border-accent/40 bg-canvas px-3.5 py-1.5 text-sm font-medium text-accent-dark transition-colors hover:border-accent hover:bg-accent hover:text-white"
-                      >
-                        <span data-concept-check={concept.id} class="hidden text-gold" aria-hidden="true">&#10003;</span>
-                        <span>{concept.name}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <!-- Dynamic Concept Study Drawer -->
-            <div
-              data-concept-card
-              aria-live="polite"
-              class="mt-6 hidden border-y border-r border-l-4 border-taupe/60 border-l-gold bg-surface p-5 sm:p-6"
-            >
-              <div class="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-accent">
-                    Key Concept Study Card
-                  </p>
-                  <h4 data-concept-title class="mt-1 font-serif text-xl font-medium text-ink"></h4>
-                </div>
-                <button
-                  type="button"
-                  data-concept-review-toggle
-                  class="bg-gold px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
-                >
-                  {labels.markReviewed}
-                </button>
-              </div>
-              <p data-concept-definition class="mt-3 text-sm leading-relaxed text-ink"></p>
-              <p class="mt-3 border-t border-taupe/50 pt-3 text-sm text-ink-muted">
-                <strong class="font-semibold text-ink">Classroom Connection:</strong>{' '}
-                <span data-concept-application></span>
-              </p>
-            </div>
-          </section>
-
-          <!-- Page 1 Footer Page-Turn Control -->
-          <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
-            <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
-              {labels.pageOf.replace('{current}', '1').replace('{total}', String(bookPages.length))}
-            </span>
-            <button
-              type="button"
-              data-book-goto="1"
-              class="inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
-            >
-              <span>{labels.nextPage}: Mapping the Module</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          </footer>
-        </div>
-
-        <!-- Tactile Folded Page-Corner Curl (Top-Right -> Next Page) -->
-        <button
-          type="button"
-          data-book-goto="1"
-          title={labels.turnPageHint}
-          aria-label={`${labels.nextPage}: Mapping the Module`}
-          class="book-corner-next print:hidden"
-        />
-      </article>
-
-      <!-- ==================== PAGE 2: MAPPING THE MODULE ==================== -->
-      <article
-        id={`${mode}-m1p2`}
-        data-book-page="1"
-        class="book-page hidden w-full bg-surface print:static! print:block!"
-      >
-        <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
-          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
-              Module 1 · EDPY-300-30
-            </span>
-            <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
-              Page 2 · Spring 2027
-            </span>
-          </div>
-          <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
-            Mapping the Module
-          </h2>
-          <p class="mt-2 font-serif text-xl text-white/85 sm:text-2xl">
-            A visual guide to Educational Psychology: A Foundation for Teaching
-          </p>
-        </header>
-
-        <div class="space-y-8 p-6 sm:p-10">
-          <!-- How to Use This Page -->
-          <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
-            <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
-              How to Use This Page
-            </h3>
-            <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
-            <p class="mt-4 text-base leading-relaxed text-ink">
-              The <strong>Foundation of Effective Teaching</strong> infographic brings together the big ideas of Chapter 1: what effective teachers know and do, how research-driven decision making connects those skills, and how the InTASC standards describe effective teaching. Use it as a map before you read and as a reference while you work through the module.
-            </p>
-
-            <div class="mt-6 grid gap-4 md:grid-cols-3">
-              <div class="border border-taupe/60 border-t-4 border-t-accent bg-surface p-5 text-sm leading-relaxed text-ink">
-                <p class="font-serif text-base font-semibold text-accent-dark">1. Look.</p>
-                <p class="mt-1.5 text-ink-muted">
-                  Study the infographic on your own first. Start with the three pillars at the top, follow them down to research-driven decision making, then to the InTASC standards at the bottom.
-                </p>
-              </div>
-              <div class="border border-taupe/60 border-t-4 border-t-gold bg-surface p-5 text-sm leading-relaxed text-ink">
-                <p class="font-serif text-base font-semibold text-accent-dark">2. Listen or read.</p>
-                <p class="mt-1.5 text-ink-muted">
-                  Play the audio explanation with the infographic in view, or open the text version under the audio bar. You can also do both.
-                </p>
-              </div>
-              <div class="border border-taupe/60 border-t-4 border-t-accent-dark bg-surface p-5 text-sm leading-relaxed text-ink">
-                <p class="font-serif text-base font-semibold text-accent-dark">3. Return.</p>
-                <p class="mt-1.5 text-ink-muted">
-                  Come back to this page as you read and complete the activities, and use the map to connect new ideas to the big picture.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <!-- Infographic + Audio Guide + Transcript -->
-          <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
-                  The Foundation of Effective Teaching
-                </h3>
-                <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
-              </div>
-              <button
-                type="button"
-                data-infographic-open
-                class="inline-flex items-center gap-1.5 border border-taupe bg-surface px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent print:hidden"
-              >
-                <span aria-hidden="true">&#128269;</span>
-                <span>{labels.zoomInfographic}</span>
-              </button>
-            </div>
-
-            <button
-              type="button"
-              data-infographic-open
-              class="group relative mt-2 block w-full cursor-zoom-in overflow-hidden border border-taupe/70 bg-surface text-left focus:outline-none focus:ring-2 focus:ring-accent"
-              aria-label={labels.zoomInfographic}
-            >
-              <Image
-                src={edpy300M1P2Infographic}
-                alt="The Foundation of Effective Teaching infographic: three pillars (Subject Matter Mastery, Pedagogical Skills, Intentionality) flowing into Research-Driven Decision Making and the InTASC Professional Standards for Effective Teaching."
-                width={1200}
-                height={675}
-                loading="lazy"
-                class="h-auto w-full transition-transform duration-300 group-hover:scale-[1.01]"
-              />
-            </button>
-
-            <!-- Audio Guide + Collapsible Transcript -->
-            <div class="mt-6 bg-accent-dark p-5 text-white sm:p-6">
-              <p class="font-serif text-xl font-medium text-white">
-                Listen: The Infographic Explained
-              </p>
-              <div class="mt-3 overflow-hidden bg-black">
-                <iframe
-                  data-lazy-iframe={kalturaSrc}
-                  class="block h-[70px] w-full border-0"
-                  allowfullscreen
-                  allow="autoplay *; fullscreen *; encrypted-media *"
-                  sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation"
-                  title="Module 1 Infographic Information"
-                />
-              </div>
-              <p class="mt-3 text-sm text-white/90">
-                <strong class="text-gold">&#9658; Press the play button on the bar</strong> and keep the infographic in view while you listen.
-              </p>
-
-              <details class="mt-4">
-                <summary class="inline-flex cursor-pointer list-none items-center gap-2 bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-gold-hover">
-                  <span aria-hidden="true">&#9656;</span>
-                  <span>Prefer to read? Open the text version</span>
-                </summary>
-                <div class="mt-4 space-y-3 border border-taupe/60 bg-canvas p-5 text-sm leading-relaxed text-ink sm:p-6">
-                  <p class="font-serif text-lg font-semibold text-accent-dark">
-                    The Foundation of Effective Teaching: Becoming an Intentional Educator
-                  </p>
-                  <p>
-                    This infographic presents a comprehensive framework illustrating that effective teaching is built upon the integration of three essential pillars: Subject Matter Mastery, Pedagogical Skills, and Intentionality. Together, these pillars form the foundation of professional teaching practice and demonstrate that outstanding educators do much more than deliver content&mdash;they intentionally combine knowledge, instructional expertise, and reflective decision-making to maximize student learning.
-                  </p>
-                  <p>
-                    At the center of the infographic are three color-coded columns, each representing one of the core components of effective teaching.
-                  </p>
-
-                  <h4 class="pt-2 font-serif text-base font-semibold text-accent-dark">Subject Matter Mastery</h4>
-                  <p>
-                    The first pillar, Subject Matter Mastery, emphasizes that effective instruction begins with a thorough understanding of the subject being taught. Represented by an open book and engineering tools, this pillar highlights that teachers must possess deep content knowledge and understand the concepts, skills, and connections within their discipline. Content expertise provides the foundation upon which all instructional decisions are built.
-                  </p>
-
-                  <h4 class="pt-2 font-serif text-base font-semibold text-accent-dark">Pedagogical Skills</h4>
-                  <p>
-                    The second pillar, Pedagogical Skills, focuses on the methods and practices teachers use to facilitate learning. Illustrated with a teacher surrounded by icons representing instruction, assessment, classroom management, and motivation, this pillar emphasizes that knowing a subject is not enough. Effective educators must understand how students learn, how to organize engaging lessons, how to assess learning, how to create positive classroom environments, and how to motivate students to achieve their potential.
-                  </p>
-
-                  <h4 class="pt-2 font-serif text-base font-semibold text-accent-dark">Intentionality</h4>
-                  <p>
-                    The third pillar, Intentionality, represents the hallmark of expert teaching. Depicted with an image of the brain, this pillar emphasizes that effective educators make deliberate, purposeful decisions about every aspect of instruction. Rather than teaching by routine or habit, intentional teachers continuously reflect on student learning, analyze evidence, and adapt their instructional practices to improve outcomes. Every instructional strategy, assessment, and classroom interaction is guided by a clear educational purpose.
-                  </p>
-
-                  <h4 class="pt-2 font-serif text-base font-semibold text-accent-dark">Research-Driven Decision Making</h4>
-                  <p>
-                    Flowing from the three pillars is a central banner labeled Research-Driven Decision Making. This section illustrates that effective teaching is grounded in educational research and evidence rather than assumptions or tradition. Teachers are encouraged to combine research findings with professional judgment to make informed decisions that improve student learning. The convergence of the three pillars into this central concept demonstrates that content knowledge, pedagogy, and intentionality work together to support evidence-based instructional practice.
-                  </p>
-                  <p class="font-medium text-ink">The central banner connects to three related ideas:</p>
-                  <ul class="list-disc space-y-1.5 pl-5 text-ink">
-                    <li>
-                      <strong>The Impact of an Outstanding Teacher ($50,000):</strong> One study found a top teacher adds $50,000 to a student&rsquo;s lifetime earnings.
-                    </li>
-                    <li>
-                      <strong>Research + Common Sense:</strong> Effective teaching applies scientific principles with a dose of educated common sense.
-                    </li>
-                    <li>
-                      <strong>Teacher Efficacy:</strong> The powerful belief that what a teacher does makes a significant difference.
-                    </li>
-                  </ul>
-
-                  <h4 class="pt-2 font-serif text-base font-semibold text-accent-dark">InTASC Professional Standards for Effective Teaching</h4>
-                  <ul class="list-disc space-y-1.5 pl-5 text-ink">
-                    <li>
-                      <strong>The Learner:</strong> Focus areas: Learner Development, Differences, and Learning Environments.
-                    </li>
-                    <li>
-                      <strong>Content:</strong> Focus areas: Content Knowledge and Application of Content.
-                    </li>
-                    <li>
-                      <strong>Instructional Practice:</strong> Focus areas: Assessment, Planning for Instruction, and Instructional Strategies.
-                    </li>
-                  </ul>
-                </div>
-              </details>
-            </div>
-          </section>
-
-          <!-- Page 2 Footer Page-Turn Control -->
-          <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
-            <button
-              type="button"
-              data-book-goto="0"
-              class="inline-flex items-center gap-2 border border-taupe bg-canvas px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
-            >
-              <span aria-hidden="true">&larr;</span>
-              <span>{labels.previousPage}: Module Overview</span>
-            </button>
-            <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
-              {labels.pageOf.replace('{current}', '2').replace('{total}', String(bookPages.length))}
-            </span>
-          </footer>
-        </div>
-
-        <!-- Tactile Folded Page-Corner Curl (Top-Right -> Previous Page) -->
-        <button
-          type="button"
-          data-book-goto="0"
-          title={labels.turnPageHint}
-          aria-label={`${labels.previousPage}: Module Overview`}
-          class="book-corner-prev print:hidden"
-        />
-      </article>
+      <BookIndexPage mode={mode} labels={labels} />
+      <BookIntroPage mode={mode} labels={labels} />
+      <BookScholarsPage mode={mode} labels={labels} />
+      <BookM1OverviewPage mode={mode} labels={labels} />
+      <BookM1MappingPage mode={mode} labels={labels} />
+      <BookM1ObjectivesPage mode={mode} labels={labels} />
+      <BookM1MaterialsPage mode={mode} labels={labels} />
+      <BookM1TimePage mode={mode} labels={labels} />
     </div>
   </div>
 
@@ -630,18 +219,18 @@ const kalturaSrc =
   <script type="application/json" data-notebook-payload set:html={notebookPayload}></script>
 </div>
 
-<style>
-  .book-stage {
+<style is:global>
+  [data-course-notebook] .book-stage {
     perspective: 2200px;
     transform-style: preserve-3d;
   }
 
-  .book-page {
+  [data-course-notebook] .book-page {
     backface-visibility: hidden;
     transform-style: preserve-3d;
   }
 
-  .book-page-turning-out {
+  [data-course-notebook] .book-page-turning-out {
     position: absolute;
     inset: 0 0 auto 0;
     z-index: 25;
@@ -650,7 +239,7 @@ const kalturaSrc =
     pointer-events: none;
   }
 
-  .book-page-turning-in {
+  [data-course-notebook] .book-page-turning-in {
     position: absolute;
     inset: 0 0 auto 0;
     z-index: 25;
@@ -694,8 +283,8 @@ const kalturaSrc =
   }
 
   /* Folded paper corner curl hints (top-right corner) */
-  .book-corner-next,
-  .book-corner-prev {
+  [data-course-notebook] .book-corner-next,
+  [data-course-notebook] .book-corner-prev {
     position: absolute;
     top: 0;
     right: 0;
@@ -710,16 +299,16 @@ const kalturaSrc =
     transition: width 220ms ease, height 220ms ease, filter 220ms ease;
   }
 
-  .book-corner-next:hover,
-  .book-corner-prev:hover {
+  [data-course-notebook] .book-corner-next:hover,
+  [data-course-notebook] .book-corner-prev:hover {
     width: 58px;
     height: 58px;
     filter: brightness(1.03);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .book-page-turning-out,
-    .book-page-turning-in {
+    [data-course-notebook] .book-page-turning-out,
+    [data-course-notebook] .book-page-turning-in {
       animation: none !important;
     }
   }
@@ -781,13 +370,26 @@ const kalturaSrc =
     const spotlightToggle = root.querySelector<HTMLButtonElement>('[data-spotlight-toggle]');
     const spotlightLabel = root.querySelector<HTMLElement>('[data-spotlight-label]');
     const closeModalBtn = root.querySelector<HTMLButtonElement>('[data-book-close]');
-    const lazyIframes = Array.from(root.querySelectorAll<HTMLIFrameElement>('[data-lazy-iframe]'));
 
+    // ==================== 3D BOOK PAGE-TURN ENGINE ====================
+    const viewport = root.querySelector<HTMLElement>('[data-book-viewport]');
+    const pages = Array.from(root.querySelectorAll<HTMLElement>('[data-book-page]'));
+    const indexBtn = root.querySelector<HTMLButtonElement>('[data-book-index-btn]');
+    const pageSelect = root.querySelector<HTMLSelectElement>('[data-book-select]');
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-book-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-book-next]');
+    const indicatorEl = root.querySelector<HTMLElement>('[data-book-indicator]');
+
+    let currentPage = 0;
+    let isTurning = false;
     let isModalOpen = mode === 'inline';
     let isSpotlightActive = false;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const hydrateIframes = () => {
-      lazyIframes.forEach((iframe) => {
+    const hydrateIframesForPage = (pageIdx: number) => {
+      const pageEl = pages[pageIdx];
+      if (!pageEl) return;
+      pageEl.querySelectorAll<HTMLIFrameElement>('[data-lazy-iframe]').forEach((iframe) => {
         if (!iframe.src && iframe.dataset.lazyIframe) {
           iframe.src = iframe.dataset.lazyIframe;
         }
@@ -801,7 +403,7 @@ const kalturaSrc =
       root.classList.add('block');
       document.body.style.overflow = 'hidden';
       root.scrollTop = 0;
-      if (currentPage === 1) hydrateIframes();
+      hydrateIframesForPage(currentPage);
     };
 
     const closeModal = () => {
@@ -832,7 +434,6 @@ const kalturaSrc =
     };
 
     if (mode === 'modal') {
-      // Trigger buttons anywhere on the page (e.g. TeachingView EDPY-300-30 card)
       document.querySelectorAll<HTMLElement>('[data-open-book-modal]').forEach((trigger) => {
         trigger.addEventListener('click', (e) => {
           const me = e as MouseEvent;
@@ -849,26 +450,13 @@ const kalturaSrc =
     } else {
       spotlightToggle?.addEventListener('click', () => setInlineSpotlight(!isSpotlightActive));
       spotlightBackdrop?.addEventListener('click', () => setInlineSpotlight(false));
-      // Clicking the book viewport while not in spotlight mode gently activates spotlight
-      root.querySelector<HTMLElement>('[data-book-viewport]')?.addEventListener('click', (e) => {
+      viewport?.addEventListener('click', (e) => {
         if (isSpotlightActive) return;
         const target = e.target as HTMLElement | null;
-        if (target?.closest('button, a, summary, iframe, details')) return;
+        if (target?.closest('button, a, summary, iframe, details, select')) return;
         setInlineSpotlight(true);
       });
     }
-
-    // ==================== 3D BOOK PAGE-TURN ENGINE ====================
-    const viewport = root.querySelector<HTMLElement>('[data-book-viewport]');
-    const pages = Array.from(root.querySelectorAll<HTMLElement>('[data-book-page]'));
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-book-tab]'));
-    const prevBtn = root.querySelector<HTMLButtonElement>('[data-book-prev]');
-    const nextBtn = root.querySelector<HTMLButtonElement>('[data-book-next]');
-    const indicatorEl = root.querySelector<HTMLElement>('[data-book-indicator]');
-
-    let currentPage = 0;
-    let isTurning = false;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const updateBookControls = () => {
       if (prevBtn) prevBtn.disabled = currentPage <= 0;
@@ -878,16 +466,21 @@ const kalturaSrc =
           .replace('{current}', String(currentPage + 1))
           .replace('{total}', String(totalPages));
       }
-      tabs.forEach((tab, idx) => {
-        const isActive = idx === currentPage;
-        tab.setAttribute('aria-selected', String(isActive));
-        tab.classList.toggle('bg-accent', isActive);
-        tab.classList.toggle('text-white', isActive);
-        tab.classList.toggle('border', !isActive);
-        tab.classList.toggle('border-taupe', !isActive);
-        tab.classList.toggle('bg-surface', !isActive);
-        tab.classList.toggle('text-ink', !isActive);
-      });
+      if (pageSelect) {
+        pageSelect.value = String(currentPage);
+      }
+      if (indexBtn) {
+        const isIndex = currentPage === 0;
+        indexBtn.setAttribute('aria-current', isIndex ? 'page' : 'false');
+        indexBtn.classList.toggle('bg-accent', isIndex);
+        indexBtn.classList.toggle('text-white', isIndex);
+        indexBtn.classList.toggle('border', !isIndex);
+        indexBtn.classList.toggle('border-taupe', !isIndex);
+        indexBtn.classList.toggle('bg-surface', !isIndex);
+        indexBtn.classList.toggle('text-ink', !isIndex);
+        indexBtn.classList.toggle('hover:border-accent', !isIndex);
+        indexBtn.classList.toggle('hover:text-accent', !isIndex);
+      }
     };
 
     const showOnlyPage = (idx: number) => {
@@ -914,7 +507,7 @@ const kalturaSrc =
 
       if (!viewport || !outgoing || !incoming) return;
 
-      if (clamped === 1) hydrateIframes();
+      hydrateIframesForPage(clamped);
 
       if (animate && clamped !== currentPage) {
         isTurning = true;
@@ -922,7 +515,6 @@ const kalturaSrc =
         const startHeight = outgoing.offsetHeight;
 
         if (goingForward) {
-          // Incoming page sits beneath while outgoing leaf swings open to the left
           incoming.classList.remove('hidden');
           incoming.classList.add('relative', 'z-10');
           incoming.setAttribute('aria-hidden', 'false');
@@ -936,7 +528,6 @@ const kalturaSrc =
           void viewport.offsetHeight;
           viewport.style.height = `${endHeight}px`;
         } else {
-          // Outgoing page stays beneath while incoming leaf swings closed from the left
           outgoing.classList.remove('hidden');
           outgoing.classList.add('relative', 'z-10');
 
@@ -980,11 +571,9 @@ const kalturaSrc =
       }
     };
 
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const idx = Number(tab.dataset.bookTab ?? '0');
-        goToPage(idx);
-      });
+    pageSelect?.addEventListener('change', () => {
+      const idx = Number(pageSelect.value ?? '0');
+      goToPage(idx);
     });
 
     prevBtn?.addEventListener('click', () => goToPage(currentPage - 1));
@@ -1133,7 +722,7 @@ const kalturaSrc =
     const initialPage = hashMatch ? Math.max(0, Math.min(totalPages - 1, Number(hashMatch[1]) - 1)) : 0;
     currentPage = initialPage;
     showOnlyPage(currentPage);
-    if (mode === 'inline' && currentPage === 1) hydrateIframes();
+    if (mode === 'inline') hydrateIframesForPage(currentPage);
     updateBookControls();
     renderActiveConcept();
   };

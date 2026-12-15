@@ -1,0 +1,206 @@
+---
+import { Image } from 'astro:assets';
+import { edpy300ScholarPerry, edpy300ScholarSlavin } from '@assets/images/index';
+import { NOTEBOOK_PAGES, type NotebookLabels } from '@data/notebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = NOTEBOOK_PAGES.length;
+---
+
+<article
+  id={`${mode}-scholars`}
+  data-book-page="2"
+  class="book-page hidden w-full bg-surface print:static! print:block! print:break-after-page"
+>
+  <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
+        Start Here · Featured Scholars
+      </span>
+      <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+        Educational Psychology · EDPY 300
+      </span>
+    </div>
+    <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
+      The Scholars of Educational Psychology
+    </h2>
+    <p class="mt-2 font-serif text-xl text-white/85 sm:text-2xl">
+      Understanding the Ideas That Shaped the Field
+    </p>
+  </header>
+
+  <div class="space-y-8 p-6 sm:p-10">
+    <!-- Field Overview -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Understanding the Ideas That Shaped the Field
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+      <div class="mt-4 space-y-4 text-base leading-relaxed text-ink">
+        <p>
+          Educational psychology is a field of study that has developed through the work of many scholars. Each scholar has contributed a different way of understanding how children think, learn, develop, behave, interact with others, respond to their environments, and become motivated to learn. Together, these perspectives help teachers make informed decisions about instruction, classroom relationships, assessment, behavior, and student support.
+        </p>
+        <p>
+          For example, Jean Piaget helped educators understand cognitive development by explaining that children are active learners who bring natural capacities for learning and development to their interactions with the world. Lev Vygotsky emphasized the importance of language, culture, social interaction, and guidance from more knowledgeable others. Albert Bandura demonstrated that children also learn by observing and imitating the actions of others. Other scholars have contributed essential ideas about motivation, memory, behavior, trauma, culture, intelligence, and self-regulation.
+        </p>
+      </div>
+
+      <div class="mt-6 border-l-4 border-l-gold bg-gold/15 p-4 text-sm leading-relaxed text-ink sm:p-5 sm:text-base">
+        <strong class="text-accent-dark">Dr. Robert E. Slavin serves as an important guide throughout this course.</strong> In the course textbook, he brings together research and theories from across the field of educational psychology and explains how teachers can apply this knowledge in real classrooms. Through his work, we will encounter the ideas of many scholars and examine how their contributions continue to influence teaching and learning today.
+      </div>
+    </section>
+
+    <!-- Featured Scholar 1: Dr. Robert E. Slavin -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Featured Scholar: Dr. Robert E. Slavin
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+      <div class="mt-5 grid gap-6 md:grid-cols-12 md:items-start">
+        <figure class="mx-auto w-full max-w-[280px] overflow-hidden border border-taupe/70 bg-surface md:col-span-4 md:mx-0 md:max-w-none">
+          <Image
+            src={edpy300ScholarSlavin}
+            alt="Portrait of Dr. Robert E. Slavin"
+            width={580}
+            height={700}
+            loading="lazy"
+            class="h-auto w-full"
+          />
+          <figcaption class="border-t-4 border-t-gold px-4 py-3 text-center">
+            <strong class="block font-serif text-lg font-semibold text-accent-dark">Robert E. Slavin, Ph.D.</strong>
+            <span class="block text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Educational Psychologist</span>
+          </figcaption>
+        </figure>
+
+        <div class="space-y-4 md:col-span-8">
+          <div>
+            <h4 class="font-serif text-xl font-semibold text-accent-dark">About Dr. Slavin</h4>
+            <p class="mt-0.5 text-sm font-semibold text-ink-muted">
+              Educational Psychologist &bull; Researcher &bull; Author
+            </p>
+          </div>
+
+          <div class="space-y-1.5 border border-taupe/70 bg-surface p-4 text-sm leading-relaxed text-ink">
+            <p><strong class="text-accent-dark">Institution:</strong> Johns Hopkins University</p>
+            <p><strong class="text-accent-dark">Field:</strong> Educational Psychology</p>
+            <p><strong class="text-accent-dark">Research Interests:</strong> Cooperative learning, evidence-based education, literacy, school reform, and effective instruction</p>
+          </div>
+
+          <div class="space-y-3.5 text-base leading-relaxed text-ink">
+            <p>
+              Dr. Robert E. Slavin (1950&ndash;2021) was an influential educational psychologist whose career focused on identifying teaching practices and school-improvement approaches supported by rigorous research. He spent most of his professional career at Johns Hopkins University, where he became the first Distinguished Professor in the School of Education and directed the Center for Research and Reform in Education.
+            </p>
+            <p>
+              Dr. Slavin was especially well known for his research on cooperative learning, evidence-based education, reading instruction, and comprehensive school reform. With Dr. Nancy Madden, he helped develop <strong>Success for All</strong>, a schoolwide approach designed to improve literacy and achievement, particularly for students in high-poverty schools.
+            </p>
+            <p>
+              His textbook, <strong>Educational Psychology: Theory and Practice</strong>, brings together research and theories from across the field and explains how teachers can apply them in classrooms. Through Dr. Slavin&rsquo;s synthesis, students encounter the work of scholars who contributed important perspectives on cognitive development, learning, motivation, behavior, culture, assessment, and effective instruction.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 border-l-4 border-l-gold bg-gold/15 p-4 text-sm leading-relaxed text-ink sm:p-5 sm:text-base">
+        <strong class="text-accent-dark">Why Dr. Slavin matters in this course:</strong> Dr. Slavin does not represent only one theory of learning. Instead, his work helps us connect the contributions of many educational psychologists and translate their research into practical decisions that teachers can use to support diverse learners.
+      </div>
+    </section>
+
+    <!-- Featured Scholar 2: Dr. Bruce D. Perry -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Featured Scholar: Dr. Bruce D. Perry
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+      <div class="mt-5 grid gap-6 md:grid-cols-12 md:items-start">
+        <figure class="mx-auto w-full max-w-[280px] overflow-hidden border border-taupe/70 bg-surface md:col-span-4 md:mx-0 md:max-w-none">
+          <Image
+            src={edpy300ScholarPerry}
+            alt="Portrait of Dr. Bruce D. Perry"
+            width={580}
+            height={700}
+            loading="lazy"
+            class="h-auto w-full"
+          />
+          <figcaption class="border-t-4 border-t-gold px-4 py-3 text-center">
+            <strong class="block font-serif text-lg font-semibold text-accent-dark">Bruce D. Perry, M.D., Ph.D.</strong>
+            <span class="block text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Child Psychiatrist and Neuroscientist</span>
+          </figcaption>
+        </figure>
+
+        <div class="space-y-4 md:col-span-8">
+          <div>
+            <h4 class="font-serif text-xl font-semibold text-accent-dark">About Dr. Perry</h4>
+            <p class="mt-0.5 text-sm font-semibold text-ink-muted">
+              Child Psychiatrist &bull; Neuroscientist &bull; Researcher &bull; Author
+            </p>
+          </div>
+
+          <div class="space-y-1.5 border border-taupe/70 bg-surface p-4 text-sm leading-relaxed text-ink">
+            <p><strong class="text-accent-dark">Current Roles:</strong> Principal of the Neurosequential Network and Adjunct Professor at La Trobe University</p>
+            <p><strong class="text-accent-dark">Fields:</strong> Child psychiatry, neuroscience, trauma, and child development</p>
+            <p><strong class="text-accent-dark">Research Interests:</strong> Childhood trauma, brain development, resilience, relationships, and healing</p>
+          </div>
+
+          <div class="space-y-3.5 text-base leading-relaxed text-ink">
+            <p>
+              Dr. Bruce D. Perry is a child psychiatrist, neuroscientist, researcher, and educator whose work has helped professionals understand how early experiences shape the developing brain. For more than three decades, he has studied the effects of trauma, neglect, stress, and relationships on children&rsquo;s emotional, cognitive, social, and physical development.
+            </p>
+            <p>
+              Dr. Perry is the Principal of the Neurosequential Network and an adjunct professor at La Trobe University in Australia. He developed the Neurosequential Model, a developmentally informed approach that helps educators, clinicians, and other professionals consider how a child&rsquo;s history and patterns of brain development influence behavior, learning, and regulation.
+            </p>
+            <p>
+              His work emphasizes that behavior should be understood in context. Rather than asking only, &ldquo;What is wrong with this child?&rdquo; Dr. Perry encourages adults to ask, &ldquo;What happened to this child?&rdquo; and &ldquo;What experiences does this child need now?&rdquo; This perspective helps teachers interpret behavior with greater empathy and respond in ways that promote safety, connection, regulation, and learning.
+            </p>
+            <p>
+              Dr. Perry has written and co-authored several widely read books, including <strong>The Boy Who Was Raised as a Dog</strong> and <strong>What Happened to You? Conversations on Trauma, Resilience, and Healing</strong>, co-authored with Oprah Winfrey. In this course, his work helps teacher candidates understand how trauma, adversity, supportive relationships, and repeated positive experiences influence children&rsquo;s development and readiness to learn.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 border-l-4 border-l-gold bg-gold/15 p-4 text-sm leading-relaxed text-ink sm:p-5 sm:text-base">
+        <strong class="text-accent-dark">Why Dr. Perry matters in this course:</strong> Dr. Perry helps teachers see that learning cannot be separated from brain development, emotional regulation, relationships, and a sense of safety. His work provides a compassionate and research-informed framework for understanding students whose behavior may reflect trauma, stress, or unmet developmental needs.
+      </div>
+    </section>
+
+    <!-- Footer Page-Turn Controls -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="1"
+        class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: Course at a Glance</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+        {labels.pageOf.replace('{current}', '3').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="3"
+        class="inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
+      >
+        <span>{labels.nextPage}: Module Overview</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Tactile Folded Page-Corner Curl (Top-Right -> Next Page) -->
+  <button
+    type="button"
+    data-book-goto="3"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Module Overview`}
+    class="book-corner-next print:hidden"
+  />
+</article>

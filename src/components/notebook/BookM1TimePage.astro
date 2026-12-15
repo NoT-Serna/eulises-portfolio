@@ -1,0 +1,284 @@
+---
+import { NOTEBOOK_PAGES, type NotebookLabels } from '@data/notebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = NOTEBOOK_PAGES.length;
+
+const summaryStats = [
+  { label: 'TOTAL', value: '6 hr', caption: 'for the whole module' },
+  { label: 'ACTIVITIES', value: '2 hr 55 min', caption: 'Activities 1–5' },
+  { label: 'SELF-ASSESSMENT', value: '1 hr 15 min', caption: 'Page 12' },
+];
+
+const timeBars = [
+  { label: 'Getting Started (Pages 1–5)', time: '20 min', pct: '11.4%' },
+  { label: 'Activities 1–5 (Pages 6–10)', time: '2 hr 55 min', pct: '100%' },
+  { label: 'Submit Activities (Page 11)', time: '20 min', pct: '11.4%' },
+  { label: 'Self-Assessment (Page 12)', time: '1 hr 15 min', pct: '42.9%' },
+  { label: 'Discussion (Page 13)', time: '1 hr', pct: '34.3%' },
+  { label: 'Checklist and Journal (Page 14)', time: '10 min', pct: '5.7%' },
+];
+
+const scheduleGroups = [
+  {
+    group: 'Getting Started',
+    total: '20 min',
+    rows: [
+      {
+        page: '1–5',
+        lead: '',
+        body: 'Read the module overview, explore the infographic and audio guide, and review the learning objectives, learning materials, and this plan.',
+        time: '20 min',
+      },
+    ],
+  },
+  {
+    group: 'Learning Activities',
+    total: '2 hr 55 min',
+    rows: [
+      {
+        page: '6',
+        lead: 'Activity 1: Warm-Up.',
+        body: 'Write your paragraph about an effective professor (about 150 words) and highlight the important adjectives.',
+        time: '25 min',
+      },
+      {
+        page: '7',
+        lead: 'Activity 2: Before You Read.',
+        body: 'Watch the video (about 9 minutes) and complete the True/False Video Quiz.',
+        time: '20 min',
+      },
+      {
+        page: '8',
+        lead: 'Activity 3: Active Reading.',
+        body: 'Read Chapter 1 of Slavin (2021) and complete the Key Constructs Chart for all 11 constructs.',
+        time: '1 hr 30 min',
+      },
+      {
+        page: '9',
+        lead: 'Activity 4: Principles, Theories, and Laws.',
+        body: 'Sort the 16 statements and read the explanations.',
+        time: '20 min',
+      },
+      {
+        page: '10',
+        lead: 'Activity 5: Learning Check.',
+        body: 'Answer the 12 questions and review the feedback.',
+        time: '20 min',
+      },
+    ],
+  },
+  {
+    group: 'Finish Strong',
+    total: '2 hr 45 min',
+    rows: [
+      {
+        page: '11',
+        lead: 'Submit Activities.',
+        body: 'Organize Activities 1–5 in one Word document with APA formatting and submit it.',
+        time: '20 min',
+      },
+      {
+        page: '12',
+        lead: 'Self-Assessment.',
+        body: 'Answer Questions 1–7, complete the Use of AI part, write your 200-word reflection, and submit.',
+        time: '1 hr 15 min',
+      },
+      {
+        page: '13',
+        lead: 'Discussion.',
+        body: 'Record and post your 3–5-minute introduction video, write three academic comments (100+ words, with a citation), and reply to two comments.',
+        time: '1 hr',
+      },
+      {
+        page: '14',
+        lead: 'Checklist.',
+        body: 'Confirm that everything is complete and write your Online Learning Journal entry.',
+        time: '10 min',
+      },
+    ],
+  },
+];
+
+const sessions = [
+  { name: 'Session 1', meta: 'Pages 1–7 · about 1 hr 5 min', desc: 'Getting started, Activity 1, and Activity 2' },
+  { name: 'Session 2', meta: 'Page 8 · about 1 hr 30 min', desc: 'Activity 3: reading and the Key Constructs Chart' },
+  { name: 'Session 3', meta: 'Pages 9–11 · about 1 hr', desc: 'Activities 4 and 5, then submit your activities' },
+  { name: 'Session 4', meta: 'Page 12 · about 1 hr 15 min', desc: 'Self-Assessment' },
+  { name: 'Session 5', meta: 'Pages 13–14 · about 1 hr 10 min', desc: 'Discussion, checklist, and journal' },
+];
+---
+
+<article
+  id={`${mode}-m1p5`}
+  data-book-page="7"
+  class="book-page hidden w-full bg-surface print:static! print:block!"
+>
+  <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
+        Module 1 · EDPY-300-30
+      </span>
+      <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+        Module 1 · Page 5
+      </span>
+    </div>
+    <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
+      Estimated Time
+    </h2>
+    <p class="mt-2 font-serif text-xl text-white/85 sm:text-2xl">
+      Plan your week so you can finish on time
+    </p>
+  </header>
+
+  <div class="space-y-8 p-6 sm:p-10">
+    <!-- Summary & Time Bars -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        How Long Will This Module Take?
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+      <p class="mt-4 text-base leading-relaxed text-ink">
+        Module 1 takes <strong>about 6 hours</strong> to complete. Times are estimates; you may need more or less time depending on how quickly you read and write.
+      </p>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        {summaryStats.map((stat) => (
+          <div class="border border-taupe/70 border-t-4 border-t-accent-dark bg-surface p-4">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-accent">{stat.label}</p>
+            <p class="mt-1 font-serif text-2xl font-semibold text-accent-dark sm:text-3xl">{stat.value}</p>
+            <p class="mt-0.5 text-sm text-ink-muted">{stat.caption}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-6 space-y-3.5">
+        {timeBars.map((bar) => (
+          <div>
+            <div class="flex items-baseline justify-between gap-3 text-sm sm:text-base">
+              <span class="text-ink">{bar.label}</span>
+              <strong class="shrink-0 font-semibold text-accent-dark">{bar.time}</strong>
+            </div>
+            <div class="mt-1.5 h-3 w-full overflow-hidden bg-surface-alt">
+              <div class="h-full bg-accent-dark" style={`width: ${bar.pct};`} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Time by Page Table -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Time by Page
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+      <div class="mt-5 overflow-x-auto border border-taupe/70">
+        <table class="w-full min-w-[540px] border-collapse text-left text-sm sm:text-base">
+          <thead>
+            <tr class="bg-surface-alt text-accent-dark">
+              <th class="border-b border-taupe/70 px-4 py-3 font-semibold">Page</th>
+              <th class="border-b border-taupe/70 px-4 py-3 font-semibold">What you will do</th>
+              <th class="whitespace-nowrap border-b border-taupe/70 px-4 py-3 font-semibold">Time</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-taupe/60">
+            {scheduleGroups.map((grp) => (
+              <>
+                <tr class="bg-surface">
+                  <td colspan="2" class="px-4 py-2.5 font-semibold text-accent-dark">
+                    {grp.group}
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-2.5 font-semibold text-accent-dark">
+                    {grp.total}
+                  </td>
+                </tr>
+                {grp.rows.map((row) => (
+                  <tr class="bg-canvas">
+                    <td class="whitespace-nowrap px-4 py-3 align-top font-bold text-accent">
+                      {row.page}
+                    </td>
+                    <td class="px-4 py-3 align-top text-ink">
+                      {row.lead && <strong class="font-semibold text-ink">{row.lead}</strong>}{' '}
+                      {row.body}
+                    </td>
+                    <td class="whitespace-nowrap px-4 py-3 align-top text-ink-muted">
+                      {row.time}
+                    </td>
+                  </tr>
+                ))}
+              </>
+            ))}
+            <tr class="bg-accent-dark text-white">
+              <td colspan="2" class="px-4 py-3 font-bold uppercase tracking-[0.08em]">
+                Total
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 font-bold text-gold">
+                About 6 hr
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Suggested Plan -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Suggested Plan
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+      <p class="mt-4 text-base leading-relaxed text-ink">
+        Spread the work across five sessions. Activity 3 takes the longest, so give it a session of its own.
+      </p>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {sessions.map((session) => (
+          <div class="border border-taupe/70 border-t-4 border-t-gold bg-surface p-4">
+            <p class="font-serif text-lg font-semibold text-accent-dark">{session.name}</p>
+            <p class="mt-0.5 text-xs font-bold uppercase tracking-[0.06em] text-accent">{session.meta}</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{session.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Footer Page-Turn Controls -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="6"
+        class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: Materials &amp; Activities</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+        {labels.pageOf.replace('{current}', '8').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="0"
+        class="inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
+      >
+        <span>{labels.contents}</span>
+        <span aria-hidden="true">&#8617;</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Tactile Folded Page-Corner Curl (Top-Right -> Previous Page) -->
+  <button
+    type="button"
+    data-book-goto="6"
+    title={labels.turnPageHint}
+    aria-label={`${labels.previousPage}: Materials & Activities`}
+    class="book-corner-prev print:hidden"
+  />
+</article>

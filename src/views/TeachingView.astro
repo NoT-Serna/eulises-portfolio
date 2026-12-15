@@ -25,6 +25,8 @@ const pastCourses = coursesData.courses.filter((c) => !c.current);
 const hasNotebookCourse = coursesData.courses.some((c) => Boolean(c.notebookRoute));
 
 const notebookLabels = {
+  contents: t(locale, 'notebook.contents'),
+  jumpToPage: t(locale, 'notebook.jumpToPage'),
   clickConceptHint: t(locale, 'notebook.clickConceptHint'),
   markReviewed: t(locale, 'notebook.markReviewed'),
   reviewed: t(locale, 'notebook.reviewed'),

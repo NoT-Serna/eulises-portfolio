@@ -1,0 +1,201 @@
+<!-- EDPY 300 | Start Here | Course at a Glance (reformatted to match Start Here pages) | UDC red/gold, Arial, height reporter v3 -->
+<div id="edpy300-course-info">
+<style>
+#edpy300-course-info,#edpy300-course-info *{box-sizing:border-box!important;font-style:normal!important}
+#edpy300-course-info{--red:#B7312C;--gold:#EFBD47;--goldl:#FDF5E3;--tint:#FBEFEE;--soft:#FFFAF9;--bd:#E3B9B6;--tx:#222222;
+ width:100%;max-width:1100px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:var(--tx);font-size:17px;line-height:1.6}
+#edpy300-course-info .page{background:var(--soft);border:2px solid var(--red);border-radius:20px;overflow:hidden}
+#edpy300-course-info .hdr{display:flex;align-items:center;background:var(--red);color:#fff;min-height:200px}
+#edpy300-course-info .hdr-l{flex:1 1 64%;padding:34px 20px 34px 40px}
+#edpy300-course-info .hdr-r{flex:0 0 32%;align-self:stretch;min-height:180px;background:var(--red) url("data:image/jpeg;base64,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S38zCCTyMgADmu6z5LNrSyoxpkxx4Y2pcipQk885IcOOPsrAqjyTmtaNMMBu6naPQfmKUpSqrZKUpREpSlESlKURKUpREpSlESlKURKUpREpSlESlKURKUpREpSlESlKURKUpREpSlESlKURKUpRFuH9Ny45wpxg/co/CujzLI9tr3n4UpXocCnsvm+32jvew6J5lke217z8K++ZJHtte8/ClKcCnsnb7R3vYdE8ySPba95+FPMkj22vefhSlTwKeydvtHe9h0TzJI9tr3n4U8ySPba95+FKU4FPZO32jvew6J5kke217z8KeZJHtte8/ClKjgU9lPb7R3vYdE8ySPba95+FPMkj22vefhSlOBT2Tt9o73sOi++Y5Htte8/CnmOR7bXvPwpSnAp7J2+0d72HRPMcj22vefhTzFJ9tr3n4UpUcCnsnb7R3vYdE8xSfba95+FffMUn22vefhSlTwKeydvtHe9h0TzDJ9tr3n4U8wyfba95+FKU4FPZO32jvew6J5hk+217z8KeYZPtte8/ClKcCnsnb7R3vYdE8wyfba95+FPMMn22vefhSlOBT2Tt9o73sOi++YJPts+8/CnmCT7bPvPwpSnAp7J2+0d72HRPMEn22fefhXw2GSB89r3n4UpTgU9lPb7R3vYdF1mzvj/fb95+FfU2Z9XRbXvPwpSnAp7J2+0d72HRffMkj22vefhSlKjgM2Tt9o73sOi//9k=") no-repeat center/88% auto}
+#edpy300-course-info .pill-top{display:inline-block;padding:6px 16px;background:var(--gold);color:#222;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:.4px;margin-bottom:12px}
+#edpy300-course-info h1{margin:0 0 6px;font-size:38px;line-height:1.15;color:#fff}
+#edpy300-course-info .code{margin:0 0 8px;font-size:22px;font-weight:700;color:#fff}
+#edpy300-course-info .sub{margin:0;font-size:20px;color:#fff}
+#edpy300-course-info .stripe{height:8px;background:var(--gold)}
+#edpy300-course-info .body{padding:32px}
+#edpy300-course-info h2{margin:0 0 8px;font-size:30px;line-height:1.2;color:var(--red)}
+#edpy300-course-info .bar{width:48px;height:4px;background:var(--gold);border-radius:2px;margin:0 0 16px}
+#edpy300-course-info .card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:26px;margin-bottom:24px}
+#edpy300-course-info .card p{margin:0 0 14px}
+#edpy300-course-info .card p:last-child{margin-bottom:0}
+#edpy300-course-info table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+#edpy300-course-info th,#edpy300-course-info td{padding:13px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--bd)}
+#edpy300-course-info tr:last-child th,#edpy300-course-info tr:last-child td{border-bottom:0}
+#edpy300-course-info th{width:31%;background:var(--tint);color:var(--red);font-weight:700}
+#edpy300-course-info td{background:#fff;overflow-wrap:anywhere}
+#edpy300-course-info .zoom{display:inline-block;padding:10px 20px;background:var(--red);color:#fff!important;text-decoration:none;border:2px solid var(--gold);border-radius:999px;font-weight:700}
+#edpy300-course-info .zoom:hover,#edpy300-course-info .zoom:focus{background:var(--gold);color:#222!important;text-decoration:underline}
+#edpy300-course-info ul.list{margin:6px 0 0;padding-left:26px}
+#edpy300-course-info ul.list li{margin-bottom:8px}
+#edpy300-course-info .video{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;border:1px solid var(--bd);background:#000;margin-top:18px}
+#edpy300-course-info .video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+#edpy300-course-info .vcap{margin-top:10px;font-size:15px;font-weight:700;color:var(--red)}
+#edpy300-course-info details{margin-top:16px;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+#edpy300-course-info summary{display:block;cursor:pointer;list-style:none;padding:14px 20px;background:var(--red);color:#fff;font-weight:700;font-size:17px;border-bottom:4px solid var(--gold)}
+#edpy300-course-info summary::-webkit-details-marker{display:none}
+#edpy300-course-info summary:hover,#edpy300-course-info summary:focus{text-decoration:underline}
+#edpy300-course-info .hint{font-weight:400;font-size:15px}
+#edpy300-course-info .script{padding:22px 26px;background:#fff}
+#edpy300-course-info .script p{margin:0 0 14px}
+#edpy300-course-info .script p:last-child{margin:0}
+#edpy300-course-info .script .es{padding:10px 14px;background:var(--tint);border-radius:8px;color:var(--red)}
+#edpy300-course-info .script .q{padding:10px 16px;background:var(--goldl);border-left:5px solid var(--gold);border-radius:8px;font-weight:700;color:var(--red)}
+#edpy300-course-info .closing{background:var(--red);border-radius:16px;padding:26px;text-align:center;border-bottom:8px solid var(--gold)}
+#edpy300-course-info .closing p{margin:0;color:#fff;font-size:21px;font-weight:700;line-height:1.45}
+@media (max-width:760px){
+ #edpy300-course-info .hdr{flex-direction:column;align-items:stretch}
+ #edpy300-course-info .hdr-l{padding:26px 22px 10px}
+ #edpy300-course-info .hdr-r{min-height:120px;background-size:auto 80%}
+ #edpy300-course-info h1{font-size:30px}
+ #edpy300-course-info h2{font-size:25px}
+ #edpy300-course-info .body{padding:18px}
+ #edpy300-course-info .card{padding:20px}
+ #edpy300-course-info table,#edpy300-course-info tbody,#edpy300-course-info tr,#edpy300-course-info th,#edpy300-course-info td{display:block;width:100%}
+ #edpy300-course-info th{padding-bottom:4px;border-bottom:0}
+ #edpy300-course-info td{padding-top:4px}
+ #edpy300-course-info .script{padding:18px}
+}
+</style>
+<div class="page">
+ <div class="hdr">
+  <div class="hdr-l">
+   <span class="pill-top">COURSE AT A GLANCE</span>
+   <h1>Educational Psychology</h1>
+   <p class="code">EDPY 300-28651</p>
+   <p class="sub">Understanding How Students Learn to Become More Effective Teachers</p>
+  </div>
+  <div class="hdr-r" role="img" aria-label="University of the District of Columbia, celebrating 175 years"></div>
+ </div>
+ <div class="stripe"></div>
+ <div class="body">
+
+  <div class="card">
+   <h2>Course Information</h2>
+   <div class="bar"></div>
+   <table><tbody><tr><th scope="row">Course Name</th><td>Educational Psychology</td></tr><tr><th scope="row">Course Code</th><td>EDPY 300-28651</td></tr><tr><th scope="row">Term</th><td>Spring 2027</td></tr><tr><th scope="row">Credit Hours</th><td>3</td></tr><tr><th scope="row">Course Modality</th><td>Asynchronous Online</td></tr><tr><th scope="row">Virtual Classroom</th><td><a class="zoom" href="https://udc-edu.zoom.us/j/84482434424?pwd=jLhNoxkNxjjC8DERPQ4i4weKaXVdoA.1" target="_blank" rel="noopener noreferrer">Join the Course Zoom Classroom</a></td></tr><tr><th scope="row">Course Start Date</th><td>January 11, 2027</td></tr></tbody></table>
+  </div>
+
+  <div class="card">
+   <h2>Course Description</h2>
+   <div class="bar"></div>
+   <p>Educational Psychology examines the psychological principles that influence teaching and learning across diverse educational settings. Teacher candidates explore major theories of learning, cognitive development, motivation, memory, behavior, language development, trauma-informed practices, culturally and linguistically responsive teaching, assessment, and educational technology.</p>
+   <p>Through scholarly readings, classroom applications, case studies, reflective activities, and evidence-based instructional design, candidates learn to translate educational psychology into effective teaching practices. Special emphasis is placed on understanding the whole child, creating inclusive learning environments, supporting multilingual learners, and using educational technology and artificial intelligence ethically to enhance teaching and learning.</p>
+  </div>
+
+  <div class="card">
+   <h2>Course Overview</h2>
+   <div class="bar"></div>
+   <p>Understanding how students learn is one of the most important responsibilities of an effective teacher. This course provides the scientific and practical foundation needed to make informed instructional decisions that promote student learning, engagement, development, and well-being.</p>
+   <p>Throughout the semester, teacher candidates examine how cognitive development, motivation, culture, language, relationships, trauma, assessment, behavior, and technology influence learning. Candidates learn to interpret classroom situations through an educational psychology lens and apply research-based strategies to create equitable, culturally and linguistically responsive learning experiences.</p>
+   <p>Rather than studying theories in isolation, candidates continually connect research to authentic classroom practice through reflection, lesson analysis, instructional planning, collaborative learning, case studies, and classroom-based applications.</p>
+   <div class="video"><iframe src="https://www.youtube.com/embed/x01u2CC3zE0?si=cXriQpUwrw7uFUFL" title="Course Overview Video, Educational Psychology, EDPY 300" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+   <div class="vcap">Course Overview Video &mdash; Educational Psychology, EDPY 300</div>
+   <details>
+    <summary>&#9656; Prefer to read? Click to open the video script <span class="hint">(click again to close)</span></summary>
+    <div class="script">
+<p class="es" lang="es">Buenos días, buenas tardes o buenas noches, estimados y estimadas colegas. Bienvenidos a mi curso de Psicología Educativa.</p>
+<p>Good morning, good afternoon, or good evening, dear colleagues. Welcome to my Educational Psychology course.</p>
+<p>Let’s begin with a question:</p>
+<p class="q">What if understanding how students learn could transform the way you teach?</p>
+<p>Picture a student in your classroom. Let’s call him César. He has not turned in homework for two weeks. During independent work, he puts his head down, and when a classmate asks to borrow a pencil, he snaps at her.</p>
+<p>What do you see? A student who does not care? A behavior problem?</p>
+<p>Now consider other possibilities.</p>
+<p>Maybe César is a multilingual learner who understands the content but cannot yet demonstrate his understanding in written English. Maybe his family has moved three times this year. Maybe he studied hard for his last test, failed anyway, and decided that it was safer not to try than to try and fail again.</p>
+<p>Same behavior. Very different explanations. And each explanation may lead us to a very different response as educators.</p>
+<p>This is where educational psychology becomes particularly relevant to our teaching practice.</p>
+<p>Educational psychology is the study of how people learn and develop and how this knowledge informs teaching. It provides us with a scientific foundation for understanding our students and making informed pedagogical decisions.</p>
+<p>As educators, we do much more than teach academic content. Every day, we interact with individuals whose learning is influenced by their cognitive development, emotions, motivation, relationships, cultural backgrounds, linguistic experiences, and personal circumstances.</p>
+<p>Understanding these influences allows us to examine our own assumptions about students and reconsider some of the decisions we make in our classrooms.</p>
+<p>In this course, we approach educational psychology from a culturally and linguistically responsive perspective. Culture and language are integral to how students think, communicate, construct knowledge, develop identities, and experience education.</p>
+<p>We must also recognize that understanding educational theories has limited value if we cannot connect them to our teaching practice. Throughout this course, I invite you to examine your own experiences as educators, question established practices, and use research to inform your pedagogical decisions.</p>
+<p>Artificial intelligence will also be part of our learning experience. We will use it as a thinking partner to explore ideas, examine different perspectives, and strengthen our professional judgment without surrendering our responsibility to think critically.</p>
+<p>Now, let’s return to César.</p>
+<p>When we encounter a student like César, rather than immediately asking, “What is wrong with this student?” we can ask:</p>
+<p class="q">“What might explain this behavior?”</p>
+<p class="q">“What does this student need?”</p>
+<p class="q">“And what can I do, as an educator, to support his learning and development?”</p>
+<p>These questions encourage us to move beyond our initial interpretations and develop a deeper understanding of the children we teach.</p>
+<p>That is the spirit in which I invite you to approach this course: with curiosity, intellectual openness, critical thinking, and a willingness to reconsider what you already know about teaching and learning.</p>
+<p class="q">So, what if understanding how students learn could transform the way you teach?</p>
+<p>Let’s find out together.</p>
+<p>Welcome to Educational Psychology.</p>
+    </div>
+   </details>
+  </div>
+
+  <div class="card">
+   <h2>Why This Course Matters</h2>
+   <div class="bar"></div>
+   <p>Teachers do more than deliver academic content. They must understand how students think, learn, remember, communicate, develop, regulate emotions, and respond to their environments.</p>
+   <p>Educational Psychology prepares teacher candidates to:</p>
+   <ul class="list"><li>Understand how children and adolescents learn and develop.</li><li>Apply major learning and developmental theories to classroom decision-making.</li><li>Design engaging, developmentally appropriate, and research-based instruction.</li><li>Support culturally, linguistically, academically, and developmentally diverse learners.</li><li>Create safe, inclusive, relationship-centered, and trauma-informed learning environments.</li><li>Foster motivation, resilience, metacognition, and self-regulated learning.</li><li>Interpret student behavior by considering developmental, cultural, linguistic, emotional, and environmental factors.</li><li>Use educational technology and artificial intelligence ethically and responsibly to enhance teaching and learning.</li></ul>
+  </div>
+
+  <div class="closing"><p>What if understanding how students learn could transform the way you teach?</p></div>
+
+ </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("edpy300-course-info");
+  if (!root || window === window.top) return;
+  try { document.documentElement.style.overflowY = "hidden"; document.body.style.overflowY = "hidden"; } catch (e) {}
+  var origin = "*";
+  try { if (document.referrer) origin = new URL(document.referrer).origin; } catch (e) {}
+  var bandW = -1, tallest = 0, last = 0, pending = false, paused = false;
+  function contentHeight() {
+    var y = window.pageYOffset || 0;
+    return Math.ceil(Math.max(root.getBoundingClientRect().bottom, document.body.getBoundingClientRect().bottom) + y);
+  }
+  var hist = [];
+  function post(h) {
+    var w0 = root.offsetWidth;
+    hist.push([h, w0, Date.now()]);
+    if (hist.length > 8) hist.shift();
+    var n = hist.length, bounces = 0;
+    for (var i = 2; i < n; i++) {
+      if (hist[i][0] === hist[i - 2][0] && hist[i][0] !== hist[i - 1][0] && hist[i][1] === hist[i - 2][1] && hist[i][2] - hist[i - 2][2] < 2000) bounces++;
+    }
+    if (bounces >= 3) paused = true;
+    if (paused) return;
+    var w = window;
+    try { while (w !== window.top) { w = w.parent; w.postMessage({ type: "bb-auto-resize", height: h }, origin); } } catch (e) {}
+  }
+  function send(force) {
+    var w = root.offsetWidth, h = contentHeight();
+    if (force || Math.abs(w - bandW) > 40) { bandW = w; tallest = 0; }
+    if (h > tallest) tallest = h;
+    if (tallest !== last || force) { last = tallest; post(tallest); }
+  }
+  function soon(force) {
+    if (pending && !force) return;
+    pending = true;
+    setTimeout(function () { pending = false; send(force); }, 30);
+  }
+  function wake() { paused = false; hist = []; }
+  var settleT = null, settles = [];
+  function settle() {
+    var now = Date.now();
+    settles = settles.filter(function (t) { return now - t < 3000; });
+    if (root.offsetWidth !== bandW && settles.length < 2) { settles.push(now); send(true); }
+  }
+  var lastW = root.offsetWidth;
+  window.addEventListener("resize", function () {
+    var w = root.offsetWidth;
+    if (Math.abs(w - lastW) > 40) { lastW = w; wake(); }
+    soon(false);
+    clearTimeout(settleT); settleT = setTimeout(settle, 350);
+  });
+  window.addEventListener("load", function () { soon(true); setTimeout(function () { send(true); }, 600); });
+  if (window.ResizeObserver) { new ResizeObserver(function () { soon(false); }).observe(root); }
+  root.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("button, label, input, select, summary, a")) { wake(); setTimeout(function () { send(true); }, 80); }
+  });
+  root.addEventListener("toggle", function () { wake(); setTimeout(function () { send(true); }, 80); }, true);
+  root.addEventListener("input", function () { soon(false); });
+  soon(true);
+})();
+
+</script>
+</div>

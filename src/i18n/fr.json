@@ -85,7 +85,9 @@
     "openBook": "Ouvrir le Livre Interactif",
     "closeBook": "Fermer le Livre",
     "focusMode": "Mode Lecture",
-    "turnPageHint": "Cliquer pour tourner la page"
+    "turnPageHint": "Cliquer pour tourner la page",
+    "contents": "Sommaire",
+    "jumpToPage": "Aller à la page"
   },
   "service": {
     "eyebrow": "Engagement Universitaire",

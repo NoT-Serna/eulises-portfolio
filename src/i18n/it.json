@@ -85,7 +85,9 @@
     "openBook": "Apri Libro Interattivo",
     "closeBook": "Chiudi Libro",
     "focusMode": "Modalità Lettura",
-    "turnPageHint": "Clicca per voltare pagina"
+    "turnPageHint": "Clicca per voltare pagina",
+    "contents": "Indice",
+    "jumpToPage": "Vai alla pagina"
   },
   "service": {
     "eyebrow": "Servizio alla Comunità Accademica",

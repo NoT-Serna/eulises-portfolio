@@ -1,0 +1,104 @@
+<!-- MODULE 1 – PAGE 5: ESTIMATED TIME -->
+<div id="m1p5" style="width:100%; max-width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:17px; line-height:1.65; color:#2B2B2B; background:#F6F2F2; border:1px solid #D8C6C8; border-radius:14px; overflow:hidden; margin:0 auto;">
+
+  <!-- HEADER -->
+  <div style="background:#7A0019; padding:28px 44px 34px; color:#ffffff;">
+    <div style="overflow:hidden; margin-bottom:18px;">
+      <span style="float:left; display:inline-block; background:#F8E3E6; color:#5E0A16; font-weight:bold; font-size:15px; letter-spacing:0.5px; padding:6px 16px; border-radius:20px;">Module 1</span>
+      <span style="float:right; display:inline-block; background:#ffffff; color:#7A0019; font-weight:bold; font-size:15px; padding:6px 16px; border-radius:20px;">Page 5</span>
+    </div>
+    <h1 style="margin:0; font-size:38px; font-weight:700; line-height:1.2; color:#ffffff;">Estimated Time</h1>
+    <p style="margin:10px 0 0; font-size:27px; line-height:1.3; color:#F8E3E6;">Plan your week so you can finish on time</p>
+  </div>
+
+  <!-- STRIPE -->
+  <div style="height:6px; background:#D98C96;"></div>
+
+  <!-- CONTENT -->
+  <div style="padding:32px 44px 36px;">
+
+    <!-- SUMMARY -->
+    <div style="background:#ffffff; border:1px solid #E6D9DA; border-radius:14px; padding:26px 28px; box-sizing:border-box;">
+      <h2 style="margin:0; font-size:30px; font-weight:700; line-height:1.25; color:#4A0010;">How Long Will This Module Take?</h2>
+      <div style="width:48px; height:4px; background:#D98C96; border-radius:2px; margin:10px 0 18px;"></div>
+      <p style="margin:0 0 18px;">Module 1 takes <strong>about 6 hours</strong> to complete. Times are estimates; you may need more or less time depending on how quickly you read and write.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; margin:0 0 22px;">
+        <div style="flex:1 1 200px; box-sizing:border-box; background:#FBF2F3; border:1px solid #E6D9DA; border-top:4px solid #7A0019; border-radius:10px; padding:14px 18px;">
+          <p style="margin:0; font-size:14px; font-weight:bold; letter-spacing:0.5px; color:#B03A48;">TOTAL</p>
+          <p style="margin:2px 0 0; font-size:30px; font-weight:700; line-height:1.2; color:#4A0010;">6 hr</p>
+          <p style="margin:2px 0 0; font-size:15px;">for the whole module</p>
+        </div>
+        <div style="flex:1 1 200px; box-sizing:border-box; background:#FBF2F3; border:1px solid #E6D9DA; border-top:4px solid #7A0019; border-radius:10px; padding:14px 18px;">
+          <p style="margin:0; font-size:14px; font-weight:bold; letter-spacing:0.5px; color:#B03A48;">ACTIVITIES</p>
+          <p style="margin:2px 0 0; font-size:30px; font-weight:700; line-height:1.2; color:#4A0010;">2 hr 55 min</p>
+          <p style="margin:2px 0 0; font-size:15px;">Activities 1&ndash;5</p>
+        </div>
+        <div style="flex:1 1 200px; box-sizing:border-box; background:#FBF2F3; border:1px solid #E6D9DA; border-top:4px solid #7A0019; border-radius:10px; padding:14px 18px;">
+          <p style="margin:0; font-size:14px; font-weight:bold; letter-spacing:0.5px; color:#B03A48;">SELF-ASSESSMENT</p>
+          <p style="margin:2px 0 0; font-size:30px; font-weight:700; line-height:1.2; color:#4A0010;">1 hr 15 min</p>
+          <p style="margin:2px 0 0; font-size:15px;">Page 12</p>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; gap:10px; font-size:16px;"><span>Getting Started (Pages 1&ndash;5)</span><strong style="color:#4A0010; white-space:nowrap;">20 min</strong></div>
+          <div style="height:14px; background:#FBF2F3; border-radius:7px; margin-top:4px;"><div style="height:100%; width:11.4%; background:#7A0019; border-radius:7px;"></div></div>
+        </div><div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; gap:10px; font-size:16px;"><span>Activities 1&ndash;5 (Pages 6&ndash;10)</span><strong style="color:#4A0010; white-space:nowrap;">2 hr 55 min</strong></div>
+          <div style="height:14px; background:#FBF2F3; border-radius:7px; margin-top:4px;"><div style="height:100%; width:100.0%; background:#7A0019; border-radius:7px;"></div></div>
+        </div><div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; gap:10px; font-size:16px;"><span>Submit Activities (Page 11)</span><strong style="color:#4A0010; white-space:nowrap;">20 min</strong></div>
+          <div style="height:14px; background:#FBF2F3; border-radius:7px; margin-top:4px;"><div style="height:100%; width:11.4%; background:#7A0019; border-radius:7px;"></div></div>
+        </div><div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; gap:10px; font-size:16px;"><span>Self-Assessment (Page 12)</span><strong style="color:#4A0010; white-space:nowrap;">1 hr 15 min</strong></div>
+          <div style="height:14px; background:#FBF2F3; border-radius:7px; margin-top:4px;"><div style="height:100%; width:42.9%; background:#7A0019; border-radius:7px;"></div></div>
+        </div><div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; gap:10px; font-size:16px;"><span>Discussion (Page 13)</span><strong style="color:#4A0010; white-space:nowrap;">1 hr</strong></div>
+          <div style="height:14px; background:#FBF2F3; border-radius:7px; margin-top:4px;"><div style="height:100%; width:34.3%; background:#7A0019; border-radius:7px;"></div></div>
+        </div><div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; gap:10px; font-size:16px;"><span>Checklist and Journal (Page 14)</span><strong style="color:#4A0010; white-space:nowrap;">10 min</strong></div>
+          <div style="height:14px; background:#FBF2F3; border-radius:7px; margin-top:4px;"><div style="height:100%; width:5.7%; background:#7A0019; border-radius:7px;"></div></div>
+        </div>
+    </div>
+
+    <!-- TIME BY PAGE -->
+    <div style="background:#ffffff; border:1px solid #E6D9DA; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 style="margin:0; font-size:30px; font-weight:700; line-height:1.25; color:#4A0010;">Time by Page</h2>
+      <div style="width:48px; height:4px; background:#D98C96; border-radius:2px; margin:10px 0 18px;"></div>
+      <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:16px;">
+        <thead><tr><th style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#F8E3E6; color:#5E0A16; text-align:left;">Page</th><th style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#F8E3E6; color:#5E0A16; text-align:left;">What you will do</th><th style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#F8E3E6; color:#5E0A16; text-align:left; white-space:nowrap;">Time</th></tr></thead>
+        <tbody><tr><td colspan="2" style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#FBF2F3; font-weight:bold; color:#4A0010;">Getting Started</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#FBF2F3; font-weight:bold; color:#4A0010; white-space:nowrap;">20 min</td></tr><tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap; font-weight:bold; color:#5E0A16;">1&ndash;5</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;">Read the module overview, explore the infographic and audio guide, and review the learning objectives, learning materials, and this plan.</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap;">20 min</td></tr><tr><td colspan="2" style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#FBF2F3; font-weight:bold; color:#4A0010;">Learning Activities</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#FBF2F3; font-weight:bold; color:#4A0010; white-space:nowrap;">2 hr 55 min</td></tr><tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap; font-weight:bold; color:#5E0A16;">6</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Activity 1: Warm-Up.</strong> Write your paragraph about an effective professor (about 150 words) and highlight the important adjectives.</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap;">25 min</td></tr><tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap; font-weight:bold; color:#5E0A16;">7</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Activity 2: Before You Read.</strong> Watch the video (about 9 minutes) and complete the True/False Video Quiz.</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap;">20 min</td></tr><tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap; font-weight:bold; color:#5E0A16;">8</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Activity 3: Active Reading.</strong> Read Chapter 1 of Slavin (2021) and complete the Key Constructs Chart for all 11 constructs.</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap;">1 hr 30 min</td></tr><tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap; font-weight:bold; color:#5E0A16;">9</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Activity 4: Principles, Theories, and Laws.</strong> Sort the 16 statements and read the explanations.</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap;">20 min</td></tr><tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap; font-weight:bold; color:#5E0A16;">10</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Activity 5: Learning Check.</strong> Answer the 12 questions and review the feedback.</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap;">20 min</td></tr><tr><td colspan="2" style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#FBF2F3; font-weight:bold; color:#4A0010;">Finish Strong</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#FBF2F3; font-weight:bold; color:#4A0010; white-space:nowrap;">2 hr 45 min</td></tr><tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap; font-weight:bold; color:#5E0A16;">11</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Submit Activities.</strong> Organize Activities 1&ndash;5 in one Word document with APA formatting and submit it.</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap;">20 min</td></tr><tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap; font-weight:bold; color:#5E0A16;">12</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Self-Assessment.</strong> Answer Questions 1&ndash;7, complete the Use of AI part, write your 200-word reflection, and submit.</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap;">1 hr 15 min</td></tr><tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap; font-weight:bold; color:#5E0A16;">13</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Discussion.</strong> Record and post your 3&ndash;5-minute introduction video, write three academic comments (100+ words, with a citation), and reply to two comments.</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap;">1 hr</td></tr><tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap; font-weight:bold; color:#5E0A16;">14</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Checklist.</strong> Confirm that everything is complete and write your Online Learning Journal entry.</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; white-space:nowrap;">10 min</td></tr><tr><td colspan="2" style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#7A0019; color:#ffffff; font-weight:bold;">Total</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#7A0019; color:#ffffff; font-weight:bold; white-space:nowrap;">About 6 hr</td></tr></tbody>
+      </table>
+      </div>
+    </div>
+
+    <!-- SUGGESTED PLAN -->
+    <div style="background:#ffffff; border:1px solid #E6D9DA; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 style="margin:0; font-size:30px; font-weight:700; line-height:1.25; color:#4A0010;">Suggested Plan</h2>
+      <div style="width:48px; height:4px; background:#D98C96; border-radius:2px; margin:10px 0 18px;"></div>
+      <p style="margin:0 0 16px;">Spread the work across five sessions. Activity 3 takes the longest, so give it a session of its own.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px;"><div style="flex:1 1 220px; box-sizing:border-box; background:#ffffff; border:1px solid #E6D9DA; border-radius:10px; padding:14px 16px;">
+          <p style="margin:0; font-size:19px; font-weight:700; color:#4A0010;">Session 1</p>
+          <p style="margin:0; font-size:15px; font-weight:bold; color:#B03A48;">Pages 1&ndash;7 &middot; about 1 hr 5 min</p>
+          <p style="margin:6px 0 0; font-size:16px;">Getting started, Activity 1, and Activity 2</p>
+        </div><div style="flex:1 1 220px; box-sizing:border-box; background:#ffffff; border:1px solid #E6D9DA; border-radius:10px; padding:14px 16px;">
+          <p style="margin:0; font-size:19px; font-weight:700; color:#4A0010;">Session 2</p>
+          <p style="margin:0; font-size:15px; font-weight:bold; color:#B03A48;">Page 8 &middot; about 1 hr 30 min</p>
+          <p style="margin:6px 0 0; font-size:16px;">Activity 3: reading and the Key Constructs Chart</p>
+        </div><div style="flex:1 1 220px; box-sizing:border-box; background:#ffffff; border:1px solid #E6D9DA; border-radius:10px; padding:14px 16px;">
+          <p style="margin:0; font-size:19px; font-weight:700; color:#4A0010;">Session 3</p>
+          <p style="margin:0; font-size:15px; font-weight:bold; color:#B03A48;">Pages 9&ndash;11 &middot; about 1 hr</p>
+          <p style="margin:6px 0 0; font-size:16px;">Activities 4 and 5, then submit your activities</p>
+        </div><div style="flex:1 1 220px; box-sizing:border-box; background:#ffffff; border:1px solid #E6D9DA; border-radius:10px; padding:14px 16px;">
+          <p style="margin:0; font-size:19px; font-weight:700; color:#4A0010;">Session 4</p>
+          <p style="margin:0; font-size:15px; font-weight:bold; color:#B03A48;">Page 12 &middot; about 1 hr 15 min</p>
+          <p style="margin:6px 0 0; font-size:16px;">Self-Assessment</p>
+        </div><div style="flex:1 1 220px; box-sizing:border-box; background:#ffffff; border:1px solid #E6D9DA; border-radius:10px; padding:14px 16px;">
+          <p style="margin:0; font-size:19px; font-weight:700; color:#4A0010;">Session 5</p>
+          <p style="margin:0; font-size:15px; font-weight:bold; color:#B03A48;">Pages 13&ndash;14 &middot; about 1 hr 10 min</p>
+          <p style="margin:6px 0 0; font-size:16px;">Discussion, checklist, and journal</p>
+        </div></div>
+    </div>
+
+  </div>
+</div>

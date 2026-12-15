@@ -1,0 +1,270 @@
+---
+import { Image } from 'astro:assets';
+import { edpy300Udc175 } from '@assets/images/index';
+import { NOTEBOOK_PAGES, type NotebookLabels } from '@data/notebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = NOTEBOOK_PAGES.length;
+const youtubeSrc = 'https://www.youtube.com/embed/x01u2CC3zE0?si=cXriQpUwrw7uFUFL';
+
+const courseInfoRows = [
+  { label: 'Course Name', value: 'Educational Psychology' },
+  { label: 'Course Code', value: 'EDPY 300-28651' },
+  { label: 'Term', value: 'Spring 2027' },
+  { label: 'Credit Hours', value: '3' },
+  { label: 'Course Modality', value: 'Asynchronous Online' },
+  {
+    label: 'Virtual Classroom',
+    zoomUrl: 'https://udc-edu.zoom.us/j/84482434424?pwd=jLhNoxkNxjjC8DERPQ4i4weKaXVdoA.1',
+    zoomLabel: 'Join the Course Zoom Classroom',
+  },
+  { label: 'Course Start Date', value: 'January 11, 2027' },
+];
+
+const whyCourseMatters = [
+  'Understand how children and adolescents learn and develop.',
+  'Apply major learning and developmental theories to classroom decision-making.',
+  'Design engaging, developmentally appropriate, and research-based instruction.',
+  'Support culturally, linguistically, academically, and developmentally diverse learners.',
+  'Create safe, inclusive, relationship-centered, and trauma-informed learning environments.',
+  'Foster motivation, resilience, metacognition, and self-regulated learning.',
+  'Interpret student behavior by considering developmental, cultural, linguistic, emotional, and environmental factors.',
+  'Use educational technology and artificial intelligence ethically and responsibly to enhance teaching and learning.',
+];
+---
+
+<article
+  id={`${mode}-intro`}
+  data-book-page="1"
+  class="book-page hidden w-full bg-surface print:static! print:block! print:break-after-page"
+>
+  <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
+        Start Here · Course at a Glance
+      </span>
+      <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+        EDPY 300-28651 · Spring 2027
+      </span>
+    </div>
+
+    <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
+          Educational Psychology
+        </h2>
+        <p class="mt-2 font-serif text-xl text-white/85 sm:text-2xl">
+          Understanding How Students Learn to Become More Effective Teachers
+        </p>
+      </div>
+      <div class="shrink-0 self-start sm:self-center">
+        <Image
+          src={edpy300Udc175}
+          alt="University of the District of Columbia, celebrating 175 years"
+          width={243}
+          height={118}
+          loading="lazy"
+          class="h-16 w-auto border border-white/25 bg-accent/40 p-1.5 sm:h-20"
+        />
+      </div>
+    </div>
+  </header>
+
+  <div class="space-y-8 p-6 sm:p-10">
+    <!-- Course Information Table -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Course Information
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+      <div class="mt-5 overflow-hidden border border-taupe/70 bg-surface">
+        <table class="w-full border-collapse text-left text-sm sm:text-base">
+          <tbody class="divide-y divide-taupe/60">
+            {courseInfoRows.map((row) => (
+              <tr class="flex flex-col sm:table-row">
+                <th
+                  scope="row"
+                  class="bg-surface-alt/70 px-4 py-2.5 font-semibold text-accent-dark sm:w-[32%] sm:px-5 sm:py-3.5"
+                >
+                  {row.label}
+                </th>
+                <td class="bg-canvas px-4 py-3 text-ink sm:px-5 sm:py-3.5">
+                  {row.zoomUrl ? (
+                    <a
+                      href={row.zoomUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 border-2 border-gold bg-accent px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-white no-underline transition-colors hover:bg-gold hover:text-ink"
+                    >
+                      <span>{row.zoomLabel}</span>
+                      <span aria-hidden="true">&nearr;</span>
+                    </a>
+                  ) : (
+                    row.value
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Course Description -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Course Description
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+      <div class="mt-4 space-y-4 text-base leading-relaxed text-ink">
+        <p>
+          Educational Psychology examines the psychological principles that influence teaching and learning across diverse educational settings. Teacher candidates explore major theories of learning, cognitive development, motivation, memory, behavior, language development, trauma-informed practices, culturally and linguistically responsive teaching, assessment, and educational technology.
+        </p>
+        <p>
+          Through scholarly readings, classroom applications, case studies, reflective activities, and evidence-based instructional design, candidates learn to translate educational psychology into effective teaching practices. Special emphasis is placed on understanding the whole child, creating inclusive learning environments, supporting multilingual learners, and using educational technology and artificial intelligence ethically to enhance teaching and learning.
+        </p>
+      </div>
+    </section>
+
+    <!-- Course Overview + Video + Collapsible Script -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Course Overview
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+      <div class="mt-4 space-y-4 text-base leading-relaxed text-ink">
+        <p>
+          Understanding how students learn is one of the most important responsibilities of an effective teacher. This course provides the scientific and practical foundation needed to make informed instructional decisions that promote student learning, engagement, development, and well-being.
+        </p>
+        <p>
+          Throughout the semester, teacher candidates examine how cognitive development, motivation, culture, language, relationships, trauma, assessment, behavior, and technology influence learning. Candidates learn to interpret classroom situations through an educational psychology lens and apply research-based strategies to create equitable, culturally and linguistically responsive learning experiences.
+        </p>
+        <p>
+          Rather than studying theories in isolation, candidates continually connect research to authentic classroom practice through reflection, lesson analysis, instructional planning, collaborative learning, case studies, and classroom-based applications.
+        </p>
+      </div>
+
+      <!-- YouTube Video Embed (lazy-loaded on page visit) -->
+      <div class="mt-6 bg-accent-dark p-4 text-white sm:p-6">
+        <div class="relative aspect-video w-full overflow-hidden border border-white/20 bg-black">
+          <iframe
+            data-lazy-iframe={youtubeSrc}
+            title="Course Overview Video, Educational Psychology, EDPY 300"
+            class="absolute inset-0 h-full w-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          />
+        </div>
+        <p class="mt-3 text-sm font-semibold text-gold">
+          Course Overview Video &mdash; Educational Psychology, EDPY 300
+        </p>
+
+        <details class="mt-4">
+          <summary class="inline-flex cursor-pointer list-none items-center gap-2 bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-gold-hover">
+            <span aria-hidden="true">&#9656;</span>
+            <span>Prefer to read? Open the video script</span>
+          </summary>
+          <div class="mt-4 space-y-3 border border-taupe/60 bg-canvas p-5 text-sm leading-relaxed text-ink sm:p-6">
+            <p class="border-l-4 border-l-accent bg-surface p-3 font-medium text-accent-dark" lang="es">
+              Buenos d&iacute;as, buenas tardes o buenas noches, estimados y estimadas colegas. Bienvenidos a mi curso de Psicolog&iacute;a Educativa.
+            </p>
+            <p>Good morning, good afternoon, or good evening, dear colleagues. Welcome to my Educational Psychology course.</p>
+            <p>Let&rsquo;s begin with a question:</p>
+            <p class="border-l-4 border-l-gold bg-gold/15 px-4 py-2.5 font-semibold text-accent-dark">
+              What if understanding how students learn could transform the way you teach?
+            </p>
+            <p>Picture a student in your classroom. Let&rsquo;s call him C&eacute;sar. He has not turned in homework for two weeks. During independent work, he puts his head down, and when a classmate asks to borrow a pencil, he snaps at her.</p>
+            <p>What do you see? A student who does not care? A behavior problem?</p>
+            <p>Now consider other possibilities.</p>
+            <p>Maybe C&eacute;sar is a multilingual learner who understands the content but cannot yet demonstrate his understanding in written English. Maybe his family has moved three times this year. Maybe he studied hard for his last test, failed anyway, and decided that it was safer not to try than to try and fail again.</p>
+            <p>Same behavior. Very different explanations. And each explanation may lead us to a very different response as educators.</p>
+            <p>This is where educational psychology becomes particularly relevant to our teaching practice.</p>
+            <p>Educational psychology is the study of how people learn and develop and how this knowledge informs teaching. It provides us with a scientific foundation for understanding our students and making informed pedagogical decisions.</p>
+            <p>As educators, we do much more than teach academic content. Every day, we interact with individuals whose learning is influenced by their cognitive development, emotions, motivation, relationships, cultural backgrounds, linguistic experiences, and personal circumstances.</p>
+            <p>Understanding these influences allows us to examine our own assumptions about students and reconsider some of the decisions we make in our classrooms.</p>
+            <p>In this course, we approach educational psychology from a culturally and linguistically responsive perspective. Culture and language are integral to how students think, communicate, construct knowledge, develop identities, and experience education.</p>
+            <p>We must also recognize that understanding educational theories has limited value if we cannot connect them to our teaching practice. Throughout this course, I invite you to examine your own experiences as educators, question established practices, and use research to inform your pedagogical decisions.</p>
+            <p>Artificial intelligence will also be part of our learning experience. We will use it as a thinking partner to explore ideas, examine different perspectives, and strengthen our professional judgment without surrendering our responsibility to think critically.</p>
+            <p>Now, let&rsquo;s return to C&eacute;sar.</p>
+            <p>When we encounter a student like C&eacute;sar, rather than immediately asking, &ldquo;What is wrong with this student?&rdquo; we can ask:</p>
+            <p class="border-l-4 border-l-gold bg-gold/15 px-4 py-2 font-semibold text-accent-dark">&ldquo;What might explain this behavior?&rdquo;</p>
+            <p class="border-l-4 border-l-gold bg-gold/15 px-4 py-2 font-semibold text-accent-dark">&ldquo;What does this student need?&rdquo;</p>
+            <p class="border-l-4 border-l-gold bg-gold/15 px-4 py-2 font-semibold text-accent-dark">&ldquo;And what can I do, as an educator, to support his learning and development?&rdquo;</p>
+            <p>These questions encourage us to move beyond our initial interpretations and develop a deeper understanding of the children we teach.</p>
+            <p>That is the spirit in which I invite you to approach this course: with curiosity, intellectual openness, critical thinking, and a willingness to reconsider what you already know about teaching and learning.</p>
+            <p class="border-l-4 border-l-gold bg-gold/15 px-4 py-2.5 font-semibold text-accent-dark">
+              So, what if understanding how students learn could transform the way you teach?
+            </p>
+            <p>Let&rsquo;s find out together.</p>
+            <p class="font-medium text-accent-dark">Welcome to Educational Psychology.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Why This Course Matters -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Why This Course Matters
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+      <p class="mt-4 text-base leading-relaxed text-ink">
+        Teachers do more than deliver academic content. They must understand how students think, learn, remember, communicate, develop, regulate emotions, and respond to their environments.
+      </p>
+      <p class="mt-3 text-base font-medium text-accent-dark">
+        Educational Psychology prepares teacher candidates to:
+      </p>
+      <ul class="mt-3 list-disc space-y-2 pl-6 text-base leading-relaxed text-ink">
+        {whyCourseMatters.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Closing Quote Banner -->
+    <div class="border-b-[6px] border-b-gold bg-accent px-6 py-7 text-center text-white sm:px-10">
+      <p class="font-serif text-xl font-medium leading-snug text-white sm:text-2xl">
+        What if understanding how students learn could transform the way you teach?
+      </p>
+    </div>
+
+    <!-- Footer Page-Turn Controls -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="0"
+        class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.contents}</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+        {labels.pageOf.replace('{current}', '2').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="2"
+        class="inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
+      >
+        <span>{labels.nextPage}: Featured Scholars</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Tactile Folded Page-Corner Curl (Top-Right -> Next Page) -->
+  <button
+    type="button"
+    data-book-goto="2"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Featured Scholars`}
+    class="book-corner-next print:hidden"
+  />
+</article>

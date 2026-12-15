@@ -1,0 +1,333 @@
+---
+import { Image } from 'astro:assets';
+import { edpy300Ch1 } from '@assets/images/index';
+import { NOTEBOOK_PAGES, type NotebookLabels } from '@data/notebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = NOTEBOOK_PAGES.length;
+
+const startHereActivities = [
+  {
+    number: '1',
+    eyebrow: 'Activity 1 · Warm-Up',
+    title: 'Building Background Knowledge',
+    meta: 'Page 6 · MLO 1.1 · 1.2 · 1.4',
+    points: '20 pts',
+  },
+];
+
+const learnAndApplyActivities = [
+  {
+    number: '2',
+    eyebrow: 'Activity 2 · Before You Read',
+    title: 'Video Preview and True/False Quiz',
+    meta: 'Page 7 · MLO 1.1 · 1.2 · 1.3 · 1.4',
+    points: '25 pts',
+  },
+  {
+    number: '3',
+    eyebrow: 'Activity 3 · Active Reading',
+    title: 'Key Constructs Chart',
+    meta: 'Page 8 · MLO 1.1 · 1.2 · 1.3 · 1.5',
+    points: '30 pts',
+  },
+  {
+    number: '4',
+    eyebrow: 'Activity 4 · Drag-and-Drop Sort',
+    title: 'Principles, Theories, and Laws',
+    meta: 'Page 9 · MLO 1.1 · 1.3 · 1.5',
+    points: '15 pts',
+  },
+  {
+    number: '5',
+    eyebrow: 'Activity 5 · Self-Graded Quiz',
+    title: 'Learning Check',
+    meta: 'Page 10 · MLO 1.1 · 1.2 · 1.3',
+    points: '12 pts',
+  },
+];
+
+const assessments = [
+  {
+    icon: 'submit',
+    eyebrow: 'Submit',
+    title: 'Module Submission: Final Word Document (Activities 1–5)',
+    meta: 'Page 11 · MLO 1.1 · 1.2 · 1.3 · 1.4 · 1.5',
+    points: '102 pts',
+  },
+  {
+    icon: 'assess',
+    eyebrow: 'Assess',
+    title: 'Self-Assessment',
+    meta: 'Page 12 · MLO 1.1 · 1.2 · 1.3 · 1.4 · 1.5',
+    points: '50 pts',
+  },
+  {
+    icon: 'discuss',
+    eyebrow: 'Discuss',
+    title: 'Discussion: Getting to Know Each Other',
+    meta: 'Page 13 · MLO 1.2 · 1.4 · 1.5',
+    points: '50 pts',
+  },
+] as const;
+---
+
+<article
+  id={`${mode}-m1p4`}
+  data-book-page="6"
+  class="book-page hidden w-full bg-surface print:static! print:block! print:break-after-page"
+>
+  <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
+        Module 1 · EDPY-300-30
+      </span>
+      <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+        Module 1 · Page 4
+      </span>
+    </div>
+    <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
+      Module Overview: Learning Materials, Activities, and Assessments
+    </h2>
+    <p class="mt-2 font-serif text-lg text-white/85 sm:text-xl">
+      The following materials, activities, and assessments have been intentionally designed to help you engage with the content, learn by doing, and demonstrate your learning.
+    </p>
+  </header>
+
+  <div class="space-y-8 p-6 sm:p-10">
+    <!-- Row 1: Read + Watch & Listen -->
+    <div class="grid gap-6 lg:grid-cols-12">
+      <!-- Read -->
+      <section class="flex flex-col border border-taupe/60 bg-canvas p-6 sm:p-7 lg:col-span-6">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-accent-dark text-gold" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          </span>
+          <h3 class="font-serif text-2xl font-medium text-accent-dark">Read</h3>
+        </div>
+        <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+        <p class="text-base font-semibold leading-snug text-ink">
+          Slavin, R. E. (2021). Educational Psychology: Theory and Practice
+        </p>
+        <p class="mt-1 text-sm text-ink-muted">
+          Chapter 1: Educational Psychology: A Foundation for Teaching
+        </p>
+        <p class="mt-2 text-xs font-bold uppercase tracking-[0.08em] text-accent">
+          MLO 1.1 &middot; 1.2 &middot; 1.3 &middot; 1.4 &middot; 1.5
+        </p>
+
+        <figure class="mt-5 flex-1 overflow-hidden border border-taupe/70 bg-surface">
+          <Image
+            src={edpy300Ch1}
+            alt="A teacher sits at a round table in a school library and reads aloud to a small group of attentive elementary students."
+            width={640}
+            height={733}
+            loading="lazy"
+            class="h-56 w-full object-cover object-[center_12%]"
+          />
+        </figure>
+      </section>
+
+      <!-- Watch and Listen -->
+      <section class="flex flex-col border border-taupe/60 bg-canvas p-6 sm:p-7 lg:col-span-6">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-accent-dark text-gold" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </span>
+          <h3 class="font-serif text-2xl font-medium text-accent-dark">Watch and Listen</h3>
+        </div>
+        <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+        <div class="flex flex-1 flex-col justify-between gap-4">
+          <div class="flex flex-1 flex-col justify-center border border-taupe/70 border-l-4 border-l-gold bg-surface p-5">
+            <p class="text-base font-semibold leading-snug text-ink">
+              Module overview: <strong>The Foundation of Effective Teaching</strong> infographic and audio guide
+            </p>
+            <p class="mt-1.5 text-sm text-ink-muted">
+              Listen to it, read it, or both on Page 2, Mapping the Module.
+            </p>
+            <div class="mt-3">
+              <button
+                type="button"
+                data-book-goto="4"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-accent underline underline-offset-4 hover:text-accent-hover"
+              >
+                <span>Jump to Mapping the Module</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-1 flex-col justify-center border border-taupe/70 border-l-4 border-l-accent bg-surface p-5">
+            <p class="text-base font-semibold leading-snug text-ink">
+              Educational Psychology and Intentional Teaching Video
+            </p>
+            <p class="mt-1.5 text-sm text-ink-muted">
+              Watch it in Activity 2, Before You Read, then take the quiz.
+            </p>
+            <p class="mt-2 text-xs font-bold uppercase tracking-[0.08em] text-accent">
+              MLO 1.1 &middot; 1.2 &middot; 1.3 &middot; 1.4
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Row 2: Activities and Assessment -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+            Activities and Assessment
+          </h3>
+          <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+        </div>
+        <span class="bg-accent-dark px-4 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-gold">
+          Module total 202 pts
+        </span>
+      </div>
+
+      <p class="mt-2 text-base leading-relaxed text-ink">
+        Complete Activities 1&ndash;5 in one Word document and submit it as your Module Submission. The Module Submission (102 points) is the total of Activities 1&ndash;5. The Self-Assessment (50 points) is a separate document, and the Discussion (50 points) is posted in Blackboard. Together they make up the 202 points for Module 1.
+      </p>
+
+      <div class="mt-6 space-y-6 border border-taupe/60 bg-surface p-5 sm:p-6">
+        <!-- Start Here -->
+        <div>
+          <div class="flex items-baseline justify-between gap-2 border-b-2 border-b-gold pb-1.5">
+            <h4 class="font-serif text-xl font-semibold text-accent-dark">Start Here</h4>
+            <span class="text-xs font-bold uppercase tracking-[0.1em] text-accent">20 points</span>
+          </div>
+          <div class="mt-3 space-y-3">
+            {startHereActivities.map((act) => (
+              <div class="flex flex-wrap items-center gap-4 border border-taupe/70 bg-canvas p-4">
+                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-accent-dark font-serif text-xl font-semibold text-white">
+                  {act.number}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-bold uppercase tracking-[0.1em] text-accent">{act.eyebrow}</p>
+                  <p class="mt-0.5 font-serif text-lg font-medium text-ink">{act.title}</p>
+                  <p class="mt-1 text-xs font-semibold text-ink-muted">{act.meta}</p>
+                </div>
+                <span class="shrink-0 bg-gold/25 px-3 py-1 text-xs font-bold text-accent-dark">
+                  {act.points}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Learn and Apply -->
+        <div>
+          <div class="flex items-baseline justify-between gap-2 border-b-2 border-b-gold pb-1.5">
+            <h4 class="font-serif text-xl font-semibold text-accent-dark">Learn and Apply</h4>
+            <span class="text-xs font-bold uppercase tracking-[0.1em] text-accent">82 points</span>
+          </div>
+          <div class="mt-3 space-y-3">
+            {learnAndApplyActivities.map((act) => (
+              <div class="flex flex-wrap items-center gap-4 border border-taupe/70 bg-canvas p-4">
+                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-accent-dark font-serif text-xl font-semibold text-white">
+                  {act.number}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-bold uppercase tracking-[0.1em] text-accent">{act.eyebrow}</p>
+                  <p class="mt-0.5 font-serif text-lg font-medium text-ink">{act.title}</p>
+                  <p class="mt-1 text-xs font-semibold text-ink-muted">{act.meta}</p>
+                </div>
+                <span class="shrink-0 bg-gold/25 px-3 py-1 text-xs font-bold text-accent-dark">
+                  {act.points}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Assessment -->
+        <div>
+          <div class="flex items-baseline justify-between gap-2 border-b-2 border-b-gold pb-1.5">
+            <h4 class="font-serif text-xl font-semibold text-accent-dark">Assessment</h4>
+            <span class="text-xs font-bold uppercase tracking-[0.1em] text-accent">3 submissions</span>
+          </div>
+          <div class="mt-3 space-y-3">
+            {assessments.map((item) => (
+              <div class="flex flex-wrap items-center gap-4 border border-taupe/70 bg-canvas p-4">
+                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-accent/30 bg-surface text-accent-dark" aria-hidden="true">
+                  {item.icon === 'submit' && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="12" y1="18" x2="12" y2="12" />
+                      <polyline points="9 15 12 12 15 15" />
+                    </svg>
+                  )}
+                  {item.icon === 'assess' && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 11l3 3L22 4" />
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                  )}
+                  {item.icon === 'discuss' && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  )}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-bold uppercase tracking-[0.1em] text-accent">{item.eyebrow}</p>
+                  <p class="mt-0.5 font-serif text-lg font-medium text-ink">{item.title}</p>
+                  <p class="mt-1 text-xs font-semibold text-ink-muted">{item.meta}</p>
+                </div>
+                <span class="shrink-0 bg-gold/25 px-3 py-1 text-xs font-bold text-accent-dark">
+                  {item.points}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Page-Turn Controls -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="5"
+        class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: Learning Objectives</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+        {labels.pageOf.replace('{current}', '7').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="7"
+        class="inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
+      >
+        <span>{labels.nextPage}: Estimated Time</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Tactile Folded Page-Corner Curl (Top-Right -> Next Page) -->
+  <button
+    type="button"
+    data-book-goto="7"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Estimated Time`}
+    class="book-corner-next print:hidden"
+  />
+</article>

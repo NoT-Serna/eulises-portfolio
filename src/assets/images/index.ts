@@ -12,6 +12,9 @@ import logoUsm from './USM.jpeg';
 import logoUnal from './UNAL.jpeg';
 import edpy300Ch1 from './edpy300-ch1.jpg';
 import edpy300M1P2Infographic from './edpy300-m1p2-infographic.jpg';
+import edpy300Udc175 from './edpy300-udc-175.jpg';
+import edpy300ScholarSlavin from './edpy300-scholar-slavin.jpg';
+import edpy300ScholarPerry from './edpy300-scholar-perry.jpg';
 
 export const HERO_IMAGES = {
   'hero-img1': heroImg1,
@@ -32,4 +35,13 @@ export const UNIVERSITY_LOGOS = {
 
 export type UniversityLogoKey = keyof typeof UNIVERSITY_LOGOS;
 
-export { portraitEulises, udcLogo, udcLogoWhite, edpy300Ch1, edpy300M1P2Infographic };
+export {
+  portraitEulises,
+  udcLogo,
+  udcLogoWhite,
+  edpy300Ch1,
+  edpy300M1P2Infographic,
+  edpy300Udc175,
+  edpy300ScholarSlavin,
+  edpy300ScholarPerry,
+};

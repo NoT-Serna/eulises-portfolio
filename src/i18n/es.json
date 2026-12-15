@@ -85,7 +85,9 @@
     "openBook": "Abrir Libro Interactivo",
     "closeBook": "Cerrar Libro",
     "focusMode": "Modo Enfoque",
-    "turnPageHint": "Clic para pasar página"
+    "turnPageHint": "Clic para pasar página",
+    "contents": "Índice",
+    "jumpToPage": "Ir a la página"
   },
   "service": {
     "eyebrow": "Compromiso Académico",

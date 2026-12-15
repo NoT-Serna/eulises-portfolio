@@ -85,7 +85,9 @@
     "openBook": "Open Interactive Book",
     "closeBook": "Close Book",
     "focusMode": "Spotlight Mode",
-    "turnPageHint": "Click to turn page"
+    "turnPageHint": "Click to turn page",
+    "contents": "Contents",
+    "jumpToPage": "Jump to page"
   },
   "service": {
     "eyebrow": "Academic Citizenship",
