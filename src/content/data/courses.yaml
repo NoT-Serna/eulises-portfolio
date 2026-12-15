@@ -21,6 +21,27 @@ courses:
       it: "Esplora i fondamenti della psicologia dell'educazione: come la ricerca, la pratica riflessiva, la didattica culturalmente inclusiva e le scelte intenzionali guidino l'insegnamento efficace."
     notebookRoute: "/teaching/edpy-300-30"
 
+  - id: "edpy-215-02"
+    code: "EDPY-215-02"
+    title:
+      en: "Technology for Teachers"
+      es: "Tecnología para Docentes"
+      fr: "Technologie pour les Enseignants"
+      it: "Tecnologia per gli Insegnanti"
+    term:
+      en: "Spring 2027"
+      es: "Primavera 2027"
+      fr: "Printemps 2027"
+      it: "Primavera 2027"
+    year: 2027
+    level: "undergraduate"
+    current: true
+    description:
+      en: "Prepares teacher candidates to integrate educational technology, digital learning tools, and ethical artificial intelligence practices into inclusive, student-centered classrooms."
+      es: "Prepara a los futuros docentes para integrar la tecnología educativa, herramientas digitales de aprendizaje y prácticas éticas de inteligencia artificial en aulas inclusivas centradas en el estudiante."
+      fr: "Prépare les futurs enseignants à intégrer les technologies éducatives, les outils numériques d'apprentissage et l'usage éthique de l'intelligence artificielle dans des classes inclusives centrées sur l'élève."
+      it: "Prepara i futuri insegnanti a integrare le tecnologie educative, gli strumenti digitali di apprendimento e l'uso etico dell'intelligenza artificiale in classi inclusive centrate sullo studente."
+
   - id: "hum-304"
     code: "HUM 304"
     title:
