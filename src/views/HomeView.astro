@@ -253,7 +253,12 @@ const personSchema = {
           {t(locale, 'home.teachingIntro')}
         </p>
 
-        <div class="mt-10 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/30">
+        <div
+          class:list={[
+            'mt-10 grid gap-8 md:gap-0 md:divide-x md:divide-white/30',
+            currentCourses.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3',
+          ]}
+        >
           {currentCourses.map((course, idx) => (
             <article class:list={[idx > 0 && 'md:pl-8', idx < currentCourses.length - 1 && 'md:pr-8']}>
               <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold">

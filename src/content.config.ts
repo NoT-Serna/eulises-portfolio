@@ -104,14 +104,16 @@ const courses = defineCollection({
         notebookRoute: z.string().optional(),
       }),
     ),
-    supervision: z.array(
-      z.object({
-        student: z.string(),
-        level: localizedString,
-        topic: localizedString,
-        period: z.string(),
-      }),
-    ),
+    supervision: z
+      .array(
+        z.object({
+          student: z.string(),
+          level: localizedString,
+          topic: localizedString,
+          period: z.string(),
+        }),
+      )
+      .optional(),
   }),
 });
 

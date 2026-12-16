@@ -1,0 +1,270 @@
+<!-- =========================================================
+MODULE 1 – PAGE 1
+Foundations of Classroom Management
+Blackboard-safe | Responsive | Navy Blue Theme
+========================================================= -->
+
+<div id="module1-overview" style="
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  font-family:Arial, Helvetica, sans-serif;
+  font-size:15pt;
+  line-height:1.65;
+  color:#14233A;
+  background:#F3F7FB;
+  border:2px solid #163A63;
+  border-radius:22px;
+  overflow:hidden;
+">
+
+  <style>
+    #module1-overview,
+    #module1-overview * {
+      box-sizing:border-box !important;
+    }
+
+    #module1-overview .header {
+      position:relative;
+      background:#163A63;
+      color:#FFFFFF;
+      padding:28px 40px 52px 40px;
+      min-height:175px;
+    }
+
+    #module1-overview .module-badge {
+      display:inline-block;
+      margin-bottom:10px;
+      padding:6px 14px;
+      background:#DDE9F5;
+      color:#163A63;
+      border-radius:999px;
+      font-size:12pt;
+      font-weight:700;
+    }
+
+    #module1-overview .page-badge {
+      position:absolute;
+      top:16px;
+      right:20px;
+      padding:7px 16px;
+      background:#FFFFFF;
+      color:#163A63;
+      border-radius:999px;
+      font-size:12pt;
+      font-weight:700;
+    }
+
+    #module1-overview h1 {
+      margin:0 120px 5px 0;
+      color:#FFFFFF;
+      font-size:24pt;
+      line-height:1.25;
+    }
+
+    #module1-overview .subtitle {
+      margin:0;
+      color:#E7F0F8;
+      font-size:17pt;
+      line-height:1.4;
+      font-weight:700;
+    }
+
+    #module1-overview .body {
+      padding:28px 24px 22px 24px;
+      background:#F3F7FB;
+    }
+
+    #module1-overview .card {
+      width:100%;
+      margin-bottom:20px;
+      padding:22px 24px;
+      background:#FFFFFF;
+      border-left:8px solid #2D6EA3;
+      border-radius:14px;
+      box-shadow:0 2px 8px rgba(22,58,99,.08);
+    }
+
+    #module1-overview .card:last-child {
+      margin-bottom:0;
+    }
+
+    #module1-overview h2 {
+      margin:0 0 12px 0;
+      color:#163A63;
+      font-size:19pt;
+      line-height:1.3;
+    }
+
+    #module1-overview p {
+      margin:0 0 12px 0;
+    }
+
+    #module1-overview p:last-child {
+      margin-bottom:0;
+    }
+
+    #module1-overview .guiding-question {
+      margin-top:16px;
+      padding:14px 16px;
+      background:#EAF2F9;
+      border:1px solid #B7CDE1;
+      border-radius:10px;
+      color:#163A63;
+      font-weight:700;
+      text-align:center;
+    }
+
+    #module1-overview .concepts {
+      display:flex;
+      flex-wrap:wrap;
+      gap:9px;
+      margin-top:8px;
+    }
+
+    #module1-overview .concept {
+      display:inline-block;
+      padding:7px 11px;
+      background:#F5F9FD;
+      border:1px solid #5E8FB7;
+      border-radius:9px;
+      color:#163A63;
+      font-size:13pt;
+      line-height:1.35;
+    }
+
+    @media (max-width:700px) {
+      #module1-overview {
+        font-size:14pt;
+        border-radius:16px;
+      }
+
+      #module1-overview .header {
+        padding:72px 22px 34px 22px;
+        min-height:auto;
+      }
+
+      #module1-overview .page-badge {
+        top:14px;
+        right:14px;
+      }
+
+      #module1-overview h1 {
+        margin-right:0;
+        font-size:21pt;
+      }
+
+      #module1-overview .subtitle {
+        font-size:16pt;
+      }
+
+      #module1-overview .body {
+        padding:20px 16px;
+      }
+
+      #module1-overview .card {
+        padding:20px 18px;
+      }
+
+      #module1-overview h2 {
+        font-size:18pt;
+      }
+    }
+  </style>
+
+  <!-- HEADER -->
+  <div class="header">
+
+    <div class="page-badge">Page 1</div>
+
+    <div class="module-badge">MODULE 1</div>
+
+    <h1>Foundations of Classroom Management</h1>
+
+    <p class="subtitle">
+      Building Safe, Engaging, and Culturally Responsive Learning Environments
+    </p>
+
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- MODULE OVERVIEW -->
+    <section class="card">
+
+      <h2>Module Overview</h2>
+
+      <p>
+        Classroom management is much more than responding to student behavior.
+        It is a continuous process of planning, teaching, observing, responding,
+        and reflecting to create learning environments where every child feels
+        safe, respected, engaged, and supported.
+      </p>
+
+      <p>
+        In this module, you will explore the foundations of classroom management
+        by examining different management orientations, the Classroom Management
+        Cycle, and the role of proactive planning, immediate responses, and
+        follow-up actions. You will also examine how teachers’ beliefs, cultural
+        identities, expectations, and professional decisions influence classroom
+        climate and student behavior.
+      </p>
+
+      <p>
+        As you complete the activities, you will begin developing your own
+        classroom management philosophy while learning to support your
+        professional decisions using classroom management theory, educational
+        psychology, culturally and linguistically responsive teaching, and
+        ethical uses of artificial intelligence.
+      </p>
+
+      <div class="guiding-question">
+        What would you do, and why is that the most appropriate decision for
+        your students?
+      </div>
+
+    </section>
+
+    <!-- KEY CONCEPTS -->
+    <section class="card">
+
+      <h2>Key Concepts</h2>
+
+      <div class="concepts">
+
+        <span class="concept">Classroom Management</span>
+
+        <span class="concept">Classroom Management Cycle</span>
+
+        <span class="concept">Proactive Planning</span>
+
+        <span class="concept">Immediate Responses</span>
+
+        <span class="concept">Follow-up Actions</span>
+
+        <span class="concept">Management Orientations</span>
+
+        <span class="concept">Student Engagement</span>
+
+        <span class="concept">Positive Classroom Climate</span>
+
+        <span class="concept">Teacher Beliefs and Expectations</span>
+
+        <span class="concept">Culturally and Linguistically Responsive Classroom Management</span>
+
+        <span class="concept">Professional Decision-Making</span>
+
+        <span class="concept">Ethical Use of Artificial Intelligence</span>
+
+        <span class="concept">Reflective Practice</span>
+
+        <span class="concept">Teacher Self-Awareness</span>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</div>
