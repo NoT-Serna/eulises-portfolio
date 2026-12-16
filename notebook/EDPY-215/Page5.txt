@@ -1,0 +1,153 @@
+<!-- EDPY 215 | MODULE 1 &#8211; PAGE 5: ESTIMATED TIME | Metallic blue theme -->
+<div id="m1p5" style="width:100%; max-width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:17px; line-height:1.65; color:#1E2630; background:#F6F9FC; border:1px solid #C9D6E3; border-radius:14px; overflow:hidden; margin:0 auto;">
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap");
+    @media (max-width:760px) {
+      #m1p5 .m1pad { padding-left:16px !important; padding-right:16px !important; }
+      #m1p5 .m1card { padding:22px 18px !important; }
+      #m1p5 h1 { font-size:28px !important; }
+      #m1p5 .m1sub { font-size:21px !important; }
+    }
+  </style>
+
+  <!-- HEADER -->
+  <div class="m1pad" style="background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.10) 46%,rgba(255,255,255,0) 62%),linear-gradient(120deg,#0F3463 0%,#1E5A96 45%,#13406E 100%); padding:28px 44px 34px 44px; box-sizing:border-box;">
+    <div style="overflow:hidden; margin-bottom:22px;">
+      <span style="float:left; background:linear-gradient(180deg,#F4F7FA,#C9D6E3); color:#0B2545; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold;">Module 1</span>
+      <span style="float:right; background:#FFFFFF; color:#0F3A68; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold;">Page 5</span>
+    </div>
+    <h1 style="margin:0 0 8px 0; color:#FFFFFF; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:36px; font-weight:800; letter-spacing:1px; line-height:1.25; text-shadow:0 2px 8px rgba(0,0,0,.45);">Estimated Time</h1>
+    <p class="m1sub" style="margin:0; color:#E3F4FB; font-size:27px; line-height:1.3;">Plan your week so you can finish on time</p>
+  </div>
+  <div style="height:6px; background:linear-gradient(90deg,#8FA6BE,#E8EEF5 25%,#5FD3F3 50%,#E8EEF5 75%,#8FA6BE);"></div>
+
+  <!-- CONTENT -->
+  <div class="m1pad" style="padding:32px 44px 36px 44px; box-sizing:border-box;">
+
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box;">
+      <h2 style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; line-height:1.25;">How Long Will This Module Take?</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:18px;"></div>
+      <p style="margin:0 0 18px 0;">Module 1 takes <strong>about 5 hr 30 min</strong>. Times are estimates for a careful first pass, including watching the videos and completing each task. Your time may be shorter or longer, so start early and plan for the Introduction Video in Activity 4, the longest task.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; margin:0 0 22px 0;">
+        <div style="flex:1 1 200px; box-sizing:border-box; background:#EEF3F9; border:1px solid #C9D6E3; border-radius:12px; padding:16px 18px; text-align:center;"><p style="margin:0; font-size:15px; font-weight:bold; letter-spacing:1px; color:#1E5A96;">TOTAL</p><p style="margin:4px 0 0 0; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; line-height:1.3; color:#0F3A68;">5 hr 30 min</p><p style="margin:2px 0 0 0; font-size:15px; color:#4A5A6C;">Pages 1&ndash;10 and journal</p></div>
+        <div style="flex:1 1 200px; box-sizing:border-box; background:#EEF3F9; border:1px solid #C9D6E3; border-radius:12px; padding:16px 18px; text-align:center;"><p style="margin:0; font-size:15px; font-weight:bold; letter-spacing:1px; color:#1E5A96;">ACTIVITIES 1&ndash;5</p><p style="margin:4px 0 0 0; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; line-height:1.3; color:#0F3A68;">4 hr 30 min</p><p style="margin:2px 0 0 0; font-size:15px; color:#4A5A6C;">Pages 6&ndash;10</p></div>
+        <div style="flex:1 1 200px; box-sizing:border-box; background:#EEF3F9; border:1px solid #C9D6E3; border-radius:12px; padding:16px 18px; text-align:center;"><p style="margin:0; font-size:15px; font-weight:bold; letter-spacing:1px; color:#1E5A96;">JOURNAL ENTRY</p><p style="margin:4px 0 0 0; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; line-height:1.3; color:#0F3A68;">30 min</p><p style="margin:2px 0 0 0; font-size:15px; color:#4A5A6C;">Week 1</p></div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:0 0 10px 0;">
+        <span style="flex:0 0 190px; font-size:16px; font-weight:bold; color:#13406E;">Getting Started</span>
+        <div style="flex:1 1 200px; min-width:0; height:16px; background:#E3EDF6; border-radius:8px; overflow:hidden;"><div style="height:16px; width:11%; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:8px;"></div></div>
+        <span style="flex:0 0 90px; font-size:16px; font-weight:bold; color:#0F3A68; text-align:right;">30 min</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:0 0 10px 0;">
+        <span style="flex:0 0 190px; font-size:16px; font-weight:bold; color:#13406E;">Activities 1&ndash;5</span>
+        <div style="flex:1 1 200px; min-width:0; height:16px; background:#E3EDF6; border-radius:8px; overflow:hidden;"><div style="height:16px; width:100%; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:8px;"></div></div>
+        <span style="flex:0 0 90px; font-size:16px; font-weight:bold; color:#0F3A68; text-align:right;">4 hr 30 min</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:0 0 10px 0;">
+        <span style="flex:0 0 190px; font-size:16px; font-weight:bold; color:#13406E;">Journal Entry</span>
+        <div style="flex:1 1 200px; min-width:0; height:16px; background:#E3EDF6; border-radius:8px; overflow:hidden;"><div style="height:16px; width:11%; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:8px;"></div></div>
+        <span style="flex:0 0 90px; font-size:16px; font-weight:bold; color:#0F3A68; text-align:right;">30 min</span>
+      </div>
+    </div>
+
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; line-height:1.25;">Time by Page</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:18px;"></div>
+      <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:16px;">
+        <thead>
+          <tr style="background:linear-gradient(120deg,#0F3463,#1E5A96); background-color:#13406E; color:#FFFFFF;">
+            <th scope="col" style="text-align:left; padding:10px 12px;">Page</th>
+            <th scope="col" style="text-align:left; padding:10px 12px;">What You Will Do</th>
+            <th scope="col" style="text-align:right; padding:10px 12px;">Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#E3EDF6;"><th colspan="2" scope="colgroup" style="text-align:left; padding:10px 12px; color:#0F3A68; border-bottom:1px solid #C9D6E3;">Getting Started</th><td style="padding:10px 12px; text-align:right; font-weight:bold; color:#0F3A68; border-bottom:1px solid #C9D6E3; white-space:nowrap;">30 min</td></tr><tr><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; white-space:nowrap; font-weight:bold; color:#1E5A96;">1&ndash;5</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top;">Watch the Welcome and Course Overview video, read the module overview, study the infographic and listen to the audio, and review the learning objectives, materials, and estimated time</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; text-align:right; white-space:nowrap;">30 min</td></tr><tr style="background:#E3EDF6;"><th colspan="2" scope="colgroup" style="text-align:left; padding:10px 12px; color:#0F3A68; border-bottom:1px solid #C9D6E3;">Learning Activities</th><td style="padding:10px 12px; text-align:right; font-weight:bold; color:#0F3A68; border-bottom:1px solid #C9D6E3; white-space:nowrap;">4 hr 30 min</td></tr><tr><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; white-space:nowrap; font-weight:bold; color:#1E5A96;">6</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top;"><strong>Activity 1: Warm-Up.</strong> Meet the members of your learning community in class</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; text-align:right; white-space:nowrap;">15 min</td></tr><tr><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; white-space:nowrap; font-weight:bold; color:#1E5A96;">7</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top;"><strong>Activity 2: Meet Your Professor.</strong> Watch the introduction video and complete the 10-question learning check</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; text-align:right; white-space:nowrap;">25 min</td></tr><tr><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; white-space:nowrap; font-weight:bold; color:#1E5A96;">8</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top;"><strong>Activity 3: Syllabus Scavenger Hunt.</strong> Explore the course syllabus and complete the quiz</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; text-align:right; white-space:nowrap;">50 min</td></tr><tr><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; white-space:nowrap; font-weight:bold; color:#1E5A96;">9</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top;"><strong>Activity 4: Introduction Video.</strong> Plan, record, caption, and publish your introduction video</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; text-align:right; white-space:nowrap;">2 hr</td></tr><tr><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; white-space:nowrap; font-weight:bold; color:#1E5A96;">10</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top;"><strong>Activity 5: Video Responses.</strong> Review the communication guidelines, watch your colleagues&rsquo; videos, and record your responses and replies</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; text-align:right; white-space:nowrap;">1 hr</td></tr><tr style="background:#E3EDF6;"><th colspan="2" scope="colgroup" style="text-align:left; padding:10px 12px; color:#0F3A68; border-bottom:1px solid #C9D6E3;">Finish Strong</th><td style="padding:10px 12px; text-align:right; font-weight:bold; color:#0F3A68; border-bottom:1px solid #C9D6E3; white-space:nowrap;">30 min</td></tr><tr><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; white-space:nowrap; font-weight:bold; color:#1E5A96;">&mdash;</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top;">Write your Week 1 Weekly Learning Journal entry</td><td style="padding:10px 12px; border-bottom:1px solid #C9D6E3; vertical-align:top; text-align:right; white-space:nowrap;">30 min</td></tr><tr style="background:#EEF3F9; font-weight:bold; color:#0F3A68;"><td colspan="2" style="padding:12px;">Total</td><td style="padding:12px; text-align:right; white-space:nowrap;">5 hr 30 min</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; line-height:1.25;">Suggested Plan</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:18px;"></div>
+      <p style="margin:0 0 16px 0;">Spread the work across five shorter sessions instead of one long one. Publish your Introduction Video early so your colleagues have time to watch it and respond in Activity 5.</p>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; background:#EEF3F9; border:1px solid #C9D6E3; border-radius:10px; padding:14px 18px; margin:0 0 10px 0;">
+        <span style="flex:0 0 auto; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:999px;">Session 1</span>
+        <div style="flex:1 1 280px; min-width:0;"><p style="margin:0; font-weight:bold; color:#0F3A68;">Pages 1&ndash;5</p><p style="margin:0; font-size:16px;">Watch the Welcome and Course Overview video and get started with the module.</p></div>
+        <span style="flex:0 0 auto; font-weight:bold; color:#0F3A68; white-space:nowrap;">30 min</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; background:#EEF3F9; border:1px solid #C9D6E3; border-radius:10px; padding:14px 18px; margin:0 0 10px 0;">
+        <span style="flex:0 0 auto; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:999px;">Session 2</span>
+        <div style="flex:1 1 280px; min-width:0;"><p style="margin:0; font-weight:bold; color:#0F3A68;">Pages 6&ndash;7</p><p style="margin:0; font-size:16px;">Complete the Warm-Up in class, then Meet Your Professor.</p></div>
+        <span style="flex:0 0 auto; font-weight:bold; color:#0F3A68; white-space:nowrap;">40 min</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; background:#EEF3F9; border:1px solid #C9D6E3; border-radius:10px; padding:14px 18px; margin:0 0 10px 0;">
+        <span style="flex:0 0 auto; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:999px;">Session 3</span>
+        <div style="flex:1 1 280px; min-width:0;"><p style="margin:0; font-weight:bold; color:#0F3A68;">Page 8</p><p style="margin:0; font-size:16px;">Activity 3: Syllabus Scavenger Hunt.</p></div>
+        <span style="flex:0 0 auto; font-weight:bold; color:#0F3A68; white-space:nowrap;">50 min</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; background:#EEF3F9; border:1px solid #C9D6E3; border-radius:10px; padding:14px 18px; margin:0 0 10px 0;">
+        <span style="flex:0 0 auto; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:999px;">Session 4</span>
+        <div style="flex:1 1 280px; min-width:0;"><p style="margin:0; font-weight:bold; color:#0F3A68;">Page 9</p><p style="margin:0; font-size:16px;">Activity 4: plan, record, caption, and publish your Introduction Video. You can plan in one sitting and record in another.</p></div>
+        <span style="flex:0 0 auto; font-weight:bold; color:#0F3A68; white-space:nowrap;">2 hr</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; background:#EEF3F9; border:1px solid #C9D6E3; border-radius:10px; padding:14px 18px; margin:0 0 10px 0;">
+        <span style="flex:0 0 auto; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:999px;">Session 5</span>
+        <div style="flex:1 1 280px; min-width:0;"><p style="margin:0; font-weight:bold; color:#0F3A68;">Page 10 and Journal</p><p style="margin:0; font-size:16px;">Activity 5: Video Responses, then write your Week 1 journal entry.</p></div>
+        <span style="flex:0 0 auto; font-weight:bold; color:#0F3A68; white-space:nowrap;">1 hr 30 min</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* Height reporter v3 for Blackboard Ultra frames */
+(function(){
+  if (window.parent === window) return;
+  var root = document.getElementById('m1p5'); if (!root) return;
+  try { document.documentElement.style.overflowY='hidden'; document.body.style.overflowY='hidden'; } catch(e){}
+  var lastH=0, lastW=window.innerWidth, hist=[], paused=false, settleT=null, recent=[];
+  function measure(){
+    var r=root.getBoundingClientRect().bottom + window.scrollY;
+    var b=document.body.getBoundingClientRect().bottom + window.scrollY;
+    return Math.ceil(Math.max(r,b));
+  }
+  function post(h){
+    var p=window, msg={type:'bb-auto-resize', height:h};
+    while (p !== p.parent) { p=p.parent; try { p.postMessage(msg,'*'); } catch(e){} }
+    try { window.parent.postMessage(msg,'*'); } catch(e){}
+  }
+  function send(force){
+    if (paused && !force) return;
+    var w=window.innerWidth, h=measure();
+    if (!force && Math.abs(w-lastW)<=40 && h<lastH) return;
+    var now=Date.now();
+    hist.push({h:h,w:w,t:now}); hist=hist.filter(function(x){return now-x.t<2000;});
+    var flips=0; for (var i=2;i<hist.length;i++){ if(hist[i].w===w && hist[i].h===hist[i-2].h && hist[i].h!==hist[i-1].h) flips++; }
+    if (flips>=3){ paused=true; return; }
+    if (h===lastH && !force) return;
+    lastH=h; lastW=w; post(h);
+  }
+  function settle(){
+    clearTimeout(settleT);
+    settleT=setTimeout(function(){
+      var now=Date.now(); recent=recent.filter(function(t){return now-t<3000;});
+      if (recent.length>=2) return; recent.push(now);
+      lastH=0; send(true);
+    },350);
+  }
+  window.addEventListener('load', function(){ send(true); setTimeout(function(){send(true);},600); });
+  window.addEventListener('resize', function(){ if (Math.abs(window.innerWidth-lastW)>40){ paused=false; lastH=0; } send(false); settle(); });
+  if (window.ResizeObserver) new ResizeObserver(function(){ send(false); }).observe(root);
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('button,label,input,select,summary,a')) { paused=false; lastH=0; setTimeout(function(){send(true);},50); }
+  }, true);
+  document.addEventListener('toggle', function(){ paused=false; lastH=0; setTimeout(function(){send(true);},50); }, true);
+  document.addEventListener('input', function(){ send(false); }, true);
+  send(true);
+})();
+</script>

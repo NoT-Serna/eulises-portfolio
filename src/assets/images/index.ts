@@ -15,6 +15,14 @@ import edpy300M1P2Infographic from './edpy300-m1p2-infographic.jpg';
 import edpy300Udc175 from './edpy300-udc-175.jpg';
 import edpy300ScholarSlavin from './edpy300-scholar-slavin.jpg';
 import edpy300ScholarPerry from './edpy300-scholar-perry.jpg';
+import edpy215IntroHero from './edpy215-intro-hero.webp';
+import edpy215ClosHero from './edpy215-clos-hero.jpg';
+import edpy215Textbook from './edpy215-textbook.jpg';
+import edpy215EquipComputer from './edpy215-equip-computer.jpg';
+import edpy215EquipMic from './edpy215-equip-mic.jpg';
+import edpy215EquipLight from './edpy215-equip-light.jpg';
+import edpy215EquipClassroom from './edpy215-equip-classroom.jpg';
+import edpy215M1P2Infographic from './edpy215-m1p2-infographic.jpg';
 
 export const HERO_IMAGES = {
   'hero-img1': heroImg1,
@@ -44,4 +52,12 @@ export {
   edpy300Udc175,
   edpy300ScholarSlavin,
   edpy300ScholarPerry,
+  edpy215IntroHero,
+  edpy215ClosHero,
+  edpy215Textbook,
+  edpy215EquipComputer,
+  edpy215EquipMic,
+  edpy215EquipLight,
+  edpy215EquipClassroom,
+  edpy215M1P2Infographic,
 };

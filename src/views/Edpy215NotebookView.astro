@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/PageHeader.astro';
+import Edpy215CourseNotebook from '@components/Edpy215CourseNotebook.astro';
+import type { Locale } from '@i18n/config';
+import { getLocalizedPath, t } from '@i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const currentPath = getLocalizedPath('/teaching/edpy-215-02', locale);
+const teachingHref = getLocalizedPath('/teaching', locale);
+
+const notebookLabels = {
+  contents: t(locale, 'notebook.contents'),
+  jumpToPage: t(locale, 'notebook.jumpToPage'),
+  clickConceptHint: t(locale, 'notebook.clickConceptHint'),
+  markReviewed: t(locale, 'notebook.markReviewed'),
+  reviewed: t(locale, 'notebook.reviewed'),
+  previousPage: t(locale, 'notebook.previousPage'),
+  nextPage: t(locale, 'notebook.nextPage'),
+  pageOf: t(locale, 'notebook.pageOf'),
+  zoomInfographic: t(locale, 'notebook.zoomInfographic'),
+  closeZoom: t(locale, 'notebook.closeZoom'),
+  openBook: t(locale, 'notebook.openBook'),
+  closeBook: t(locale, 'notebook.closeBook'),
+  focusMode: t(locale, 'notebook.focusMode'),
+  turnPageHint: t(locale, 'notebook.turnPageHint'),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title="EDPY-215-02 — Technology for Teachers (Spring 2027)"
+  description="Interactive Course Notebook for Spring 2027 Technology for Teachers (EDPY-215-02), Start Here & Module 1: Course Orientation and Foundations of Multimedia Production."
+  currentPath={currentPath}
+>
+  <PageHeader
+    eyebrow="Spring 2027 · EDPY-215-02"
+    title="Technology for Teachers — Interactive Course Book"
+    lead="Start Here & Module 1: Course Orientation and Foundations of Multimedia Production. Turn pages horizontally to explore the course overview, learning outcomes, materials, and visual guide."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div class="mb-6 print:hidden">
+      <a
+        href={teachingHref}
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent no-underline hover:text-accent-hover"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{t(locale, 'notebook.backToTeaching')}</span>
+      </a>
+    </div>
+
+    <Edpy215CourseNotebook mode="inline" labels={notebookLabels} />
+  </div>
+</BaseLayout>

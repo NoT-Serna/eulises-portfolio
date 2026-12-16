@@ -1,0 +1,248 @@
+---
+import { EDPY215_NOTEBOOK_PAGES } from '@data/edpy215NotebookPages';
+import type { NotebookLabels } from '@data/notebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = EDPY215_NOTEBOOK_PAGES.length;
+
+const statCards = [
+  { label: 'TOTAL', value: '5 hr 30 min', sub: 'Pages 1–10 and journal' },
+  { label: 'ACTIVITIES 1–5', value: '4 hr 30 min', sub: 'Pages 6–10' },
+  { label: 'JOURNAL ENTRY', value: '30 min', sub: 'Week 1' },
+];
+
+const bars = [
+  { label: 'Getting Started', pct: '11%', time: '30 min' },
+  { label: 'Activities 1–5', pct: '100%', time: '4 hr 30 min' },
+  { label: 'Journal Entry', pct: '11%', time: '30 min' },
+];
+
+const sessions = [
+  {
+    name: 'Session 1',
+    pages: 'Pages 1–5',
+    desc: 'Watch the Welcome and Course Overview video and get started with the module.',
+    time: '30 min',
+  },
+  {
+    name: 'Session 2',
+    pages: 'Pages 6–7',
+    desc: 'Complete the Warm-Up in class, then Meet Your Professor.',
+    time: '40 min',
+  },
+  {
+    name: 'Session 3',
+    pages: 'Page 8',
+    desc: 'Activity 3: Syllabus Scavenger Hunt.',
+    time: '50 min',
+  },
+  {
+    name: 'Session 4',
+    pages: 'Page 9',
+    desc: 'Activity 4: plan, record, caption, and publish your Introduction Video. You can plan in one sitting and record in another.',
+    time: '2 hr',
+  },
+  {
+    name: 'Session 5',
+    pages: 'Page 10 and Journal',
+    desc: 'Activity 5: Video Responses, then write your Week 1 journal entry.',
+    time: '1 hr 30 min',
+  },
+];
+---
+
+<article
+  id={`${mode}-edpy215-m1p5`}
+  data-book-page="8"
+  class="book-page hidden w-full bg-[#F6F9FC] text-[#1E2630] print:static! print:block! print:break-after-page"
+>
+  <header class="edpy215-hdr px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="edpy215-pill-top">Module 1 &middot; EDPY-215-02</span>
+      <span class="rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-[0.1em] text-[#0F3A68]">
+        Module 1 &middot; Page 5
+      </span>
+    </div>
+    <h2 class="edpy215-display text-2xl font-extrabold leading-tight tracking-wide text-white sm:text-4xl">
+      Estimated Time
+    </h2>
+    <p class="mt-2 text-lg text-[#E3F4FB] sm:text-xl">
+      Plan your week so you can finish on time
+    </p>
+  </header>
+  <div class="edpy215-stripe" aria-hidden="true" />
+
+  <div class="space-y-7 p-6 sm:p-10">
+    <!-- How Long Will This Module Take -->
+    <section class="rounded-2xl border border-[#C9D6E3] bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="edpy215-display text-xl font-bold text-[#0F3A68] sm:text-2xl">
+        How Long Will This Module Take?
+      </h3>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+      <p class="mt-3 text-base leading-relaxed text-[#1E2630]">
+        Module 1 takes <strong>about 5 hr 30 min</strong>. Times are estimates for a careful first pass, including watching the videos and completing each task. Your time may be shorter or longer, so start early and plan for the Introduction Video in Activity 4, the longest task.
+      </p>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-3">
+        {statCards.map((card) => (
+          <div class="rounded-xl border border-[#C9D6E3] bg-[#EEF3F9] p-4 text-center">
+            <p class="text-xs font-bold tracking-wider text-[#1E5A96]">{card.label}</p>
+            <p class="edpy215-display mt-1 text-xl font-bold text-[#0F3A68] sm:text-2xl">{card.value}</p>
+            <p class="mt-0.5 text-xs text-[#4A5A6C] sm:text-sm">{card.sub}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-6 space-y-3">
+        {bars.map((bar) => (
+          <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+            <span class="w-40 text-sm font-bold text-[#13406E] sm:text-base">{bar.label}</span>
+            <div class="h-4 min-w-[160px] flex-1 overflow-hidden rounded-full bg-[#E3EDF6]">
+              <div
+                class="h-full rounded-full bg-gradient-to-r from-[#1E5A96] to-[#5FD3F3]"
+                style={`width: ${bar.pct};`}
+              />
+            </div>
+            <span class="w-24 text-right text-sm font-bold text-[#0F3A68] sm:text-base">{bar.time}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Time by Page Table -->
+    <section class="rounded-2xl border border-[#C9D6E3] bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="edpy215-display text-xl font-bold text-[#0F3A68] sm:text-2xl">
+        Time by Page
+      </h3>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+
+      <div class="mt-4 overflow-x-auto rounded-xl border border-[#C9D6E3]">
+        <table class="w-full min-w-[540px] border-collapse text-sm sm:text-base">
+          <thead>
+            <tr class="bg-gradient-to-r from-[#0F3463] to-[#1E5A96] text-white">
+              <th scope="col" class="px-4 py-3 text-left font-bold">Page</th>
+              <th scope="col" class="px-4 py-3 text-left font-bold">What You Will Do</th>
+              <th scope="col" class="px-4 py-3 text-right font-bold">Time</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#C9D6E3]">
+            <tr class="bg-[#E3EDF6]">
+              <th colspan="2" scope="colgroup" class="px-4 py-2.5 text-left font-bold text-[#0F3A68]">Getting Started</th>
+              <td class="whitespace-nowrap px-4 py-2.5 text-right font-bold text-[#0F3A68]">30 min</td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap px-4 py-2.5 align-top font-bold text-[#1E5A96]">1&ndash;5</td>
+              <td class="px-4 py-2.5 align-top">Watch the Welcome and Course Overview video, read the module overview, study the infographic and listen to the audio, and review the learning objectives, materials, and estimated time</td>
+              <td class="whitespace-nowrap px-4 py-2.5 text-right align-top">30 min</td>
+            </tr>
+            <tr class="bg-[#E3EDF6]">
+              <th colspan="2" scope="colgroup" class="px-4 py-2.5 text-left font-bold text-[#0F3A68]">Learning Activities</th>
+              <td class="whitespace-nowrap px-4 py-2.5 text-right font-bold text-[#0F3A68]">4 hr 30 min</td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap px-4 py-2.5 align-top font-bold text-[#1E5A96]">6</td>
+              <td class="px-4 py-2.5 align-top"><strong>Activity 1: Warm-Up.</strong> Meet the members of your learning community in class</td>
+              <td class="whitespace-nowrap px-4 py-2.5 text-right align-top">15 min</td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap px-4 py-2.5 align-top font-bold text-[#1E5A96]">7</td>
+              <td class="px-4 py-2.5 align-top"><strong>Activity 2: Meet Your Professor.</strong> Watch the introduction video and complete the 10-question learning check</td>
+              <td class="whitespace-nowrap px-4 py-2.5 text-right align-top">25 min</td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap px-4 py-2.5 align-top font-bold text-[#1E5A96]">8</td>
+              <td class="px-4 py-2.5 align-top"><strong>Activity 3: Syllabus Scavenger Hunt.</strong> Explore the course syllabus and complete the quiz</td>
+              <td class="whitespace-nowrap px-4 py-2.5 text-right align-top">50 min</td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap px-4 py-2.5 align-top font-bold text-[#1E5A96]">9</td>
+              <td class="px-4 py-2.5 align-top"><strong>Activity 4: Introduction Video.</strong> Plan, record, caption, and publish your introduction video</td>
+              <td class="whitespace-nowrap px-4 py-2.5 text-right align-top">2 hr</td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap px-4 py-2.5 align-top font-bold text-[#1E5A96]">10</td>
+              <td class="px-4 py-2.5 align-top"><strong>Activity 5: Video Responses.</strong> Review the communication guidelines, watch your colleagues&rsquo; videos, and record your responses and replies</td>
+              <td class="whitespace-nowrap px-4 py-2.5 text-right align-top">1 hr</td>
+            </tr>
+            <tr class="bg-[#E3EDF6]">
+              <th colspan="2" scope="colgroup" class="px-4 py-2.5 text-left font-bold text-[#0F3A68]">Finish Strong</th>
+              <td class="whitespace-nowrap px-4 py-2.5 text-right font-bold text-[#0F3A68]">30 min</td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap px-4 py-2.5 align-top font-bold text-[#1E5A96]">&mdash;</td>
+              <td class="px-4 py-2.5 align-top">Write your Week 1 Weekly Learning Journal entry</td>
+              <td class="whitespace-nowrap px-4 py-2.5 text-right align-top">30 min</td>
+            </tr>
+            <tr class="bg-[#EEF3F9] font-bold text-[#0F3A68]">
+              <td colspan="2" class="px-4 py-3">Total</td>
+              <td class="whitespace-nowrap px-4 py-3 text-right">5 hr 30 min</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Suggested Plan -->
+    <section class="rounded-2xl border border-[#C9D6E3] bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="edpy215-display text-xl font-bold text-[#0F3A68] sm:text-2xl">
+        Suggested Plan
+      </h3>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+      <p class="mt-3 text-base leading-relaxed text-[#1E2630]">
+        Spread the work across five shorter sessions instead of one long one. Publish your Introduction Video early so your colleagues have time to watch it and respond in Activity 5.
+      </p>
+
+      <div class="mt-5 space-y-3">
+        {sessions.map((s) => (
+          <div class="flex flex-wrap items-center gap-3 rounded-xl border border-[#C9D6E3] bg-[#EEF3F9] px-4 py-3.5 sm:gap-4">
+            <span class="rounded-full bg-gradient-to-b from-[#2A6DAE] to-[#13406E] px-3.5 py-1 text-xs font-bold text-white">
+              {s.name}
+            </span>
+            <div class="min-w-[200px] flex-1">
+              <p class="font-bold text-[#0F3A68]">{s.pages}</p>
+              <p class="text-sm text-[#1E2630]">{s.desc}</p>
+            </div>
+            <span class="whitespace-nowrap text-sm font-bold text-[#0F3A68]">{s.time}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Footer Page-Turn Controls -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[#C9D6E3] pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="7"
+        class="inline-flex items-center gap-2 rounded-lg border border-[#B9C9DB] bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#0F3A68] transition-colors hover:border-[#1E5A96] hover:bg-[#EEF3F9]"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: Materials &amp; Activities</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#4A5A6C]">
+        {labels.pageOf.replace('{current}', '9').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="0"
+        class="inline-flex items-center gap-2 rounded-lg bg-[#5FD3F3] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#0B2545] transition-colors hover:bg-[#9FE6F8]"
+      >
+        <span>{labels.contents}</span>
+        <span aria-hidden="true">&crarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Tactile Folded Page-Corner Curl (Last page -> Back to Contents) -->
+  <button
+    type="button"
+    data-book-goto="0"
+    title={labels.contents}
+    aria-label={labels.contents}
+    class="book-corner-prev print:hidden"
+  />
+</article>

@@ -1,0 +1,11 @@
+---
+import Edpy215NotebookView from '@views/Edpy215NotebookView.astro';
+import { NON_DEFAULT_LOCALES, type Locale } from '@i18n/config';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+---
+<Edpy215NotebookView locale={locale} />

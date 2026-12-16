@@ -1,0 +1,168 @@
+---
+import { EDPY215_NOTEBOOK_PAGES } from '@data/edpy215NotebookPages';
+import type { NotebookLabels } from '@data/notebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = EDPY215_NOTEBOOK_PAGES.length;
+const startHerePages = EDPY215_NOTEBOOK_PAGES.filter((p) => p.section === 'start-here');
+const module1Pages = EDPY215_NOTEBOOK_PAGES.filter((p) => p.section === 'module-1');
+---
+
+<article
+  id={`${mode}-edpy215-contents`}
+  data-book-page="0"
+  class="book-page relative z-10 w-full bg-[#F6F9FC] text-[#1E2630] print:static! print:block! print:break-after-page"
+>
+  <header class="edpy215-hdr px-6 py-8 pr-16 text-white sm:px-10 sm:py-10 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="edpy215-pill-top">
+        EDPY 215-28532 &middot; Spring 2027
+      </span>
+      <span class="edpy215-display rounded-full border border-white/35 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+        {labels.contents} &middot; {totalPages} Pages
+      </span>
+    </div>
+    <h2 class="edpy215-display text-2xl font-extrabold leading-tight tracking-wide text-white sm:text-4xl">
+      Technology for Teachers &mdash; Interactive Course Book
+    </h2>
+    <p class="mt-2 max-w-3xl text-base text-[#E3F4FB] sm:text-lg">
+      Select any chapter or page below to jump straight there, or turn the page using the top-right corner, toolbar, or arrow keys.
+    </p>
+  </header>
+  <div class="edpy215-stripe" aria-hidden="true" />
+
+  <div class="space-y-8 p-6 sm:p-10">
+    <!-- Start Here Group -->
+    <section class="rounded-2xl border border-[#B9C9DB] bg-white p-6 shadow-xs sm:p-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <p class="edpy215-display text-xs font-bold uppercase tracking-[0.14em] text-[#1E5A96]">
+            Section I &middot; Course Orientation
+          </p>
+          <h3 class="edpy215-display mt-1 text-xl font-bold text-[#0F3A68] sm:text-2xl">
+            Start Here
+          </h3>
+        </div>
+        <span class="rounded-full border border-[#C9D6E3] bg-[#EEF3F9] px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-[#0F3A68]">
+          {startHerePages.length} Pages
+        </span>
+      </div>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        {startHerePages.map((page) => (
+          <button
+            type="button"
+            data-book-goto={page.index}
+            class="group flex flex-col justify-between rounded-xl border border-[#B9C9DB] border-l-4 border-l-[#1E5A96] bg-[#F6F9FC] p-5 text-left transition-all hover:border-[#1E5A96] hover:bg-[#EEF3F9] hover:shadow-sm"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-[0.1em] text-[#1E5A96]">
+                  {page.badge}
+                </span>
+                {page.metaLabel && (
+                  <span class="rounded-full bg-[#E3F4FB] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0F3A68]">
+                    {page.metaLabel}
+                  </span>
+                )}
+              </div>
+              <h4 class="edpy215-display mt-2 text-base font-bold text-[#0F3A68] transition-colors group-hover:text-[#1E5A96]">
+                {page.shortTitle}
+              </h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#3A4A5C]">
+                {page.summary}
+              </p>
+            </div>
+            <div class="mt-4 flex items-center justify-between border-t border-[#C9D6E3] pt-3 text-xs font-bold uppercase tracking-[0.1em] text-[#1E5A96]">
+              <span>Page {page.index + 1}</span>
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">Open &rarr;</span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Module 1 Group -->
+    <section class="rounded-2xl border border-[#B9C9DB] bg-white p-6 shadow-xs sm:p-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <p class="edpy215-display text-xs font-bold uppercase tracking-[0.14em] text-[#1E5A96]">
+            Section II &middot; Module 1
+          </p>
+          <h3 class="edpy215-display mt-1 text-xl font-bold text-[#0F3A68] sm:text-2xl">
+            Course Orientation and Foundations of Multimedia Production
+          </h3>
+        </div>
+        <span class="rounded-full border border-[#C9D6E3] bg-[#EEF3F9] px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-[#0F3A68]">
+          {module1Pages.length} Pages
+        </span>
+      </div>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+
+      <div class="mt-5 divide-y divide-[#C9D6E3] overflow-hidden rounded-xl border border-[#B9C9DB] bg-[#F6F9FC]">
+        {module1Pages.map((page, idx) => (
+          <button
+            type="button"
+            data-book-goto={page.index}
+            class="group flex w-full flex-col gap-3 p-4 text-left transition-colors hover:bg-[#EEF3F9] sm:flex-row sm:items-center sm:justify-between sm:p-5"
+          >
+            <div class="flex items-start gap-4">
+              <span class="edpy215-display inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#13406E] to-[#2A6DAE] text-base font-bold text-[#9FE6F8] shadow-inner transition-colors group-hover:from-[#1E5A96] group-hover:to-[#13406E]">
+                {idx + 1}
+              </span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="edpy215-display text-base font-bold text-[#0F3A68] transition-colors group-hover:text-[#1E5A96] sm:text-lg">
+                    {page.shortTitle}
+                  </h4>
+                  {page.metaLabel && (
+                    <span class="rounded-full bg-[#E3F4FB] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0F3A68]">
+                      {page.metaLabel}
+                    </span>
+                  )}
+                </div>
+                <p class="mt-1 text-sm leading-relaxed text-[#3A4A5C]">
+                  {page.summary}
+                </p>
+              </div>
+            </div>
+            <span class="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[#1E5A96] sm:pl-4">
+              <span>Page {page.index + 1}</span>
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Index Footer Page-Turn Control -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[#C9D6E3] pt-6 pb-2 print:hidden">
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#4A5A6C]">
+        {labels.pageOf.replace('{current}', '1').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="1"
+        class="inline-flex items-center gap-2 rounded-lg bg-[#5FD3F3] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#0B2545] transition-colors hover:bg-[#9FE6F8]"
+      >
+        <span>{labels.nextPage}: Welcome &amp; Course Overview</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Tactile Folded Page-Corner Curl (Top-Right -> Next Page) -->
+  <button
+    type="button"
+    data-book-goto="1"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Welcome & Course Overview`}
+    class="book-corner-next print:hidden"
+  />
+</article>

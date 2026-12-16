@@ -1,0 +1,119 @@
+<!-- EDPY 215 | MODULE 1 &#8211; PAGE 4: MODULE OVERVIEW: LEARNING MATERIALS, ACTIVITIES, AND ASSESSMENTS | Metallic blue theme -->
+<div id="m1p4" style="width:100%; max-width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:17px; line-height:1.65; color:#1E2630; background:#F6F9FC; border:1px solid #C9D6E3; border-radius:14px; overflow:hidden; margin:0 auto;">
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap");
+    #m1p4 .m1row { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; background:#FFFFFF; border:1px solid #C9D6E3; border-radius:10px; padding:12px 16px; margin:0 0 10px 0; }
+    #m1p4 .m1num { flex:0 0 40px; width:40px; height:40px; line-height:40px; text-align:center; border-radius:50%; background:#E3EDF6; color:#0F3A68; font-weight:bold; font-size:15px; }
+    #m1p4 .m1pts { flex:0 0 auto; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
+    #m1p4 .m1grp { margin:22px 0 10px 0; padding:0 0 6px 0; border-bottom:2px solid #5FD3F3; color:#0F3A68; font-size:19px; font-weight:bold; overflow:hidden; }
+    #m1p4 .m1item { background:#EEF3F9; border:1px solid #C9D6E3; border-radius:10px; padding:14px 18px; margin:0 0 10px 0; }
+    @media (max-width:760px) {
+      #m1p4 .m1pad { padding-left:16px !important; padding-right:16px !important; }
+      #m1p4 .m1card { padding:22px 18px !important; }
+      #m1p4 h1 { font-size:26px !important; }
+      #m1p4 .m1sub { font-size:20px !important; }
+    }
+  </style>
+
+  <!-- HEADER -->
+  <div class="m1pad" style="background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.10) 46%,rgba(255,255,255,0) 62%),linear-gradient(120deg,#0F3463 0%,#1E5A96 45%,#13406E 100%); padding:28px 44px 34px 44px; box-sizing:border-box;">
+    <div style="overflow:hidden; margin-bottom:22px;">
+      <span style="float:left; background:linear-gradient(180deg,#F4F7FA,#C9D6E3); color:#0B2545; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold;">Module 1</span>
+      <span style="float:right; background:#FFFFFF; color:#0F3A68; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold;">Page 4</span>
+    </div>
+    <h1 style="margin:0 0 8px 0; color:#FFFFFF; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:34px; font-weight:800; letter-spacing:1px; line-height:1.25; text-shadow:0 2px 8px rgba(0,0,0,.45);">Module Overview: Learning Materials, Activities, and Assessments</h1>
+    <p class="m1sub" style="margin:0; color:#E3F4FB; font-size:25px; line-height:1.3;">The following materials, activities, and assessments have been intentionally designed to help you engage with the content, learn by doing, and demonstrate your learning.</p>
+  </div>
+  <div style="height:6px; background:linear-gradient(90deg,#8FA6BE,#E8EEF5 25%,#5FD3F3 50%,#E8EEF5 75%,#8FA6BE);"></div>
+
+  <!-- CONTENT -->
+  <div class="m1pad" style="padding:32px 44px 36px 44px; box-sizing:border-box;">
+
+    <!-- ROW 1 -->
+    <div style="display:flex; flex-wrap:wrap; gap:24px; align-items:stretch;">
+
+      <!-- READ -->
+      <div class="m1card" style="flex:1 1 300px; min-width:0; background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+          <span aria-hidden="true" style="flex:0 0 44px; width:44px; height:44px; border-radius:10px; background:linear-gradient(160deg,#2A6DAE,#0F3463); display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 2px rgba(95,211,243,.35);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span>
+          <h2 style="margin:0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; line-height:1.25;">Read</h2>
+        </div>
+        <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin:10px 0 16px 0;"></div>
+        <div class="m1item"><p style="margin:0 0 2px 0; font-size:15px; font-weight:bold; letter-spacing:1px; color:#1E5A96;">COURSE SYLLABUS</p><p style="margin:0; font-size:16px;">Explore the course learning outcomes, assessments, grading policies, and expectations in <strong>Activity 3</strong>, Syllabus Scavenger Hunt, Page 8.</p></div><div class="m1item"><p style="margin:0 0 2px 0; font-size:15px; font-weight:bold; letter-spacing:1px; color:#1E5A96;">COMMUNICATION GUIDELINES</p><p style="margin:0; font-size:16px;">Review the course communication guidelines before you record your video responses in <strong>Activity 5</strong>, Page 10.</p></div><div class="m1item" style="margin-bottom:0;"><p style="margin:0 0 2px 0; font-size:15px; font-weight:bold; letter-spacing:1px; color:#1E5A96;">MODULE LEARNING OBJECTIVES</p><p style="margin:0; font-size:16px;">Read the five objectives for this module on <strong>Page 3</strong> before you begin the activities.</p></div>
+      </div>
+
+      <!-- WATCH AND LISTEN -->
+      <div class="m1card" style="flex:1.2 1 320px; min-width:0; background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; display:flex; flex-direction:column;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+          <span aria-hidden="true" style="flex:0 0 44px; width:44px; height:44px; border-radius:10px; background:linear-gradient(160deg,#2A6DAE,#0F3463); display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 2px rgba(95,211,243,.35);"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></span>
+          <h2 style="margin:0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; line-height:1.25;">Watch and Listen</h2>
+        </div>
+        <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin:10px 0 16px 0;"></div>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div class="m1item" style="margin:0; flex:1;"><p style="margin:0 0 2px 0; font-size:15px; font-weight:bold; letter-spacing:1px; color:#1E5A96;">VIDEO</p><p style="margin:0 0 4px 0; font-weight:bold;">Welcome and Course Overview</p><p style="margin:0; font-size:16px;">Watch it on the <strong>Welcome and Course Overview</strong> page before you begin Module 1.</p></div><div class="m1item" style="margin:0; flex:1;"><p style="margin:0 0 2px 0; font-size:15px; font-weight:bold; letter-spacing:1px; color:#1E5A96;">INFOGRAPHIC AND AUDIO</p><p style="margin:0 0 4px 0; font-weight:bold;">Module 1 Overview: Orientation &amp; Foundations</p><p style="margin:0; font-size:16px;">Study the infographic and listen to the explanation on <strong>Page 2</strong>.</p></div><div class="m1item" style="margin:0; flex:1;"><p style="margin:0 0 2px 0; font-size:15px; font-weight:bold; letter-spacing:1px; color:#1E5A96;">VIDEO</p><p style="margin:0 0 4px 0; font-weight:bold;">Meet Your Professor</p><p style="margin:0; font-size:16px;">Watch it in <strong>Activity 2</strong>, Meet Your Professor, Page 7.</p></div><div class="m1item" style="margin:0; flex:1;"><p style="margin:0 0 2px 0; font-size:15px; font-weight:bold; letter-spacing:1px; color:#1E5A96;">VIDEOS</p><p style="margin:0 0 4px 0; font-weight:bold;">Your Colleagues&rsquo; Introduction Videos</p><p style="margin:0; font-size:16px;">Watch and respond to them in <strong>Activity 5</strong>, Video Responses, Page 10.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVITIES AND ASSESSMENT -->
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+          <span aria-hidden="true" style="flex:0 0 44px; width:44px; height:44px; border-radius:10px; background:linear-gradient(160deg,#2A6DAE,#0F3463); display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 2px rgba(95,211,243,.35);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6M9 15h4"/></svg></span>
+          <h2 style="margin:0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; line-height:1.25;">Activities and Assessment</h2>
+        </div>
+        <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin:10px 0 16px 0;"></div>
+      <p style="margin:0;">Module 1 contributes to three of the course&rsquo;s assessment categories: <strong>Module Activities</strong>, <strong>Discussions</strong> (video discussions), and the <strong>Weekly Learning Journal</strong>. Each activity below shows the category it belongs to.</p>
+      <div class="m1grp"><span style="float:left;">Start Here</span><span style="float:right; font-size:16px;">In class</span></div><div class="m1row"><span class="m1num">1</span><div style="flex:1 1 260px; min-width:0;"><p style="margin:0; font-size:15px; color:#13406E;">Activity 1 &middot; Warm-Up</p><p style="margin:0; font-weight:bold;">Meeting the Members of My Learning Community</p><p style="margin:0; font-size:15px; color:#4A5A6C;">Page 6 &middot; MLOs 1.2, 1.3</p></div><span class="m1pts">Module Activity</span></div><div class="m1grp"><span style="float:left;">Learn and Create</span><span style="float:right; font-size:16px;">3 activities</span></div><div class="m1row"><span class="m1num">2</span><div style="flex:1 1 260px; min-width:0;"><p style="margin:0; font-size:15px; color:#13406E;">Activity 2 &middot; Video and Learning Check</p><p style="margin:0; font-weight:bold;">Meet Your Professor</p><p style="margin:0; font-size:15px; color:#4A5A6C;">Page 7 &middot; MLO 1.2</p></div><span class="m1pts">Module Activity</span></div><div class="m1row"><span class="m1num">3</span><div style="flex:1 1 260px; min-width:0;"><p style="margin:0; font-size:15px; color:#13406E;">Activity 3 &middot; Syllabus Exploration and Quiz</p><p style="margin:0; font-weight:bold;">Syllabus Scavenger Hunt</p><p style="margin:0; font-size:15px; color:#4A5A6C;">Page 8 &middot; MLO 1.1</p></div><span class="m1pts">Module Activity</span></div><div class="m1row"><span class="m1num">4</span><div style="flex:1 1 260px; min-width:0;"><p style="margin:0; font-size:15px; color:#13406E;">Activity 4 &middot; Plan, Record, Caption, and Publish</p><p style="margin:0; font-weight:bold;">Introduction Video</p><p style="margin:0; font-size:15px; color:#4A5A6C;">Page 9 &middot; MLOs 1.3, 1.4</p></div><span class="m1pts">Module Activity</span></div><div class="m1grp"><span style="float:left;">Connect</span><span style="float:right; font-size:16px;">Video discussion</span></div><div class="m1row"><span class="m1num">5</span><div style="flex:1 1 260px; min-width:0;"><p style="margin:0; font-size:15px; color:#13406E;">Activity 5 &middot; Video Feedback and Replies</p><p style="margin:0; font-weight:bold;">Video Responses</p><p style="margin:0; font-size:15px; color:#4A5A6C;">Page 10 &middot; MLO 1.5</p></div><span class="m1pts">Discussion</span></div><div class="m1grp"><span style="float:left;">Reflect</span><span style="float:right; font-size:16px;">Week 1</span></div><div class="m1row" style="margin-bottom:0;"><span class="m1num" aria-hidden="true" style="display:flex; align-items:center; justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F3A68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><div style="flex:1 1 260px; min-width:0;"><p style="margin:0; font-size:15px; color:#13406E;">Weekly Learning Journal &middot; Week 1 Entry</p><p style="margin:0; font-weight:bold;">What I Learned in Module 1</p><p style="margin:0; font-size:15px; color:#4A5A6C;">Reflect on your learning in this module</p></div><span class="m1pts">Journal</span></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* Height reporter v3 for Blackboard Ultra frames */
+(function(){
+  if (window.parent === window) return;
+  var root = document.getElementById('m1p4'); if (!root) return;
+  try { document.documentElement.style.overflowY='hidden'; document.body.style.overflowY='hidden'; } catch(e){}
+  var lastH=0, lastW=window.innerWidth, hist=[], paused=false, settleT=null, recent=[];
+  function measure(){
+    var r=root.getBoundingClientRect().bottom + window.scrollY;
+    var b=document.body.getBoundingClientRect().bottom + window.scrollY;
+    return Math.ceil(Math.max(r,b));
+  }
+  function post(h){
+    var p=window, msg={type:'bb-auto-resize', height:h};
+    while (p !== p.parent) { p=p.parent; try { p.postMessage(msg,'*'); } catch(e){} }
+    try { window.parent.postMessage(msg,'*'); } catch(e){}
+  }
+  function send(force){
+    if (paused && !force) return;
+    var w=window.innerWidth, h=measure();
+    if (!force && Math.abs(w-lastW)<=40 && h<lastH) return;
+    var now=Date.now();
+    hist.push({h:h,w:w,t:now}); hist=hist.filter(function(x){return now-x.t<2000;});
+    var flips=0; for (var i=2;i<hist.length;i++){ if(hist[i].w===w && hist[i].h===hist[i-2].h && hist[i].h!==hist[i-1].h) flips++; }
+    if (flips>=3){ paused=true; return; }
+    if (h===lastH && !force) return;
+    lastH=h; lastW=w; post(h);
+  }
+  function settle(){
+    clearTimeout(settleT);
+    settleT=setTimeout(function(){
+      var now=Date.now(); recent=recent.filter(function(t){return now-t<3000;});
+      if (recent.length>=2) return; recent.push(now);
+      lastH=0; send(true);
+    },350);
+  }
+  window.addEventListener('load', function(){ send(true); setTimeout(function(){send(true);},600); });
+  window.addEventListener('resize', function(){ if (Math.abs(window.innerWidth-lastW)>40){ paused=false; lastH=0; } send(false); settle(); });
+  if (window.ResizeObserver) new ResizeObserver(function(){ send(false); }).observe(root);
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('button,label,input,select,summary,a')) { paused=false; lastH=0; setTimeout(function(){send(true);},50); }
+  }, true);
+  document.addEventListener('toggle', function(){ paused=false; lastH=0; setTimeout(function(){send(true);},50); }, true);
+  document.addEventListener('input', function(){ send(false); }, true);
+  send(true);
+})();
+</script>

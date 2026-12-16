@@ -1,0 +1,286 @@
+---
+import { EDPY215_NOTEBOOK_PAGES } from '@data/edpy215NotebookPages';
+import type { NotebookLabels } from '@data/notebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = EDPY215_NOTEBOOK_PAGES.length;
+
+const readItems = [
+  {
+    kicker: 'COURSE SYLLABUS',
+    text: 'Explore the course learning outcomes, assessments, grading policies, and expectations in Activity 3, Syllabus Scavenger Hunt, Page 8.',
+  },
+  {
+    kicker: 'COMMUNICATION GUIDELINES',
+    text: 'Review the course communication guidelines before you record your video responses in Activity 5, Page 10.',
+  },
+  {
+    kicker: 'MODULE LEARNING OBJECTIVES',
+    text: 'Read the five objectives for this module on Page 3 before you begin the activities.',
+  },
+];
+
+const watchItems = [
+  {
+    kicker: 'VIDEO',
+    title: 'Welcome and Course Overview',
+    text: 'Watch it on the Welcome and Course Overview page before you begin Module 1.',
+  },
+  {
+    kicker: 'INFOGRAPHIC AND AUDIO',
+    title: 'Module 1 Overview: Orientation & Foundations',
+    text: 'Study the infographic and listen to the explanation on Page 2.',
+  },
+  {
+    kicker: 'VIDEO',
+    title: 'Meet Your Professor',
+    text: 'Watch it in Activity 2, Meet Your Professor, Page 7.',
+  },
+  {
+    kicker: 'VIDEOS',
+    title: 'Your Colleagues’ Introduction Videos',
+    text: 'Watch and respond to them in Activity 5, Video Responses, Page 10.',
+  },
+];
+
+const activityGroups = [
+  {
+    heading: 'Start Here',
+    meta: 'In class',
+    items: [
+      {
+        num: '1',
+        kicker: 'Activity 1 · Warm-Up',
+        title: 'Meeting the Members of My Learning Community',
+        sub: 'Page 6 · MLOs 1.2, 1.3',
+        badge: 'Module Activity',
+      },
+    ],
+  },
+  {
+    heading: 'Learn and Create',
+    meta: '3 activities',
+    items: [
+      {
+        num: '2',
+        kicker: 'Activity 2 · Video and Learning Check',
+        title: 'Meet Your Professor',
+        sub: 'Page 7 · MLO 1.2',
+        badge: 'Module Activity',
+      },
+      {
+        num: '3',
+        kicker: 'Activity 3 · Syllabus Exploration and Quiz',
+        title: 'Syllabus Scavenger Hunt',
+        sub: 'Page 8 · MLO 1.1',
+        badge: 'Module Activity',
+      },
+      {
+        num: '4',
+        kicker: 'Activity 4 · Plan, Record, Caption, and Publish',
+        title: 'Introduction Video',
+        sub: 'Page 9 · MLOs 1.3, 1.4',
+        badge: 'Module Activity',
+      },
+    ],
+  },
+  {
+    heading: 'Connect',
+    meta: 'Video discussion',
+    items: [
+      {
+        num: '5',
+        kicker: 'Activity 5 · Video Feedback and Replies',
+        title: 'Video Responses',
+        sub: 'Page 10 · MLO 1.5',
+        badge: 'Discussion',
+      },
+    ],
+  },
+  {
+    heading: 'Reflect',
+    meta: 'Week 1',
+    items: [
+      {
+        num: 'journal',
+        kicker: 'Weekly Learning Journal · Week 1 Entry',
+        title: 'What I Learned in Module 1',
+        sub: 'Reflect on your learning in this module',
+        badge: 'Journal',
+      },
+    ],
+  },
+];
+---
+
+<article
+  id={`${mode}-edpy215-m1p4`}
+  data-book-page="7"
+  class="book-page hidden w-full bg-[#F6F9FC] text-[#1E2630] print:static! print:block! print:break-after-page"
+>
+  <header class="edpy215-hdr px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="edpy215-pill-top">Module 1 &middot; EDPY-215-02</span>
+      <span class="rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-[0.1em] text-[#0F3A68]">
+        Module 1 &middot; Page 4
+      </span>
+    </div>
+    <h2 class="edpy215-display text-2xl font-extrabold leading-tight tracking-wide text-white sm:text-4xl">
+      Module Overview: Learning Materials, Activities, and Assessments
+    </h2>
+    <p class="mt-2 text-lg text-[#E3F4FB] sm:text-xl">
+      The following materials, activities, and assessments have been intentionally designed to help you engage with the content, learn by doing, and demonstrate your learning.
+    </p>
+  </header>
+  <div class="edpy215-stripe" aria-hidden="true" />
+
+  <div class="space-y-7 p-6 sm:p-10">
+    <!-- Row 1: Read & Watch/Listen -->
+    <div class="grid gap-6 md:grid-cols-2">
+      <!-- Read -->
+      <section class="rounded-2xl border border-[#C9D6E3] bg-white p-6 shadow-xs">
+        <div class="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2A6DAE] to-[#0F3463] ring-2 ring-inset ring-[#5FD3F3]/35"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z" />
+              <path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" />
+            </svg>
+          </span>
+          <h3 class="edpy215-display text-xl font-bold text-[#0F3A68]">Read</h3>
+        </div>
+        <div class="edpy215-bar my-3.5" aria-hidden="true" />
+        <div class="space-y-3">
+          {readItems.map((item) => (
+            <div class="rounded-xl border border-[#C9D6E3] bg-[#EEF3F9] px-4 py-3.5">
+              <p class="text-xs font-bold tracking-wider text-[#1E5A96]">{item.kicker}</p>
+              <p class="mt-1 text-sm leading-relaxed text-[#1E2630] sm:text-base">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Watch and Listen -->
+      <section class="rounded-2xl border border-[#C9D6E3] bg-white p-6 shadow-xs">
+        <div class="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2A6DAE] to-[#0F3463] ring-2 ring-inset ring-[#5FD3F3]/35"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+          <h3 class="edpy215-display text-xl font-bold text-[#0F3A68]">Watch and Listen</h3>
+        </div>
+        <div class="edpy215-bar my-3.5" aria-hidden="true" />
+        <div class="space-y-3">
+          {watchItems.map((item) => (
+            <div class="rounded-xl border border-[#C9D6E3] bg-[#EEF3F9] px-4 py-3.5">
+              <p class="text-xs font-bold tracking-wider text-[#1E5A96]">{item.kicker}</p>
+              <p class="mt-0.5 font-bold text-[#0F3A68]">{item.title}</p>
+              <p class="mt-0.5 text-sm leading-relaxed text-[#1E2630]">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Activities and Assessment -->
+    <section class="rounded-2xl border border-[#C9D6E3] bg-white p-6 shadow-xs sm:p-8">
+      <div class="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2A6DAE] to-[#0F3463] ring-2 ring-inset ring-[#5FD3F3]/35"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="4" width="14" height="17" rx="2" />
+            <path d="M9 4V3h6v1" />
+            <path d="M9 11h6M9 15h4" />
+          </svg>
+        </span>
+        <h3 class="edpy215-display text-xl font-bold text-[#0F3A68] sm:text-2xl">
+          Activities and Assessment
+        </h3>
+      </div>
+      <div class="edpy215-bar my-3.5" aria-hidden="true" />
+      <p class="text-sm leading-relaxed text-[#1E2630] sm:text-base">
+        Module 1 contributes to three of the course&rsquo;s assessment categories: <strong>Module Activities</strong>, <strong>Discussions</strong> (video discussions), and the <strong>Weekly Learning Journal</strong>. Each activity below shows the category it belongs to.
+      </p>
+
+      <div class="mt-6 space-y-6">
+        {activityGroups.map((group) => (
+          <div>
+            <div class="mb-3 flex items-baseline justify-between border-b-2 border-b-[#5FD3F3] pb-1.5">
+              <h4 class="text-base font-bold text-[#0F3A68] sm:text-lg">{group.heading}</h4>
+              <span class="text-xs font-semibold text-[#4A5A6C] sm:text-sm">{group.meta}</span>
+            </div>
+            <div class="space-y-2.5">
+              {group.items.map((item) => (
+                <div class="flex flex-wrap items-center gap-3 rounded-xl border border-[#C9D6E3] bg-[#F6F9FC] px-4 py-3 sm:gap-4">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E3EDF6] text-sm font-bold text-[#0F3A68]">
+                    {item.num === 'journal' ? (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F3A68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 20h4l10-10-4-4L4 16z" />
+                        <path d="M13 7l4 4" />
+                      </svg>
+                    ) : (
+                      item.num
+                    )}
+                  </span>
+                  <div class="min-w-[200px] flex-1">
+                    <p class="text-xs font-semibold text-[#13406E]">{item.kicker}</p>
+                    <p class="font-bold text-[#0F3A68]">{item.title}</p>
+                    <p class="text-xs text-[#4A5A6C] sm:text-sm">{item.sub}</p>
+                  </div>
+                  <span class="rounded-full bg-gradient-to-b from-[#2A6DAE] to-[#13406E] px-3.5 py-1 text-xs font-bold text-white">
+                    {item.badge}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Footer Page-Turn Controls -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[#C9D6E3] pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="6"
+        class="inline-flex items-center gap-2 rounded-lg border border-[#B9C9DB] bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#0F3A68] transition-colors hover:border-[#1E5A96] hover:bg-[#EEF3F9]"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: Learning Objectives</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#4A5A6C]">
+        {labels.pageOf.replace('{current}', '8').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="8"
+        class="inline-flex items-center gap-2 rounded-lg bg-[#5FD3F3] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#0B2545] transition-colors hover:bg-[#9FE6F8]"
+      >
+        <span>{labels.nextPage}: Estimated Time</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Tactile Folded Page-Corner Curl -->
+  <button
+    type="button"
+    data-book-goto="8"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Estimated Time`}
+    class="book-corner-next print:hidden"
+  />
+</article>

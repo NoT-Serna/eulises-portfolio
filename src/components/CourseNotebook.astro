@@ -24,7 +24,14 @@ const { mode = 'inline', labels } = Astro.props;
 
 const startHerePages = NOTEBOOK_PAGES.filter((p) => p.section === 'start-here');
 const module1Pages = NOTEBOOK_PAGES.filter((p) => p.section === 'module-1');
-const allConcepts = MODULE_1_CONCEPT_GROUPS.flatMap((g) => g.concepts);
+const allConcepts = MODULE_1_CONCEPT_GROUPS.flatMap((g) =>
+  g.concepts.map(({ id, name, definition, application }) => ({
+    id,
+    name,
+    definition,
+    application,
+  })),
+);
 
 const notebookPayload = JSON.stringify({
   concepts: allConcepts,
@@ -36,6 +43,7 @@ const notebookPayload = JSON.stringify({
 
 <div
   data-course-notebook
+  data-notebook-id="edpy-300-30"
   data-notebook-mode={mode}
   data-storage-key="edpy-300-30-m1"
   class:list={[
@@ -330,6 +338,7 @@ const notebookPayload = JSON.stringify({
     const payloadEl = root.querySelector<HTMLScriptElement>('[data-notebook-payload]');
     if (!payloadEl?.textContent) return;
 
+    const notebookId = root.dataset.notebookId || 'edpy-300-30';
     const storageKey = root.dataset.storageKey || 'edpy-300-30-m1';
     const { concepts, labels, totalPages, mode } = JSON.parse(payloadEl.textContent) as {
       concepts: ConceptItem[];
@@ -434,14 +443,16 @@ const notebookPayload = JSON.stringify({
     };
 
     if (mode === 'modal') {
-      document.querySelectorAll<HTMLElement>('[data-open-book-modal]').forEach((trigger) => {
-        trigger.addEventListener('click', (e) => {
-          const me = e as MouseEvent;
-          if (me.metaKey || me.ctrlKey || me.shiftKey || me.altKey || me.button !== 0) return;
-          e.preventDefault();
-          openModal();
+      document
+        .querySelectorAll<HTMLElement>(`[data-open-book-modal="${notebookId}"], [data-open-book-modal=""]`)
+        .forEach((trigger) => {
+          trigger.addEventListener('click', (e) => {
+            const me = e as MouseEvent;
+            if (me.metaKey || me.ctrlKey || me.shiftKey || me.altKey || me.button !== 0) return;
+            e.preventDefault();
+            openModal();
+          });
         });
-      });
 
       closeModalBtn?.addEventListener('click', closeModal);
       root.addEventListener('click', (e) => {

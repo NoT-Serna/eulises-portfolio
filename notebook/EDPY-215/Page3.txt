@@ -1,0 +1,175 @@
+<!-- EDPY 215 | MODULE 1 &#8211; PAGE 3: MODULE LEARNING OBJECTIVES | Metallic blue theme -->
+<div id="m1p3" style="width:100%; max-width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:17px; line-height:1.65; color:#1E2630; background:#F6F9FC; border:1px solid #C9D6E3; border-radius:14px; overflow:hidden; margin:0 auto;">
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap");
+    @media (max-width:760px) {
+      #m1p3 .m1pad { padding-left:16px !important; padding-right:16px !important; }
+      #m1p3 .m1card { padding:22px 18px !important; }
+      #m1p3 .m1key { padding:22px 20px !important; }
+      #m1p3 .m1h1 { font-size:28px !important; }
+      #m1p3 .m1sub { font-size:20px !important; }
+      #m1p3 .m1h2 { font-size:22px !important; }
+    }
+  </style>
+
+  <!-- HEADER -->
+  <div class="m1pad" style="background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.10) 46%,rgba(255,255,255,0) 62%),linear-gradient(120deg,#0F3463 0%,#1E5A96 45%,#13406E 100%); padding:28px 44px 34px 44px; box-sizing:border-box;">
+    <div style="overflow:hidden; margin-bottom:22px;">
+      <span style="float:left; background:linear-gradient(180deg,#F4F7FA,#C9D6E3); color:#0B2545; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold;">Module 1</span>
+      <span style="float:right; background:#FFFFFF; color:#0F3A68; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold;">Page 3</span>
+    </div>
+    <h1 class="m1h1" style="margin:0 0 8px 0; color:#FFFFFF; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:34px; font-weight:800; letter-spacing:1px; line-height:1.25; text-shadow:0 2px 8px rgba(0,0,0,.45);">Module Learning Objectives</h1>
+    <p class="m1sub" style="margin:0; color:#E3F4FB; font-size:25px; line-height:1.3;">What you will be able to do by the end of this module</p>
+  </div>
+  <div style="height:6px; background:linear-gradient(90deg,#8FA6BE,#E8EEF5 25%,#5FD3F3 50%,#E8EEF5 75%,#8FA6BE);"></div>
+
+  <!-- M1MENU START -->
+  <div style="background:#FFFFFF; border-bottom:1px solid #C9D6E3; padding:10px 44px; box-sizing:border-box;" class="m1pad">
+    <details style="margin:0;">
+      <summary style="list-style:none; cursor:pointer; overflow:hidden; outline:none;">
+        <span style="float:left;">
+          <span style="display:inline-block; background:linear-gradient(135deg,#13406E,#1E5A96); color:#FFFFFF; border-radius:6px; padding:1px 10px; font-size:15px; font-weight:bold; vertical-align:middle;">&#8801;</span>
+          <span style="margin-left:10px; color:#0F3A68; font-weight:bold; font-size:16px; vertical-align:middle;">Module 1 Menu</span>
+          <span style="margin-left:4px; color:#4A5A6C; font-size:15px; vertical-align:middle;">&middot; click to jump to any page</span>
+        </span>
+        <span style="float:right; background:#E3EDF6; color:#0F3A68; padding:2px 14px; border-radius:999px; font-size:15px; font-weight:bold;">Page 3 &#9662;</span>
+      </summary>
+      <!-- LINKS: replace each href="#" with the Blackboard link for that page -->
+      <div style="display:flex; flex-wrap:wrap; gap:14px; margin:14px 0 4px 0; padding:16px 0 0 0; border-top:1px solid #C9D6E3;">
+
+        <div style="flex:1 1 165px; min-width:0; box-sizing:border-box;">
+          <p style="margin:0 0 8px 0; padding:0 0 6px 0; border-bottom:2px solid #5FD3F3; color:#0F3A68; font-size:16px; font-weight:700; line-height:1.3;">Getting Started</p>
+          <a href="#" target="_top" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; color:#0F3A68; background:#FFFFFF; border:1px solid #C9D6E3; text-decoration:none;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#E3EDF6; color:#0F3A68;">1</span><span>Overview</span></a><a href="#" target="_top" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; color:#0F3A68; background:#FFFFFF; border:1px solid #C9D6E3; text-decoration:none;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#E3EDF6; color:#0F3A68;">2</span><span>Mapping the Module</span></a><div aria-current="page" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; background:linear-gradient(135deg,#13406E,#1E5A96); color:#FFFFFF; font-weight:700;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#FFFFFF; color:#0F3A68;">3</span><span>Learning Objectives<br /><span style="font-size:13px; font-weight:400;">You are here</span></span></div><a href="#" target="_top" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; color:#0F3A68; background:#FFFFFF; border:1px solid #C9D6E3; text-decoration:none;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#E3EDF6; color:#0F3A68;">4</span><span>Materials, Activities &amp; Assessments</span></a><a href="#" target="_top" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; color:#0F3A68; background:#FFFFFF; border:1px solid #C9D6E3; text-decoration:none;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#E3EDF6; color:#0F3A68;">5</span><span>Estimated Time</span></a>
+        </div>
+        <div style="flex:1 1 165px; min-width:0; box-sizing:border-box;">
+          <p style="margin:0 0 8px 0; padding:0 0 6px 0; border-bottom:2px solid #5FD3F3; color:#0F3A68; font-size:16px; font-weight:700; line-height:1.3;">Learning Activities</p>
+          <a href="#" target="_top" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; color:#0F3A68; background:#FFFFFF; border:1px solid #C9D6E3; text-decoration:none;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#E3EDF6; color:#0F3A68;">6</span><span>Act. 1 &middot; Syllabus Quiz</span></a><a href="#" target="_top" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; color:#0F3A68; background:#FFFFFF; border:1px solid #C9D6E3; text-decoration:none;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#E3EDF6; color:#0F3A68;">7</span><span>Act. 2 &middot; Meet Your Professor</span></a><a href="#" target="_top" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; color:#0F3A68; background:#FFFFFF; border:1px solid #C9D6E3; text-decoration:none;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#E3EDF6; color:#0F3A68;">8</span><span>Act. 3 &middot; Introduction Video</span></a><a href="#" target="_top" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; color:#0F3A68; background:#FFFFFF; border:1px solid #C9D6E3; text-decoration:none;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#E3EDF6; color:#0F3A68;">9</span><span>Act. 4 &middot; Video Responses</span></a>
+        </div>
+        <div style="flex:1 1 165px; min-width:0; box-sizing:border-box;">
+          <p style="margin:0 0 8px 0; padding:0 0 6px 0; border-bottom:2px solid #5FD3F3; color:#0F3A68; font-size:16px; font-weight:700; line-height:1.3;">Finish Strong</p>
+          <a href="#" target="_top" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; color:#0F3A68; background:#FFFFFF; border:1px solid #C9D6E3; text-decoration:none;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#E3EDF6; color:#0F3A68;">10</span><span>Submit Activities</span></a><a href="#" target="_top" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; color:#0F3A68; background:#FFFFFF; border:1px solid #C9D6E3; text-decoration:none;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#E3EDF6; color:#0F3A68;">11</span><span>Self-Assessment</span></a><a href="#" target="_top" style="display:flex; align-items:center; padding:7px 10px; border-radius:9px; font-size:15px; line-height:1.3; margin:0 0 4px 0; color:#0F3A68; background:#FFFFFF; border:1px solid #C9D6E3; text-decoration:none;"><span style="display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; font-size:13px; font-weight:700; margin:0 10px 0 0; flex:0 0 auto; background:#E3EDF6; color:#0F3A68;">12</span><span>Checklist</span></a>
+        </div>
+      </div>
+    </details>
+  </div>
+  <!-- M1MENU END -->
+
+  <!-- CONTENT -->
+  <div class="m1pad" style="padding:32px 44px 36px 44px; box-sizing:border-box;">
+
+    <div style="margin:0 0 22px 0; padding:16px 20px; background:#FFFFFF; border:1px solid #C9D6E3; border-left:6px solid #1E5A96; border-radius:12px; box-sizing:border-box;">
+      <p style="margin:0 0 4px 0; color:#0F3A68; font-size:15px; font-weight:bold; letter-spacing:.5px;">MODULE 1</p>
+      <p style="margin:0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:20px; font-weight:700; line-height:1.35;">Course Orientation and Foundations of Multimedia Production</p>
+    </div>
+
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px 10px 28px; box-sizing:border-box;">
+      <h2 class="m1h2" style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; letter-spacing:.5px; line-height:1.3;">By the end of Module 1, I will be able to:</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:6px;"></div>
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px 20px; padding:18px 0; border-bottom:1px solid #C9D6E3;">
+        <div style="flex:0 0 66px; width:66px; height:66px; box-sizing:border-box; background:linear-gradient(135deg,#13406E,#2A6DAE); color:#FFFFFF; border-radius:12px; text-align:center; padding-top:10px; box-shadow:inset 0 0 0 2px rgba(95,211,243,.45);">
+          <div style="font-size:12px; font-weight:bold; letter-spacing:1px; line-height:1.2; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif;">MLO</div>
+          <div style="font-size:19px; font-weight:bold; line-height:1.4; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif;">1.1</div>
+        </div>
+        <div style="flex:1 1 320px; min-width:0;">
+          <p style="margin:0 0 10px;"><strong style="color:#0F3A68;">Identify</strong> the course learning outcomes, assessment requirements, grading policies, and expectations described in the syllabus.</p>
+          <div><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">CAEP 1.4</span><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">InTASC 9</span><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">OSSE 1.4</span></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px 20px; padding:18px 0; border-bottom:1px solid #C9D6E3;">
+        <div style="flex:0 0 66px; width:66px; height:66px; box-sizing:border-box; background:linear-gradient(135deg,#13406E,#2A6DAE); color:#FFFFFF; border-radius:12px; text-align:center; padding-top:10px; box-shadow:inset 0 0 0 2px rgba(95,211,243,.45);">
+          <div style="font-size:12px; font-weight:bold; letter-spacing:1px; line-height:1.2; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif;">MLO</div>
+          <div style="font-size:19px; font-weight:bold; line-height:1.4; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif;">1.2</div>
+        </div>
+        <div style="flex:1 1 320px; min-width:0;">
+          <p style="margin:0 0 10px;"><strong style="color:#0F3A68;">Describe</strong> how my professor&rsquo;s educational and professional background shapes the approach and expectations of this course.</p>
+          <div><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">CAEP 1.4</span><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">InTASC 9, 10</span><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">OSSE 1.4</span></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px 20px; padding:18px 0; border-bottom:1px solid #C9D6E3;">
+        <div style="flex:0 0 66px; width:66px; height:66px; box-sizing:border-box; background:linear-gradient(135deg,#13406E,#2A6DAE); color:#FFFFFF; border-radius:12px; text-align:center; padding-top:10px; box-shadow:inset 0 0 0 2px rgba(95,211,243,.45);">
+          <div style="font-size:12px; font-weight:bold; letter-spacing:1px; line-height:1.2; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif;">MLO</div>
+          <div style="font-size:19px; font-weight:bold; line-height:1.4; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif;">1.3</div>
+        </div>
+        <div style="flex:1 1 320px; min-width:0;">
+          <p style="margin:0 0 10px;"><strong style="color:#0F3A68;">Create</strong> an introduction video that describes my academic preparation, professional experience, and current knowledge of instructional technology and artificial intelligence, and states one goal I have for this course.</p>
+          <div><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">CAEP 1.4</span><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">InTASC 9</span><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">OSSE 1.4</span></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px 20px; padding:18px 0; border-bottom:1px solid #C9D6E3;">
+        <div style="flex:0 0 66px; width:66px; height:66px; box-sizing:border-box; background:linear-gradient(135deg,#13406E,#2A6DAE); color:#FFFFFF; border-radius:12px; text-align:center; padding-top:10px; box-shadow:inset 0 0 0 2px rgba(95,211,243,.45);">
+          <div style="font-size:12px; font-weight:bold; letter-spacing:1px; line-height:1.2; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif;">MLO</div>
+          <div style="font-size:19px; font-weight:bold; line-height:1.4; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif;">1.4</div>
+        </div>
+        <div style="flex:1 1 320px; min-width:0;">
+          <p style="margin:0 0 10px;"><strong style="color:#0F3A68;">Apply</strong> multimedia production principles, including planning, framing, lighting, audio clarity, and accurate captions, to record, edit, and publish my video on YouTube as Unlisted and embed it in Blackboard.</p>
+          <div><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">CAEP 1.3, 1.4</span><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">InTASC 8, 9</span><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">OSSE 1.3, 1.4</span></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px 20px; padding:18px 0;">
+        <div style="flex:0 0 66px; width:66px; height:66px; box-sizing:border-box; background:linear-gradient(135deg,#13406E,#2A6DAE); color:#FFFFFF; border-radius:12px; text-align:center; padding-top:10px; box-shadow:inset 0 0 0 2px rgba(95,211,243,.45);">
+          <div style="font-size:12px; font-weight:bold; letter-spacing:1px; line-height:1.2; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif;">MLO</div>
+          <div style="font-size:19px; font-weight:bold; line-height:1.4; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif;">1.5</div>
+        </div>
+        <div style="flex:1 1 320px; min-width:0;">
+          <p style="margin:0 0 10px;"><strong style="color:#0F3A68;">Provide</strong> specific, constructive feedback on my colleagues&rsquo; videos through short video responses, and reply to their feedback, following the course communication guidelines.</p>
+          <div><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">CAEP 1.4</span><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">InTASC 10</span><span style="display:inline-block; background:#EEF3F9; color:#0F3A68; border:1px solid #C9D6E3; font-size:15px; font-weight:bold; line-height:1.3; padding:5px 12px; border-radius:20px; margin:0 8px 8px 0;">OSSE 1.4</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STANDARDS KEY -->
+    <div class="m1key" style="margin-top:24px; background:#E3EDF6; color:#0B2545; border-radius:14px; border-left:6px solid #5FD3F3; padding:24px 38px; box-sizing:border-box;">
+      <p style="margin:0 0 8px; font-size:19px; font-weight:bold; line-height:1.3;">Standards key</p>
+      <p style="margin:0;"><strong>CAEP:</strong> Council for the Accreditation of Educator Preparation | <strong>InTASC:</strong> Interstate Teacher Assessment and Support Consortium Model Core Teaching Standards | <strong>OSSE:</strong> District of Columbia Office of the State Superintendent of Education</p>
+    </div>
+
+  </div>
+</div>
+<script>
+/* Height reporter v3 for Blackboard Ultra frames */
+(function(){
+  if (window.parent === window) return;
+  var root = document.getElementById('m1p3'); if (!root) return;
+  try { document.documentElement.style.overflowY='hidden'; document.body.style.overflowY='hidden'; } catch(e){}
+  var lastH=0, lastW=window.innerWidth, hist=[], paused=false, settleT=null, recent=[];
+  function measure(){
+    var r=root.getBoundingClientRect().bottom + window.scrollY;
+    var b=document.body.getBoundingClientRect().bottom + window.scrollY;
+    return Math.ceil(Math.max(r,b));
+  }
+  function post(h){
+    var p=window, msg={type:'bb-auto-resize', height:h};
+    while (p !== p.parent) { p=p.parent; try { p.postMessage(msg,'*'); } catch(e){} }
+    try { window.parent.postMessage(msg,'*'); } catch(e){}
+  }
+  function send(force){
+    if (paused && !force) return;
+    var w=window.innerWidth, h=measure();
+    if (!force && Math.abs(w-lastW)<=40 && h<lastH) return;
+    var now=Date.now();
+    hist.push({h:h,w:w,t:now}); hist=hist.filter(function(x){return now-x.t<2000;});
+    var flips=0; for (var i=2;i<hist.length;i++){ if(hist[i].w===w && hist[i].h===hist[i-2].h && hist[i].h!==hist[i-1].h) flips++; }
+    if (flips>=3){ paused=true; return; }
+    if (h===lastH && !force) return;
+    lastH=h; lastW=w; post(h);
+  }
+  function settle(){
+    clearTimeout(settleT);
+    settleT=setTimeout(function(){
+      var now=Date.now(); recent=recent.filter(function(t){return now-t<3000;});
+      if (recent.length>=2) return; recent.push(now);
+      lastH=0; send(true);
+    },350);
+  }
+  window.addEventListener('load', function(){ send(true); setTimeout(function(){send(true);},600); });
+  window.addEventListener('resize', function(){ if (Math.abs(window.innerWidth-lastW)>40){ paused=false; lastH=0; } send(false); settle(); });
+  if (window.ResizeObserver) new ResizeObserver(function(){ send(false); }).observe(root);
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('button,label,input,select,summary,a')) { paused=false; lastH=0; setTimeout(function(){send(true);},50); }
+  }, true);
+  document.addEventListener('toggle', function(){ paused=false; lastH=0; setTimeout(function(){send(true);},50); }, true);
+  document.addEventListener('input', function(){ send(false); }, true);
+  send(true);
+})();
+</script>

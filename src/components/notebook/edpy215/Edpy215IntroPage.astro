@@ -1,0 +1,371 @@
+---
+import { Image } from 'astro:assets';
+import { edpy215IntroHero } from '@assets/images/index';
+import { EDPY215_NOTEBOOK_PAGES } from '@data/edpy215NotebookPages';
+import type { NotebookLabels } from '@data/notebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = EDPY215_NOTEBOOK_PAGES.length;
+const youtubeSrc = 'https://www.youtube.com/embed/p3Dn9e_ZuQk?si=PMd2m1kde4HmEIQj';
+
+const courseInfoRows = [
+  { label: 'Course Name', value: 'Technology for Teachers' },
+  { label: 'Course Code', value: 'EDPY 215-28532' },
+  { label: 'Term', value: 'Spring 2027' },
+  { label: 'Credit Hours', value: '3' },
+  { label: 'Course Modality', value: 'Hybrid: in person and online synchronous' },
+  {
+    label: 'Virtual Classroom',
+    zoomUrl: 'https://udc-edu.zoom.us/j/82357227444?pwd=aPJHWiCA77ppqQO91WGdKmY4cSJCYk.1',
+    zoomLabel: 'Join the Course Zoom Classroom',
+  },
+  { label: 'Course Start Date', value: 'January 11, 2027' },
+  {
+    label: 'Primary Textbook',
+    value: 'Kilbane, C. R., & Milman, N. B. Using Technology in a Differentiated Classroom',
+    italicTitle: 'Using Technology in a Differentiated Classroom',
+    authors: 'Kilbane, C. R., & Milman, N. B. ',
+  },
+];
+
+const designSteps = [
+  'Examine district curriculum standards',
+  "Write measurable objectives (Bloom's & SMART)",
+  'Design pre-assessments',
+  'Analyze learning evidence',
+  'Develop assessments & feedback systems',
+  'Create differentiated materials',
+  'Design learning activities',
+];
+
+const experiences = [
+  {
+    title: 'Human–AI Collaboration',
+    body: 'Investigate generative AI for planning, research, assessment, image, video, and audio production. Evaluate AI products for accuracy, bias, instructional relevance, and cultural and linguistic responsiveness, guided by the BranchED AI Compass.',
+  },
+  {
+    title: 'AI as a Partner in Digital Creation',
+    body: 'In guided workshops, use Claude to generate and revise HTML code and GitHub Pages to publish a professional educational website that grows with you throughout the course.',
+  },
+  {
+    title: 'Family Engagement',
+    body: "Explore how digital tools and AI can support culturally and linguistically responsive communication and invite families to contribute their knowledge and experiences to children's education.",
+  },
+  {
+    title: 'Ongoing Reflection',
+    body: 'Maintain a Weekly Professional Learning Journal documenting how readings, activities, technology, and AI shape your understanding and your teaching practice.',
+  },
+];
+
+const creations = [
+  {
+    title: 'Standards-Aligned Instructional Products',
+    body: 'Objectives, assessments, feedback systems, differentiated materials, and learning activities designed for diverse learners.',
+  },
+  {
+    title: 'A Published Professional Website',
+    body: 'A portfolio that organizes and presents your instructional products and recorded presentations, which you can keep building after the course.',
+  },
+  {
+    title: 'A Professional Growth Presentation',
+    body: 'A recorded, evidence-based account of your growth, drawing on your eight journal entries and instructional products.',
+  },
+];
+---
+
+<article
+  id={`${mode}-edpy215-intro`}
+  data-book-page="1"
+  class="book-page hidden w-full bg-[#F6F9FC] text-[#1E2630] print:static! print:block! print:break-after-page"
+>
+  <header class="relative overflow-hidden bg-gradient-to-r from-[#0F3463] via-[#1E5A96] to-[#111D34] px-6 py-8 pr-16 text-white sm:px-10 sm:py-10 sm:pr-20">
+    <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-xl">
+        <span class="edpy215-pill-top">WELCOME &amp; COURSE OVERVIEW</span>
+        <h2 class="edpy215-display mt-3 text-3xl font-extrabold leading-tight tracking-wide text-white sm:text-4xl">
+          Technology for Teachers
+        </h2>
+        <p class="edpy215-display mt-2 text-base font-bold tracking-[0.16em] text-[#9FE6F8] sm:text-lg">
+          EDPY 215-28532
+        </p>
+        <p class="mt-2 text-base text-[#E3F4FB] sm:text-lg">
+          Designing Technology-Enhanced Instruction for Diverse Learners in the Age of AI
+        </p>
+      </div>
+      <div class="shrink-0 self-center md:self-center">
+        <Image
+          src={edpy215IntroHero}
+          alt="Technology for Teachers metallic geometric emblem"
+          width={320}
+          height={240}
+          loading="lazy"
+          class="h-40 w-auto drop-shadow-[0_0_24px_rgba(95,211,243,0.35)] sm:h-52"
+        />
+      </div>
+    </div>
+  </header>
+  <div class="edpy215-stripe" aria-hidden="true" />
+
+  <div class="space-y-7 p-6 sm:p-10">
+    <!-- Course Information Table -->
+    <section class="rounded-2xl border border-[#B9C9DB] bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="edpy215-display text-xl font-bold text-[#0F3A68] sm:text-2xl">
+        Course Information
+      </h3>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+
+      <div class="mt-4 overflow-hidden rounded-xl border border-[#B9C9DB]">
+        <table class="w-full border-collapse text-left text-sm sm:text-base">
+          <tbody class="divide-y divide-[#B9C9DB]">
+            {courseInfoRows.map((row) => (
+              <tr class="flex flex-col sm:table-row">
+                <th
+                  scope="row"
+                  class="bg-[#EEF3F9] px-4 py-2.5 font-bold text-[#0F3A68] sm:w-[31%] sm:px-5 sm:py-3.5"
+                >
+                  {row.label}
+                </th>
+                <td class="bg-white px-4 py-3 text-[#1E2630] sm:px-5 sm:py-3.5">
+                  {row.zoomUrl ? (
+                    <a
+                      href={row.zoomUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 rounded-full border-2 border-[#C9D6E3] bg-gradient-to-b from-[#2A6DAE] to-[#13406E] px-5 py-2 text-xs font-bold uppercase tracking-[0.06em] text-white no-underline transition-colors hover:bg-[#5FD3F3] hover:from-[#5FD3F3] hover:to-[#5FD3F3] hover:text-[#0B2545]"
+                    >
+                      <span>{row.zoomLabel}</span>
+                      <span aria-hidden="true">&nearr;</span>
+                    </a>
+                  ) : row.italicTitle ? (
+                    <span>
+                      {row.authors}
+                      <em>{row.italicTitle}</em>
+                    </span>
+                  ) : (
+                    row.value
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Course Description -->
+    <section class="rounded-2xl border border-[#B9C9DB] bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="edpy215-display text-xl font-bold text-[#0F3A68] sm:text-2xl">
+        Course Description
+      </h3>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+      <div class="mt-4 space-y-4 text-base leading-relaxed text-[#1E2630]">
+        <p>
+          Technology for Teachers prepares preservice and in-service educators to design, develop, and evaluate technology-enhanced instruction that responds to students&rsquo; academic, cultural, linguistic, and developmental diversity. Grounded in differentiated instruction, Universal Design for Learning (UDL), and culturally and linguistically responsive teaching, the course approaches teachers as educational designers who make informed decisions based on curriculum standards, knowledge of learners, and evidence of student learning.
+        </p>
+        <p>
+          Teachers examine how technology and artificial intelligence (AI) can support instructional planning, assessment, family engagement, and professional growth, while developing the judgment to question, revise, or reject technology when it does not serve meaningful learning.
+        </p>
+      </div>
+    </section>
+
+    <!-- Course Overview + Video + Collapsible Script -->
+    <section class="rounded-2xl border border-[#B9C9DB] bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="edpy215-display text-xl font-bold text-[#0F3A68] sm:text-2xl">
+        Course Overview
+      </h3>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+      <div class="mt-4 space-y-4 text-base leading-relaxed text-[#1E2630]">
+        <p>
+          Technology continues to change how educators design instruction, assess learning, communicate with families, and respond to students&rsquo; diverse needs. AI creates new opportunities for educators while raising important questions about accuracy, equity, accessibility, academic integrity, and professional responsibility.
+        </p>
+        <p class="rounded-lg border-l-[5px] border-l-[#1E5A96] bg-[#EEF3F9] px-5 py-3.5 font-bold text-[#0F3A68]">
+          Preparing teachers for these changes requires more than learning how to operate digital tools. It requires the knowledge and professional judgment to decide when, how, and why technology should be used to support meaningful learning.
+        </p>
+      </div>
+
+      <!-- YouTube Video Embed (lazy-loaded on page visit) -->
+      <div class="mt-6 rounded-xl bg-gradient-to-br from-[#0B2545] via-[#13406E] to-[#0F3463] p-4 text-white sm:p-6">
+        <div class="relative aspect-video w-full overflow-hidden rounded-lg border border-[#B9C9DB]/40 bg-black">
+          <iframe
+            data-lazy-iframe={youtubeSrc}
+            title="Course Overview Video, Technology for Teachers, EDPY 215"
+            class="absolute inset-0 h-full w-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          />
+        </div>
+        <p class="mt-3 text-sm font-semibold text-[#9FE6F8]">
+          Course Overview Video &mdash; Technology for Teachers
+        </p>
+
+        <details class="mt-4">
+          <summary class="edpy215-display inline-flex cursor-pointer list-none items-center gap-2 rounded-lg bg-[#5FD3F3] px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] text-[#0B2545] transition-colors hover:bg-[#9FE6F8]">
+            <span aria-hidden="true">&#9656;</span>
+            <span>Prefer to read? Open the video script</span>
+          </summary>
+          <div class="mt-4 space-y-3 rounded-xl border border-[#B9C9DB] bg-[#F6F9FC] p-5 text-sm leading-relaxed text-[#1E2630] sm:p-6">
+            <p class="rounded-lg border-l-4 border-l-[#1E5A96] bg-[#EEF3F9] px-4 py-2.5 font-semibold text-[#0F3A68]" lang="es">
+              Buenos d&iacute;as, buenas tardes o buenas noches, estimado, estimada colega.
+            </p>
+            <p>Good morning, good afternoon, or good evening, dear colleague.</p>
+            <p>Welcome to Technology for Teachers at the University of the District of Columbia.</p>
+            <p>Technology is changing how educators plan instruction, assess student learning, develop teaching materials, and communicate with families. With the growing use of artificial intelligence, teachers have access to tools that can help them perform many of these responsibilities. But access to technology does not necessarily mean better teaching.</p>
+            <p class="rounded-lg border-l-4 border-l-[#5FD3F3] bg-[#E3F4FB] px-4 py-2.5 font-semibold text-[#0F3A68]">
+              The question we will examine throughout this course is: How can we use technology, particularly artificial intelligence, to become more effective, culturally and linguistically responsive educators?
+            </p>
+            <p>In this course, you will learn to approach technology from the perspective of an instructional designer. Rather than beginning with a particular application or AI tool, you will begin with what matters most: your students, their learning needs, and the curriculum standards you are expected to teach.</p>
+            <p>You will start by selecting a grade level and subject area, examining the relevant district curriculum standards, and developing measurable learning objectives. These objectives will guide the instructional unit you will design throughout the course.</p>
+            <p>Next, you will learn how to assess what students already know, identify their strengths and learning needs, and use that information to make instructional decisions. You will develop pre-assessments, assessment instruments, and feedback strategies that help you understand and support student learning.</p>
+            <p>You will also learn to differentiate instruction by developing materials and learning activities that respond to students&rsquo; developmental, academic, cultural, and linguistic diversity.</p>
+            <p>Throughout this process, you will explore how artificial intelligence can support your work.</p>
+            <p>For example, you may use AI to develop instructional materials, generate illustrations, create videos, or examine assessment results. However, you will not simply accept what AI produces. You will learn to evaluate its accuracy, identify limitations and biases, and determine whether its recommendations are appropriate for your students.</p>
+            <p>One principle will guide our work: <strong>You are the educator. AI is a tool that can support your professional judgment, but it does not replace it.</strong></p>
+            <p>Another major component of this course is the development of your professional educational website.</p>
+            <p>You will learn to use Claude, an AI application, to generate and revise HTML code. You will then use GitHub Pages to publish your website. You do not need previous experience in website development. We will work through this process during our class sessions.</p>
+            <p>As the course progresses, you will add your instructional products to your website, including learning objectives, assessment resources, differentiated materials, and examples of technology-supported learning activities.</p>
+            <p>By the end of the course, your website will serve as a professional portfolio that documents your learning and demonstrates your instructional design skills.</p>
+            <p>You will also investigate an assigned AI application and prepare a recorded presentation for your colleagues. Through these presentations, you will learn about a range of tools and examine their potential benefits and limitations for teaching.</p>
+            <p>Another important aspect of our course is family engagement.</p>
+            <p>Culturally and linguistically responsive teaching requires educators to recognize families as partners in children&rsquo;s education. You will develop a technology-supported family engagement strategy that promotes meaningful communication, respects families&rsquo; cultural and linguistic backgrounds, and invites them to contribute to student learning.</p>
+            <p>Throughout the eight weeks, you will maintain a Professional Learning Journal.</p>
+            <p>Each week, you will reflect on what you have learned about teaching, instructional technology, artificial intelligence, and culturally and linguistically responsive education. You will also examine how your thinking and professional decisions are changing.</p>
+            <p>These entries will become an important source of evidence for your final professional growth presentation.</p>
+            <p>At the end of the course, you will review your journal entries, revisit the instructional products you have developed, and prepare a recorded presentation explaining your professional learning and growth. Rather than making general statements about what you learned, you will support your reflections with specific examples from your work.</p>
+            <p>Our course is organized around the professional responsibilities of educators, rather than around individual technologies or textbook chapters. We will use our textbook and selected research articles to build the knowledge needed to complete each instructional task.</p>
+            <p>You will also have opportunities to work with your colleagues, discuss different instructional approaches, and critically examine the decisions you make when using technology and AI.</p>
+            <p>My expectation is that you participate actively, question what you read and what AI produces, and take responsibility for the quality of your instructional work.</p>
+            <p>By the end of our eight weeks together, you will have developed a standards-aligned instructional unit, a collection of technology-supported teaching resources, a professional website, and a documented account of your professional growth.</p>
+            <p>More importantly, I want you to develop the confidence and professional judgment to decide when technology can genuinely improve teaching and learning, and when a different instructional approach is more appropriate.</p>
+            <p>I look forward to working with you and learning from the experiences and perspectives you bring to our course.</p>
+            <p class="font-semibold text-[#0F3A68]">Welcome to Technology for Teachers.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- How This Course Is Organized -->
+    <section class="rounded-2xl border border-[#B9C9DB] bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="edpy215-display text-xl font-bold text-[#0F3A68] sm:text-2xl">
+        How This Course Is Organized
+      </h3>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+      <p class="mt-3 text-base leading-relaxed text-[#1E2630]">
+        This course follows the <strong>instructional design process</strong> rather than a sequence of individual technologies or textbook chapters. At each stage, you will examine how technology and AI can support your decisions while maintaining academic rigor, accessibility, student agency, and meaningful engagement.
+      </p>
+      <ol class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {designSteps.map((step, i) => (
+          <li class="flex items-start gap-3 rounded-xl border border-[#C9D6E3] bg-[#EEF3F9] p-3.5 text-sm font-medium text-[#0F3A68]">
+            <span class="edpy215-display inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#13406E] to-[#2A6DAE] text-xs font-bold text-white">
+              {i + 1}
+            </span>
+            <span class="pt-0.5 leading-snug">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- What You Will Experience -->
+    <section class="rounded-2xl border border-[#B9C9DB] bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="edpy215-display text-xl font-bold text-[#0F3A68] sm:text-2xl">
+        What You Will Experience
+      </h3>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        {experiences.map((item) => (
+          <div class="rounded-xl border border-[#B9C9DB] border-t-4 border-t-[#1E5A96] bg-[#F6F9FC] p-5">
+            <h4 class="edpy215-display text-sm font-bold text-[#0F3A68] sm:text-base">
+              {item.title}
+            </h4>
+            <p class="mt-2 text-sm leading-relaxed text-[#1E2630]">
+              {item.body}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- What You Will Create -->
+    <section class="rounded-2xl border border-[#B9C9DB] bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="edpy215-display text-xl font-bold text-[#0F3A68] sm:text-2xl">
+        What You Will Create
+      </h3>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        {creations.map((item) => (
+          <div class="rounded-xl border border-[#B9C9DB] border-l-4 border-l-[#5FD3F3] bg-[#EEF3F9] p-5">
+            <h4 class="edpy215-display text-sm font-bold text-[#0F3A68]">
+              {item.title}
+            </h4>
+            <p class="mt-2 text-sm leading-relaxed text-[#1E2630]">
+              {item.body}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Readings and Standards -->
+    <section class="rounded-2xl border border-[#B9C9DB] bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="edpy215-display text-xl font-bold text-[#0F3A68] sm:text-2xl">
+        Readings and Standards
+      </h3>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+      <ul class="mt-4 list-disc space-y-2.5 pl-6 text-base leading-relaxed text-[#1E2630]">
+        <li>
+          <strong>Primary textbook:</strong> Kilbane and Milman, <em>Using Technology in a Differentiated Classroom</em>.
+        </li>
+        <li>
+          <strong>Research articles</strong> on instructional design, assessment, artificial intelligence, culturally and linguistically responsive pedagogy, family engagement, and professional reflection.
+        </li>
+        <li>
+          <strong>Standards alignment:</strong> InTASC Model Core Teaching Standards, CAEP Initial-Level Standards, and the District of Columbia&rsquo;s professional teaching standards.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Closing Banner -->
+    <div class="edpy215-closing px-6 py-7 text-center text-white sm:px-10">
+      <p class="edpy215-display text-base font-bold leading-relaxed text-white sm:text-lg">
+        When, how, and why should technology support meaningful learning? In this course, you decide &mdash; as an educational designer.
+      </p>
+    </div>
+
+    <!-- Footer Page-Turn Controls -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[#C9D6E3] pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="0"
+        class="inline-flex items-center gap-2 rounded-lg border border-[#B9C9DB] bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#0F3A68] transition-colors hover:border-[#1E5A96] hover:bg-[#EEF3F9]"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.contents}</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#4A5A6C]">
+        {labels.pageOf.replace('{current}', '2').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="2"
+        class="inline-flex items-center gap-2 rounded-lg bg-[#5FD3F3] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#0B2545] transition-colors hover:bg-[#9FE6F8]"
+      >
+        <span>{labels.nextPage}: Course Learning Outcomes</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Tactile Folded Page-Corner Curl -->
+  <button
+    type="button"
+    data-book-goto="2"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Course Learning Outcomes`}
+    class="book-corner-next print:hidden"
+  />
+</article>

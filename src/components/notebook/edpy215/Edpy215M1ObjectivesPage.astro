@@ -1,0 +1,150 @@
+---
+import { EDPY215_NOTEBOOK_PAGES } from '@data/edpy215NotebookPages';
+import type { NotebookLabels } from '@data/notebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = EDPY215_NOTEBOOK_PAGES.length;
+
+const mlos = [
+  {
+    code: '1.1',
+    verb: 'Identify',
+    text: 'the course learning outcomes, assessment requirements, grading policies, and expectations described in the syllabus.',
+    standards: ['CAEP 1.4', 'InTASC 9', 'OSSE 1.4'],
+  },
+  {
+    code: '1.2',
+    verb: 'Describe',
+    text: 'how my professor’s educational and professional background shapes the approach and expectations of this course.',
+    standards: ['CAEP 1.4', 'InTASC 9, 10', 'OSSE 1.4'],
+  },
+  {
+    code: '1.3',
+    verb: 'Create',
+    text: 'an introduction video that describes my academic preparation, professional experience, and current knowledge of instructional technology and artificial intelligence, and states one goal I have for this course.',
+    standards: ['CAEP 1.4', 'InTASC 9', 'OSSE 1.4'],
+  },
+  {
+    code: '1.4',
+    verb: 'Apply',
+    text: 'multimedia production principles, including planning, framing, lighting, audio clarity, and accurate captions, to record, edit, and publish my video on YouTube as Unlisted and embed it in Blackboard.',
+    standards: ['CAEP 1.3, 1.4', 'InTASC 8, 9', 'OSSE 1.3, 1.4'],
+  },
+  {
+    code: '1.5',
+    verb: 'Provide',
+    text: 'specific, constructive feedback on my colleagues’ videos through short video responses, and reply to their feedback, following the course communication guidelines.',
+    standards: ['CAEP 1.4', 'InTASC 10', 'OSSE 1.4'],
+  },
+];
+---
+
+<article
+  id={`${mode}-edpy215-m1p3`}
+  data-book-page="6"
+  class="book-page hidden w-full bg-[#F6F9FC] text-[#1E2630] print:static! print:block! print:break-after-page"
+>
+  <header class="edpy215-hdr px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="edpy215-pill-top">Module 1 &middot; EDPY-215-02</span>
+      <span class="rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-[0.1em] text-[#0F3A68]">
+        Module 1 &middot; Page 3
+      </span>
+    </div>
+    <h2 class="edpy215-display text-2xl font-extrabold leading-tight tracking-wide text-white sm:text-4xl">
+      Module Learning Objectives
+    </h2>
+    <p class="mt-2 text-lg text-[#E3F4FB] sm:text-xl">
+      What you will be able to do by the end of this module
+    </p>
+  </header>
+  <div class="edpy215-stripe" aria-hidden="true" />
+
+  <div class="space-y-6 p-6 sm:p-10">
+    <!-- Module Banner -->
+    <div class="rounded-xl border border-[#C9D6E3] border-l-[6px] border-l-[#1E5A96] bg-white px-5 py-4 shadow-xs">
+      <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#1E5A96]">MODULE 1</p>
+      <p class="edpy215-display mt-1 text-base font-bold leading-snug text-[#0F3A68] sm:text-lg">
+        Course Orientation and Foundations of Multimedia Production
+      </p>
+    </div>
+
+    <!-- MLOs Card -->
+    <section class="rounded-2xl border border-[#C9D6E3] bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="edpy215-display text-lg font-bold text-[#0F3A68] sm:text-2xl">
+        By the end of Module 1, I will be able to:
+      </h3>
+      <div class="edpy215-bar my-3" aria-hidden="true" />
+
+      <div class="mt-2 divide-y divide-[#C9D6E3]">
+        {mlos.map((mlo) => (
+          <div class="flex flex-col gap-4 py-5 sm:flex-row sm:items-start">
+            <div class="edpy215-display flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-[#13406E] to-[#2A6DAE] text-white ring-2 ring-inset ring-[#5FD3F3]/45">
+              <span class="text-[11px] font-bold tracking-wider">MLO</span>
+              <span class="text-lg font-extrabold leading-tight">{mlo.code}</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-base leading-relaxed text-[#1E2630]">
+                <strong class="text-[#0F3A68]">{mlo.verb}</strong> {mlo.text}
+              </p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {mlo.standards.map((std) => (
+                  <span class="rounded-full border border-[#C9D6E3] bg-[#EEF3F9] px-3 py-1 text-xs font-bold text-[#0F3A68]">
+                    {std}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Standards Key -->
+    <section class="rounded-2xl border-l-[6px] border-l-[#5FD3F3] bg-[#E3EDF6] px-6 py-5 text-[#0B2545]">
+      <h3 class="text-base font-bold sm:text-lg">Standards key</h3>
+      <p class="mt-1.5 text-sm leading-relaxed sm:text-base">
+        <strong>CAEP:</strong> Council for the Accreditation of Educator Preparation |{' '}
+        <strong>InTASC:</strong> Interstate Teacher Assessment and Support Consortium Model Core Teaching Standards |{' '}
+        <strong>OSSE:</strong> District of Columbia Office of the State Superintendent of Education
+      </p>
+    </section>
+
+    <!-- Footer Page-Turn Controls -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[#C9D6E3] pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="5"
+        class="inline-flex items-center gap-2 rounded-lg border border-[#B9C9DB] bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#0F3A68] transition-colors hover:border-[#1E5A96] hover:bg-[#EEF3F9]"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: Mapping the Module</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#4A5A6C]">
+        {labels.pageOf.replace('{current}', '7').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="7"
+        class="inline-flex items-center gap-2 rounded-lg bg-[#5FD3F3] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#0B2545] transition-colors hover:bg-[#9FE6F8]"
+      >
+        <span>{labels.nextPage}: Materials &amp; Activities</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Tactile Folded Page-Corner Curl -->
+  <button
+    type="button"
+    data-book-goto="7"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Materials & Activities`}
+    class="book-corner-next print:hidden"
+  />
+</article>

@@ -4,6 +4,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import PageHeader from '@components/PageHeader.astro';
 import FallbackNotice from '@components/FallbackNotice.astro';
 import CourseNotebook from '@components/CourseNotebook.astro';
+import Edpy215CourseNotebook from '@components/Edpy215CourseNotebook.astro';
 import type { Locale } from '@i18n/config';
 import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
 import { getCoursesData, getLocalizedPage } from '@utils/content';
@@ -22,7 +23,8 @@ const { Content } = await render(entry);
 
 const currentCourses = coursesData.courses.filter((c) => c.current);
 const pastCourses = coursesData.courses.filter((c) => !c.current);
-const hasNotebookCourse = coursesData.courses.some((c) => Boolean(c.notebookRoute));
+const hasEdpy300Notebook = coursesData.courses.some((c) => c.id === 'edpy-300-30' && Boolean(c.notebookRoute));
+const hasEdpy215Notebook = coursesData.courses.some((c) => c.id === 'edpy-215-02' && Boolean(c.notebookRoute));
 
 const notebookLabels = {
   contents: t(locale, 'notebook.contents'),
@@ -92,7 +94,7 @@ const notebookLabels = {
                 {course.notebookRoute && (
                   <a
                     href={getLocalizedPath(course.notebookRoute, locale)}
-                    data-open-book-modal
+                    data-open-book-modal={course.id}
                     class="inline-flex items-center gap-2 rounded bg-gold px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink no-underline transition-colors hover:bg-gold-hover"
                   >
                     <span>{t(locale, 'teaching.openNotebook')}</span>
@@ -182,5 +184,6 @@ const notebookLabels = {
     </section>
   </div>
 
-  {hasNotebookCourse && <CourseNotebook mode="modal" labels={notebookLabels} />}
+  {hasEdpy300Notebook && <CourseNotebook mode="modal" labels={notebookLabels} />}
+  {hasEdpy215Notebook && <Edpy215CourseNotebook mode="modal" labels={notebookLabels} />}
 </BaseLayout>
