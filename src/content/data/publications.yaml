@@ -130,6 +130,19 @@ conferences:
       fr: "Participant Sélectionné · Sommet de Trois Jours et Cohorte de Mise en Œuvre"
       it: "Partecipante Selezionato · Summit di Tre Giorni e Coorte di Implementazione"
     imageKey: "branched"
+    eventPhotos:
+      - photoKey: "branched-1"
+        caption:
+          en: "BranchED Fall Summit 2026 cohort in Atlanta, Georgia"
+          es: "Cohorte de la Cumbre de Otoño BranchED 2026 en Atlanta, Georgia"
+          fr: "Cohorte du Sommet d'Automne BranchED 2026 à Atlanta, Géorgie"
+          it: "Coorte del BranchED Fall Summit 2026 ad Atlanta, Georgia"
+      - photoKey: "branched-2"
+        caption:
+          en: "Dr. Avellaneda at the podium during BranchED's 10th-anniversary Fall Summit"
+          es: "El Dr. Avellaneda en el podio durante la Cumbre de Otoño del 10.º aniversario de BranchED"
+          fr: "Le Dr. Avellaneda à la tribune lors du Sommet d'Automne du 10e anniversaire de BranchED"
+          it: "Il Dr. Avellaneda sul podio durante il Fall Summit per il 10° anniversario di BranchED"
     summary:
       en: "Selected to participate in BranchED's immersive three-day Fall Summit exploring how educator preparation programs can respond intentionally to an AI-enabled world. Engaged with the BranchED AI Compass: An Educator Readiness Framework for an AI-Enabled World, developed a personalized readiness profile, and initiated a year-long institutional implementation plan documenting impact across teacher preparation."
       es: "Seleccionado para participar en la cumbre inmersiva de tres días de BranchED orientada a preparar programas de formación docente para un mundo impulsado por la IA. Trabajé con el marco BranchED AI Compass: An Educator Readiness Framework for an AI-Enabled World, desarrollé un perfil de preparación y diseñé un plan de implementación institucional a un año para documentar su impacto."

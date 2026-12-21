@@ -5,7 +5,12 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import PageHeader from '@components/PageHeader.astro';
 import FallbackNotice from '@components/FallbackNotice.astro';
 import PublicationList from '@components/PublicationList.astro';
-import { CONFERENCE_IMAGES, type ConferenceImageKey } from '@assets/images/index';
+import {
+  CONFERENCE_EVENT_PHOTOS,
+  CONFERENCE_IMAGES,
+  type ConferenceEventPhotoKey,
+  type ConferenceImageKey,
+} from '@assets/images/index';
 import type { Locale } from '@i18n/config';
 import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
 import { getLocalizedPage, getPublicationsData } from '@utils/content';
@@ -34,6 +39,7 @@ interface NormalizedConference {
   year: number;
   roleLabel: string;
   imageKey?: ConferenceImageKey;
+  eventPhotos?: { photoKey: ConferenceEventPhotoKey; caption: string }[];
   summary?: string;
   narrativeParagraphs?: string[];
   acceptanceLetterUrl?: string;
@@ -77,6 +83,10 @@ const standaloneConferences: NormalizedConference[] = (researchData.conferences 
       ? getLocalizedText(conf.role, locale).text
       : t(locale, 'research.types.conference'),
     imageKey: conf.imageKey,
+    eventPhotos: conf.eventPhotos?.map((photo) => ({
+      photoKey: photo.photoKey,
+      caption: getLocalizedText(photo.caption, locale).text,
+    })),
     summary: conf.summary ? getLocalizedText(conf.summary, locale).text : undefined,
     narrativeParagraphs: narrativeText
       ? narrativeText
@@ -275,6 +285,41 @@ const tabs = [
                             </div>
                           </details>
                         )}
+
+                        {conf.eventPhotos && conf.eventPhotos.length > 0 && (
+                          <div class="mt-5">
+                            <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+                              {t(locale, 'research.eventPhotosLabel')}
+                            </p>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                              {conf.eventPhotos.map((photo) => {
+                                const asset = CONFERENCE_EVENT_PHOTOS[photo.photoKey];
+                                return (
+                                  <button
+                                    type="button"
+                                    data-conf-photo-open
+                                    data-photo-caption={photo.caption}
+                                    class="group overflow-hidden rounded-lg border border-taupe bg-canvas text-left transition-all hover:border-accent hover:shadow-sm"
+                                  >
+                                    <div class="aspect-[16/10] w-full overflow-hidden bg-surface-alt">
+                                      <Image
+                                        src={asset}
+                                        alt={photo.caption}
+                                        width={900}
+                                        height={600}
+                                        loading="lazy"
+                                        class="h-full w-full object-cover object-[center_22%] transition-transform duration-300 group-hover:scale-[1.03]"
+                                      />
+                                    </div>
+                                    <p class="px-3 py-2 text-xs leading-snug text-ink-muted">
+                                      {photo.caption}
+                                    </p>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
                       </div>
 
                       {hasDocs && (
@@ -437,6 +482,34 @@ const tabs = [
       </section>
     </div>
   </div>
+
+  <!-- Conference Event Photo Lightbox -->
+  <div
+    data-conf-photo-lightbox
+    role="dialog"
+    aria-modal="true"
+    aria-label={t(locale, 'research.eventPhotosLabel')}
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/90 p-4 backdrop-blur-xs sm:p-8"
+  >
+    <div class="relative max-h-[92vh] w-full max-w-4xl overflow-auto rounded-xl border border-taupe bg-canvas p-3 shadow-2xl sm:p-4">
+      <div class="mb-2.5 flex items-center justify-between gap-3 px-1">
+        <p data-lightbox-caption class="text-sm font-medium text-ink"></p>
+        <button
+          type="button"
+          data-conf-photo-close
+          class="shrink-0 rounded-md bg-ink px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-canvas transition-colors hover:bg-accent"
+        >
+          {t(locale, 'research.closePhotoLabel')} &times;
+        </button>
+      </div>
+      <img
+        data-lightbox-img
+        src=""
+        alt=""
+        class="mx-auto max-h-[78vh] w-auto rounded-lg object-contain"
+      />
+    </div>
+  </div>
 </BaseLayout>
 
 <script>
@@ -532,5 +605,43 @@ const tabs = [
         }
       });
     });
+  });
+
+  // Conference Event Photo Lightbox
+  const lightbox = document.querySelector<HTMLElement>('[data-conf-photo-lightbox]');
+  const lightboxImg = lightbox?.querySelector<HTMLImageElement>('[data-lightbox-img]');
+  const lightboxCaption = lightbox?.querySelector<HTMLElement>('[data-lightbox-caption]');
+  const lightboxClose = lightbox?.querySelector<HTMLButtonElement>('[data-conf-photo-close]');
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-conf-photo-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!lightbox || !lightboxImg || !lightboxCaption) return;
+      const thumb = btn.querySelector<HTMLImageElement>('img');
+      if (!thumb) return;
+      const caption = btn.dataset.photoCaption || thumb.alt || '';
+      lightboxImg.src = thumb.currentSrc || thumb.src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+      closeLightbox();
+    }
   });
 </script>

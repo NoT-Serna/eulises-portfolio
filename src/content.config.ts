@@ -75,7 +75,19 @@ const slides = defineCollection({
     items: z.array(
       z.object({
         id: z.string(),
-        imageKey: z.enum(['hero-img1', 'hero-img2', 'hero-library', 'hero-manuscripts', 'hero-cloister', 'hero-lecture']),
+        imageKey: z.enum([
+          'hero-img1',
+          'hero-img2',
+          'hero-library',
+          'hero-manuscripts',
+          'hero-cloister',
+          'hero-lecture',
+          'branched-1',
+          'branched-2',
+          'nxtgen-1',
+          'nxtgen-2',
+        ]),
+        objectPosition: z.enum(['right-top', 'center', 'top-quarter']).optional(),
         eyebrow: localizedString,
         title: localizedString,
         subtitle: localizedString,
@@ -186,6 +198,14 @@ const publications = defineCollection({
           location: z.string().optional(),
           role: localizedString.optional(),
           imageKey: z.enum(['gu', 'branched', 'udc']).optional(),
+          eventPhotos: z
+            .array(
+              z.object({
+                photoKey: z.enum(['branched-1', 'branched-2']),
+                caption: localizedString,
+              }),
+            )
+            .optional(),
           summary: localizedString.optional(),
           narrative: localizedString.optional(),
           acceptanceLetterUrl: z.string().optional(),

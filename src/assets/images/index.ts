@@ -26,6 +26,10 @@ import edpy215M1P2Infographic from './edpy215-m1p2-infographic.jpg';
 import confGu from './GU.png';
 import confBranchEd from './BranchED.jpeg';
 import confUdc from './UDC.jpeg';
+import branchEdPhoto1 from './BranchED_1.jpeg';
+import branchEdPhoto2 from './BranchED_2.jpeg';
+import nxtGenPhoto1 from './NxtGen.jpeg';
+import nxtGenPhoto2 from './NxtGen_2.jpeg';
 
 export const HERO_IMAGES = {
   'hero-img1': heroImg1,
@@ -34,6 +38,10 @@ export const HERO_IMAGES = {
   'hero-manuscripts': heroManuscripts,
   'hero-cloister': heroCloister,
   'hero-lecture': heroLecture,
+  'branched-1': branchEdPhoto1,
+  'branched-2': branchEdPhoto2,
+  'nxtgen-1': nxtGenPhoto1,
+  'nxtgen-2': nxtGenPhoto2,
 } as const;
 
 export type HeroImageKey = keyof typeof HERO_IMAGES;
@@ -53,6 +61,13 @@ export const CONFERENCE_IMAGES = {
 } as const;
 
 export type ConferenceImageKey = keyof typeof CONFERENCE_IMAGES;
+
+export const CONFERENCE_EVENT_PHOTOS = {
+  'branched-1': branchEdPhoto1,
+  'branched-2': branchEdPhoto2,
+} as const;
+
+export type ConferenceEventPhotoKey = keyof typeof CONFERENCE_EVENT_PHOTOS;
 
 export {
   portraitEulises,

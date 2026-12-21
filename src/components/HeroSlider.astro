@@ -37,6 +37,13 @@ const total = slides.length;
       const ctaHref = slide.ctaRoute ? getLocalizedPath(slide.ctaRoute, locale) : undefined;
       const isFirst = index === 0;
 
+      const objectPosClass =
+        slide.objectPosition === 'center'
+          ? 'object-center'
+          : slide.objectPosition === 'top-quarter'
+            ? 'object-[center_22%]'
+            : 'object-right-top';
+
       return (
         <article
           class:list={[
@@ -57,7 +64,7 @@ const total = slides.length;
             height={imageAsset.height}
             loading={isFirst ? 'eager' : 'lazy'}
             fetchpriority={isFirst ? 'high' : 'auto'}
-            class="h-full w-full object-cover object-right-top"
+            class:list={['h-full w-full object-cover', objectPosClass]}
           />
 
           <!-- UDC Crimson red degraded gradient scrim -->

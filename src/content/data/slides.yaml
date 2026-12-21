@@ -57,6 +57,126 @@ items:
       fr: "Découvrir le service"
     ctaRoute: "/service"
 
+  - id: "branched-summit-cohort"
+    imageKey: "branched-1"
+    objectPosition: "center"
+    eyebrow:
+      en: "BranchED Fall Summit · October 2026"
+      es: "Cumbre de Otoño BranchED · Octubre 2026"
+      it: "BranchED Fall Summit · Ottobre 2026"
+      fr: "Sommet d'Automne BranchED · Octobre 2026"
+    title:
+      en: "Beyond the Bot, Powered by the Human Algorithm"
+      es: "Más Allá del Bot, Impulsado por el Algoritmo Humano"
+      it: "Oltre il Bot, Guidati dall'Algoritmo Umano"
+      fr: "Au-Delà du Bot, Porté par l'Algorithme Humain"
+    subtitle:
+      en: "Collaborating with educator preparation leaders in Atlanta to advance AI readiness through the BranchED AI Compass."
+      es: "Colaborando con líderes de formación docente en Atlanta para impulsar la preparación en IA con el marco BranchED AI Compass."
+      it: "Collaborazione con leader della formazione docente ad Atlanta per promuovere la preparazione all'IA con il BranchED AI Compass."
+      fr: "Collaboration avec des leaders de la formation des enseignants à Atlanta autour du BranchED AI Compass."
+    alt:
+      en: "Group photo of Dr. Avellaneda and the BranchED Fall Summit 2026 cohort outdoors in Atlanta"
+      es: "Fotografía grupal del Dr. Avellaneda y la cohorte de la Cumbre de Otoño BranchED 2026 en Atlanta"
+      it: "Foto di gruppo del Dr. Avellaneda e della coorte del BranchED Fall Summit 2026 ad Atlanta"
+      fr: "Photo de groupe du Dr. Avellaneda et de la cohorte du Sommet d'Automne BranchED 2026 à Atlanta"
+    ctaLabel:
+      en: "View Conferences"
+      es: "Ver conferencias"
+      it: "Vedi i convegni"
+      fr: "Voir les colloques"
+    ctaRoute: "/research#conferences"
+
+  - id: "branched-summit-podium"
+    imageKey: "branched-2"
+    objectPosition: "top-quarter"
+    eyebrow:
+      en: "BranchED 10th Anniversary · Atlanta"
+      es: "10.º Aniversario de BranchED · Atlanta"
+      it: "10° Anniversario BranchED · Atlanta"
+      fr: "10e Anniversaire de BranchED · Atlanta"
+    title:
+      en: "Strengthening Educator Preparation Together"
+      es: "Fortaleciendo Juntos la Formación Docente"
+      it: "Rafforzare Insieme la Formazione Docente"
+      fr: "Renforcer Ensemble la Formation des Enseignants"
+    subtitle:
+      en: "Translating national frameworks on ethical AI and culturally responsive teaching into institutional practice."
+      es: "Traduciendo marcos nacionales sobre IA ética y enseñanza culturalmente receptiva en práctica institucional."
+      it: "Tradurre quadri nazionali su IA etica e didattica culturalmente inclusiva nella pratica istituzionale."
+      fr: "Traduire les cadres nationaux sur l'IA éthique et l'enseignement inclusif dans la pratique institutionnelle."
+    alt:
+      en: "Dr. Avellaneda speaking at the podium between BranchED 10th anniversary banners"
+      es: "El Dr. Avellaneda en el podio entre los estandartes del 10.º aniversario de BranchED"
+      it: "Il Dr. Avellaneda al podio tra gli striscioni del 10° anniversario di BranchED"
+      fr: "Le Dr. Avellaneda à la tribune entre les bannières du 10e anniversaire de BranchED"
+    ctaLabel:
+      en: "Explore Research"
+      es: "Explorar investigación"
+      it: "Esplora la ricerca"
+      fr: "Explorer la recherche"
+    ctaRoute: "/research#conferences"
+
+  - id: "nxtgen-collaboration"
+    imageKey: "nxtgen-1"
+    objectPosition: "top-quarter"
+    eyebrow:
+      en: "UDC & Clark Atlanta University"
+      es: "UDC y Clark Atlanta University"
+      it: "UDC e Clark Atlanta University"
+      fr: "UDC et Clark Atlanta University"
+    title:
+      en: "Experiencing NxtGEN in Action"
+      es: "Viviendo NxtGEN en Acción"
+      it: "Vivere NxtGEN in Azione"
+      fr: "Vivre NxtGEN en Action"
+    subtitle:
+      en: "Connecting, collaborating, and co-designing next-generation educator preparation experiences with UDC colleagues."
+      es: "Conectando, colaborando y codiseñando experiencias de formación docente de nueva generación junto a colegas de UDC."
+      it: "Connettere, collaborare e co-progettare esperienze di formazione docente di nuova generazione con i colleghi di UDC."
+      fr: "Connecter, collaborer et co-concevoir la formation des enseignants de nouvelle génération avec les collègues de l'UDC."
+    alt:
+      en: "Dr. Avellaneda and UDC colleagues beside the Clark Atlanta University and UDC NxtGEN banner"
+      es: "El Dr. Avellaneda y colegas de UDC junto al cartel de Clark Atlanta University y UDC NxtGEN"
+      it: "Il Dr. Avellaneda e colleghi UDC accanto allo striscione di Clark Atlanta University e UDC NxtGEN"
+      fr: "Le Dr. Avellaneda et des collègues de l'UDC devant la bannière Clark Atlanta University et UDC NxtGEN"
+    ctaLabel:
+      en: "Explore Teaching"
+      es: "Ver docencia"
+      it: "Scopri la didattica"
+      fr: "Découvrir l'enseignement"
+    ctaRoute: "/teaching"
+
+  - id: "nxtgen-udc"
+    imageKey: "nxtgen-2"
+    objectPosition: "top-quarter"
+    eyebrow:
+      en: "University of the District of Columbia · NxtGEN"
+      es: "University of the District of Columbia · NxtGEN"
+      it: "University of the District of Columbia · NxtGEN"
+      fr: "University of the District of Columbia · NxtGEN"
+    title:
+      en: "Preparing Educators for What Comes Next"
+      es: "Preparando Educadores para el Futuro"
+      it: "Preparare gli Educatori per il Futuro"
+      fr: "Préparer les Éducateurs pour l'Avenir"
+    subtitle:
+      en: "Representing UDC in national teacher-preparation innovation and culturally responsive learning partnerships."
+      es: "Representando a UDC en redes nacionales de innovación en formación docente y aprendizaje culturalmente receptivo."
+      it: "Rappresentare l'UDC nelle reti nazionali di innovazione per la formazione docente e l'apprendimento inclusivo."
+      fr: "Représenter l'UDC au sein des réseaux nationaux d'innovation en formation des enseignants."
+    alt:
+      en: "Dr. Avellaneda standing beside the University of the District of Columbia NxtGEN in action banner"
+      es: "El Dr. Avellaneda junto al cartel University of the District of Columbia NxtGEN en acción"
+      it: "Il Dr. Avellaneda accanto allo striscione University of the District of Columbia NxtGEN in action"
+      fr: "Le Dr. Avellaneda devant la bannière University of the District of Columbia NxtGEN in action"
+    ctaLabel:
+      en: "Read Biography"
+      es: "Leer biografía"
+      it: "Leggi la biografia"
+      fr: "Lire la biographie"
+    ctaRoute: "/bio"
+
   - id: "publication"
     imageKey: "hero-manuscripts"
     eyebrow:
