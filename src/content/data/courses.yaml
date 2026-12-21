@@ -63,3 +63,4 @@ courses:
       es: "Explora los fundamentos de la gestión del aula como un ciclo continuo de planificación proactiva, enseñanza, observación, respuestas inmediatas, acciones de seguimiento y práctica reflexiva para construir entornos de aprendizaje seguros, participativos y cultural y lingüísticamente receptivos."
       fr: "Explore les fondements de la gestion de classe comme un cycle continu de planification proactive, d'enseignement, d'observation, de réponses immédiates, de suivi et de pratique réflexive afin de créer des environnements d'apprentissage sûrs, stimulants et culturellement inclusifs."
       it: "Esplora i fondamenti della gestione della classe come ciclo continuo di pianificazione proattiva, insegnamento, osservazione, risposte immediate, azioni di follow-up e pratica riflessiva per costruire ambienti di apprendimento sicuri, coinvolgenti e culturalmente e linguisticamente inclusivi."
+    notebookRoute: "/teaching/intro-classroom-management"

@@ -23,6 +23,9 @@ import edpy215EquipMic from './edpy215-equip-mic.jpg';
 import edpy215EquipLight from './edpy215-equip-light.jpg';
 import edpy215EquipClassroom from './edpy215-equip-classroom.jpg';
 import edpy215M1P2Infographic from './edpy215-m1p2-infographic.jpg';
+import confGu from './GU.png';
+import confBranchEd from './BranchED.jpeg';
+import confUdc from './UDC.jpeg';
 
 export const HERO_IMAGES = {
   'hero-img1': heroImg1,
@@ -42,6 +45,14 @@ export const UNIVERSITY_LOGOS = {
 } as const;
 
 export type UniversityLogoKey = keyof typeof UNIVERSITY_LOGOS;
+
+export const CONFERENCE_IMAGES = {
+  gu: confGu,
+  branched: confBranchEd,
+  udc: confUdc,
+} as const;
+
+export type ConferenceImageKey = keyof typeof CONFERENCE_IMAGES;
 
 export {
   portraitEulises,

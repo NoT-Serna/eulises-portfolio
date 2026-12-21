@@ -1,9 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PageHeader from '@components/PageHeader.astro';
 import FallbackNotice from '@components/FallbackNotice.astro';
 import PublicationList from '@components/PublicationList.astro';
+import { CONFERENCE_IMAGES, type ConferenceImageKey } from '@assets/images/index';
 import type { Locale } from '@i18n/config';
 import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
 import { getLocalizedPage, getPublicationsData } from '@utils/content';
@@ -20,6 +22,83 @@ const [{ entry, isFallback }, researchData] = await Promise.all([
 ]);
 const { Content } = await render(entry);
 
+interface NormalizedConference {
+  id: string;
+  date: string;
+  dateDisplay: string;
+  title: string;
+  authors: string;
+  event: string;
+  theme?: string;
+  location?: string;
+  year: number;
+  roleLabel: string;
+  imageKey?: ConferenceImageKey;
+  summary?: string;
+  narrativeParagraphs?: string[];
+  acceptanceLetterUrl?: string;
+  programUrl?: string;
+  materialUrl?: string;
+  doi?: string;
+  url?: string;
+  bibtex?: string;
+}
+
+const conferencePubs: NormalizedConference[] = researchData.publications
+  .filter((pub) => pub.type === 'conference')
+  .map((pub) => ({
+    id: pub.id,
+    date: `${pub.year}-01-01`,
+    dateDisplay: String(pub.year),
+    title: pub.title,
+    authors: pub.authors,
+    event: pub.venue,
+    year: pub.year,
+    roleLabel: t(locale, 'research.types.conference'),
+    summary: pub.summary ? getLocalizedText(pub.summary, locale).text : undefined,
+    doi: pub.doi,
+    url: pub.preprintUrl,
+    bibtex: pub.bibtex,
+  }));
+
+const standaloneConferences: NormalizedConference[] = (researchData.conferences ?? []).map((conf) => {
+  const narrativeText = conf.narrative ? getLocalizedText(conf.narrative, locale).text : undefined;
+  return {
+    id: conf.id,
+    date: conf.date,
+    dateDisplay: getLocalizedText(conf.dateDisplay, locale).text,
+    title: conf.title,
+    authors: conf.authors,
+    event: conf.event,
+    theme: conf.theme,
+    location: conf.location,
+    year: conf.year,
+    roleLabel: conf.role
+      ? getLocalizedText(conf.role, locale).text
+      : t(locale, 'research.types.conference'),
+    imageKey: conf.imageKey,
+    summary: conf.summary ? getLocalizedText(conf.summary, locale).text : undefined,
+    narrativeParagraphs: narrativeText
+      ? narrativeText
+          .split(/\n\s*\n/)
+          .map((p) => p.trim())
+          .filter(Boolean)
+      : undefined,
+    acceptanceLetterUrl: conf.acceptanceLetterUrl,
+    programUrl: conf.programUrl,
+    materialUrl: conf.materialUrl,
+    doi: conf.doi,
+    url: conf.url,
+  };
+});
+
+// Chronological order (earliest to latest)
+const conferences = [...conferencePubs, ...standaloneConferences].sort((a, b) =>
+  a.date.localeCompare(b.date),
+);
+const publications = researchData.publications.filter((pub) => pub.type !== 'conference');
+const projects = researchData.projects;
+
 const scholarlySchemas = researchData.publications.map((pub) => ({
   '@context': 'https://schema.org',
   '@type': 'ScholarlyArticle',
@@ -35,6 +114,12 @@ const scholarlySchemas = researchData.publications.map((pub) => ({
   },
   ...(pub.doi ? { sameAs: `https://doi.org/${pub.doi}` } : {}),
 }));
+
+const tabs = [
+  { id: 'conferences', label: t(locale, 'research.conferencesHeading'), count: conferences.length },
+  { id: 'publications', label: t(locale, 'research.publicationsHeading'), count: publications.length },
+  { id: 'projects', label: t(locale, 'research.projectsHeading'), count: projects.length },
+] as const;
 ---
 
 <BaseLayout
@@ -50,10 +135,10 @@ const scholarlySchemas = researchData.publications.map((pub) => ({
     lead={entry.data.lead}
   />
 
-  <div class="mx-auto max-w-6xl space-y-14 px-4 pt-10 sm:px-6 sm:pt-12 lg:px-8">
+  <div class="mx-auto max-w-6xl space-y-10 px-4 pt-10 sm:px-6 sm:pt-12 lg:px-8">
     {isFallback && <FallbackNotice locale={locale} />}
 
-    <!-- Research Interests -->
+    <!-- 1. Research Interests (Always First) -->
     <section class="rounded-xl border border-taupe bg-surface p-6 sm:p-8">
       <h2 class="font-serif text-2xl font-medium text-ink sm:text-3xl">
         {t(locale, 'research.interestsHeading')}
@@ -63,68 +148,389 @@ const scholarlySchemas = researchData.publications.map((pub) => ({
       </div>
     </section>
 
-    <!-- Filterable Publications -->
-    <section>
-      <h2 class="border-b border-taupe pb-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
-        {t(locale, 'research.publicationsHeading')}
-      </h2>
-      <div class="mt-6">
-        <PublicationList locale={locale} publications={researchData.publications} />
-      </div>
-    </section>
-
-    <!-- Projects & Grants -->
-    <section>
-      <h2 class="border-b border-taupe pb-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
-        {t(locale, 'research.projectsHeading')}
-      </h2>
-      <div class="mt-6 grid gap-6 md:grid-cols-2">
-        {researchData.projects.map((project) => (
-          <article class="rounded-xl border border-taupe bg-surface p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="rounded bg-surface-alt px-2.5 py-0.5 text-xs font-semibold text-ink">
-                {getLocalizedText(project.role, locale).text}
-              </span>
-              <span class="text-xs font-medium text-ink-subtle">{project.period}</span>
-            </div>
-            <h3 class="mt-3 font-serif text-xl font-medium text-ink">
-              {getLocalizedText(project.title, locale).text}
-            </h3>
-            <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-accent">
-              {project.funder}
-            </p>
-            <p class="mt-3 text-sm leading-relaxed text-ink-muted">
-              {getLocalizedText(project.description, locale).text}
-            </p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <!-- Collaborators -->
-    <section>
-      <h2 class="border-b border-taupe pb-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
-        {t(locale, 'research.collaboratorsHeading')}
-      </h2>
-      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {researchData.collaborators.map((collab) => (
-          <li class="rounded-xl border border-taupe bg-surface p-5">
-            {collab.url ? (
-              <a
-                href={collab.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-serif text-lg font-medium text-accent underline decoration-taupe hover:decoration-accent"
+    <!-- Internal Research Menu + Switchable Sections -->
+    <div
+      data-research-tabs
+      data-copied-label={t(locale, 'research.copied')}
+      data-copy-label={t(locale, 'research.copyBibtex')}
+      class="space-y-8"
+    >
+      <nav aria-label={t(locale, 'research.sectionNavLabel')} class="border-b border-taupe">
+        <div
+          role="tablist"
+          aria-label={t(locale, 'research.sectionNavLabel')}
+          class="-mb-px flex flex-wrap gap-2 sm:gap-3"
+        >
+          {tabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${tab.id}`}
+              data-research-tab={tab.id}
+              aria-controls={`panel-${tab.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              tabindex={idx === 0 ? 0 : -1}
+              class:list={[
+                'inline-flex items-center gap-2 rounded-t-lg border border-b-0 px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 sm:py-3',
+                idx === 0
+                  ? 'border-accent bg-accent text-canvas'
+                  : 'border-taupe bg-surface text-ink-muted hover:bg-surface-alt hover:text-ink',
+              ]}
+            >
+              <span>{tab.label}</span>
+              <span
+                data-tab-count
+                class:list={[
+                  'rounded-full px-2 py-0.5 text-xs font-semibold',
+                  idx === 0
+                    ? 'bg-canvas/20 text-canvas'
+                    : 'bg-surface-alt text-ink-subtle',
+                ]}
               >
-                {collab.name}
-              </a>
-            ) : (
-              <p class="font-serif text-lg font-medium text-ink">{collab.name}</p>
-            )}
-            <p class="mt-1 text-sm text-ink-muted">{collab.affiliation}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
+                {tab.count}
+              </span>
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <!-- Panel 1: Conferences -->
+      <section
+        id="panel-conferences"
+        role="tabpanel"
+        aria-labelledby="tab-conferences"
+        data-research-panel="conferences"
+      >
+        <h2 class="border-b border-taupe pb-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
+          {t(locale, 'research.conferencesHeading')}
+        </h2>
+
+        {conferences.length > 0 ? (
+          <ol class="mt-6 space-y-6">
+            {conferences.map((conf) => {
+              const confImage = conf.imageKey ? CONFERENCE_IMAGES[conf.imageKey] : undefined;
+              const hasDocs = Boolean(
+                conf.acceptanceLetterUrl || conf.programUrl || conf.materialUrl || conf.doi || conf.url,
+              );
+              return (
+                <li class="overflow-hidden rounded-xl border border-taupe bg-surface">
+                  <div class="flex flex-col md:flex-row">
+                    {confImage && (
+                      <div class="flex items-center justify-center border-b border-taupe/80 bg-canvas p-5 md:w-60 md:shrink-0 md:border-r md:border-b-0 lg:w-68">
+                        <Image
+                          src={confImage}
+                          alt={conf.event}
+                          width={560}
+                          height={420}
+                          loading="lazy"
+                          class="max-h-44 w-full rounded-lg object-contain md:max-h-48"
+                        />
+                      </div>
+                    )}
+
+                    <div class="flex min-w-0 flex-1 flex-col justify-between p-5 sm:p-6">
+                      <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="rounded bg-ink px-2.5 py-0.5 text-xs font-semibold text-canvas">
+                            {conf.dateDisplay}
+                          </span>
+                          <span class="rounded border border-taupe bg-surface-alt px-2.5 py-0.5 text-xs font-medium text-ink">
+                            {conf.roleLabel}
+                          </span>
+                        </div>
+
+                        <h3 class="mt-3 font-serif text-xl font-medium leading-snug text-ink sm:text-2xl">
+                          {conf.title}
+                        </h3>
+
+                        <p class="mt-1.5 text-sm font-semibold text-accent">{conf.event}</p>
+                        {conf.theme && (
+                          <p class="mt-0.5 text-xs italic text-ink-muted">
+                            &ldquo;{conf.theme}&rdquo;
+                          </p>
+                        )}
+                        <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-subtle">
+                          <span class="font-medium text-ink-muted">{conf.authors}</span>
+                          {conf.location && (
+                            <>
+                              <span aria-hidden="true">&middot;</span>
+                              <span>{conf.location}</span>
+                            </>
+                          )}
+                        </div>
+
+                        {conf.summary && (
+                          <p class="mt-3 text-sm leading-relaxed text-ink">{conf.summary}</p>
+                        )}
+
+                        {conf.narrativeParagraphs && conf.narrativeParagraphs.length > 0 && (
+                          <details class="mt-4 rounded-lg border border-taupe/80 bg-canvas/80 px-4 py-2.5">
+                            <summary class="cursor-pointer select-none text-xs font-semibold uppercase tracking-[0.08em] text-accent hover:text-accent-hover">
+                              {t(locale, 'research.readFullNarrative')}
+                            </summary>
+                            <div class="mt-3 space-y-3 border-t border-taupe/60 pt-3 text-sm leading-relaxed text-ink">
+                              {conf.narrativeParagraphs.map((paragraph) => (
+                                <p>{paragraph}</p>
+                              ))}
+                            </div>
+                          </details>
+                        )}
+                      </div>
+
+                      {hasDocs && (
+                        <div class="mt-5 border-t border-taupe/70 pt-4">
+                          <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+                            {t(locale, 'research.documentsLabel')}
+                          </p>
+                          <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                            {conf.acceptanceLetterUrl && (
+                              <a
+                                href={conf.acceptanceLetterUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-ink no-underline transition-colors hover:border-accent hover:text-accent"
+                              >
+                                <svg class="h-3.5 w-3.5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                  <polyline points="14 2 14 8 20 8" />
+                                  <polyline points="9 15 11 17 15 13" />
+                                </svg>
+                                <span>{t(locale, 'research.acceptanceLetterLabel')}</span>
+                                <span aria-hidden="true">&nearr;</span>
+                              </a>
+                            )}
+                            {conf.programUrl && (
+                              <a
+                                href={conf.programUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-ink no-underline transition-colors hover:border-accent hover:text-accent"
+                              >
+                                <svg class="h-3.5 w-3.5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                  <line x1="16" y1="2" x2="16" y2="6" />
+                                  <line x1="8" y1="2" x2="8" y2="6" />
+                                  <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
+                                <span>{t(locale, 'research.eventProgramLabel')}</span>
+                                <span aria-hidden="true">&nearr;</span>
+                              </a>
+                            )}
+                            {conf.materialUrl && (
+                              <a
+                                href={conf.materialUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 rounded-md bg-gold px-3.5 py-1.5 text-ink no-underline transition-colors hover:bg-gold-hover"
+                              >
+                                <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                                  <line x1="8" y1="21" x2="16" y2="21" />
+                                  <line x1="12" y1="17" x2="12" y2="21" />
+                                </svg>
+                                <span>{t(locale, 'research.presentationMaterialLabel')}</span>
+                                <span aria-hidden="true">&nearr;</span>
+                              </a>
+                            )}
+                            {conf.doi && (
+                              <a
+                                href={`https://doi.org/${conf.doi}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-accent no-underline hover:border-accent"
+                              >
+                                <span>{t(locale, 'research.doiLabel')}: {conf.doi}</span>
+                              </a>
+                            )}
+                            {conf.url && (
+                              <a
+                                href={conf.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-ink no-underline hover:border-accent hover:text-accent"
+                              >
+                                <span>{t(locale, 'research.preprintLabel')}</span>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {conf.bibtex && (
+                        <details class="mt-4 rounded-md border border-taupe/80 bg-canvas/70 px-3.5 py-2">
+                          <summary class="cursor-pointer select-none text-xs font-semibold text-ink-muted hover:text-ink">
+                            {t(locale, 'research.bibtexLabel')}
+                          </summary>
+                          <div class="mt-2.5 space-y-2">
+                            <pre class="overflow-x-auto rounded bg-surface p-3 font-mono text-xs leading-relaxed text-ink"><code>{conf.bibtex}</code></pre>
+                            <button
+                              type="button"
+                              data-copy-conf-bibtex={conf.bibtex}
+                              class="rounded border border-taupe bg-surface-alt px-2.5 py-1 text-xs font-medium text-ink hover:bg-canvas"
+                            >
+                              {t(locale, 'research.copyBibtex')}
+                            </button>
+                          </div>
+                        </details>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <div class="mt-6 rounded-xl border border-dashed border-taupe bg-surface/60 p-8 text-center">
+            <p class="text-sm text-ink-muted">{t(locale, 'research.noConferences')}</p>
+          </div>
+        )}
+      </section>
+
+      <!-- Panel 2: Publications -->
+      <section
+        id="panel-publications"
+        role="tabpanel"
+        aria-labelledby="tab-publications"
+        data-research-panel="publications"
+        hidden
+      >
+        <h2 class="border-b border-taupe pb-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
+          {t(locale, 'research.publicationsHeading')}
+        </h2>
+        <div class="mt-6">
+          <PublicationList locale={locale} publications={publications} />
+        </div>
+      </section>
+
+      <!-- Panel 3: Projects & Grants -->
+      <section
+        id="panel-projects"
+        role="tabpanel"
+        aria-labelledby="tab-projects"
+        data-research-panel="projects"
+        hidden
+      >
+        <h2 class="border-b border-taupe pb-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
+          {t(locale, 'research.projectsHeading')}
+        </h2>
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          {projects.map((project) => (
+            <article class="rounded-xl border border-taupe bg-surface p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded bg-surface-alt px-2.5 py-0.5 text-xs font-semibold text-ink">
+                  {getLocalizedText(project.role, locale).text}
+                </span>
+                <span class="text-xs font-medium text-ink-subtle">{project.period}</span>
+              </div>
+              <h3 class="mt-3 font-serif text-xl font-medium text-ink">
+                {getLocalizedText(project.title, locale).text}
+              </h3>
+              <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-accent">
+                {project.funder}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+                {getLocalizedText(project.description, locale).text}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
   </div>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-research-tabs]').forEach((root) => {
+    const tabButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-research-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-research-panel]'));
+    const validIds = new Set(tabButtons.map((btn) => btn.dataset.researchTab || ''));
+
+    const activateTab = (tabId: string, options: { updateHash?: boolean; focusTab?: boolean } = {}) => {
+      if (!validIds.has(tabId)) return;
+
+      tabButtons.forEach((btn) => {
+        const isActive = btn.dataset.researchTab === tabId;
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.tabIndex = isActive ? 0 : -1;
+
+        btn.classList.toggle('border-accent', isActive);
+        btn.classList.toggle('bg-accent', isActive);
+        btn.classList.toggle('text-canvas', isActive);
+
+        btn.classList.toggle('border-taupe', !isActive);
+        btn.classList.toggle('bg-surface', !isActive);
+        btn.classList.toggle('text-ink-muted', !isActive);
+        btn.classList.toggle('hover:bg-surface-alt', !isActive);
+        btn.classList.toggle('hover:text-ink', !isActive);
+
+        const badge = btn.querySelector<HTMLElement>('[data-tab-count]');
+        if (badge) {
+          badge.classList.toggle('bg-canvas/20', isActive);
+          badge.classList.toggle('text-canvas', isActive);
+          badge.classList.toggle('bg-surface-alt', !isActive);
+          badge.classList.toggle('text-ink-subtle', !isActive);
+        }
+
+        if (isActive && options.focusTab) {
+          btn.focus();
+        }
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.researchPanel !== tabId;
+      });
+
+      if (options.updateHash) {
+        const nextHash = `#${tabId}`;
+        if (window.location.hash !== nextHash) {
+          window.history.replaceState(null, '', nextHash);
+        }
+      }
+    };
+
+    tabButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.researchTab || '';
+        activateTab(id, { updateHash: true });
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx: number | null = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+        if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+        if (e.key === 'Home') nextIdx = 0;
+        if (e.key === 'End') nextIdx = tabButtons.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          const targetId = tabButtons[nextIdx]?.dataset.researchTab || '';
+          activateTab(targetId, { updateHash: true, focusTab: true });
+        }
+      });
+    });
+
+    const syncFromHash = () => {
+      const hashId = window.location.hash.replace(/^#/, '');
+      if (validIds.has(hashId)) {
+        activateTab(hashId, { updateHash: false });
+      }
+    };
+
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+
+    root.querySelectorAll<HTMLButtonElement>('[data-copy-conf-bibtex]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const bibtex = btn.dataset.copyConfBibtex || '';
+        try {
+          await navigator.clipboard.writeText(bibtex);
+          btn.textContent = root.dataset.copiedLabel || 'Copied';
+          window.setTimeout(() => {
+            btn.textContent = root.dataset.copyLabel || 'Copy BibTeX';
+          }, 1800);
+        } catch {
+          /* clipboard unavailable */
+        }
+      });
+    });
+  });
+</script>

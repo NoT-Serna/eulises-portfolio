@@ -1,8 +1,8 @@
 ---
 title: "Research"
-description: "Research interests, ongoing AI and teacher preparation initiatives, publications, and collaborators of Dr. Eulises Avellaneda."
+description: "Research interests, conferences, publications, and projects & grants of Dr. Eulises Avellaneda."
 lead: "Examining generative AI as a pedagogical co-design partner, culturally and linguistically responsive teacher preparation, educational psychology, and curriculum innovation."
-updatedDate: "2026-12-10"
+updatedDate: "2026-12-21"
 ---
 
 Dr. Eulises Avellaneda's research sits at the intersection of culturally and linguistically responsive education, teacher preparation, educational psychology, curriculum design, and the pedagogical integration of artificial intelligence. A central focus of his work is conceptualizing generative AI as a pedagogical co-design partner whose educational value depends on human expertise, critical judgment, cultural knowledge, and ethical decision-making.

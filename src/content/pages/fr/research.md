@@ -1,8 +1,8 @@
 ---
 title: "Recherche"
-description: "Axes de recherche, initiatives en IA et formation des enseignants, publications et collaborateurs du Dr. Eulises Avellaneda."
+description: "Axes de recherche, colloques et conférences, publications, et projets et financements du Dr. Eulises Avellaneda."
 lead: "Étude de l'IA générative comme partenaire pédagogique de co-conception, de la formation des enseignants sensible à la diversité culturelle et linguistique, de la psychologie de l'éducation et de l'innovation curriculaire."
-updatedDate: "2026-12-10"
+updatedDate: "2026-12-21"
 ---
 
 Les recherches du Dr. Eulises Avellaneda se situent au croisement de l'éducation sensible à la diversité culturelle et linguistique, de la formation des enseignants, de la psychologie de l'éducation, de la conception curriculaire et de l'intégration pédagogique de l'intelligence artificielle. Un axe central de ses travaux conçoit l'IA générative comme un partenaire pédagogique de co-conception dont la valeur repose sur l'expertise humaine, le jugement critique, la connaissance culturelle et l'éthique.

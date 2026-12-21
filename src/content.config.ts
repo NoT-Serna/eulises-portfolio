@@ -172,6 +172,30 @@ const publications = defineCollection({
         featured: z.boolean().default(false),
       }),
     ),
+    conferences: z
+      .array(
+        z.object({
+          id: z.string(),
+          date: z.string(),
+          dateDisplay: localizedString,
+          year: z.number(),
+          title: z.string(),
+          authors: z.string(),
+          event: z.string(),
+          theme: z.string().optional(),
+          location: z.string().optional(),
+          role: localizedString.optional(),
+          imageKey: z.enum(['gu', 'branched', 'udc']).optional(),
+          summary: localizedString.optional(),
+          narrative: localizedString.optional(),
+          acceptanceLetterUrl: z.string().optional(),
+          programUrl: z.string().optional(),
+          materialUrl: z.string().optional(),
+          doi: z.string().optional(),
+          url: z.string().url().optional(),
+        }),
+      )
+      .optional(),
     projects: z.array(
       z.object({
         id: z.string(),
@@ -180,13 +204,6 @@ const publications = defineCollection({
         period: z.string(),
         role: localizedString,
         description: localizedString,
-      }),
-    ),
-    collaborators: z.array(
-      z.object({
-        name: z.string(),
-        affiliation: z.string(),
-        url: z.string().url().optional(),
       }),
     ),
   }),

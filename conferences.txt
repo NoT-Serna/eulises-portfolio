@@ -1,0 +1,19 @@
+-- UDC --
+Reimagining Teaching Through Human–AI Collaboration
+Invited presentation, 6th Annual Teaching-Learning Roundtable, University of the District of Columbia, November 19, 2026. Moderated by Jason Giannaros.
+
+Summary
+
+This presentation looked at how university faculty can work with generative AI as a collaborator in teaching while keeping professional judgment and accountability for themselves. It drew on 13 studies published between 2024 and 2026 in seven countries. The research showed a gap between knowing about AI and actually using it in teaching. Faculty also tended to see AI as more useful for their own work than for student learning, and their adoption depended more on how useful they found AI and what they believed about it than on how easy it was to use. The research also showed that syllabus AI policies mostly place responsibility on students, and few invite discussion with the instructor. That raised the question of whether faculty model the critical evaluation of AI they expect from students.
+
+Using the BranchED AI Compass (2026), the presentation then laid out a human–AI collaborative process that covers the whole teaching cycle, from course design to assessment and continuous improvement. Three examples from my courses illustrated it:
+
+Educational Psychology: I rejected an AI-proposed activity that didn't fit the course readings and redesigned it.
+Technology for Teachers (Spring 2027 redesign): future teachers compare ChatGPT, Gemini and Claude on the same K–3 instructional task, then justify which AI recommendations they accept, modify or reject.
+Classroom Management: I critiqued AI-generated feedback that failed to separate effective classroom management from culturally responsive management.
+
+The session ended with a structured reflection activity for faculty. Its central argument was that productive disagreement with AI makes pedagogical reasoning explicit: AI can contribute ideas and alternatives, but responsibility for teaching and learning stays with the educator.
+
+Keywords: generative AI, faculty development, teacher education, culturally responsive teaching, professional judgment, AI Compass
+
+--Materials--

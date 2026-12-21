@@ -31,22 +31,6 @@ publications:
     bibtex: "@article{eulises2025alignment,\n  author = {Avellaneda, Eulises and Marchetti, Elena},\n  title = {Cross-Lingual Variant Alignment in Early Modern Port Chronicles},\n  journal = {Journal of Mediterranean Textual Studies},\n  volume = {19},\n  number = {2},\n  pages = {114--142},\n  year = {2025}\n}"
     featured: true
 
-  - id: "eulises-2024-sustainable-editions"
-    title: "Minimal Computing for Multilingual Scholarly Editions"
-    authors: "Eulises Avellaneda, Lucas Moreau"
-    venue: "Proceedings of the International Conference on Digital Humanities (DH 2024)"
-    year: 2024
-    type: "conference"
-    summary:
-      en: "Evaluates static-site architectures for long-term preservation of annotated archival corpora."
-      es: "Evalúa arquitecturas de sitios estáticos para la preservación a largo plazo de corpus archivísticos anotados."
-      it: "Valuta architetture statiche per la conservazione a lungo termine di corpora archivistici annotati."
-      fr: "Évalue les architectures de sites statiques pour la préservation à long terme de corpus annotés."
-    doi: "10.1234/dh.2024.088"
-    preprintUrl: "https://hal.science/"
-    bibtex: "@inproceedings{eulises2024minimal,\n  author = {Avellaneda, Eulises and Moreau, Lucas},\n  title = {Minimal Computing for Multilingual Scholarly Editions},\n  booktitle = {Proceedings of Digital Humanities 2024},\n  year = {2024}\n}"
-    featured: true
-
   - id: "eulises-2023-glossaries"
     title: "Merchant Phrasebooks as Instruments of Cultural Diplomacy"
     authors: "Eulises Avellaneda"
@@ -66,6 +50,117 @@ publications:
     preprintUrl: "https://hcommons.org/"
     bibtex: "@misc{eulises2026benchmarks,\n  author = {Avellaneda, Eulises and Delgado, Sof{\\'i}a and Moreau, Lucas},\n  title = {Benchmarks for Handwritten Romance Glosses in Mixed-Script Folios},\n  year = {2026}\n}"
     featured: false
+
+conferences:
+  - id: "georgetown-cp-2026"
+    date: "2026-10-01"
+    dateDisplay:
+      en: "October 1, 2026 · 10:50 am – 12:00 pm"
+      es: "1 de octubre de 2026 · 10:50 am – 12:00 pm"
+      fr: "1er octobre 2026 · 10 h 50 – 12 h 00"
+      it: "1 ottobre 2026 · 10:50 – 12:00"
+    year: 2026
+    title: "Co-Designing Humanizing Curriculum with AI: A Workshop for Teacher Educators"
+    authors: "Eulises Avellaneda, Ph.D. (Sole Presenter)"
+    event: "2026 Curriculum & Pedagogy (C&P) Conference (Georgetown University)"
+    theme: "Complicated Conversations on Hope and Renewal in Dehumanizing Times"
+    location: "Room 401-E, Martin Luther King Jr. Memorial Library, Washington, DC"
+    role:
+      en: "Peer-Reviewed Workshop · Session 2, Workshop 2E (In Person)"
+      es: "Taller con Revisión por Pares · Sesión 2, Taller 2E (Presencial)"
+      fr: "Atelier Évalué par les Pairs · Session 2, Atelier 2E (En Présentiel)"
+      it: "Workshop con Revisione Paritaria · Sessione 2, Workshop 2E (In Presenza)"
+    imageKey: "gu"
+    summary:
+      en: "In October 2026, I led a peer-reviewed workshop examining how teacher educators can treat artificial intelligence as an intellectual design partner—keeping human judgment, cultural responsiveness, and student dignity at the center of curriculum design."
+      es: "En octubre de 2026, dirigí un taller evaluado por pares sobre cómo los formadores de docentes pueden integrar la inteligencia artificial como socia intelectual de diseño, manteniendo el juicio humano, la sensibilidad cultural y la dignidad estudiantil en el centro del currículo."
+      fr: "En octobre 2026, j'ai animé un atelier évalué par les pairs montrant comment les formateurs d'enseignants peuvent collaborer avec l'intelligence artificielle comme partenaire intellectuel de conception, tout en gardant le jugement humain et la dignité des élèves au cœur du curriculum."
+      it: "Nell'ottobre 2026 ho condotto un workshop sottoposto a revisione paritaria su come i formatori dei docenti possano utilizzare l'intelligenza artificiale come partner intellettuale di progettazione, mantenendo il giudizio umano, la sensibilità culturale e la dignità degli studenti al centro del curricolo."
+    narrative:
+      en: |-
+        In October 2026, I led a peer-reviewed workshop titled Co-Designing Humanizing Curriculum with AI: A Workshop for Teacher Educators at the 2026 Curriculum & Pedagogy (C&P) Conference in Washington, DC. The C&P Program Committee accepted the proposal in July 2026. I presented in person on October 1 at the Martin Luther King Jr. Memorial Library, as the sole presenter of Workshop 2E.
+
+        The conference theme, Complicated Conversations on Hope and Renewal in Dehumanizing Times, asked scholars to consider how curriculum can protect human dignity under pressure. My workshop took up a question at the center of that theme: can artificial intelligence support curriculum work that is more humanizing, rather than less? Many teacher educators see AI as a threat to the relational, culturally grounded work of teaching. I argued that the outcome depends on how educators use it. When teacher educators treat AI as a design partner, and keep their own professional judgment at the center, AI can help them build curriculum that is more responsive to the students they serve.
+
+        The workshop grew directly out of my own practice. At the University of the District of Columbia, I co-designed a complete twelve-module undergraduate Educational Psychology course in sustained collaboration with AI. That work integrates culturally and linguistically responsive teaching, trauma-informed practice, and active learning throughout. The process was not one of accepting what AI produced. It depended on disagreement, revision, and alignment with learning objectives. In one module, for example, I rejected an AI-drafted activity because it did not serve its objectives, and through several rounds of discussion it became a much stronger lesson. The workshop translated that experience into a model other teacher educators could use: AI as an intellectual collaborator in design, with the educator as the final authority on what is humanizing, culturally responsive, and pedagogically sound.
+
+        Reviewers described the workshop as timely for its focus on using AI to support humanizing, justice-oriented curricular design. They also encouraged me to make the role of theory and research in the workshop more explicit, so participants could see the scholarly grounding behind the practices. I take this feedback seriously. It points to the next stage of this work: connecting the design practices I model to the research on culturally responsive teaching, educational psychology, and human–AI collaboration that informs them.
+
+        The workshop also placed my work within a growing conversation in the field. The 2026 program included several other sessions on AI in teacher preparation and professional learning, as well as critical sessions on AI-generated images and pedagogies of refusal. My contribution added a practical, design-centered perspective to that conversation, grounded in bilingual and multilingual teacher education.
+
+        This presentation advances three strands of my professional agenda. In teaching, it shares a model of course design that I use in my own classes. In scholarship, it lays groundwork for my planned research on how AI is changing what it means to be a teacher educator, and for a publication on co-authoring a university course with AI. In service, it contributes to a national scholarly community committed to equity in curriculum and pedagogy. Together, these strands reflect my commitment to preparing teachers for the AI era without losing sight of the humanity at the center of teaching.
+      es: |-
+        En octubre de 2026, dirigí el taller con revisión por pares titulado Co-Designing Humanizing Curriculum with AI: A Workshop for Teacher Educators en la 2026 Curriculum & Pedagogy (C&P) Conference en Washington, DC. El Comité de Programa de C&P aceptó la propuesta en julio de 2026, y la presenté de forma presencial el 1 de octubre en la Biblioteca Conmemorativa Martin Luther King Jr. como único ponente del Taller 2E.
+
+        El tema de la conferencia, Complicated Conversations on Hope and Renewal in Dehumanizing Times, invitó a reflexionar sobre cómo el currículo puede proteger la dignidad humana. Mi taller abordó una pregunta central: ¿puede la inteligencia artificial apoyar un trabajo curricular más humanizador? Sostuve que el resultado depende de cómo la utilicen los educadores: cuando se trata a la IA como una socia de diseño manteniendo el juicio profesional docente en el centro, puede ayudar a construir currículos más receptivos hacia los estudiantes.
+
+        El taller surgió directamente de mi práctica en la University of the District of Columbia, donde codiseñé un curso completo de Psicología Educativa de doce módulos en colaboración sostenida con IA, integrando enseñanza cultural y lingüísticamente receptiva, práctica informada sobre el trauma y aprendizaje activo. El proceso se basó en el desacuerdo crítico, la revisión constante y la alineación con los objetivos de aprendizaje, posicionando siempre al educador como autoridad final.
+
+        Los evaluadores destacaron la pertinencia del taller para un diseño curricular humanizador orientado a la justicia social y sugirieron hacer aún más explícito el respaldo teórico y de investigación. Esta presentación articula mis tres ejes profesionales: compartir un modelo real en docencia, sentar las bases de futuras publicaciones en investigación y contribuir a una comunidad académica nacional comprometida con la equidad en el currículo y la pedagogía.
+      fr: |-
+        En octobre 2026, j'ai animé l'atelier évalué par les pairs Co-Designing Humanizing Curriculum with AI: A Workshop for Teacher Educators lors de la 2026 Curriculum & Pedagogy (C&P) Conference à Washington, DC. Acceptée en juillet 2026 par le comité de programme, la session s'est tenue en présentiel le 1er octobre à la Martin Luther King Jr. Memorial Library (Atelier 2E).
+
+        Autour du thème Complicated Conversations on Hope and Renewal in Dehumanizing Times, l'atelier a exploré comment l'IA peut soutenir une conception curriculaire plus humanisante lorsque les formateurs d'enseignants la traitent comme un partenaire intellectuel tout en conservant leur jugement professionnel au centre.
+
+        Issu directement de la co-conception de mon cours de Psychologie de l'Éducation en douze modules à l'UDC, ce modèle repose sur le dialogue critique, la révision et l'alignement pédagogique, intégrant l'enseignement culturellement inclusif, l'approche sensible aux traumatismes et l'apprentissage actif. Cette contribution fait avancer mes trois axes — enseignement, recherche et service — en préparant les enseignants à l'ère de l'IA sans perdre de vue l'humanité au cœur de la pédagogie.
+      it: |-
+        Nell'ottobre 2026 ho condotto il workshop con revisione paritaria Co-Designing Humanizing Curriculum with AI: A Workshop for Teacher Educators alla 2026 Curriculum & Pedagogy (C&P) Conference a Washington, DC. Accettato nel luglio 2026 dal comitato di programma, si è svolto in presenza il 1° ottobre presso la Martin Luther King Jr. Memorial Library (Workshop 2E).
+
+        In linea con il tema Complicated Conversations on Hope and Renewal in Dehumanizing Times, il workshop ha affrontato come l'IA possa sostenere una progettazione curricolare più umanizzante quando i formatori la impiegano come partner intellettuale mantenendo al centro il proprio giudizio professionale.
+
+        Nato dalla co-progettazione del mio corso di Psicologia dell'Educazione in dodici moduli presso l'UDC, il modello si fonda sul confronto critico, la revisione e l'allineamento agli obiettivi didattici, integrando didattica culturalmente inclusiva, pratica trauma-informed e apprendimento attivo. Il contributo sostiene didattica, ricerca e servizio accademico per preparare i docenti all'era dell'IA senza perdere di vista l'umanità al centro dell'insegnamento.
+    acceptanceLetterUrl: "/conferences/georgetown-acceptance-letter.pdf"
+    programUrl: "/conferences/georgetown-program.pdf"
+
+  - id: "branched-fall-summit-2026"
+    date: "2026-10-20"
+    dateDisplay:
+      en: "October 20–22, 2026"
+      es: "20–22 de octubre de 2026"
+      fr: "20–22 octobre 2026"
+      it: "20–22 ottobre 2026"
+    year: 2026
+    title: "Beyond the Bot, Powered by the Human Algorithm"
+    authors: "Eulises Avellaneda, Ph.D."
+    event: "BranchED Fall Summit 2026"
+    location: "Atlanta, Georgia"
+    role:
+      en: "Selected Participant · Three-Day Summit & Implementation Cohort"
+      es: "Participante Seleccionado · Cumbre de Tres Días y Cohorte de Implementación"
+      fr: "Participant Sélectionné · Sommet de Trois Jours et Cohorte de Mise en Œuvre"
+      it: "Partecipante Selezionato · Summit di Tre Giorni e Coorte di Implementazione"
+    imageKey: "branched"
+    summary:
+      en: "Selected to participate in BranchED's immersive three-day Fall Summit exploring how educator preparation programs can respond intentionally to an AI-enabled world. Engaged with the BranchED AI Compass: An Educator Readiness Framework for an AI-Enabled World, developed a personalized readiness profile, and initiated a year-long institutional implementation plan documenting impact across teacher preparation."
+      es: "Seleccionado para participar en la cumbre inmersiva de tres días de BranchED orientada a preparar programas de formación docente para un mundo impulsado por la IA. Trabajé con el marco BranchED AI Compass: An Educator Readiness Framework for an AI-Enabled World, desarrollé un perfil de preparación y diseñé un plan de implementación institucional a un año para documentar su impacto."
+      fr: "Sélectionné pour participer au sommet immersif de trois jours de BranchED consacré à la préparation des programmes de formation des enseignants à l'ère de l'IA. Travail autour du BranchED AI Compass, élaboration d'un profil de préparation et lancement d'un plan de mise en œuvre institutionnel sur un an."
+      it: "Selezionato per partecipare al summit immersivo di tre giorni di BranchED dedicato a preparare i programmi di formazione docente a un mondo potenziato dall'IA. Approfondimento del BranchED AI Compass, sviluppo di un profilo di preparazione e avvio di un piano di implementazione istituzionale annuale."
+    acceptanceLetterUrl: "/conferences/branched-acceptance-letter.pdf"
+
+  - id: "udc-roundtable-2026"
+    date: "2026-11-19"
+    dateDisplay:
+      en: "November 19, 2026"
+      es: "19 de noviembre de 2026"
+      fr: "19 novembre 2026"
+      it: "19 novembre 2026"
+    year: 2026
+    title: "Reimagining Teaching Through Human–AI Collaboration"
+    authors: "Dr. Eulises Avellaneda · Moderator: Jason Giannaros"
+    event: "University of the District of Columbia · 6th Annual Teaching-Learning Roundtable"
+    location: "University of the District of Columbia, Washington, DC"
+    role:
+      en: "Featured Presentation · Four-Part Faculty Roundtable"
+      es: "Presentación Destacada · Mesa Redonda Docente en Cuatro Partes"
+      fr: "Présentation Principale · Table Ronde Universitaire en Quatre Parties"
+      it: "Presentazione Principale · Tavola Rotonda Accademica in Quattro Parti"
+    imageKey: "udc"
+    summary:
+      en: "A four-part presentation synthesizing 13 recent publications (2024–2026) on university faculty AI adoption, applying the BranchED AI Compass to a human–AI collaborative teaching cycle, and examining three concrete course examples across Educational Psychology, Technology for Teachers, and Classroom Management—highlighting why critical disagreement with AI makes pedagogical reasoning explicit and keeps educational responsibility firmly with the educator."
+      es: "Presentación en cuatro partes que sintetiza 13 publicaciones recientes (2024–2026) sobre adopción docente de la IA, aplica el BranchED AI Compass a un ciclo de enseñanza colaborativa humano–IA y analiza tres ejemplos reales en Psicología Educativa, Tecnología para Docentes y Gestión del Aula, destacando cómo el desacuerdo crítico con la IA hace explícito el razonamiento pedagógico."
+      fr: "Présentation en quatre parties synthétisant 13 publications récentes (2024–2026) sur l'adoption de l'IA par les enseignants universitaires, appliquant le BranchED AI Compass à un cycle pédagogique collaboratif humain–IA et illustrant trois cours concrets (Psychologie de l'Éducation, Technologie pour les Enseignants et Gestion de Classe)."
+      it: "Presentazione in quattro parti che sintetizza 13 pubblicazioni recenti (2024–2026) sull'adozione dell'IA da parte dei docenti universitari, applica il BranchED AI Compass a un ciclo didattico collaborativo umano–IA e illustra tre casi reali in Psicologia dell'Educazione, Tecnologia per gli Insegnanti e Gestione della Classe."
+    materialUrl: "/conferences/udc-reimagining-teaching-human-ai.pdf"
 
 projects:
   - id: "amplifying-pedagogical-wisdom"
@@ -105,14 +200,3 @@ projects:
       es: "Examina evidencia empírica sobre cómo el modelado docente y la integración intencional de la IA generativa en cursos de formación influyen en el juicio crítico, la ética y el desarrollo profesional docente."
       fr: "Recueille des preuves empiriques sur la manière dont la modélisation universitaire et l'intégration raisonnée de l'IA générative façonnent le jugement critique et le développement professionnel des enseignants."
       it: "Raccoglie evidenze empiriche su come il modellamento accademico e l'integrazione intenzionale dell'IA generativa nei corsi di formazione influenzino il giudizio critico e lo sviluppo professionale dei docenti."
-
-collaborators:
-  - name: "Prof. Chiara Conti"
-    affiliation: "Università di Bologna"
-    url: "https://www.unibo.it/"
-  - name: "Dr. Antoine Lefèvre"
-    affiliation: "CNRS / Institut de Recherche et d'Histoire des Textes"
-    url: "https://www.irht.cnrs.fr/"
-  - name: "Prof. Javier Morales"
-    affiliation: "Universidad de Salamanca"
-    url: "https://www.usal.es/"

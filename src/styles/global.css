@@ -156,3 +156,26 @@
 .academic-prose a:hover {
   text-decoration-color: var(--color-accent);
 }
+
+/* Compact prose variant for side-column editorial panels */
+.academic-prose-compact {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.academic-prose-compact > * + * {
+  margin-top: 0.95rem;
+}
+
+.academic-prose-compact h3 {
+  font-size: 1.125rem;
+  margin-top: 1.35rem;
+  margin-bottom: 0.35rem;
+  color: var(--color-ink);
+}
+
+.academic-prose-compact blockquote {
+  background-color: var(--color-canvas);
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+}

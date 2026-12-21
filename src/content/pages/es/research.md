@@ -1,8 +1,8 @@
 ---
 title: "Investigación"
-description: "Líneas de investigación, iniciativas en IA y formación docente, publicaciones y colaboradores del Dr. Eulises Avellaneda."
+description: "Líneas de investigación, congresos y conferencias, publicaciones y proyectos y subvenciones del Dr. Eulises Avellaneda."
 lead: "Investigación sobre la IA generativa como socia pedagógica de codiseño, la formación docente cultural y lingüísticamente receptiva, la psicología educativa y la innovación curricular."
-updatedDate: "2026-12-10"
+updatedDate: "2026-12-21"
 ---
 
 La investigación del Dr. Eulises Avellaneda se sitúa en la intersección entre la educación cultural y lingüísticamente receptiva, la formación docente, la psicología educativa, el diseño curricular y la integración pedagógica de la inteligencia artificial. Un eje central de su trabajo conceptualiza la IA generativa como una socia pedagógica de codiseño cuyo valor educativo depende de la experiencia humana, el juicio crítico, el conocimiento cultural y la toma de decisiones éticas.
