@@ -145,26 +145,29 @@ const tabs = [
     lead={entry.data.lead}
   />
 
-  <div class="mx-auto max-w-6xl space-y-10 px-4 pt-10 sm:px-6 sm:pt-12 lg:px-8">
+  <div class="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-12 lg:px-8">
     {isFallback && <FallbackNotice locale={locale} />}
 
-    <!-- 1. Research Interests (Always First) -->
-    <section class="rounded-xl border border-taupe bg-surface p-6 sm:p-8">
-      <h2 class="font-serif text-2xl font-medium text-ink sm:text-3xl">
-        {t(locale, 'research.interestsHeading')}
-      </h2>
-      <div class="academic-prose mt-4">
-        <Content />
-      </div>
-    </section>
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+      <!-- Left Column: Research Interests -->
+      <aside class="lg:col-span-4">
+        <section class="rounded-xl border border-taupe bg-surface p-6 sm:p-7">
+          <h2 class="border-b border-taupe pb-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
+            {t(locale, 'research.interestsHeading')}
+          </h2>
+          <div class="academic-prose academic-prose-compact mt-5">
+            <Content />
+          </div>
+        </section>
+      </aside>
 
-    <!-- Internal Research Menu + Switchable Sections -->
-    <div
-      data-research-tabs
-      data-copied-label={t(locale, 'research.copied')}
-      data-copy-label={t(locale, 'research.copyBibtex')}
-      class="space-y-8"
-    >
+      <!-- Right Column: Internal Research Menu + Conferences, Publications, Projects & Grants -->
+      <div
+        data-research-tabs
+        data-copied-label={t(locale, 'research.copied')}
+        data-copy-label={t(locale, 'research.copyBibtex')}
+        class="space-y-8 lg:col-span-8"
+      >
       <nav aria-label={t(locale, 'research.sectionNavLabel')} class="border-b border-taupe">
         <div
           role="tablist"
@@ -226,14 +229,14 @@ const tabs = [
                 <li class="overflow-hidden rounded-xl border border-taupe bg-surface">
                   <div class="flex flex-col md:flex-row">
                     {confImage && (
-                      <div class="flex items-center justify-center border-b border-taupe/80 bg-canvas p-5 md:w-60 md:shrink-0 md:border-r md:border-b-0 lg:w-68">
+                      <div class="flex items-center justify-center border-b border-taupe/80 bg-canvas p-5 md:w-44 md:shrink-0 md:border-r md:border-b-0 lg:w-48">
                         <Image
                           src={confImage}
                           alt={conf.event}
                           width={560}
                           height={420}
                           loading="lazy"
-                          class="max-h-44 w-full rounded-lg object-contain md:max-h-48"
+                          class="max-h-40 w-full rounded-lg object-contain md:max-h-44"
                         />
                       </div>
                     )}
@@ -308,7 +311,7 @@ const tabs = [
                                         width={900}
                                         height={600}
                                         loading="lazy"
-                                        class="h-full w-full object-cover object-[center_22%] transition-transform duration-300 group-hover:scale-[1.03]"
+                                        class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                                       />
                                     </div>
                                     <p class="px-3 py-2 text-xs leading-snug text-ink-muted">
@@ -458,7 +461,7 @@ const tabs = [
         <h2 class="border-b border-taupe pb-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
           {t(locale, 'research.projectsHeading')}
         </h2>
-        <div class="mt-6 grid gap-6 md:grid-cols-2">
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
           {projects.map((project) => (
             <article class="rounded-xl border border-taupe bg-surface p-6">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -480,6 +483,7 @@ const tabs = [
           ))}
         </div>
       </section>
+      </div>
     </div>
   </div>
 

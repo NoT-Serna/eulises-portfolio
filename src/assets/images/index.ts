@@ -29,7 +29,7 @@ import confUdc from './UDC.jpeg';
 import branchEdPhoto1 from './BranchED_1.jpeg';
 import branchEdPhoto2 from './BranchED_2.jpeg';
 import nxtGenPhoto1 from './NxtGen.jpeg';
-import nxtGenPhoto2 from './NxtGen_2.jpeg';
+import nxtGenPhoto2 from './NxtGen_2_hero.jpeg';
 
 export const HERO_IMAGES = {
   'hero-img1': heroImg1,

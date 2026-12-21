@@ -89,7 +89,7 @@ items:
 
   - id: "branched-summit-podium"
     imageKey: "branched-2"
-    objectPosition: "top-quarter"
+    objectPosition: "center"
     eyebrow:
       en: "BranchED 10th Anniversary · Atlanta"
       es: "10.º Aniversario de BranchED · Atlanta"
@@ -119,7 +119,7 @@ items:
 
   - id: "nxtgen-collaboration"
     imageKey: "nxtgen-1"
-    objectPosition: "top-quarter"
+    objectPosition: "center"
     eyebrow:
       en: "UDC & Clark Atlanta University"
       es: "UDC y Clark Atlanta University"
@@ -149,7 +149,7 @@ items:
 
   - id: "nxtgen-udc"
     imageKey: "nxtgen-2"
-    objectPosition: "top-quarter"
+    objectPosition: "center"
     eyebrow:
       en: "University of the District of Columbia · NxtGEN"
       es: "University of the District of Columbia · NxtGEN"
