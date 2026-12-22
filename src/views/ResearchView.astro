@@ -31,6 +31,7 @@ interface NormalizedConference {
   id: string;
   date: string;
   dateDisplay: string;
+  status: 'upcoming' | 'past';
   title: string;
   authors: string;
   event: string;
@@ -50,12 +51,15 @@ interface NormalizedConference {
   bibtex?: string;
 }
 
+const todayIso = new Date().toISOString().slice(0, 10);
+
 const conferencePubs: NormalizedConference[] = researchData.publications
   .filter((pub) => pub.type === 'conference')
   .map((pub) => ({
     id: pub.id,
     date: `${pub.year}-01-01`,
     dateDisplay: String(pub.year),
+    status: `${pub.year}-01-01` > todayIso ? 'upcoming' : 'past',
     title: pub.title,
     authors: pub.authors,
     event: pub.venue,
@@ -73,6 +77,7 @@ const standaloneConferences: NormalizedConference[] = (researchData.conferences 
     id: conf.id,
     date: conf.date,
     dateDisplay: getLocalizedText(conf.dateDisplay, locale).text,
+    status: conf.status ?? (conf.date > todayIso ? 'upcoming' : 'past'),
     title: conf.title,
     authors: conf.authors,
     event: conf.event,
@@ -102,10 +107,28 @@ const standaloneConferences: NormalizedConference[] = (researchData.conferences 
   };
 });
 
-// Chronological order (earliest to latest)
+// Reverse chronological order (most recent first)
 const conferences = [...conferencePubs, ...standaloneConferences].sort((a, b) =>
-  a.date.localeCompare(b.date),
+  b.date.localeCompare(a.date),
 );
+const upcomingConferences = conferences.filter((c) => c.status === 'upcoming');
+const pastConferences = conferences.filter((c) => c.status === 'past');
+const defaultConferenceSubTab: 'upcoming' | 'past' =
+  upcomingConferences.length > 0 ? 'upcoming' : 'past';
+const conferenceSubTabs = [
+  {
+    id: 'upcoming' as const,
+    label: t(locale, 'research.upcomingConferences'),
+    items: upcomingConferences,
+    emptyText: t(locale, 'research.noUpcomingConferences'),
+  },
+  {
+    id: 'past' as const,
+    label: t(locale, 'research.pastConferences'),
+    items: pastConferences,
+    emptyText: t(locale, 'research.noPastConferences'),
+  },
+];
 const publications = researchData.publications.filter((pub) => pub.type !== 'conference');
 const projects = researchData.projects;
 
@@ -218,220 +241,275 @@ const tabs = [
           {t(locale, 'research.conferencesHeading')}
         </h2>
 
-        {conferences.length > 0 ? (
-          <ol class="mt-6 space-y-6">
-            {conferences.map((conf) => {
-              const confImage = conf.imageKey ? CONFERENCE_IMAGES[conf.imageKey] : undefined;
-              const hasDocs = Boolean(
-                conf.acceptanceLetterUrl || conf.programUrl || conf.materialUrl || conf.doi || conf.url,
-              );
-              return (
-                <li class="overflow-hidden rounded-xl border border-taupe bg-surface">
-                  <div class="flex flex-col md:flex-row">
-                    {confImage && (
-                      <div class="flex items-center justify-center border-b border-taupe/80 bg-canvas p-5 md:w-44 md:shrink-0 md:border-r md:border-b-0 lg:w-48">
-                        <Image
-                          src={confImage}
-                          alt={conf.event}
-                          width={560}
-                          height={420}
-                          loading="lazy"
-                          class="max-h-40 w-full rounded-lg object-contain md:max-h-44"
-                        />
-                      </div>
-                    )}
+        <!-- Conferences Submenu: Upcoming & Past -->
+        <div
+          role="tablist"
+          aria-label={t(locale, 'research.conferencesSubNavLabel')}
+          data-conference-subtabs
+          class="mt-5 flex flex-wrap gap-2"
+        >
+          {conferenceSubTabs.map((subTab) => {
+            const isDefault = subTab.id === defaultConferenceSubTab;
+            return (
+              <button
+                type="button"
+                role="tab"
+                id={`subtab-conferences-${subTab.id}`}
+                data-conf-subtab={subTab.id}
+                aria-controls={`subpanel-conferences-${subTab.id}`}
+                aria-selected={isDefault ? 'true' : 'false'}
+                tabindex={isDefault ? 0 : -1}
+                class:list={[
+                  'inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.06em] transition-colors sm:text-sm',
+                  isDefault
+                    ? 'border-ink bg-ink text-canvas'
+                    : 'border-taupe bg-surface text-ink-muted hover:bg-surface-alt hover:text-ink',
+                ]}
+              >
+                <span>{subTab.label}</span>
+                <span
+                  data-subtab-count
+                  class:list={[
+                    'rounded-full px-2 py-0.5 text-[11px] font-semibold',
+                    isDefault
+                      ? 'bg-canvas/20 text-canvas'
+                      : 'bg-surface-alt text-ink-subtle',
+                  ]}
+                >
+                  {subTab.items.length}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-                    <div class="flex min-w-0 flex-1 flex-col justify-between p-5 sm:p-6">
-                      <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                          <span class="rounded bg-ink px-2.5 py-0.5 text-xs font-semibold text-canvas">
-                            {conf.dateDisplay}
-                          </span>
-                          <span class="rounded border border-taupe bg-surface-alt px-2.5 py-0.5 text-xs font-medium text-ink">
-                            {conf.roleLabel}
-                          </span>
-                        </div>
-
-                        <h3 class="mt-3 font-serif text-xl font-medium leading-snug text-ink sm:text-2xl">
-                          {conf.title}
-                        </h3>
-
-                        <p class="mt-1.5 text-sm font-semibold text-accent">{conf.event}</p>
-                        {conf.theme && (
-                          <p class="mt-0.5 text-xs italic text-ink-muted">
-                            &ldquo;{conf.theme}&rdquo;
-                          </p>
-                        )}
-                        <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-subtle">
-                          <span class="font-medium text-ink-muted">{conf.authors}</span>
-                          {conf.location && (
-                            <>
-                              <span aria-hidden="true">&middot;</span>
-                              <span>{conf.location}</span>
-                            </>
-                          )}
-                        </div>
-
-                        {conf.summary && (
-                          <p class="mt-3 text-sm leading-relaxed text-ink">{conf.summary}</p>
-                        )}
-
-                        {conf.narrativeParagraphs && conf.narrativeParagraphs.length > 0 && (
-                          <details class="mt-4 rounded-lg border border-taupe/80 bg-canvas/80 px-4 py-2.5">
-                            <summary class="cursor-pointer select-none text-xs font-semibold uppercase tracking-[0.08em] text-accent hover:text-accent-hover">
-                              {t(locale, 'research.readFullNarrative')}
-                            </summary>
-                            <div class="mt-3 space-y-3 border-t border-taupe/60 pt-3 text-sm leading-relaxed text-ink">
-                              {conf.narrativeParagraphs.map((paragraph) => (
-                                <p>{paragraph}</p>
-                              ))}
+        {conferenceSubTabs.map((subTab) => {
+          const isDefault = subTab.id === defaultConferenceSubTab;
+          return (
+            <div
+              id={`subpanel-conferences-${subTab.id}`}
+              role="tabpanel"
+              aria-labelledby={`subtab-conferences-${subTab.id}`}
+              data-conf-subpanel={subTab.id}
+              hidden={!isDefault}
+            >
+              {subTab.items.length > 0 ? (
+                <ol class="mt-6 space-y-6">
+                  {subTab.items.map((conf) => {
+                    const confImage = conf.imageKey ? CONFERENCE_IMAGES[conf.imageKey] : undefined;
+                    const hasDocs = Boolean(
+                      conf.acceptanceLetterUrl || conf.programUrl || conf.materialUrl || conf.doi || conf.url,
+                    );
+                    return (
+                      <li class="overflow-hidden rounded-xl border border-taupe bg-surface">
+                        <div class="flex flex-col md:flex-row">
+                          {confImage && (
+                            <div class="flex items-center justify-center border-b border-taupe/80 bg-canvas p-5 md:w-44 md:shrink-0 md:border-r md:border-b-0 lg:w-48">
+                              <Image
+                                src={confImage}
+                                alt={conf.event}
+                                width={560}
+                                height={420}
+                                loading="lazy"
+                                class="max-h-40 w-full rounded-lg object-contain md:max-h-44"
+                              />
                             </div>
-                          </details>
-                        )}
+                          )}
 
-                        {conf.eventPhotos && conf.eventPhotos.length > 0 && (
-                          <div class="mt-5">
-                            <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-subtle">
-                              {t(locale, 'research.eventPhotosLabel')}
-                            </p>
-                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                              {conf.eventPhotos.map((photo) => {
-                                const asset = CONFERENCE_EVENT_PHOTOS[photo.photoKey];
-                                return (
+                          <div class="flex min-w-0 flex-1 flex-col justify-between p-5 sm:p-6">
+                            <div>
+                              <div class="flex flex-wrap items-center gap-2">
+                                <span class="rounded bg-ink px-2.5 py-0.5 text-xs font-semibold text-canvas">
+                                  {conf.dateDisplay}
+                                </span>
+                                <span class="rounded border border-taupe bg-surface-alt px-2.5 py-0.5 text-xs font-medium text-ink">
+                                  {conf.roleLabel}
+                                </span>
+                              </div>
+
+                              <h3 class="mt-3 font-serif text-xl font-medium leading-snug text-ink sm:text-2xl">
+                                {conf.title}
+                              </h3>
+
+                              <p class="mt-1.5 text-sm font-semibold text-accent">{conf.event}</p>
+                              {conf.theme && (
+                                <p class="mt-0.5 text-xs italic text-ink-muted">
+                                  &ldquo;{conf.theme}&rdquo;
+                                </p>
+                              )}
+                              <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-subtle">
+                                <span class="font-medium text-ink-muted">{conf.authors}</span>
+                                {conf.location && (
+                                  <>
+                                    <span aria-hidden="true">&middot;</span>
+                                    <span>{conf.location}</span>
+                                  </>
+                                )}
+                              </div>
+
+                              {conf.summary && (
+                                <p class="mt-3 text-sm leading-relaxed text-ink">{conf.summary}</p>
+                              )}
+
+                              {conf.narrativeParagraphs && conf.narrativeParagraphs.length > 0 && (
+                                <details class="mt-4 rounded-lg border border-taupe/80 bg-canvas/80 px-4 py-2.5">
+                                  <summary class="cursor-pointer select-none text-xs font-semibold uppercase tracking-[0.08em] text-accent hover:text-accent-hover">
+                                    {t(locale, 'research.readFullNarrative')}
+                                  </summary>
+                                  <div class="mt-3 space-y-3 border-t border-taupe/60 pt-3 text-sm leading-relaxed text-ink">
+                                    {conf.narrativeParagraphs.map((paragraph) => (
+                                      <p>{paragraph}</p>
+                                    ))}
+                                  </div>
+                                </details>
+                              )}
+
+                              {conf.eventPhotos && conf.eventPhotos.length > 0 && (
+                                <div class="mt-5">
+                                  <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+                                    {t(locale, 'research.eventPhotosLabel')}
+                                  </p>
+                                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                    {conf.eventPhotos.map((photo) => {
+                                      const asset = CONFERENCE_EVENT_PHOTOS[photo.photoKey];
+                                      return (
+                                        <button
+                                          type="button"
+                                          data-conf-photo-open
+                                          data-photo-caption={photo.caption}
+                                          class="group overflow-hidden rounded-lg border border-taupe bg-canvas text-left transition-all hover:border-accent hover:shadow-sm"
+                                        >
+                                          <div class="aspect-[16/10] w-full overflow-hidden bg-surface-alt">
+                                            <Image
+                                              src={asset}
+                                              alt={photo.caption}
+                                              width={900}
+                                              height={600}
+                                              loading="lazy"
+                                              class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                                            />
+                                          </div>
+                                          <p class="px-3 py-2 text-xs leading-snug text-ink-muted">
+                                            {photo.caption}
+                                          </p>
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+
+                            {hasDocs && (
+                              <div class="mt-5 border-t border-taupe/70 pt-4">
+                                <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+                                  {t(locale, 'research.documentsLabel')}
+                                </p>
+                                <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                                  {conf.acceptanceLetterUrl && (
+                                    <a
+                                      href={conf.acceptanceLetterUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      class="inline-flex items-center gap-1.5 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-ink no-underline transition-colors hover:border-accent hover:text-accent"
+                                    >
+                                      <svg class="h-3.5 w-3.5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                        <polyline points="9 15 11 17 15 13" />
+                                      </svg>
+                                      <span>{t(locale, 'research.acceptanceLetterLabel')}</span>
+                                      <span aria-hidden="true">&nearr;</span>
+                                    </a>
+                                  )}
+                                  {conf.programUrl && (
+                                    <a
+                                      href={conf.programUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      class="inline-flex items-center gap-1.5 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-ink no-underline transition-colors hover:border-accent hover:text-accent"
+                                    >
+                                      <svg class="h-3.5 w-3.5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                        <line x1="16" y1="2" x2="16" y2="6" />
+                                        <line x1="8" y1="2" x2="8" y2="6" />
+                                        <line x1="3" y1="10" x2="21" y2="10" />
+                                      </svg>
+                                      <span>{t(locale, 'research.eventProgramLabel')}</span>
+                                      <span aria-hidden="true">&nearr;</span>
+                                    </a>
+                                  )}
+                                  {conf.materialUrl && (
+                                    <a
+                                      href={conf.materialUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      class="inline-flex items-center gap-1.5 rounded-md bg-gold px-3.5 py-1.5 text-ink no-underline transition-colors hover:bg-gold-hover"
+                                    >
+                                      <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                                        <line x1="8" y1="21" x2="16" y2="21" />
+                                        <line x1="12" y1="17" x2="12" y2="21" />
+                                      </svg>
+                                      <span>{t(locale, 'research.presentationMaterialLabel')}</span>
+                                      <span aria-hidden="true">&nearr;</span>
+                                    </a>
+                                  )}
+                                  {conf.doi && (
+                                    <a
+                                      href={`https://doi.org/${conf.doi}`}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      class="inline-flex items-center gap-1 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-accent no-underline hover:border-accent"
+                                    >
+                                      <span>{t(locale, 'research.doiLabel')}: {conf.doi}</span>
+                                    </a>
+                                  )}
+                                  {conf.url && (
+                                    <a
+                                      href={conf.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      class="inline-flex items-center gap-1 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-ink no-underline hover:border-accent hover:text-accent"
+                                    >
+                                      <span>{t(locale, 'research.preprintLabel')}</span>
+                                    </a>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+
+                            {conf.bibtex && (
+                              <details class="mt-4 rounded-md border border-taupe/80 bg-canvas/70 px-3.5 py-2">
+                                <summary class="cursor-pointer select-none text-xs font-semibold text-ink-muted hover:text-ink">
+                                  {t(locale, 'research.bibtexLabel')}
+                                </summary>
+                                <div class="mt-2.5 space-y-2">
+                                  <pre class="overflow-x-auto rounded bg-surface p-3 font-mono text-xs leading-relaxed text-ink"><code>{conf.bibtex}</code></pre>
                                   <button
                                     type="button"
-                                    data-conf-photo-open
-                                    data-photo-caption={photo.caption}
-                                    class="group overflow-hidden rounded-lg border border-taupe bg-canvas text-left transition-all hover:border-accent hover:shadow-sm"
+                                    data-copy-conf-bibtex={conf.bibtex}
+                                    class="rounded border border-taupe bg-surface-alt px-2.5 py-1 text-xs font-medium text-ink hover:bg-canvas"
                                   >
-                                    <div class="aspect-[16/10] w-full overflow-hidden bg-surface-alt">
-                                      <Image
-                                        src={asset}
-                                        alt={photo.caption}
-                                        width={900}
-                                        height={600}
-                                        loading="lazy"
-                                        class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
-                                      />
-                                    </div>
-                                    <p class="px-3 py-2 text-xs leading-snug text-ink-muted">
-                                      {photo.caption}
-                                    </p>
+                                    {t(locale, 'research.copyBibtex')}
                                   </button>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      {hasDocs && (
-                        <div class="mt-5 border-t border-taupe/70 pt-4">
-                          <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-subtle">
-                            {t(locale, 'research.documentsLabel')}
-                          </p>
-                          <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-                            {conf.acceptanceLetterUrl && (
-                              <a
-                                href={conf.acceptanceLetterUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1.5 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-ink no-underline transition-colors hover:border-accent hover:text-accent"
-                              >
-                                <svg class="h-3.5 w-3.5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                  <polyline points="14 2 14 8 20 8" />
-                                  <polyline points="9 15 11 17 15 13" />
-                                </svg>
-                                <span>{t(locale, 'research.acceptanceLetterLabel')}</span>
-                                <span aria-hidden="true">&nearr;</span>
-                              </a>
-                            )}
-                            {conf.programUrl && (
-                              <a
-                                href={conf.programUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1.5 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-ink no-underline transition-colors hover:border-accent hover:text-accent"
-                              >
-                                <svg class="h-3.5 w-3.5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                                  <line x1="16" y1="2" x2="16" y2="6" />
-                                  <line x1="8" y1="2" x2="8" y2="6" />
-                                  <line x1="3" y1="10" x2="21" y2="10" />
-                                </svg>
-                                <span>{t(locale, 'research.eventProgramLabel')}</span>
-                                <span aria-hidden="true">&nearr;</span>
-                              </a>
-                            )}
-                            {conf.materialUrl && (
-                              <a
-                                href={conf.materialUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1.5 rounded-md bg-gold px-3.5 py-1.5 text-ink no-underline transition-colors hover:bg-gold-hover"
-                              >
-                                <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                                  <line x1="8" y1="21" x2="16" y2="21" />
-                                  <line x1="12" y1="17" x2="12" y2="21" />
-                                </svg>
-                                <span>{t(locale, 'research.presentationMaterialLabel')}</span>
-                                <span aria-hidden="true">&nearr;</span>
-                              </a>
-                            )}
-                            {conf.doi && (
-                              <a
-                                href={`https://doi.org/${conf.doi}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-accent no-underline hover:border-accent"
-                              >
-                                <span>{t(locale, 'research.doiLabel')}: {conf.doi}</span>
-                              </a>
-                            )}
-                            {conf.url && (
-                              <a
-                                href={conf.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1 rounded-md border border-taupe bg-canvas px-3 py-1.5 text-ink no-underline hover:border-accent hover:text-accent"
-                              >
-                                <span>{t(locale, 'research.preprintLabel')}</span>
-                              </a>
+                                </div>
+                              </details>
                             )}
                           </div>
                         </div>
-                      )}
-
-                      {conf.bibtex && (
-                        <details class="mt-4 rounded-md border border-taupe/80 bg-canvas/70 px-3.5 py-2">
-                          <summary class="cursor-pointer select-none text-xs font-semibold text-ink-muted hover:text-ink">
-                            {t(locale, 'research.bibtexLabel')}
-                          </summary>
-                          <div class="mt-2.5 space-y-2">
-                            <pre class="overflow-x-auto rounded bg-surface p-3 font-mono text-xs leading-relaxed text-ink"><code>{conf.bibtex}</code></pre>
-                            <button
-                              type="button"
-                              data-copy-conf-bibtex={conf.bibtex}
-                              class="rounded border border-taupe bg-surface-alt px-2.5 py-1 text-xs font-medium text-ink hover:bg-canvas"
-                            >
-                              {t(locale, 'research.copyBibtex')}
-                            </button>
-                          </div>
-                        </details>
-                      )}
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        ) : (
-          <div class="mt-6 rounded-xl border border-dashed border-taupe bg-surface/60 p-8 text-center">
-            <p class="text-sm text-ink-muted">{t(locale, 'research.noConferences')}</p>
-          </div>
-        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <div class="mt-6 rounded-xl border border-dashed border-taupe bg-surface/60 p-8 text-center">
+                  <p class="text-sm text-ink-muted">{subTab.emptyText}</p>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </section>
 
       <!-- Panel 2: Publications -->
@@ -585,8 +663,83 @@ const tabs = [
       });
     });
 
+    const confSubTabButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-conf-subtab]'));
+    const confSubPanels = Array.from(root.querySelectorAll<HTMLElement>('[data-conf-subpanel]'));
+    const validSubIds = new Set(confSubTabButtons.map((btn) => btn.dataset.confSubtab || ''));
+
+    const activateConferenceSubTab = (
+      subId: string,
+      options: { updateHash?: boolean; focusTab?: boolean } = {},
+    ) => {
+      if (!validSubIds.has(subId)) return;
+
+      confSubTabButtons.forEach((btn) => {
+        const isActive = btn.dataset.confSubtab === subId;
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.tabIndex = isActive ? 0 : -1;
+
+        btn.classList.toggle('border-ink', isActive);
+        btn.classList.toggle('bg-ink', isActive);
+        btn.classList.toggle('text-canvas', isActive);
+
+        btn.classList.toggle('border-taupe', !isActive);
+        btn.classList.toggle('bg-surface', !isActive);
+        btn.classList.toggle('text-ink-muted', !isActive);
+        btn.classList.toggle('hover:bg-surface-alt', !isActive);
+        btn.classList.toggle('hover:text-ink', !isActive);
+
+        const badge = btn.querySelector<HTMLElement>('[data-subtab-count]');
+        if (badge) {
+          badge.classList.toggle('bg-canvas/20', isActive);
+          badge.classList.toggle('text-canvas', isActive);
+          badge.classList.toggle('bg-surface-alt', !isActive);
+          badge.classList.toggle('text-ink-subtle', !isActive);
+        }
+
+        if (isActive && options.focusTab) {
+          btn.focus();
+        }
+      });
+
+      confSubPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.confSubpanel !== subId;
+      });
+
+      if (options.updateHash) {
+        const nextHash = `#conferences-${subId}`;
+        if (window.location.hash !== nextHash) {
+          window.history.replaceState(null, '', nextHash);
+        }
+      }
+    };
+
+    confSubTabButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const subId = btn.dataset.confSubtab || '';
+        activateConferenceSubTab(subId, { updateHash: true });
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx: number | null = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % confSubTabButtons.length;
+        if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + confSubTabButtons.length) % confSubTabButtons.length;
+        if (e.key === 'Home') nextIdx = 0;
+        if (e.key === 'End') nextIdx = confSubTabButtons.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          const targetSubId = confSubTabButtons[nextIdx]?.dataset.confSubtab || '';
+          activateConferenceSubTab(targetSubId, { updateHash: true, focusTab: true });
+        }
+      });
+    });
+
     const syncFromHash = () => {
       const hashId = window.location.hash.replace(/^#/, '');
+      if (hashId === 'conferences-upcoming' || hashId === 'conferences-past') {
+        activateTab('conferences', { updateHash: false });
+        activateConferenceSubTab(hashId.replace('conferences-', ''), { updateHash: false });
+        return;
+      }
       if (validIds.has(hashId)) {
         activateTab(hashId, { updateHash: false });
       }

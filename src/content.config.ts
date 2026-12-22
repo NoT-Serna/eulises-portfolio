@@ -129,9 +129,40 @@ const courses = defineCollection({
   }),
 });
 
+const featuredEventSchema = z.object({
+  id: z.string(),
+  date: z.string(),
+  dateDisplay: localizedString,
+  year: z.number(),
+  status: z.enum(['upcoming', 'past']).optional(),
+  title: z.string(),
+  authors: z.string(),
+  event: z.string(),
+  theme: z.string().optional(),
+  location: z.string().optional(),
+  role: localizedString.optional(),
+  imageKey: z.enum(['gu', 'branched', 'udc', 'icfte']).optional(),
+  eventPhotos: z
+    .array(
+      z.object({
+        photoKey: z.enum(['branched-1', 'branched-2', 'nxtgen-1', 'nxtgen-2']),
+        caption: localizedString,
+      }),
+    )
+    .optional(),
+  summary: localizedString.optional(),
+  narrative: localizedString.optional(),
+  acceptanceLetterUrl: z.string().optional(),
+  programUrl: z.string().optional(),
+  materialUrl: z.string().optional(),
+  doi: z.string().optional(),
+  url: z.string().url().optional(),
+});
+
 const service = defineCollection({
   loader: glob({ pattern: 'service.yaml', base: './src/content/data' }),
   schema: z.object({
+    featuredInitiatives: z.array(featuredEventSchema).optional(),
     committees: z.array(
       z.object({
         role: localizedString,
@@ -185,38 +216,7 @@ const publications = defineCollection({
         featured: z.boolean().default(false),
       }),
     ),
-    conferences: z
-      .array(
-        z.object({
-          id: z.string(),
-          date: z.string(),
-          dateDisplay: localizedString,
-          year: z.number(),
-          title: z.string(),
-          authors: z.string(),
-          event: z.string(),
-          theme: z.string().optional(),
-          location: z.string().optional(),
-          role: localizedString.optional(),
-          imageKey: z.enum(['gu', 'branched', 'udc', 'icfte']).optional(),
-          eventPhotos: z
-            .array(
-              z.object({
-                photoKey: z.enum(['branched-1', 'branched-2', 'nxtgen-1', 'nxtgen-2']),
-                caption: localizedString,
-              }),
-            )
-            .optional(),
-          summary: localizedString.optional(),
-          narrative: localizedString.optional(),
-          acceptanceLetterUrl: z.string().optional(),
-          programUrl: z.string().optional(),
-          materialUrl: z.string().optional(),
-          doi: z.string().optional(),
-          url: z.string().url().optional(),
-        }),
-      )
-      .optional(),
+    conferences: z.array(featuredEventSchema).optional(),
     projects: z.array(
       z.object({
         id: z.string(),

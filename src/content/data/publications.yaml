@@ -52,51 +52,74 @@ publications:
     featured: false
 
 conferences:
-  - id: "icfte-munich-2026"
-    date: "2026-05-22"
+  - id: "udc-roundtable-2026"
+    date: "2026-11-19"
+    status: "past"
     dateDisplay:
-      en: "May 22–24, 2026 · Oral Presentation: May 22, 14:30–14:45"
-      es: "22–24 de mayo de 2026 · Ponencia Oral: 22 de mayo, 14:30–14:45"
-      fr: "22–24 mai 2026 · Communication Orale : 22 mai, 14 h 30 – 14 h 45"
-      it: "22–24 maggio 2026 · Relazione Orale: 22 maggio, 14:30–14:45"
+      en: "November 19, 2026"
+      es: "19 de noviembre de 2026"
+      fr: "19 novembre 2026"
+      it: "19 novembre 2026"
     year: 2026
-    title: "AI as a Professor’s Strategic Partner: A Dual-Course Implementation Model for Culturally and Linguistically Responsive Teacher Preparation"
-    authors: "Eulises Avellaneda, Ph.D. (Sole Author & Presenter)"
-    event: "11th International Conference on Future of Teaching and Education (ICFTE)"
-    location: "Hotel München City Center, Munich, Germany"
+    title: "Reimagining Teaching Through Human–AI Collaboration"
+    authors: "Dr. Eulises Avellaneda · Moderator: Jason Giannaros"
+    event: "University of the District of Columbia · 6th Annual Teaching-Learning Roundtable"
+    location: "University of the District of Columbia, Washington, DC"
     role:
-      en: "Double-Blind Peer-Reviewed Oral Presentation · Innovative Pedagogies and Teacher Development"
-      es: "Ponencia Oral con Revisión Doble Ciego · Pedagogías Innovadoras y Desarrollo Docente"
-      fr: "Communication Orale Évaluée en Double Aveugle · Pédagogies Innovantes et Formation des Enseignants"
-      it: "Relazione Orale con Revisione a Doppio Cieco · Pedagogie Innovative e Sviluppo Docente"
-    imageKey: "icfte"
+      en: "Featured Presentation · Four-Part Faculty Roundtable"
+      es: "Presentación Destacada · Mesa Redonda Docente en Cuatro Partes"
+      fr: "Présentation Principale · Table Ronde Universitaire en Quatre Parties"
+      it: "Presentazione Principale · Tavola Rotonda Accademica in Quattro Parti"
+    imageKey: "udc"
     summary:
-      en: "Presented in person as sole author in the opening oral session, Innovative Pedagogies and Teacher Development, at the 11th International Conference on Future of Teaching and Education (ICFTE) in Munich, Germany. Accepted following double-blind peer review by the Scientific Committee, with the abstract published in the Conference Abstract Book."
-      es: "Presentado de forma presencial como único autor en la sesión inaugural Innovative Pedagogies and Teacher Development del 11th International Conference on Future of Teaching and Education (ICFTE) en Múnich, Alemania. Aceptado tras evaluación por pares doble ciego del Comité Científico y publicado en el libro de resúmenes del congreso."
-      fr: "Présenté en présentiel en tant qu'auteur unique lors de la session orale inaugurale Innovative Pedagogies and Teacher Development de la 11e International Conference on Future of Teaching and Education (ICFTE) à Munich, Allemagne. Accepté après évaluation en double aveugle par le comité scientifique, avec résumé publié dans l'Abstract Book."
-      it: "Presentato in presenza come unico autore nella sessione orale inaugurale Innovative Pedagogies and Teacher Development dell'11th International Conference on Future of Teaching and Education (ICFTE) a Monaco di Baviera, Germania. Accettato dopo revisione paritaria a doppio cieco dal Comitato Scientifico e pubblicato nell'Abstract Book."
-    narrative:
-      en: |-
-        On May 22, 2026, I presented my paper, AI as a Professor’s Strategic Partner: A Dual-Course Implementation Model for Culturally and Linguistically Responsive Teacher Preparation, at the 11th International Conference on Future of Teaching and Education (ICFTE) in Munich, Germany. The conference ran from May 22 to 24, 2026, at the Hotel München City Center, and brought together educators and researchers from Europe, Africa, Asia, and the Americas.
+      en: "A four-part presentation synthesizing 13 recent publications (2024–2026) on university faculty AI adoption, applying the BranchED AI Compass to a human–AI collaborative teaching cycle, and examining three concrete course examples across Educational Psychology, Technology for Teachers, and Classroom Management—highlighting why critical disagreement with AI makes pedagogical reasoning explicit and keeps educational responsibility firmly with the educator."
+      es: "Presentación en cuatro partes que sintetiza 13 publicaciones recientes (2024–2026) sobre adopción docente de la IA, aplica el BranchED AI Compass a un ciclo de enseñanza colaborativa humano–IA y analiza tres ejemplos reales en Psicología Educativa, Tecnología para Docentes y Gestión del Aula, destacando cómo el desacuerdo crítico con la IA hace explícito el razonamiento pedagógico."
+      fr: "Présentation en quatre parties synthétisant 13 publications récentes (2024–2026) sur l'adoption de l'IA par les enseignants universitaires, appliquant le BranchED AI Compass à un cycle pédagogique collaboratif humain–IA et illustrant trois cours concrets (Psychologie de l'Éducation, Technologie pour les Enseignants et Gestion de Classe)."
+      it: "Presentazione in quattro parti che sintetizza 13 pubblicazioni recenti (2024–2026) sull'adozione dell'IA da parte dei docenti universitari, applica il BranchED AI Compass a un ciclo didattico collaborativo umano–IA e illustra tre casi reali in Psicologia dell'Educazione, Tecnologia per gli Insegnanti e Gestione della Classe."
+    materialUrl: "/conferences/udc-reimagining-teaching-human-ai.pdf"
 
-        The paper went through double-blind peer review by the conference’s Scientific Committee and was accepted with minor revisions. I presented in person as sole author, in the opening oral session, Innovative Pedagogies and Teacher Development. My presentation was the first of the session (14:30–14:45), in a 15-minute slot with 13 minutes for the paper and 2 minutes for questions. The abstract appears in the conference Abstract Book.
-      es: |-
-        El 22 de mayo de 2026 presenté mi ponencia AI as a Professor’s Strategic Partner: A Dual-Course Implementation Model for Culturally and Linguistically Responsive Teacher Preparation en el 11th International Conference on Future of Teaching and Education (ICFTE) en Múnich, Alemania (22–24 de mayo de 2026, Hotel München City Center), reuniendo a educadores e investigadores de Europa, África, Asia y América.
-
-        El trabajo pasó por una evaluación por pares doble ciego del Comité Científico y fue aceptado con revisiones menores. Presenté de forma presencial como único autor abriendo la sesión oral Innovative Pedagogies and Teacher Development (14:30–14:45), con el resumen publicado en el Abstract Book oficial del congreso.
-      fr: |-
-        Le 22 mai 2026, j'ai présenté mon article AI as a Professor’s Strategic Partner: A Dual-Course Implementation Model for Culturally and Linguistically Responsive Teacher Preparation lors de la 11e ICFTE à Munich, Allemagne (22–24 mai 2026, Hotel München City Center), réunissant chercheurs et enseignants d'Europe, d'Afrique, d'Asie et des Amériques.
-
-        Évalué en double aveugle par le comité scientifique et accepté avec révisions mineures, l'article a ouvert la session orale Innovative Pedagogies and Teacher Development (14 h 30 – 14 h 45), avec résumé publié dans l'Abstract Book.
-      it: |-
-        Il 22 maggio 2026 ho presentato il mio contributo AI as a Professor’s Strategic Partner: A Dual-Course Implementation Model for Culturally and Linguistically Responsive Teacher Preparation all'11th ICFTE di Monaco di Baviera, Germania (22–24 maggio 2026, Hotel München City Center), con educatori e ricercatori da Europa, Africa, Asia e Americhe.
-
-        Valutato a doppio cieco dal Comitato Scientifico e accettato con revisioni minori, l'intervento ha aperto la sessione orale Innovative Pedagogies and Teacher Development (14:30–14:45), con abstract pubblicato nell'Abstract Book ufficiale.
-    acceptanceLetterUrl: "/conferences/icfte-acceptance-letter.pdf"
-    programUrl: "/conferences/icfte-program-2026.pdf"
+  - id: "branched-fall-summit-2026"
+    date: "2026-10-20"
+    status: "past"
+    dateDisplay:
+      en: "October 20–22, 2026"
+      es: "20–22 de octubre de 2026"
+      fr: "20–22 octobre 2026"
+      it: "20–22 ottobre 2026"
+    year: 2026
+    title: "Beyond the Bot, Powered by the Human Algorithm"
+    authors: "Eulises Avellaneda, Ph.D."
+    event: "BranchED Fall Summit 2026"
+    location: "Atlanta, Georgia"
+    role:
+      en: "Selected Participant · Three-Day Summit & Implementation Cohort"
+      es: "Participante Seleccionado · Cumbre de Tres Días y Cohorte de Implementación"
+      fr: "Participant Sélectionné · Sommet de Trois Jours et Cohorte de Mise en Œuvre"
+      it: "Partecipante Selezionato · Summit di Tre Giorni e Coorte di Implementazione"
+    imageKey: "branched"
+    eventPhotos:
+      - photoKey: "branched-1"
+        caption:
+          en: "BranchED Fall Summit 2026 cohort in Atlanta, Georgia"
+          es: "Cohorte de la Cumbre de Otoño BranchED 2026 en Atlanta, Georgia"
+          fr: "Cohorte du Sommet d'Automne BranchED 2026 à Atlanta, Géorgie"
+          it: "Coorte del BranchED Fall Summit 2026 ad Atlanta, Georgia"
+      - photoKey: "branched-2"
+        caption:
+          en: "Dr. Avellaneda at the podium during BranchED's 10th-anniversary Fall Summit"
+          es: "El Dr. Avellaneda en el podio durante la Cumbre de Otoño del 10.º aniversario de BranchED"
+          fr: "Le Dr. Avellaneda à la tribune lors du Sommet d'Automne du 10e anniversaire de BranchED"
+          it: "Il Dr. Avellaneda sul podio durante il Fall Summit per il 10° anniversario di BranchED"
+    summary:
+      en: "Selected to participate in BranchED's immersive three-day Fall Summit exploring how educator preparation programs can respond intentionally to an AI-enabled world. Engaged with the BranchED AI Compass: An Educator Readiness Framework for an AI-Enabled World, developed a personalized readiness profile, and initiated a year-long institutional implementation plan documenting impact across teacher preparation."
+      es: "Seleccionado para participar en la cumbre inmersiva de tres días de BranchED orientada a preparar programas de formación docente para un mundo impulsado por la IA. Trabajé con el marco BranchED AI Compass: An Educator Readiness Framework for an AI-Enabled World, desarrollé un perfil de preparación y diseñé un plan de implementación institucional a un año para documentar su impacto."
+      fr: "Sélectionné pour participer au sommet immersif de trois jours de BranchED consacré à la préparation des programmes de formation des enseignants à l'ère de l'IA. Travail autour du BranchED AI Compass, élaboration d'un profil de préparation et lancement d'un plan de mise en œuvre institutionnel sur un an."
+      it: "Selezionato per partecipare al summit immersivo di tre giorni di BranchED dedicato a preparare i programmi di formazione docente a un mondo potenziato dall'IA. Approfondimento del BranchED AI Compass, sviluppo di un profilo di preparazione e avvio di un piano di implementazione istituzionale annuale."
+    acceptanceLetterUrl: "/conferences/branched-acceptance-letter.pdf"
 
   - id: "georgetown-cp-2026"
     date: "2026-10-01"
+    status: "past"
     dateDisplay:
       en: "October 1, 2026 · 10:50 am – 12:00 pm"
       es: "1 de octubre de 2026 · 10:50 am – 12:00 pm"
@@ -155,128 +178,49 @@ conferences:
     acceptanceLetterUrl: "/conferences/georgetown-acceptance-letter.pdf"
     programUrl: "/conferences/georgetown-program.pdf"
 
-  - id: "branched-fall-summit-2026"
-    date: "2026-10-20"
+  - id: "icfte-munich-2026"
+    date: "2026-05-22"
+    status: "past"
     dateDisplay:
-      en: "October 20–22, 2026"
-      es: "20–22 de octubre de 2026"
-      fr: "20–22 octobre 2026"
-      it: "20–22 ottobre 2026"
+      en: "May 22–24, 2026 · Oral Presentation: May 22, 14:30–14:45"
+      es: "22–24 de mayo de 2026 · Ponencia Oral: 22 de mayo, 14:30–14:45"
+      fr: "22–24 mai 2026 · Communication Orale : 22 mai, 14 h 30 – 14 h 45"
+      it: "22–24 maggio 2026 · Relazione Orale: 22 maggio, 14:30–14:45"
     year: 2026
-    title: "Beyond the Bot, Powered by the Human Algorithm"
-    authors: "Eulises Avellaneda, Ph.D."
-    event: "BranchED Fall Summit 2026"
-    location: "Atlanta, Georgia"
+    title: "AI as a Professor’s Strategic Partner: A Dual-Course Implementation Model for Culturally and Linguistically Responsive Teacher Preparation"
+    authors: "Eulises Avellaneda, Ph.D. (Sole Author & Presenter)"
+    event: "11th International Conference on Future of Teaching and Education (ICFTE)"
+    location: "Hotel München City Center, Munich, Germany"
     role:
-      en: "Selected Participant · Three-Day Summit & Implementation Cohort"
-      es: "Participante Seleccionado · Cumbre de Tres Días y Cohorte de Implementación"
-      fr: "Participant Sélectionné · Sommet de Trois Jours et Cohorte de Mise en Œuvre"
-      it: "Partecipante Selezionato · Summit di Tre Giorni e Coorte di Implementazione"
-    imageKey: "branched"
-    eventPhotos:
-      - photoKey: "branched-1"
-        caption:
-          en: "BranchED Fall Summit 2026 cohort in Atlanta, Georgia"
-          es: "Cohorte de la Cumbre de Otoño BranchED 2026 en Atlanta, Georgia"
-          fr: "Cohorte du Sommet d'Automne BranchED 2026 à Atlanta, Géorgie"
-          it: "Coorte del BranchED Fall Summit 2026 ad Atlanta, Georgia"
-      - photoKey: "branched-2"
-        caption:
-          en: "Dr. Avellaneda at the podium during BranchED's 10th-anniversary Fall Summit"
-          es: "El Dr. Avellaneda en el podio durante la Cumbre de Otoño del 10.º aniversario de BranchED"
-          fr: "Le Dr. Avellaneda à la tribune lors du Sommet d'Automne du 10e anniversaire de BranchED"
-          it: "Il Dr. Avellaneda sul podio durante il Fall Summit per il 10° anniversario di BranchED"
+      en: "Double-Blind Peer-Reviewed Oral Presentation · Innovative Pedagogies and Teacher Development"
+      es: "Ponencia Oral con Revisión Doble Ciego · Pedagogías Innovadoras y Desarrollo Docente"
+      fr: "Communication Orale Évaluée en Double Aveugle · Pédagogies Innovantes et Formation des Enseignants"
+      it: "Relazione Orale con Revisione a Doppio Cieco · Pedagogie Innovative e Sviluppo Docente"
+    imageKey: "icfte"
     summary:
-      en: "Selected to participate in BranchED's immersive three-day Fall Summit exploring how educator preparation programs can respond intentionally to an AI-enabled world. Engaged with the BranchED AI Compass: An Educator Readiness Framework for an AI-Enabled World, developed a personalized readiness profile, and initiated a year-long institutional implementation plan documenting impact across teacher preparation."
-      es: "Seleccionado para participar en la cumbre inmersiva de tres días de BranchED orientada a preparar programas de formación docente para un mundo impulsado por la IA. Trabajé con el marco BranchED AI Compass: An Educator Readiness Framework for an AI-Enabled World, desarrollé un perfil de preparación y diseñé un plan de implementación institucional a un año para documentar su impacto."
-      fr: "Sélectionné pour participer au sommet immersif de trois jours de BranchED consacré à la préparation des programmes de formation des enseignants à l'ère de l'IA. Travail autour du BranchED AI Compass, élaboration d'un profil de préparation et lancement d'un plan de mise en œuvre institutionnel sur un an."
-      it: "Selezionato per partecipare al summit immersivo di tre giorni di BranchED dedicato a preparare i programmi di formazione docente a un mondo potenziato dall'IA. Approfondimento del BranchED AI Compass, sviluppo di un profilo di preparazione e avvio di un piano di implementazione istituzionale annuale."
-    acceptanceLetterUrl: "/conferences/branched-acceptance-letter.pdf"
-
-  - id: "nxtgen-site-visit-2026"
-    date: "2026-10-28"
-    dateDisplay:
-      en: "October 28–29, 2026"
-      es: "28–29 de octubre de 2026"
-      fr: "28–29 octobre 2026"
-      it: "28–29 ottobre 2026"
-    year: 2026
-    title: "NCTR Residency Design Academy Site Visit: NxtGEN Bilingual Teacher Residency"
-    authors: "Dr. Eulises Avellaneda · UDC Design Committee (with Dr. Anika Spratley Burtin, Ayanna Kelley, Jen Bartee, Kenyatta Graves)"
-    event: "National Center for Teacher Residencies (NCTR) · FY27 Residency Design Academy (Aurora University & Oswego CUSD 308)"
-    location: "Oswego East High School & Bednarcik Junior High School, Oswego / Aurora, Illinois"
-    role:
-      en: "Residency Design Committee Member · Site Visit Participant"
-      es: "Miembro del Comité de Diseño de Residencia · Participante en Visita de Estudio"
-      fr: "Membre du Comité de Conception de Résidence · Participant à la Visite de Site"
-      it: "Membro del Comitato di Progettazione della Residenza · Partecipante alla Visita sul Campo"
-    imageKey: "udc"
-    eventPhotos:
-      - photoKey: "nxtgen-1"
-        caption:
-          en: "Dr. Avellaneda and UDC colleagues experiencing NxtGEN in action during the NCTR Design Academy Site Visit"
-          es: "El Dr. Avellaneda y colegas de UDC viviendo NxtGEN en acción durante la visita de estudio de NCTR Design Academy"
-          fr: "Le Dr. Avellaneda et ses collègues de l'UDC lors de la visite de site NxtGEN de la NCTR Design Academy"
-          it: "Il Dr. Avellaneda e i colleghi UDC durante la visita sul campo NxtGEN della NCTR Design Academy"
-      - photoKey: "nxtgen-2"
-        caption:
-          en: "Representing the University of the District of Columbia at the NxtGEN Residency Design Academy Site Visit"
-          es: "Representando a la University of the District of Columbia en la visita de estudio de NxtGEN Residency Design Academy"
-          fr: "Représentant l'University of the District of Columbia lors de la visite NxtGEN Residency Design Academy"
-          it: "In rappresentanza della University of the District of Columbia alla visita NxtGEN Residency Design Academy"
-    summary:
-      en: "Represented the University of the District of Columbia on the design committee for NxTGEN, a proposed bilingual teacher residency for Washington, DC developed with the National Center for Teacher Residencies (NCTR). Participated in the immersive Illinois site visit examining NCTR's Levers for Teacher Residencies alongside Aurora University and Oswego CUSD 308."
-      es: "Representé a la University of the District of Columbia en el comité de diseño de NxTGEN, una residencia docente bilingüe propuesta para Washington, DC con el respaldo del National Center for Teacher Residencies (NCTR), participando en la visita formativa a Illinois junto a Aurora University y Oswego CUSD 308."
-      fr: "Représentation de l'University of the District of Columbia au sein du comité de conception NxTGEN pour une résidence d'enseignants bilingues à Washington, DC avec le National Center for Teacher Residencies (NCTR), incluant la visite de site en Illinois avec Aurora University et Oswego CUSD 308."
-      it: "Ho rappresentato la University of the District of Columbia nel comitato di progettazione di NxTGEN, una residenza docente bilingue proposta per Washington, DC con il National Center for Teacher Residencies (NCTR), partecipando alla visita sul campo in Illinois con Aurora University e Oswego CUSD 308."
+      en: "Presented in person as sole author in the opening oral session, Innovative Pedagogies and Teacher Development, at the 11th International Conference on Future of Teaching and Education (ICFTE) in Munich, Germany. Accepted following double-blind peer review by the Scientific Committee, with the abstract published in the Conference Abstract Book."
+      es: "Presentado de forma presencial como único autor en la sesión inaugural Innovative Pedagogies and Teacher Development del 11th International Conference on Future of Teaching and Education (ICFTE) en Múnich, Alemania. Aceptado tras evaluación por pares doble ciego del Comité Científico y publicado en el libro de resúmenes del congreso."
+      fr: "Présenté en présentiel en tant qu'auteur unique lors de la session orale inaugurale Innovative Pedagogies and Teacher Development de la 11e International Conference on Future of Teaching and Education (ICFTE) à Munich, Allemagne. Accepté après évaluation en double aveugle par le comité scientifique, avec résumé publié dans l'Abstract Book."
+      it: "Presentato in presenza come unico autore nella sessione orale inaugurale Innovative Pedagogies and Teacher Development dell'11th International Conference on Future of Teaching and Education (ICFTE) a Monaco di Baviera, Germania. Accettato dopo revisione paritaria a doppio cieco dal Comitato Scientifico e pubblicato nell'Abstract Book."
     narrative:
       en: |-
-        During the 2026–2027 academic year, I served on the design committee for NxTGEN, a proposed bilingual teacher residency in Washington, DC, developed with support from the National Center for Teacher Residencies (NCTR). The committee’s charge is to design a residency pathway that prepares bilingual teachers for DC’s dual language and multilingual classrooms—a pathway that does not yet exist in the District, where current residencies prepare ESL teachers rather than educators who teach content in two languages.
+        On May 22, 2026, I presented my paper, AI as a Professor’s Strategic Partner: A Dual-Course Implementation Model for Culturally and Linguistically Responsive Teacher Preparation, at the 11th International Conference on Future of Teaching and Education (ICFTE) in Munich, Germany. The conference ran from May 22 to 24, 2026, at the Hotel München City Center, and brought together educators and researchers from Europe, Africa, Asia, and the Americas.
 
-        NCTR supports new programs through its Residency Design Academy, guiding partners from inception to launch. As part of this process, I took part in committee planning, an intensive site visit to Illinois (October 28–29, 2026) that became the most formative learning experience of the project, and NCTR consultation sessions, including a consultation call on November 17, 2026.
-
-        Connection to Teaching, Research, and Service: The residency is the structural version of what I strive to build in every course—tying coursework directly to authentic classrooms. In Teaching, lessons from sequencing coursework with clinical practice directly strengthen my proposed online TESOL Certificate for practicing teachers. In Research, residencies offer a vital site for examining how faculty, clinical mentors, and AI reshape teacher education when theory and mentoring are tightly linked. In Service, this committee directly serves UDC and DC’s dual language schools by preparing bilingual teachers who reflect their students’ languages and communities.
+        The paper went through double-blind peer review by the conference’s Scientific Committee and was accepted with minor revisions. I presented in person as sole author, in the opening oral session, Innovative Pedagogies and Teacher Development. My presentation was the first of the session (14:30–14:45), in a 15-minute slot with 13 minutes for the paper and 2 minutes for questions. The abstract appears in the conference Abstract Book.
       es: |-
-        Durante el año académico 2026–2027 integré el comité de diseño de NxTGEN, una residencia docente bilingüe propuesta para Washington, DC con el apoyo del National Center for Teacher Residencies (NCTR), orientada a preparar docentes capaces de enseñar contenidos en dos idiomas en las escuelas duales y multilingües del Distrito.
+        El 22 de mayo de 2026 presenté mi ponencia AI as a Professor’s Strategic Partner: A Dual-Course Implementation Model for Culturally and Linguistically Responsive Teacher Preparation en el 11th International Conference on Future of Teaching and Education (ICFTE) en Múnich, Alemania (22–24 de mayo de 2026, Hotel München City Center), reuniendo a educadores e investigadores de Europa, África, Asia y América.
 
-        Como parte de la Residency Design Academy de NCTR, participé en la planificación del comité, la visita de estudio a Illinois (28–29 de octubre de 2026) —la experiencia formativa más significativa del proyecto— y sesiones de consultoría con NCTR, incluida la sesión del 17 de noviembre de 2026.
-
-        Conexión con Docencia, Investigación y Servicio: En Docencia, los aprendizajes sobre la articulación entre cursos y práctica clínica fortalecen mi propuesta de Certificado en línea en TESOL. En Investigación, las residencias permiten analizar cómo cambian los roles docentes, de mentoría y de la IA. En Servicio, este comité responde directamente a las necesidades de UDC y las escuelas bilingües de Washington, DC.
+        El trabajo pasó por una evaluación por pares doble ciego del Comité Científico y fue aceptado con revisiones menores. Presenté de forma presencial como único autor abriendo la sesión oral Innovative Pedagogies and Teacher Development (14:30–14:45), con el resumen publicado en el Abstract Book oficial del congreso.
       fr: |-
-        Au cours de l'année universitaire 2026–2027, j'ai siégé au comité de conception de NxTGEN, un projet de résidence d'enseignants bilingues à Washington, DC soutenu par le National Center for Teacher Residencies (NCTR), visant à préparer des enseignants capables d'enseigner les disciplines en deux langues.
+        Le 22 mai 2026, j'ai présenté mon article AI as a Professor’s Strategic Partner: A Dual-Course Implementation Model for Culturally and Linguistically Responsive Teacher Preparation lors de la 11e ICFTE à Munich, Allemagne (22–24 mai 2026, Hotel München City Center), réunissant chercheurs et enseignants d'Europe, d'Afrique, d'Asie et des Amériques.
 
-        Dans le cadre de la Residency Design Academy, j'ai participé à la planification, à la visite de site en Illinois (28–29 octobre 2026) et aux séances de consultation NCTR (notamment le 17 novembre 2026), articulant étroitement enseignement, recherche et service envers l'UDC et les écoles bilingues du District.
+        Évalué en double aveugle par le comité scientifique et accepté avec révisions mineures, l'article a ouvert la session orale Innovative Pedagogies and Teacher Development (14 h 30 – 14 h 45), avec résumé publié dans l'Abstract Book.
       it: |-
-        Nell'anno accademico 2026–2027 ho fatto parte del comitato di progettazione di NxTGEN, un programma proposto di residenza per docenti bilingui a Washington, DC con il supporto del National Center for Teacher Residencies (NCTR), volto a preparare insegnanti capaci di insegnare contenuti in due lingue.
+        Il 22 maggio 2026 ho presentato il mio contributo AI as a Professor’s Strategic Partner: A Dual-Course Implementation Model for Culturally and Linguistically Responsive Teacher Preparation all'11th ICFTE di Monaco di Baviera, Germania (22–24 maggio 2026, Hotel München City Center), con educatori e ricercatori da Europa, Africa, Asia e Americhe.
 
-        Nell'ambito della Residency Design Academy ho partecipato alla pianificazione, alla visita sul campo in Illinois (28–29 ottobre 2026) e alle sessioni di consulenza NCTR (tra cui il 17 novembre 2026), collegando didattica, ricerca e servizio a beneficio di UDC e delle scuole bilingui del Distretto.
-    programUrl: "/conferences/nxtgen-program-agenda.pdf"
-    materialUrl: "/conferences/nxtgen-site-visit-presentation.pdf"
-
-  - id: "udc-roundtable-2026"
-    date: "2026-11-19"
-    dateDisplay:
-      en: "November 19, 2026"
-      es: "19 de noviembre de 2026"
-      fr: "19 novembre 2026"
-      it: "19 novembre 2026"
-    year: 2026
-    title: "Reimagining Teaching Through Human–AI Collaboration"
-    authors: "Dr. Eulises Avellaneda · Moderator: Jason Giannaros"
-    event: "University of the District of Columbia · 6th Annual Teaching-Learning Roundtable"
-    location: "University of the District of Columbia, Washington, DC"
-    role:
-      en: "Featured Presentation · Four-Part Faculty Roundtable"
-      es: "Presentación Destacada · Mesa Redonda Docente en Cuatro Partes"
-      fr: "Présentation Principale · Table Ronde Universitaire en Quatre Parties"
-      it: "Presentazione Principale · Tavola Rotonda Accademica in Quattro Parti"
-    imageKey: "udc"
-    summary:
-      en: "A four-part presentation synthesizing 13 recent publications (2024–2026) on university faculty AI adoption, applying the BranchED AI Compass to a human–AI collaborative teaching cycle, and examining three concrete course examples across Educational Psychology, Technology for Teachers, and Classroom Management—highlighting why critical disagreement with AI makes pedagogical reasoning explicit and keeps educational responsibility firmly with the educator."
-      es: "Presentación en cuatro partes que sintetiza 13 publicaciones recientes (2024–2026) sobre adopción docente de la IA, aplica el BranchED AI Compass a un ciclo de enseñanza colaborativa humano–IA y analiza tres ejemplos reales en Psicología Educativa, Tecnología para Docentes y Gestión del Aula, destacando cómo el desacuerdo crítico con la IA hace explícito el razonamiento pedagógico."
-      fr: "Présentation en quatre parties synthétisant 13 publications récentes (2024–2026) sur l'adoption de l'IA par les enseignants universitaires, appliquant le BranchED AI Compass à un cycle pédagogique collaboratif humain–IA et illustrant trois cours concrets (Psychologie de l'Éducation, Technologie pour les Enseignants et Gestion de Classe)."
-      it: "Presentazione in quattro parti che sintetizza 13 pubblicazioni recenti (2024–2026) sull'adozione dell'IA da parte dei docenti universitari, applica il BranchED AI Compass a un ciclo didattico collaborativo umano–IA e illustra tre casi reali in Psicologia dell'Educazione, Tecnologia per gli Insegnanti e Gestione della Classe."
-    materialUrl: "/conferences/udc-reimagining-teaching-human-ai.pdf"
+        Valutato a doppio cieco dal Comitato Scientifico e accettato con revisioni minori, l'intervento ha aperto la sessione orale Innovative Pedagogies and Teacher Development (14:30–14:45), con abstract pubblicato nell'Abstract Book ufficiale.
+    acceptanceLetterUrl: "/conferences/icfte-acceptance-letter.pdf"
+    programUrl: "/conferences/icfte-program-2026.pdf"
 
 projects:
   - id: "amplifying-pedagogical-wisdom"
