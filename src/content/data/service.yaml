@@ -1,5 +1,23 @@
 committees:
   - role:
+      en: "Member, NxTGEN Bilingual Teacher Residency Design Committee"
+      es: "Miembro, Comité de Diseño de la Residencia Docente Bilingüe NxTGEN"
+      it: "Membro, Comitato di Progettazione della Residenza Docente Bilingue NxTGEN"
+      fr: "Membre, Comité de Conception de la Résidence d'Enseignants Bilingues NxTGEN"
+    body:
+      en: "University of the District of Columbia & National Center for Teacher Residencies (NCTR)"
+      es: "University of the District of Columbia y National Center for Teacher Residencies (NCTR)"
+      it: "University of the District of Columbia e National Center for Teacher Residencies (NCTR)"
+      fr: "University of the District of Columbia et National Center for Teacher Residencies (NCTR)"
+    period: "2026 – 2027"
+    featured: true
+    description:
+      en: "Co-designing a bilingual teacher residency pathway for Washington, DC's dual language and multilingual classrooms through NCTR's Residency Design Academy—including committee planning, the October 2026 Illinois site visit, and NCTR consultation sessions—directly serving UDC, DC public schools, and bilingual teacher preparation."
+      es: "Codiseño de una ruta de residencia docente bilingüe para aulas de lenguaje dual y multilingües de Washington, DC mediante la Residency Design Academy de NCTR —incluyendo planificación de comité, visita de estudio a Illinois y sesiones de consultoría— al servicio directo de UDC y las escuelas públicas del Distrito."
+      it: "Co-progettazione di un percorso di residenza docente bilingue per le classi dual language e multilingui di Washington, DC tramite la Residency Design Academy di NCTR — tra pianificazione, visita sul campo in Illinois e consulenze NCTR — a servizio diretto di UDC e delle scuole pubbliche del Distretto."
+      fr: "Co-conception d'un parcours de résidence d'enseignants bilingues pour les classes bilingues et multilingues de Washington, DC via la Residency Design Academy du NCTR — incluant planification, visite de site en Illinois et consultations — au service direct de l'UDC et des écoles publiques du District."
+
+  - role:
       en: "Chair, Graduate Studies & Curriculum Committee"
       es: "Presidente, Comité de Posgrado y Plan de Estudios"
       it: "Presidente, Commissione Dottorato e Didattica"

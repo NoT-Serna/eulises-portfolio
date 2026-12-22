@@ -26,6 +26,7 @@ import edpy215M1P2Infographic from './edpy215-m1p2-infographic.jpg';
 import confGu from './GU.png';
 import confBranchEd from './BranchED.jpeg';
 import confUdc from './UDC.jpeg';
+import confIcfte from './ICFTE.png';
 import branchEdPhoto1 from './BranchED_1.jpeg';
 import branchEdPhoto2 from './BranchED_2.jpeg';
 import nxtGenPhoto1 from './NxtGen.jpeg';
@@ -58,6 +59,7 @@ export const CONFERENCE_IMAGES = {
   gu: confGu,
   branched: confBranchEd,
   udc: confUdc,
+  icfte: confIcfte,
 } as const;
 
 export type ConferenceImageKey = keyof typeof CONFERENCE_IMAGES;
@@ -65,6 +67,8 @@ export type ConferenceImageKey = keyof typeof CONFERENCE_IMAGES;
 export const CONFERENCE_EVENT_PHOTOS = {
   'branched-1': branchEdPhoto1,
   'branched-2': branchEdPhoto2,
+  'nxtgen-1': nxtGenPhoto1,
+  'nxtgen-2': nxtGenPhoto2,
 } as const;
 
 export type ConferenceEventPhotoKey = keyof typeof CONFERENCE_EVENT_PHOTOS;

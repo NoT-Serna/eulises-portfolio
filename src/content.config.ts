@@ -138,6 +138,7 @@ const service = defineCollection({
         body: localizedString,
         period: z.string(),
         featured: z.boolean().default(false),
+        description: localizedString.optional(),
       }),
     ),
     editorial: z.array(
@@ -197,11 +198,11 @@ const publications = defineCollection({
           theme: z.string().optional(),
           location: z.string().optional(),
           role: localizedString.optional(),
-          imageKey: z.enum(['gu', 'branched', 'udc']).optional(),
+          imageKey: z.enum(['gu', 'branched', 'udc', 'icfte']).optional(),
           eventPhotos: z
             .array(
               z.object({
-                photoKey: z.enum(['branched-1', 'branched-2']),
+                photoKey: z.enum(['branched-1', 'branched-2', 'nxtgen-1', 'nxtgen-2']),
                 caption: localizedString,
               }),
             )
