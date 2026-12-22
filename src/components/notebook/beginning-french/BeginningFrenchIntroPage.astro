@@ -1,0 +1,155 @@
+---
+import type { NotebookLabels } from '@data/notebookPages';
+import {
+  BEGINNING_FRENCH_PAGES,
+  FRENCH_SUCCESS_TIPS,
+} from '@data/beginningFrenchNotebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = BEGINNING_FRENCH_PAGES.length;
+---
+
+<article
+  id={`${mode}-french-intro`}
+  data-book-page="1"
+  class="book-page hidden w-full bg-surface print:static! print:block! print:break-after-page"
+>
+  <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
+        Course Orientation
+      </span>
+      <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+        Start Here &middot; Page 1
+      </span>
+    </div>
+    <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
+      Beginning French 1 &mdash; Course Overview &amp; Success Guide
+    </h2>
+    <p class="mt-2 font-serif text-xl text-white/85 sm:text-2xl">
+      Building Communicative Confidence from Day One
+    </p>
+  </header>
+
+  <div class="space-y-8 p-6 sm:p-10">
+    <!-- Row 1: Course Hub + Key Policies -->
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+      <section class="border border-taupe/60 bg-canvas p-6 sm:p-8 lg:col-span-7">
+        <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+          Core Course Expectations
+        </h3>
+        <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+        <div class="mt-4 space-y-4 text-sm leading-relaxed text-ink sm:text-base">
+          <div class="border-l-4 border-l-accent bg-surface p-4">
+            <h4 class="font-serif text-lg font-medium text-accent-dark">Attendance &amp; Active Presence</h4>
+            <p class="mt-1 text-ink-muted">
+              Students are expected to attend all sessions. If an absence is unavoidable, notify the instructor beforehand, connect with a classmate for notes, review slides on Blackboard, and attend office hours for questions.
+            </p>
+          </div>
+          <div class="border-l-4 border-l-gold bg-surface p-4">
+            <h4 class="font-serif text-lg font-medium text-accent-dark">Assessment &amp; Academic Integrity</h4>
+            <p class="mt-1 text-ink-muted">
+              Assignments are submitted on Blackboard in PDF or Word format by the due date and completed independently unless collaboration is explicitly instructed. Grades are posted directly on Blackboard without curving or rounding, with typical feedback turnaround within one week.
+            </p>
+          </div>
+          <div class="border-l-4 border-l-ink bg-surface p-4">
+            <h4 class="font-serif text-lg font-medium text-accent-dark">Courteous Technology &amp; Communication</h4>
+            <p class="mt-1 text-ink-muted">
+              Cell phone use is not permitted during class; laptops may be used strictly for note-taking. Course communication runs through Blackboard with professional email etiquette.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="flex flex-col justify-between bg-accent p-6 text-white sm:p-7 lg:col-span-5">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+            Course Snapshot
+          </p>
+          <h3 class="mt-1.5 font-serif text-2xl font-medium text-white">
+            University of the District of Columbia
+          </h3>
+          <dl class="mt-5 divide-y divide-white/20 border-y border-white/20 text-sm">
+            <div class="flex justify-between gap-4 py-2.5">
+              <dt class="font-semibold text-gold">Course</dt>
+              <dd class="text-right text-white">Beginning French 1</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-2.5">
+              <dt class="font-semibold text-gold">Term</dt>
+              <dd class="text-right text-white">Fall 2024</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-2.5">
+              <dt class="font-semibold text-gold">Learning Hub</dt>
+              <dd class="text-right text-white">Blackboard Ultra</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-2.5">
+              <dt class="font-semibold text-gold">Campus Support</dt>
+              <dd class="text-right text-white">Academic Coach, Writing Center &amp; Counseling</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="mt-6 border-l-4 border-l-gold bg-white/12 px-4 py-3 text-sm text-white/95">
+          <p class="font-semibold text-gold">Blackboard Ultra One-Stop Hub</p>
+          <p class="mt-1 leading-relaxed">
+            Lecture slides, homework downloads and submissions, quizzes, extra resources, course announcements, and grades.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Row 2: 7 Tips for Success -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Seven Tips for Success in French
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+      <ol class="mt-5 grid gap-3.5 md:grid-cols-2">
+        {FRENCH_SUCCESS_TIPS.map((tip, idx) => (
+          <li class="flex items-start gap-3.5 border border-taupe/60 bg-surface p-4">
+            <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center bg-accent-dark font-serif text-sm font-semibold text-gold">
+              {idx + 1}
+            </span>
+            <span class="text-sm leading-relaxed text-ink">{tip}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="0"
+        class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: {labels.contents}</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+        {labels.pageOf.replace('{current}', '2').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="2"
+        class="inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
+      >
+        <span>{labels.nextPage}: Days, Months &amp; Seasons</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <button
+    type="button"
+    data-book-goto="2"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Days, Months & Seasons`}
+    class="book-corner-next print:hidden"
+  />
+</article>

@@ -1,0 +1,156 @@
+---
+import type { NotebookLabels } from '@data/notebookPages';
+import { BEGINNING_FRENCH_PAGES } from '@data/beginningFrenchNotebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = BEGINNING_FRENCH_PAGES.length;
+---
+
+<article
+  id={`${mode}-french-dialogue`}
+  data-book-page="3"
+  class="book-page hidden w-full bg-surface print:static! print:block! print:break-after-page"
+>
+  <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
+        Pour Commencer &middot; Conversation
+      </span>
+      <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+        Pour Commencer &middot; Page 2
+      </span>
+    </div>
+    <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
+      Dialogue et Expressions Utiles
+    </h2>
+    <p class="mt-2 font-serif text-xl text-white/85 sm:text-2xl">
+      Greetings, Introductions, Everyday Questions &amp; French Courtesy Titles
+    </p>
+  </header>
+
+  <div class="space-y-8 p-6 sm:p-10">
+    <!-- Dialogue Table: Prompts & Replies -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Greetings, Introductions &amp; Farewells
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+      <div class="mt-5 overflow-x-auto border border-taupe/60">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="bg-accent-dark text-white">
+              <th class="px-4 py-3 font-semibold uppercase tracking-[0.08em] text-gold">Context</th>
+              <th class="px-4 py-3 font-semibold uppercase tracking-[0.08em]">Prompt (Informal / Formal)</th>
+              <th class="px-4 py-3 font-semibold uppercase tracking-[0.08em]">Natural Response</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-taupe/50 bg-canvas">
+            <tr>
+              <td class="bg-surface px-4 py-3 font-semibold text-accent-dark">Greeting</td>
+              <td class="px-4 py-3 text-ink"><em>Bonjour!</em> / <em>Salut!</em> (fam.) / <em>Bonsoir!</em></td>
+              <td class="px-4 py-3 text-ink-muted"><em>Bonjour!</em> / <em>Salut!</em> / <em>Bonsoir!</em></td>
+            </tr>
+            <tr>
+              <td class="bg-surface px-4 py-3 font-semibold text-accent-dark">How are you?</td>
+              <td class="px-4 py-3 text-ink"><em>Comment vas-tu?</em> / <em>Comment &ccedil;a va?</em> / <em>Comment allez-vous?</em></td>
+              <td class="px-4 py-3 text-ink-muted"><em>&Ccedil;a va bien, merci.</em> / <em>Super bien.</em> / <em>Pas mal.</em> / <em>Je vais (tr&egrave;s) bien.</em></td>
+            </tr>
+            <tr>
+              <td class="bg-surface px-4 py-3 font-semibold text-accent-dark">Names &amp; Spelling</td>
+              <td class="px-4 py-3 text-ink"><em>Tu t&rsquo;appelles comment?</em> / <em>Comment vous appelez-vous?</em> / <em>&Ccedil;a s&rsquo;&eacute;crit comment?</em></td>
+              <td class="px-4 py-3 text-ink-muted"><em>Je m&rsquo;appelle Daniel.</em> / <em>&Ccedil;a s&rsquo;&eacute;crit D-A-N-I-E-L.</em> / <em>Enchant&eacute;(e).</em></td>
+            </tr>
+            <tr>
+              <td class="bg-surface px-4 py-3 font-semibold text-accent-dark">Farewells</td>
+              <td class="px-4 py-3 text-ink"><em>Au revoir!</em> / <em>&Agrave; bient&ocirc;t!</em> / <em>&Agrave; plus tard!</em> (<em>&Agrave; plus!</em>)</td>
+              <td class="px-4 py-3 text-ink-muted"><em>&Agrave; ce soir!</em> / <em>&Agrave; demain!</em> / <em>Salut!</em> / <em>Ciao!</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Everyday Expressions & Courtesy Titles -->
+    <div class="grid gap-6 md:grid-cols-2">
+      <section class="border border-taupe/60 border-t-4 border-t-accent bg-canvas p-6">
+        <h3 class="font-serif text-xl font-medium text-accent-dark">
+          Dates, Birthdays &amp; Phone Numbers
+        </h3>
+        <div class="my-3 h-1 w-10 bg-gold" aria-hidden="true" />
+        <dl class="mt-4 space-y-3 text-sm">
+          <div class="border border-taupe/50 bg-surface p-3.5">
+            <dt class="font-semibold text-ink"><em>Quel est ton / votre num&eacute;ro de t&eacute;l&eacute;phone?</em></dt>
+            <dd class="mt-1 text-ink-muted"><em>Mon num&eacute;ro de t&eacute;l&eacute;phone, c&rsquo;est le 202 987 9856.</em></dd>
+          </div>
+          <div class="border border-taupe/50 bg-surface p-3.5">
+            <dt class="font-semibold text-ink"><em>C&rsquo;est quand, ton / votre anniversaire?</em></dt>
+            <dd class="mt-1 text-ink-muted"><em>Mon anniversaire, c&rsquo;est le 3 avril.</em> / <em>C&rsquo;est en hiver.</em></dd>
+          </div>
+          <div class="border border-taupe/50 bg-surface p-3.5">
+            <dt class="font-semibold text-ink"><em>Quelle est la date d&rsquo;aujourd&rsquo;hui?</em></dt>
+            <dd class="mt-1 text-ink-muted"><em>C&rsquo;est le 3 avril.</em></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="border border-taupe/60 border-t-4 border-t-gold bg-canvas p-6">
+        <h3 class="font-serif text-xl font-medium text-accent-dark">
+          Identification &amp; Courtesy Titles
+        </h3>
+        <div class="my-3 h-1 w-10 bg-gold" aria-hidden="true" />
+        <dl class="mt-4 space-y-3 text-sm">
+          <div class="border border-taupe/50 bg-surface p-3.5">
+            <dt class="font-semibold text-ink"><em>Qu&rsquo;est-ce que c&rsquo;est?</em> / <em>Qui est-ce?</em></dt>
+            <dd class="mt-1 text-ink-muted"><em>C&rsquo;est&hellip;</em> (singular) / <em>Ce sont&hellip;</em> (plural)</dd>
+          </div>
+          <div class="border border-taupe/50 bg-surface p-3.5">
+            <dt class="font-semibold text-ink"><em>Qu&rsquo;est-ce qu&rsquo;il y a&hellip;?</em> &middot; <em>Et toi? / Et vous(-m&ecirc;me)?</em></dt>
+            <dd class="mt-1 text-ink-muted"><em>Il y a&hellip;</em> (&ldquo;There is / There are&hellip;&rdquo;)</dd>
+          </div>
+          <div class="border border-taupe/50 bg-surface p-3.5">
+            <dt class="font-semibold text-ink">Titles of Address</dt>
+            <dd class="mt-1 text-ink-muted">
+              <em>monsieur (M.)</em> &middot; <em>madame (Mme)</em> &middot; <em>mademoiselle (Mlle)</em> &middot; <em>messieurs (m. pl.)</em> &middot; <em>mesdames (f. pl.)</em>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="2"
+        class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: Days, Months &amp; Seasons</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+        {labels.pageOf.replace('{current}', '4').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="4"
+        class="inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
+      >
+        <span>{labels.nextPage}: Interactive Phrase Studio</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <button
+    type="button"
+    data-book-goto="4"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Interactive Phrase Studio`}
+    class="book-corner-next print:hidden"
+  />
+</article>

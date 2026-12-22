@@ -1,0 +1,22 @@
+BranchED Fall Summit 2026 In September 2026, BranchED (Branch Alliance for Educator Diversity) selected me to participate in its Fall Summit, Beyond the Bot, Powered by the Human Algorithm. The Summit was held in Atlanta, Georgia, from October 20 to 22, 2026, and I attended in person for all three days.
+The Summit was designed to move teacher educators beyond awareness of artificial intelligence. Its central question was what it means to prepare educators, and educator preparation programs, for an AI-enabled world. Participants examined what is changing, what remains distinctly human in teaching, and how educator preparation can respond with intention rather than reaction.
+The core framework was the BranchED AI Compass: An Educator Readiness Framework for an AI-Enabled World. Before arriving, I completed the required pre-work. During the Summit, I used the Compass to assess my own readiness and my institutional context at UDC. I left with a personalized readiness profile and the foundation of an implementation plan for my program.
+Selection carried a year-long commitment beyond the three days:
+1.  Submit an implementation plan applying the Summit learning to my professional context.
+2.  Put the plan into practice during the following year.
+3.  Reconnect with the BranchED learning community through virtual sessions to share progress.
+4.  Reflect on and document the impact at the end of the implementation period.
+Why the Summit mattered to my work
+The Summit aligned directly with the work I already do at the University of the District of Columbia’s School of Education and Learning Sciences. I prepare future teachers for culturally, linguistically, and socioeconomically diverse classrooms. Over the past year I have also treated AI as an intellectual collaborator in course design, co-developing complete courses in Educational Psychology and Classroom Management.
+That experience left me with a question the Summit helped me sharpen. Using AI to build a course is not the same as preparing teachers to use AI well with their own students. The Summit’s emphasis on what remains distinctly human gave me language for a principle I hold: AI can extend a teacher’s thinking, but it cannot replace the professional judgment, cultural knowledge, and relationships that responsive teaching requires.
+The AI Compass also gave me a way to move from personal practice to program-level change. Instead of asking whether faculty and students use AI, it asked how ready we are, and what specific steps would build that readiness within our context.
+Implementation plan: Technology for Teachers (EDPY 215)
+My implementation plan centers on Technology for Teachers (EDPY 215, Section 02) in Spring 2027. The course runs for eight weeks and meets twice a week for three hours. I expect about six teachers, many of whom already work as paraprofessionals in classrooms. That means what they learn can reach students immediately.
+The plan is built around Major Assignment 1 (Requirement 1) of the course syllabus. I am redesigning the course as a portfolio-based experience in which teachers use AI, critically and responsibly, to produce real professional work:
+* A teaching-philosophy video
+* A culturally and linguistically responsive modified lesson plan, with its materials
+* A lesson delivery plan
+* An assessment tool
+* A professional website, designed with AI, that hosts the full portfolio
+My goal is for every teacher in the course to reach the Ready level on the AI Compass rubric by the end of the term. Because I use AI to design the course activities, I will also model that process openly. Teachers will see how I prompt, evaluate, reject, and revise AI output, so they learn the judgment behind the tool and not only the tool itself.
+The plan went through several revisions. I considered, then rejected, an early activity built around differentiating a lesson first and then testing the AI against it. It did not serve the outcome I wanted. Anchoring the plan in a major course assignment gives the work real stakes and makes the growth measurable.

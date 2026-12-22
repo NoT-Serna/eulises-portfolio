@@ -1,0 +1,156 @@
+---
+import type { NotebookLabels } from '@data/notebookPages';
+import { URBAN_SCHOOLS_OBJECTIVES, URBAN_SCHOOLS_PAGES } from '@data/urbanSchoolsNotebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = URBAN_SCHOOLS_PAGES.length;
+---
+
+<article
+  id={`${mode}-urban-intro`}
+  data-book-page="1"
+  class="book-page hidden w-full bg-surface print:static! print:block! print:break-after-page"
+>
+  <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
+        Course at a Glance
+      </span>
+      <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+        Start Here &middot; Page 1
+      </span>
+    </div>
+    <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
+      Child &amp; Youth in Urban Schools
+    </h2>
+    <p class="mt-2 font-serif text-xl text-white/85 sm:text-2xl">
+      Building High-Performing, Research-Grounded Learning Environments in Urban Schools
+    </p>
+  </header>
+
+  <div class="space-y-8 p-6 sm:p-10">
+    <!-- Row 1: Overview + Course Snapshot -->
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+      <section class="border border-taupe/60 bg-canvas p-6 sm:p-8 lg:col-span-7">
+        <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+          Course Overview
+        </h3>
+        <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+        <div class="mt-4 space-y-4 text-base leading-relaxed text-ink">
+          <p>
+            This foundational teacher-preparation course equips future educators with the theoretical foundations and instructional practices needed to cultivate high-performing learning environments in urban schools across the United States.
+          </p>
+          <p>
+            Coursework emphasizes research-backed teaching practices documented in high-performing urban schools—practices that protect, elevate, and expand the learning experience of culturally and linguistically diverse children and youth.
+          </p>
+        </div>
+
+        <div class="mt-6 border-l-4 border-l-gold bg-surface p-4">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-accent">
+            Required Course Textbook
+          </p>
+          <p class="mt-1 font-serif text-lg font-medium text-ink">
+            Teaching Practices from America&rsquo;s Best Urban Schools
+          </p>
+          <p class="mt-1 text-sm text-ink-muted">
+            Johnson, Jr., Uline, C. L., &amp; P&eacute;rez, L. G. (2019). New York: Routledge. (ISBN 978-0-8153-8445-8)
+          </p>
+        </div>
+      </section>
+
+      <aside class="flex flex-col justify-between bg-accent p-6 text-white sm:p-7 lg:col-span-5">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+            Course Information
+          </p>
+          <h3 class="mt-1.5 font-serif text-2xl font-medium text-white">
+            University of the District of Columbia
+          </h3>
+          <dl class="mt-5 divide-y divide-white/20 border-y border-white/20 text-sm">
+            <div class="flex justify-between gap-4 py-2.5">
+              <dt class="font-semibold text-gold">Course</dt>
+              <dd class="text-right text-white">Child &amp; Youth in Urban Schools</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-2.5">
+              <dt class="font-semibold text-gold">Term</dt>
+              <dd class="text-right text-white">Fall 2024</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-2.5">
+              <dt class="font-semibold text-gold">Credits</dt>
+              <dd class="text-right text-white">3 Credit Hours</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-2.5">
+              <dt class="font-semibold text-gold">Modality</dt>
+              <dd class="text-right text-white">Face-to-Face &amp; Online</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-2.5">
+              <dt class="font-semibold text-gold">Instructor</dt>
+              <dd class="text-right text-white">Dr. E. Avellaneda</dd>
+            </div>
+          </dl>
+        </div>
+
+        <p class="mt-6 border-l-4 border-l-gold bg-white/12 px-4 py-3 text-sm leading-relaxed text-white/95">
+          Required foundations course for undergraduate education degree candidates preparing to teach in diverse urban classrooms.
+        </p>
+      </aside>
+    </div>
+
+    <!-- Row 2: Eight Course Objectives -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Course Objectives
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+      <p class="text-base text-ink-muted">
+        By the end of this course, teacher candidates will be able to:
+      </p>
+
+      <ol class="mt-5 grid gap-3.5 md:grid-cols-2">
+        {URBAN_SCHOOLS_OBJECTIVES.map((obj, idx) => (
+          <li class="flex items-start gap-3.5 border border-taupe/60 bg-surface p-4">
+            <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center bg-accent-dark font-serif text-sm font-semibold text-gold">
+              {idx + 1}
+            </span>
+            <span class="text-sm leading-relaxed text-ink">{obj}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="0"
+        class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: {labels.contents}</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+        {labels.pageOf.replace('{current}', '2').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="2"
+        class="inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
+      >
+        <span>{labels.nextPage}: Standards &amp; Assessments</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <button
+    type="button"
+    data-book-goto="2"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Standards & Assessments`}
+    class="book-corner-next print:hidden"
+  />
+</article>

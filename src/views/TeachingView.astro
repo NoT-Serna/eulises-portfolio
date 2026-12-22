@@ -6,6 +6,8 @@ import FallbackNotice from '@components/FallbackNotice.astro';
 import CourseNotebook from '@components/CourseNotebook.astro';
 import Edpy215CourseNotebook from '@components/Edpy215CourseNotebook.astro';
 import ClassroomManagementNotebook from '@components/ClassroomManagementNotebook.astro';
+import UrbanSchoolsCourseNotebook from '@components/UrbanSchoolsCourseNotebook.astro';
+import BeginningFrenchCourseNotebook from '@components/BeginningFrenchCourseNotebook.astro';
 import type { Locale } from '@i18n/config';
 import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
 import { getCoursesData, getLocalizedPage } from '@utils/content';
@@ -27,6 +29,8 @@ const pastCourses = coursesData.courses.filter((c) => !c.current);
 const hasEdpy300Notebook = currentCourses.some((c) => c.id === 'edpy-300-30');
 const hasEdpy215Notebook = currentCourses.some((c) => c.id === 'edpy-215-02');
 const hasClassroomManagementNotebook = pastCourses.some((c) => c.id === 'intro-classroom-management');
+const hasUrbanSchoolsNotebook = pastCourses.some((c) => c.id === 'child-youth-urban-schools');
+const hasBeginningFrenchNotebook = pastCourses.some((c) => c.id === 'beginning-french-1');
 
 const notebookLabels = {
   contents: t(locale, 'notebook.contents'),
@@ -204,4 +208,6 @@ const notebookLabels = {
   {hasEdpy300Notebook && <CourseNotebook mode="modal" labels={notebookLabels} />}
   {hasEdpy215Notebook && <Edpy215CourseNotebook mode="modal" labels={notebookLabels} />}
   {hasClassroomManagementNotebook && <ClassroomManagementNotebook mode="modal" labels={notebookLabels} />}
+  {hasUrbanSchoolsNotebook && <UrbanSchoolsCourseNotebook mode="modal" labels={notebookLabels} />}
+  {hasBeginningFrenchNotebook && <BeginningFrenchCourseNotebook mode="modal" labels={notebookLabels} />}
 </BaseLayout>

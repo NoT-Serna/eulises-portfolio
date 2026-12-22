@@ -1,0 +1,171 @@
+---
+import type { NotebookLabels } from '@data/notebookPages';
+import {
+  BEGINNING_FRENCH_PAGES,
+  FRENCH_DAYS,
+  FRENCH_MONTHS,
+  FRENCH_SEASONS,
+} from '@data/beginningFrenchNotebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = BEGINNING_FRENCH_PAGES.length;
+---
+
+<article
+  id={`${mode}-french-calendar`}
+  data-book-page="2"
+  class="book-page hidden w-full bg-surface print:static! print:block! print:break-after-page"
+>
+  <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
+        Pour Commencer &middot; Vocabulary
+      </span>
+      <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+        Pour Commencer &middot; Page 1
+      </span>
+    </div>
+    <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
+      Les Jours, Les Mois et Les Saisons
+    </h2>
+    <p class="mt-2 font-serif text-xl text-white/85 sm:text-2xl">
+      Days of the Week, Months of the Year, Seasons &amp; Everyday Q&amp;A
+    </p>
+  </header>
+
+  <div class="space-y-8 p-6 sm:p-10">
+    <!-- Days of the Week -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Les jours de la semaine
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+      <p class="text-sm text-ink-muted">
+        In French, days of the week are masculine and are not capitalized unless they begin a sentence.
+      </p>
+
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        {FRENCH_DAYS.map((day) => (
+          <div class="border border-taupe/60 border-t-4 border-t-accent bg-surface p-3 text-center">
+            <p class="font-serif text-lg font-semibold text-accent-dark">{day.fr}</p>
+            <p class="mt-0.5 text-xs text-ink-muted">{day.en}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        <div class="border border-taupe/60 bg-surface p-4">
+          <p class="text-xs font-bold uppercase tracking-[0.12em] text-accent">Questions</p>
+          <ul class="mt-2 space-y-1.5 text-sm text-ink">
+            <li><em>Quel est ton / votre jour pr&eacute;f&eacute;r&eacute;?</em></li>
+            <li><em>Quel est ton / votre jour de la semaine favori?</em></li>
+            <li><em>Quel jour sommes-nous aujourd&rsquo;hui?</em></li>
+            <li><em>On est quel jour aujourd&rsquo;hui?</em></li>
+          </ul>
+        </div>
+        <div class="border border-taupe/60 bg-surface p-4">
+          <p class="text-xs font-bold uppercase tracking-[0.12em] text-accent-dark">Sample Answers</p>
+          <ul class="mt-2 space-y-1.5 text-sm text-ink">
+            <li><em>C&rsquo;est samedi. / Samedi est mon jour pr&eacute;f&eacute;r&eacute;.</em></li>
+            <li><em>Mon jour favori de la semaine, c&rsquo;est samedi.</em></li>
+            <li><em>Aujourd&rsquo;hui, nous sommes mardi.</em></li>
+            <li><em>On est mardi &mdash; C&rsquo;est mardi.</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Months -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Les mois de l&rsquo;ann&eacute;e
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        {FRENCH_MONTHS.map((month) => (
+          <div class="border border-taupe/60 border-t-4 border-t-gold bg-surface p-3 text-center">
+            <p class="font-serif text-base font-semibold text-ink">{month.fr}</p>
+            <p class="mt-0.5 text-xs text-ink-muted">{month.en}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        <div class="border border-taupe/60 bg-surface p-4">
+          <p class="text-xs font-bold uppercase tracking-[0.12em] text-accent">Questions</p>
+          <ul class="mt-2 space-y-1.5 text-sm text-ink">
+            <li><em>Tu es n&eacute;(e) / Vous &ecirc;tes n&eacute;(e) en quel mois?</em></li>
+            <li><em>Quel est ton mois favori? / Quel est votre mois pr&eacute;f&eacute;r&eacute;?</em></li>
+          </ul>
+        </div>
+        <div class="border border-taupe/60 bg-surface p-4">
+          <p class="text-xs font-bold uppercase tracking-[0.12em] text-accent-dark">Sample Answers</p>
+          <ul class="mt-2 space-y-1.5 text-sm text-ink">
+            <li><em>En avril. / Je suis n&eacute;(e) en avril.</em></li>
+            <li><em>Mon mois favori, c&rsquo;est le mois d&rsquo;avril. / Je pr&eacute;f&egrave;re le mois d&rsquo;avril.</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasons -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Les saisons
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {FRENCH_SEASONS.map((season) => (
+          <div class="border border-taupe/60 border-l-4 border-l-accent bg-surface p-4">
+            <p class="font-serif text-lg font-semibold text-accent-dark">{season.fr}</p>
+            <p class="mt-1 inline-block bg-gold/30 px-2 py-0.5 text-xs font-bold text-ink">
+              {season.prep}
+            </p>
+            <p class="mt-2 text-xs text-ink-muted">{season.en}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-5 border-l-4 border-l-gold bg-accent-dark px-5 py-4 text-sm text-white">
+        <strong class="text-gold">Grammar Note:</strong> Use <strong>en</strong> before seasons starting with a vowel or silent <em>h</em> (<em>en automne, en &eacute;t&eacute;, en hiver</em>), and <strong>au</strong> before <em>printemps</em> (<strong>au printemps</strong>).
+      </div>
+    </section>
+
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="1"
+        class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: Course Overview &amp; Success Guide</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+        {labels.pageOf.replace('{current}', '3').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="3"
+        class="inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
+      >
+        <span>{labels.nextPage}: Dialogue &amp; Useful Expressions</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <button
+    type="button"
+    data-book-goto="3"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Dialogue & Useful Expressions`}
+    class="book-corner-next print:hidden"
+  />
+</article>

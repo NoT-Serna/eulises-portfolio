@@ -1,0 +1,157 @@
+---
+import type { NotebookLabels } from '@data/notebookPages';
+import { URBAN_SCHOOLS_PAGES, URBAN_SCHOOLS_TIMELINE } from '@data/urbanSchoolsNotebookPages';
+
+interface Props {
+  mode: 'inline' | 'modal';
+  labels: NotebookLabels;
+}
+
+const { mode, labels } = Astro.props;
+const totalPages = URBAN_SCHOOLS_PAGES.length;
+---
+
+<article
+  id={`${mode}-urban-reading`}
+  data-book-page="3"
+  class="book-page hidden w-full bg-surface print:static! print:block! print:break-after-page"
+>
+  <header class="border-b-[6px] border-b-gold bg-accent-dark px-6 py-7 pr-16 text-white sm:px-10 sm:py-9 sm:pr-20">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink">
+        Core Reading Synthesis
+      </span>
+      <span class="border border-white/40 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+        Foundations &middot; Page 1
+      </span>
+    </div>
+    <h2 class="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
+      An Overview on Urban Education: History &amp; Contemporary Issues
+    </h2>
+    <p class="mt-2 font-serif text-xl text-white/85 sm:text-2xl">
+      Key Takeaways from Massey, Warrington, &amp; Holmes (2014), Texas Education Review
+    </p>
+  </header>
+
+  <div class="space-y-8 p-6 sm:p-10">
+    <!-- What Counts as Urban? -->
+    <section class="border border-taupe/60 border-l-4 border-l-accent bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        What Counts as &ldquo;Urban&rdquo;?
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+      <p class="text-base leading-relaxed text-ink">
+        Scholars emphasize that &ldquo;urban&rdquo; is more than a geographic category describing densely populated cities. In American public discourse, the label frequently functions as a coded reference to under-resourced schools serving predominantly African American and Latino communities (Milner, 2012; Watson, 2011). Understanding both the historical trajectory of city school systems and the social framing of urban youth is essential for educators committed to equity and high achievement.
+      </p>
+    </section>
+
+    <!-- Historical Trajectory -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Historical Trajectory of U.S. Urban Schools
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        {URBAN_SCHOOLS_TIMELINE.map((item) => (
+          <div class="border border-taupe/60 bg-surface p-5">
+            <span class="inline-block bg-accent-dark px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.12em] text-gold">
+              {item.era}
+            </span>
+            <h4 class="mt-2.5 font-serif text-lg font-medium text-ink">
+              {item.title}
+            </h4>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              {item.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Contemporary Issues Grid -->
+    <section class="border border-taupe/60 bg-canvas p-6 sm:p-8">
+      <h3 class="font-serif text-2xl font-medium text-accent-dark sm:text-3xl">
+        Four Contemporary Challenges in Urban Education
+      </h3>
+      <div class="my-3 h-1 w-12 bg-gold" aria-hidden="true" />
+
+      <div class="mt-5 grid gap-5 md:grid-cols-2">
+        <div class="border border-taupe/60 border-t-4 border-t-accent bg-surface p-5">
+          <h4 class="font-serif text-lg font-semibold text-accent-dark">
+            1. Deficit Perspectives vs. Asset-Based Views
+          </h4>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            Normalizing &ldquo;at-risk&rdquo; labels and blaming urban communities obscures structural inequities in funding and access. Transformative educators view urban schools and families as cultural and intellectual assets (Milner, 2008; Delpit, 2012).
+          </p>
+        </div>
+
+        <div class="border border-taupe/60 border-t-4 border-t-gold bg-surface p-5">
+          <h4 class="font-serif text-lg font-semibold text-accent-dark">
+            2. Accountability &amp; &ldquo;Teacher Tracking&rdquo;
+          </h4>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            High-stakes testing and value-added evaluations pressure under-resourced urban districts toward narrow, scripted curricula, while suburban schools retain greater autonomy and inquiry-rich instruction (Achinstein et al., 2004).
+          </p>
+        </div>
+
+        <div class="border border-taupe/60 border-t-4 border-t-ink bg-surface p-5">
+          <h4 class="font-serif text-lg font-semibold text-accent-dark">
+            3. Teacher Qualification &amp; Retention
+          </h4>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            High-poverty urban schools experience the highest teacher attrition and emergency credentialing rates. Preparation programs grounded in urban fieldwork and equity coursework dramatically improve retention (Darling-Hammond &amp; Sykes, 2003).
+          </p>
+        </div>
+
+        <div class="border border-taupe/60 border-t-4 border-t-accent bg-surface p-5">
+          <h4 class="font-serif text-lg font-semibold text-accent-dark">
+            4. The Politics of Reform &amp; Community Power
+          </h4>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            School reform cannot succeed in isolation from economic policy and students&rsquo; basic needs (Anyon, 2005; Noguera, 2003). Shared leadership uniting educators, parents, and community organizations builds durable, equitable change (Ishimaru, 2013).
+          </p>
+        </div>
+      </div>
+
+      <blockquote class="mt-6 border-l-4 border-l-gold bg-accent-dark px-6 py-4 text-white">
+        <p class="font-serif text-lg italic leading-relaxed text-white/95">
+          &ldquo;Rekindle educators&rsquo; belief in the vast capacity of their urban students and restore their confidence in their own ability to inspire high intellectual performance by these students.&rdquo;
+        </p>
+        <footer class="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-gold">
+          &mdash; Yvette Jackson (2010), cited in Massey, Warrington, &amp; Holmes (2014)
+        </footer>
+      </blockquote>
+    </section>
+
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/70 pt-6 pb-2 print:hidden">
+      <button
+        type="button"
+        data-book-goto="2"
+        class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{labels.previousPage}: Standards &amp; Assessments</span>
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+        {labels.pageOf.replace('{current}', '4').replace('{total}', String(totalPages))}
+      </span>
+      <button
+        type="button"
+        data-book-goto="4"
+        class="inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gold-hover"
+      >
+        <span>{labels.nextPage}: Key Concepts Explorer</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <button
+    type="button"
+    data-book-goto="4"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Key Concepts Explorer`}
+    class="book-corner-next print:hidden"
+  />
+</article>

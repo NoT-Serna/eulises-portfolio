@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/PageHeader.astro';
+import UrbanSchoolsCourseNotebook from '@components/UrbanSchoolsCourseNotebook.astro';
+import type { Locale } from '@i18n/config';
+import { getLocalizedPath, t } from '@i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const currentPath = getLocalizedPath('/teaching/child-youth-urban-schools', locale);
+const teachingHref = getLocalizedPath('/teaching', locale);
+
+const notebookLabels = {
+  contents: t(locale, 'notebook.contents'),
+  jumpToPage: t(locale, 'notebook.jumpToPage'),
+  clickConceptHint: t(locale, 'notebook.clickConceptHint'),
+  markReviewed: t(locale, 'notebook.markReviewed'),
+  reviewed: t(locale, 'notebook.reviewed'),
+  previousPage: t(locale, 'notebook.previousPage'),
+  nextPage: t(locale, 'notebook.nextPage'),
+  pageOf: t(locale, 'notebook.pageOf'),
+  zoomInfographic: t(locale, 'notebook.zoomInfographic'),
+  closeZoom: t(locale, 'notebook.closeZoom'),
+  openBook: t(locale, 'notebook.openBook'),
+  closeBook: t(locale, 'notebook.closeBook'),
+  focusMode: t(locale, 'notebook.focusMode'),
+  turnPageHint: t(locale, 'notebook.turnPageHint'),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title="Child & Youth in Urban Schools — Interactive Course Book"
+  description="Interactive Course Notebook for Child & Youth in Urban Schools: course overview, CAEP standards, history & contemporary issues in urban education, interactive key concepts, and 17-week roadmap."
+  currentPath={currentPath}
+>
+  <PageHeader
+    eyebrow="Urban Education · Past Course"
+    title="Child & Youth in Urban Schools — Interactive Course Book"
+    lead="Explore the course foundations, CAEP K–6 standards, historical and contemporary urban education scholarship, interactive key concepts, and 17-week semester roadmap."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div class="mb-6 print:hidden">
+      <a
+        href={teachingHref}
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent no-underline hover:text-accent-hover"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>{t(locale, 'notebook.backToTeaching')}</span>
+      </a>
+    </div>
+
+    <UrbanSchoolsCourseNotebook mode="inline" labels={notebookLabels} />
+  </div>
+</BaseLayout>

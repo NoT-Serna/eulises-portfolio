@@ -64,3 +64,47 @@ courses:
       fr: "Explore les fondements de la gestion de classe comme un cycle continu de planification proactive, d'enseignement, d'observation, de réponses immédiates, de suivi et de pratique réflexive afin de créer des environnements d'apprentissage sûrs, stimulants et culturellement inclusifs."
       it: "Esplora i fondamenti della gestione della classe come ciclo continuo di pianificazione proattiva, insegnamento, osservazione, risposte immediate, azioni di follow-up e pratica riflessiva per costruire ambienti di apprendimento sicuri, coinvolgenti e culturalmente e linguisticamente inclusivi."
     notebookRoute: "/teaching/intro-classroom-management"
+
+  - id: "child-youth-urban-schools"
+    code: "Urban Education"
+    title:
+      en: "Child & Youth in Urban Schools"
+      es: "Niñez y Juventud en Escuelas Urbanas"
+      fr: "Enfants et Jeunes dans les Écoles Urbaines"
+      it: "Infanzia e Gioventù nelle Scuole Urbane"
+    term:
+      en: "Fall 2024"
+      es: "Otoño 2024"
+      fr: "Automne 2024"
+      it: "Autunno 2024"
+    year: 2024
+    level: "undergraduate"
+    current: false
+    description:
+      en: "Equips future educators with the theoretical foundations, historical perspective, and research-based teaching practices needed to build high-performing, culturally responsive learning environments in U.S. urban schools."
+      es: "Prepara a futuros docentes con los fundamentos teóricos, la perspectiva histórica y las prácticas pedagógicas basadas en investigación necesarias para construir entornos de alto rendimiento y culturalmente receptivos en escuelas urbanas."
+      fr: "Prépare les futurs enseignants aux fondements théoriques, à la perspective historique et aux pratiques pédagogiques fondées sur la recherche pour créer des environnements performants et culturellement inclusifs en milieu scolaire urbain."
+      it: "Fornisce ai futuri docenti le basi teoriche, la prospettiva storica e le pratiche didattiche basate sulla ricerca per costruire ambienti di apprendimento efficaci e culturalmente inclusivi nelle scuole urbane."
+    notebookRoute: "/teaching/child-youth-urban-schools"
+
+  - id: "beginning-french-1"
+    code: "French Language"
+    title:
+      en: "Beginning French 1"
+      es: "Francés Inicial 1"
+      fr: "Français Débutant 1"
+      it: "Francese Base 1"
+    term:
+      en: "Fall 2024"
+      es: "Otoño 2024"
+      fr: "Automne 2024"
+      it: "Autunno 2024"
+    year: 2024
+    level: "undergraduate"
+    current: false
+    description:
+      en: "Introduces foundational French communication—covering greetings, formal and informal register, introductions, days, months, seasons, everyday questions, and Francophone cultural perspectives."
+      es: "Introduce la comunicación fundamental en francés: saludos, registro formal e informal, presentaciones, días, meses, estaciones, preguntas cotidianas y perspectivas culturales francófonas."
+      fr: "Introduit les bases de la communication en français : salutations, registres formel et informel, présentations, jours, mois, saisons, expressions du quotidien et perspectives culturelles francophones."
+      it: "Introduce le basi della comunicazione in francese: saluti, registro formale e informale, presentazioni, giorni, mesi, stagioni, espressioni quotidiane e prospettive culturali francofone."
+    notebookRoute: "/teaching/beginning-french-1"
