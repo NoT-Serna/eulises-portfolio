@@ -92,6 +92,8 @@
   "service": {
     "eyebrow": "Engagement Universitaire",
     "featuredInitiativesHeading": "Initiatives Phares de Service",
+    "serviceLetterLabel": "Lettre de Vérification de Service",
+    "eventFlyerLabel": "Affiche de l'Événement",
     "committeesHeading": "Commissions Départementales et Universitaires",
     "editorialHeading": "Fonctions Éditoriales",
     "reviewingHeading": "Évaluation de Revues et Colloques",

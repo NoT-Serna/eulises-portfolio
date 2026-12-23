@@ -141,7 +141,7 @@ const featuredEventSchema = z.object({
   theme: z.string().optional(),
   location: z.string().optional(),
   role: localizedString.optional(),
-  imageKey: z.enum(['gu', 'branched', 'udc', 'icfte']).optional(),
+  imageKey: z.enum(['gu', 'branched', 'udc', 'icfte', 'osse']).optional(),
   eventPhotos: z
     .array(
       z.object({
@@ -153,6 +153,8 @@ const featuredEventSchema = z.object({
   summary: localizedString.optional(),
   narrative: localizedString.optional(),
   acceptanceLetterUrl: z.string().optional(),
+  serviceLetterUrl: z.string().optional(),
+  flyerUrl: z.string().optional(),
   programUrl: z.string().optional(),
   materialUrl: z.string().optional(),
   doi: z.string().optional(),

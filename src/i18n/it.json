@@ -92,6 +92,8 @@
   "service": {
     "eyebrow": "Servizio alla Comunità Accademica",
     "featuredInitiativesHeading": "Iniziative di Servizio in Evidenza",
+    "serviceLetterLabel": "Lettera di Verifica di Servizio",
+    "eventFlyerLabel": "Locandina dell'Evento",
     "committeesHeading": "Commissioni di Dipartimento e Ateneo",
     "editorialHeading": "Ruoli Editoriali",
     "reviewingHeading": "Revisione per Riviste e Convegni",

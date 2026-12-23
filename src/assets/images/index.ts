@@ -27,6 +27,7 @@ import confGu from './GU.png';
 import confBranchEd from './BranchED.jpeg';
 import confUdc from './UDC.jpeg';
 import confIcfte from './ICFTE.png';
+import serviceOsse from './OSSE.png';
 import branchEdPhoto1 from './BranchED_1.jpeg';
 import branchEdPhoto2 from './BranchED_2.jpeg';
 import nxtGenPhoto1 from './NxtGen.jpeg';
@@ -60,6 +61,7 @@ export const CONFERENCE_IMAGES = {
   branched: confBranchEd,
   udc: confUdc,
   icfte: confIcfte,
+  osse: serviceOsse,
 } as const;
 
 export type ConferenceImageKey = keyof typeof CONFERENCE_IMAGES;

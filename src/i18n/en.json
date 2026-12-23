@@ -92,6 +92,8 @@
   "service": {
     "eyebrow": "Academic Citizenship",
     "featuredInitiativesHeading": "Featured Service Initiatives",
+    "serviceLetterLabel": "Service Verification Letter",
+    "eventFlyerLabel": "Event Flyer",
     "committeesHeading": "Department & University Committees",
     "editorialHeading": "Editorial Roles",
     "reviewingHeading": "Journal & Conference Reviewing",

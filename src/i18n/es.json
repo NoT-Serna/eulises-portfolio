@@ -92,6 +92,8 @@
   "service": {
     "eyebrow": "Compromiso Académico",
     "featuredInitiativesHeading": "Iniciativas Destacadas de Servicio",
+    "serviceLetterLabel": "Carta de Verificación de Servicio",
+    "eventFlyerLabel": "Folleto del Evento",
     "committeesHeading": "Comités Departamentales y Universitarios",
     "editorialHeading": "Labor Editorial",
     "reviewingHeading": "Evaluación de Revistas y Congresos",
