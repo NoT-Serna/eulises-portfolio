@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Language Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1e2a38;
+    --sage: #4a6f92;
+    --sage-dark: #23425e;
+    --paper: #eef3f7;
+    --paper-line: #c9d9e3;
+    --coral: #b6432f;
+    --slate: #56636f;
+    --card-bg: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Public Sans', -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 3px;
+  }
+
+  .chart-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 18px 24px 0 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--slate);
+    text-transform: uppercase;
+  }
+
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 22px 24px 60px 24px;
+  }
+
+  .header-row {
+    display: block;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 5.2vw, 3rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin: 6px 0 6px 0;
+  }
+
+  .tagline {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--sage-dark);
+    margin: 0;
+  }
+
+  .id-photo {
+    justify-self: end;
+  }
+
+  .id-photo img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--paper-line);
+    display: block;
+    filter: grayscale(15%);
+    flex-shrink: 0;
+  }
+
+  .id-caption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    text-align: center;
+    color: var(--slate);
+    letter-spacing: 0.02em;
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  .about-row {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-top: 24px;
+  }
+
+  .id-bio {
+    font-size: 0.92rem;
+    color: var(--ink);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .chart-rule {
+    border: none;
+    border-top: 1px solid var(--paper-line);
+    margin: 28px 0 32px 0;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin: 0 0 14px 0;
+  }
+
+  .welcome-text {
+    max-width: 62ch;
+    font-size: 1.02rem;
+  }
+
+  .welcome-text p {
+    margin: 0 0 16px 0;
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .lang-toggle button {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: none;
+    border: 1px solid var(--paper-line);
+    color: var(--slate);
+    border-radius: 999px;
+    padding: 5px 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .lang-toggle button:hover {
+    border-color: var(--sage);
+    color: var(--sage-dark);
+  }
+
+  .lang-toggle button.active {
+    background: var(--sage-dark);
+    border-color: var(--sage-dark);
+    color: #fff;
+  }
+
+  .welcome-block { display: none; }
+  .welcome-block.active { display: block; }
+
+  .signature {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--sage-dark);
+    margin: 8px 0 0 0;
+  }
+
+  .select-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin: 44px 0 14px 0;
+  }
+
+  .lang-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .lang-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--card-bg);
+    border: 1.5px solid var(--paper-line);
+    border-radius: 8px;
+    padding: 18px 16px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .lang-btn:hover {
+    border-color: var(--sage);
+    background: #fff;
+  }
+
+  .lang-btn .code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--coral);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .lang-btn .name {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+  }
+
+  footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 24px 40px 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--slate);
+    border-top: 1px solid var(--paper-line);
+  }
+
+  @media (max-width: 620px) {
+    .about-row { flex-direction: column; align-items: flex-start; }
+    .id-photo img { width: 96px; height: 96px; }
+    .lang-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="chart-meta">
+    <span>The Language Clinic</span>
+    <span>UDC · School of Education</span>
+  </div>
+
+  <div class="wrap">
+    <div class="header-row">
+      <h1>The Language Clinic</h1>
+      <p class="tagline">Learning languages the right way</p>
+    </div>
+
+    <div class="about-row">
+      <div class="id-photo">
+        <img src="dr-avellaneda.jpg" alt="Dr. Eulises Avellaneda">
+        <p class="id-caption">Dr. Avellaneda</p>
+      </div>
+      <p class="id-bio">Dr. Avellaneda is a pedagogue, linguist, designer, and researcher with over 30 years of experience. He currently teaches at the University of the District of Columbia, where he serves as expert faculty in the teaching of bi/multilingual students whose first language is not English. An avid traveler, he speaks Spanish, English, French, and Italian, and is currently learning German.</p>
+    </div>
+
+    <hr class="chart-rule">
+
+    <p class="section-label">Welcome</p>
+    <div class="lang-toggle" id="lang-toggle">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="es">ES</button>
+      <button data-lang="fr">FR</button>
+    </div>
+    <div class="welcome-text">
+      <div class="welcome-block active" data-lang="en">
+        <p>Hi, and welcome to The Language Clinic. I'm Dr. Avellaneda.</p>
+        <p>You're about to enter a new kind of language-learning experience — one where the target language you learn is authentic, taken directly from movies, TV shows, and real interviews with native speakers.</p>
+        <p>Every activity here is designed to help you practice and internalize a carefully, intentionally selected set of target language. Listening comes first; linguistic awareness supports the rest of the learning experience. Vocabulary and grammar support the process — but they aren't the focus. Real use is.</p>
+        <p>Please select the language you're interested in learning.</p>
+        <p class="signature">— Dr. Avellaneda</p>
+      </div>
+      <div class="welcome-block" data-lang="es">
+        <p>Hola, y bienvenido/a a The Language Clinic. Soy el Dr. Avellaneda.</p>
+        <p>Estás a punto de vivir un tipo distinto de experiencia de aprendizaje de idiomas — una en la que la lengua meta que aprendes es auténtica, tomada directamente de películas, series de televisión y entrevistas reales con hablantes nativos.</p>
+        <p>Cada actividad aquí está diseñada para ayudarte a practicar e interiorizar, de manera cuidadosa e intencional, la lengua meta seleccionada. La escucha es la prioridad; la conciencia lingüística sostiene el resto de la experiencia de aprendizaje. El vocabulario y la gramática apoyan el proceso, pero no son el centro. El uso real, sí lo es.</p>
+        <p>Por favor selecciona el idioma que te interesa aprender.</p>
+        <p class="signature">— Dr. Avellaneda</p>
+      </div>
+      <div class="welcome-block" data-lang="fr">
+        <p>Bonjour, et bienvenue à The Language Clinic. Je suis le Dr Avellaneda.</p>
+        <p>Vous êtes sur le point de vivre un nouveau type d'expérience d'apprentissage des langues — une expérience où la langue cible que vous apprenez est authentique, tirée directement de films, de séries télévisées et d'entretiens réels avec des locuteurs natifs.</p>
+        <p>Chaque activité ici est conçue pour vous aider à pratiquer et à intérioriser, de manière réfléchie et intentionnelle, la langue cible sélectionnée. L'écoute vient en premier ; la conscience linguistique soutient le reste de l'expérience d'apprentissage. Le vocabulaire et la grammaire soutiennent le processus — mais ce n'est pas l'essentiel. L'usage réel, lui, l'est.</p>
+        <p>Veuillez sélectionner la langue que vous souhaitez apprendre.</p>
+        <p class="signature">— Dr Avellaneda</p>
+      </div>
+    </div>
+
+    <p class="select-label">Choose your language</p>
+    <div class="lang-row">
+      <a class="lang-btn" href="spanish.html">
+        <span class="code">ES</span>
+        <span class="name">Español</span>
+      </a>
+      <a class="lang-btn" href="english.html">
+        <span class="code">EN</span>
+        <span class="name">English</span>
+      </a>
+      <a class="lang-btn" href="french.html">
+        <span class="code">FR</span>
+        <span class="name">Français</span>
+      </a>
+      <a class="lang-btn" href="gre.html">
+        <span class="code">GRE</span>
+        <span class="name">GRE Prep</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    The Language Clinic — teaching materials built for language learners
+  </footer>
+
+  <script>
+    document.getElementById('lang-toggle').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const lang = btn.dataset.lang;
+
+      document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.welcome-block').forEach(block => {
+        block.classList.toggle('active', block.dataset.lang === lang);
+      });
+    });
+  </script>
+
+</body>
+</html>

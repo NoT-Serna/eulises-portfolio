@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Language Clinic — GRE Preparation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#0F2A44; --sage:#F2A93B; --sage-dark:#C97F16;
+    --paper:#E1EBF6; --paper-line:#B9D0E8; --coral:#b6432f; --slate:#3A4E63;
+    --card-bg:#ffffff; --green:#2f7d4f;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:'Work Sans',-apple-system,sans-serif; line-height:1.55; }
+  a { color:inherit; }
+  a:focus-visible, button:focus-visible { outline:2px solid var(--sage); outline-offset:3px; }
+  .chart-meta { display:flex; justify-content:space-between; align-items:center; max-width:760px; margin:0 auto; padding:18px 24px 0; font-weight:600; letter-spacing:.04em; font-size:.72rem; color:var(--slate); text-transform:uppercase; }
+  .chart-meta a { text-decoration:none; border-bottom:1px solid var(--paper-line); }
+  .wrap { max-width:760px; margin:0 auto; padding:22px 24px 70px; }
+  .pretitle, .section-label, .activity-label { font-weight:600; letter-spacing:.08em; font-size:.72rem; text-transform:uppercase; color:var(--sage-dark); margin:6px 0 2px; }
+  h1 { font-family:'Fraunces',serif; font-weight:600; font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.08; letter-spacing:-.01em; margin:0; }
+  .lead { font-size:1.02rem; margin:14px 0 0; }
+  .chart-rule { border:none; border-top:1px solid var(--paper-line); margin:26px 0 30px; }
+  .activity-section { margin-top:44px; padding-top:32px; border-top:1px solid var(--paper-line); }
+  .activity-title { font-family:'Fraunces',serif; font-weight:600; font-size:1.4rem; margin:0 0 14px; }
+  .card { background:var(--card-bg); border:1px solid var(--paper-line); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
+  .card h3 { font-family:'Fraunces',serif; font-size:1.08rem; margin:0 0 6px; }
+  .card p, .card li { font-size:.95rem; margin:0 0 6px; }
+  .card ul, .card ol { margin:6px 0 0; padding-left:20px; }
+  table { width:100%; border-collapse:collapse; background:var(--card-bg); border:1px solid var(--paper-line); border-radius:10px; overflow:hidden; font-size:.92rem; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--paper-line); }
+  th { background:var(--ink); color:#fff; font-weight:600; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:.85rem; color:var(--slate); background:var(--paper); border-left:3px solid var(--sage); padding:10px 14px; border-radius:4px; margin:16px 0; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .week { display:grid; grid-template-columns:70px 1fr; gap:14px; background:var(--card-bg); border:1px solid var(--paper-line); border-radius:10px; padding:14px 18px; margin-bottom:12px; }
+  .week b { font-family:'Fraunces',serif; color:var(--coral); }
+  .week p { margin:0; font-size:.95rem; }
+  /* practice sets */
+  .sets { display:flex; flex-direction:column; gap:10px; }
+  .set { display:flex; align-items:center; gap:14px; background:var(--card-bg); border:1px solid var(--paper-line); border-radius:10px; padding:12px 16px; text-decoration:none; }
+  a.set:hover { border-color:var(--sage-dark); }
+  .set-num { width:32px; height:32px; border-radius:50%; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:.88rem; flex-shrink:0; }
+  .set-name { font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; }
+  .set-go { margin-left:auto; font-weight:600; font-size:.8rem; color:var(--sage-dark); white-space:nowrap; }
+  .set.off { opacity:.6; }
+  .set.off .set-num { background:var(--slate); }
+  .set.off .set-go { color:var(--slate); font-weight:500; }
+  /* topics */
+  details.topic { background:var(--card-bg); border:1px solid var(--paper-line); border-radius:10px; margin-bottom:12px; }
+  details.topic summary { cursor:pointer; list-style:none; padding:14px 18px; font-family:'Fraunces',serif; font-weight:600; font-size:1.08rem; display:flex; align-items:center; gap:12px; }
+  details.topic summary::-webkit-details-marker { display:none; }
+  details.topic summary::after { content:'+'; margin-left:auto; font-family:'Work Sans',sans-serif; font-size:1.3rem; color:var(--sage-dark); }
+  details.topic[open] summary::after { content:'−'; }
+  .tag { font-family:'Work Sans',sans-serif; font-size:.68rem; font-weight:600; letter-spacing:.06em; background:var(--ink); color:#fff; border-radius:999px; padding:3px 9px; }
+  .topic-body { padding:0 18px 16px; }
+  .topic-body p { margin:0 0 8px; font-size:.95rem; }
+  .topic-body h4 { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--sage-dark); margin:14px 0 4px; }
+  .topic-body ul { margin:0; padding-left:20px; font-size:.93rem; }
+  .topic-body li { margin-bottom:4px; }
+  .practice a { font-weight:600; }
+  .practice .soon { color:var(--slate); font-style:italic; }
+  /* flashcards */
+  .flash { background:var(--card-bg); border:2px solid var(--paper-line); border-radius:12px; min-height:190px; padding:24px; text-align:center; cursor:pointer; width:100%; font-family:inherit; color:var(--ink); }
+  .flash .word { font-family:'Fraunces',serif; font-size:1.9rem; font-weight:600; }
+  .flash .pos { font-size:.8rem; color:var(--sage-dark); font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+  .flash .def { font-size:1.05rem; margin:8px 0; }
+  .flash .ex { font-style:italic; color:var(--slate); font-size:.92rem; }
+  .flash .hint { font-size:.78rem; color:var(--slate); margin-top:14px; }
+  .btn-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  button.btn { font-family:inherit; font-weight:600; font-size:.85rem; border:none; border-radius:8px; padding:10px 18px; cursor:pointer; background:var(--ink); color:#fff; }
+  button.btn.alt { background:var(--coral); }
+  button.btn.ghost { background:#fff; color:var(--ink); border:1px solid var(--paper-line); }
+  .count { font-size:.85rem; color:var(--slate); font-weight:600; }
+  /* quiz */
+  .q { background:var(--card-bg); border:1px solid var(--paper-line); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  .q p { margin:0 0 10px; font-size:.97rem; }
+  .opt { display:block; width:100%; text-align:left; font-family:inherit; font-size:.92rem; background:var(--paper); border:1px solid var(--paper-line); border-radius:8px; padding:9px 12px; margin-bottom:8px; cursor:pointer; color:var(--ink); }
+  .opt.right { background:#d9f0e2; border-color:var(--green); }
+  .opt.wrong { background:#f7dcd6; border-color:var(--coral); }
+  .why { font-size:.85rem; color:var(--slate); margin-top:6px; display:none; }
+  #score { font-weight:600; margin-top:6px; }
+  .tpl { white-space:pre-wrap; font-size:.9rem; background:var(--paper); border-radius:8px; padding:12px 14px; margin:8px 0 0; }
+  footer { max-width:760px; margin:0 auto; padding:24px 24px 40px; font-weight:600; font-size:.7rem; color:var(--slate); border-top:1px solid var(--paper-line); }
+  @media (max-width:560px){ .grid2{grid-template-columns:1fr;} .week{grid-template-columns:1fr;gap:4px;} }
+</style>
+</head>
+<body>
+
+<div class="chart-meta">
+  <a href="index.html">← The Language Clinic</a>
+  <span>UDC · School of Education</span>
+</div>
+
+<div class="wrap">
+  <p class="pretitle">Graduate Study · Test Preparation</p>
+  <h1>GRE Preparation</h1>
+  <p class="lead">A free study space for the GRE General Test. Learn the format, follow a study plan, build academic vocabulary, review math one topic at a time, practice, and learn how to write the essay.</p>
+  <p class="note">The GRE changes over time. Always confirm dates, fees, and rules at <a href="https://www.ets.org/gre" target="_blank" rel="noopener">ets.org/gre</a>, and check whether your program requires the GRE at all.</p>
+
+  <hr class="chart-rule">
+
+  <!-- 1 FORMAT -->
+  <div class="activity-section" style="margin-top:0;padding-top:0;border-top:none;">
+    <p class="activity-label">Part 1</p>
+    <h2 class="activity-title">Know the Test</h2>
+    <p>The GRE General Test (current format, in effect since September 2023) takes about 1 hour 58 minutes and has five sections:</p>
+    <table>
+      <tr><th>Section</th><th>Questions</th><th>Time</th></tr>
+      <tr><td>Analytical Writing (always first)</td><td>1 essay: Analyze an Issue</td><td>30 min</td></tr>
+      <tr><td>Verbal Reasoning 1</td><td>12</td><td>18 min</td></tr>
+      <tr><td>Verbal Reasoning 2</td><td>15</td><td>23 min</td></tr>
+      <tr><td>Quantitative Reasoning 1</td><td>12</td><td>21 min</td></tr>
+      <tr><td>Quantitative Reasoning 2</td><td>15</td><td>26 min</td></tr>
+    </table>
+    <p class="note">Verbal and Quantitative can appear in either order. The test adapts by section: your performance on the first Verbal (or Quant) section determines how difficult the second one is. You can skip, mark, and return to questions within a section. An on-screen calculator is provided for Quant.</p>
+    <div class="grid2">
+      <div class="card"><h3>Scores</h3><p>Verbal and Quantitative: 130–170 each (1-point steps). Analytical Writing: 0–6 (half-point steps).</p></div>
+      <div class="card"><h3>Source</h3><p>Structure confirmed on the <a href="https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html" target="_blank" rel="noopener">official ETS test structure page</a>.</p></div>
+    </div>
+  </div>
+
+  <!-- 2 PLAN -->
+  <div class="activity-section">
+    <p class="activity-label">Part 2</p>
+    <h2 class="activity-title">Build a Study Plan</h2>
+    <p>Most learners need 6–12 weeks. Here is a sample 8-week plan at 6–8 hours per week. Adjust it after your first diagnostic test.</p>
+    <div class="week"><b>Week 1</b><p>Take a full official practice test as a baseline. Record your errors by type, not just your score.</p></div>
+    <div class="week"><b>Weeks 2–3</b><p>Verbal foundations: 15 new vocabulary words per week, Text Completion and Sentence Equivalence drills. Quant review: arithmetic, algebra, ratios, percents.</p></div>
+    <div class="week"><b>Weeks 4–5</b><p>Reading Comprehension with timed passages. Quant: geometry, data interpretation, quantitative comparison strategy. Write one Issue essay per week.</p></div>
+    <div class="week"><b>Weeks 6–7</b><p>Mixed timed sections. Review every mistake: why did you miss it (content, misread, timing, careless)?</p></div>
+    <div class="week"><b>Week 8</b><p>Second full practice test under real timing. Light review only in the last two days. Rest before test day.</p></div>
+  </div>
+
+  <!-- 3 VERBAL -->
+  <div class="activity-section">
+    <p class="activity-label">Part 3</p>
+    <h2 class="activity-title">Verbal Practice</h2>
+    <p>Mixed sets with Text Completion, Reading Comprehension, Sentence Equivalence, and Critical Reasoning. Each set has explanations.</p>
+    <div class="sets">
+      <a class="set" href="gre-verbal-1.html"><span class="set-num">1</span><span class="set-name">Verbal Practice 1</span><span class="set-go">Start →</span></a>
+      <a class="set" href="gre-verbal-2.html"><span class="set-num">2</span><span class="set-name">Verbal Practice 2</span><span class="set-go">Start →</span></a>
+      <a class="set" href="gre-verbal-3.html"><span class="set-num">3</span><span class="set-name">Verbal Practice 3</span><span class="set-go">Start →</span></a>
+      <div class="set off"><span class="set-num">4</span><span class="set-name">Verbal Practice 4</span><span class="set-go">Coming soon</span></div>
+      <div class="set off"><span class="set-num">5</span><span class="set-name">Verbal Practice 5</span><span class="set-go">Coming soon</span></div>
+      <!-- ADD MORE VERBAL SETS HERE: copy a line, change the number, name, and href. For a finished set use: <a class="set" href="gre-verbal-6.html"> ... Start → </a> -->
+    </div>
+  </div>
+
+  <!-- 4 QUANT -->
+  <div class="activity-section" id="quant">
+    <p class="activity-label">Part 4</p>
+    <h2 class="activity-title">Quantitative Reasoning</h2>
+    <p>Short lessons, one math topic at a time. Each lesson has two parts: <b>Learning</b> (watch a review video and take notes) and <b>Practice</b> (self-graded questions that explain every answer).</p>
+    <p class="note">The real test gives you an on-screen calculator, but most fraction and number questions are faster on paper. Use the calculator to check, not to think.</p>
+    <div class="sets">
+      <a class="set" href="gre-quant-1.html"><span class="set-num">1</span><span class="set-name">Fractions Review</span><span class="set-go">Start →</span></a>
+      <a class="set" href="gre-quant-2.html"><span class="set-num">2</span><span class="set-name">Number Sense · 10-question tests</span><span class="set-go">Start →</span></a>
+      <a class="set" href="gre-quant-3.html"><span class="set-num">3</span><span class="set-name">Geometry · 10-question tests</span><span class="set-go">Start →</span></a>
+      <div class="set off"><span class="set-num">4</span><span class="set-name">Quant Lesson 4</span><span class="set-go">Coming soon</span></div>
+      <div class="set off"><span class="set-num">5</span><span class="set-name">Quant Lesson 5</span><span class="set-go">Coming soon</span></div>
+      <!-- ADD A NEW QUANT LESSON: replace a "Coming soon" line with
+           <a class="set" href="gre-quant-2.html"><span class="set-num">2</span><span class="set-name">TOPIC NAME</span><span class="set-go">Start →</span></a> -->
+    </div>
+  </div>
+
+  <!-- 5 WRITING -->
+  <div class="activity-section">
+    <p class="activity-label">Part 5</p>
+    <h2 class="activity-title">Analytical Writing: Analyze an Issue</h2>
+    <p>You get a short statement on a general topic and 30 minutes to write a focused, well-supported essay taking a position.</p>
+    <div class="card"><h3>A simple structure</h3>
+      <div class="tpl">1. Introduction: restate the issue, state your position (and its limits).
+2. Body 1: strongest reason + a specific example.
+3. Body 2: second reason + a specific example.
+4. Body 3: consider the opposing view and respond to it.
+5. Conclusion: return to your position; do not just repeat it.</div></div>
+    <p class="note">Plan for 3–5 minutes, write for about 22, and keep 3 minutes to proofread. Clarity, development, and organization matter more than fancy vocabulary.</p>
+  </div>
+
+  <a href="index.html" style="display:inline-block;margin-top:30px;font-weight:600;font-size:.8rem;color:var(--sage-dark);text-decoration:none;border-bottom:1px solid var(--paper-line);padding-bottom:2px;">← Back to The Language Clinic</a>
+</div>
+
+<footer>The Language Clinic — teaching materials built for language learners</footer>
+
+</body>
+</html>

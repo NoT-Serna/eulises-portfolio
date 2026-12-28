@@ -17,12 +17,12 @@ const { locale, currentPath, profile, isHome = false } = Astro.props;
 const activeBase = stripLocalePrefix(currentPath);
 const homeHref = getLocalizedPath('/', locale);
 
-// Top utility bar links: ONLY My Trips and Contact (matching UDC top bar layout)
-const topLinks = (['trips', 'contact'] as const).map((slug) => ({
+// Top utility bar links: Language Clinic, My Trips, and Contact
+const topLinks = (['language-clinic', 'trips', 'contact'] as const).map((slug) => ({
   slug,
   label: t(locale, `nav.${slug}` as const),
   href: getLocalizedPath(`/${slug}`, locale),
-  isActive: activeBase === `/${slug}`,
+  isActive: activeBase === `/${slug}` || activeBase.startsWith(`/${slug}/`),
 }));
 
 // Full navigation items for the slide-out drawer & interior sub-bar
@@ -30,7 +30,7 @@ const navItems = PAGE_SLUGS.map((slug) => ({
   slug,
   label: t(locale, `nav.${slug}` as const),
   href: getLocalizedPath(`/${slug}`, locale),
-  isActive: activeBase === `/${slug}`,
+  isActive: activeBase === `/${slug}` || activeBase.startsWith(`/${slug}/`),
 }));
 
 const deptShort = getLocalizedText(profile.department, locale).text;
@@ -61,7 +61,7 @@ const deptShort = getLocalizedText(profile.department, locale).text;
       />
     </a>
 
-    <!-- Center: Top Bar Links (Only My Trips & Contact, matching UDC utility links) -->
+    <!-- Center: Top Bar Links (Language Clinic, My Trips & Contact) -->
     <nav
       aria-label={t(locale, 'nav.mainNavigation')}
       class="hidden items-center pt-5 md:flex sm:pt-7"
@@ -70,7 +70,7 @@ const deptShort = getLocalizedText(profile.department, locale).text;
         {topLinks.map((item, idx) => (
           <li
             class:list={[
-              'px-8 lg:px-14',
+              'px-5 lg:px-10',
               idx < topLinks.length - 1 && 'border-r border-white/50',
             ]}
           >
@@ -159,7 +159,7 @@ const deptShort = getLocalizedText(profile.department, locale).text;
       </div>
 
       <nav aria-label={t(locale, 'nav.mainNavigation')}>
-        <ul class="grid gap-1 sm:grid-cols-2 lg:grid-cols-7">
+        <ul class="grid gap-1 sm:grid-cols-2 lg:grid-cols-4">
           {navItems.map((item) => (
             <li>
               <a

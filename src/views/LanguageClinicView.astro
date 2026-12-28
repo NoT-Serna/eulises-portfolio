@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import type { Locale } from '@i18n/config';
+import { getLocalizedPath } from '@i18n/utils';
+import { loadLanguageClinicPage } from '@utils/languageClinic';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const page = loadLanguageClinicPage(slug, locale);
+const basePath = slug === 'index' ? '/language-clinic' : `/language-clinic/${slug}`;
+const currentPath = getLocalizedPath(basePath, locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={page.title}
+  description="The Language Clinic — authentic language-learning materials and GRE preparation by Dr. Eulises Avellaneda at the University of the District of Columbia."
+  currentPath={currentPath}
+>
+  <Fragment slot="head">
+    {page.fontHrefs.length > 0 && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        {page.fontHrefs.map((href) => (
+          <link rel="stylesheet" href={href} />
+        ))}
+      </>
+    )}
+    <style is:inline set:html={page.scopedCss} />
+  </Fragment>
+
+  <div class="lc-root" set:html={page.bodyHtml} />
+</BaseLayout>

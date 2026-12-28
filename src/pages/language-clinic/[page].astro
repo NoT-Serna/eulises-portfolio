@@ -1,0 +1,11 @@
+---
+import LanguageClinicView from '@views/LanguageClinicView.astro';
+import { getLanguageClinicSubpageSlugs } from '@utils/languageClinic';
+
+export function getStaticPaths() {
+  return getLanguageClinicSubpageSlugs().map((page) => ({ params: { page } }));
+}
+
+const { page } = Astro.params;
+---
+<LanguageClinicView locale="en" slug={page} />

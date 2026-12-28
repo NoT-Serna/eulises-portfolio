@@ -1,0 +1,16 @@
+---
+import LanguageClinicView from '@views/LanguageClinicView.astro';
+import { NON_DEFAULT_LOCALES, type Locale } from '@i18n/config';
+import { getLanguageClinicSubpageSlugs } from '@utils/languageClinic';
+
+export function getStaticPaths() {
+  const pages = getLanguageClinicSubpageSlugs();
+  return NON_DEFAULT_LOCALES.flatMap((lang) =>
+    pages.map((page) => ({ params: { lang, page } })),
+  );
+}
+
+const locale = Astro.params.lang as Locale;
+const { page } = Astro.params;
+---
+<LanguageClinicView locale={locale} slug={page} />

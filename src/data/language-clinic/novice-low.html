@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Language Clinic — Novice Low</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0F2A44;
+    --paper: #E1EBF6;
+    --amber: #F2A93B;
+    --amber-dark: #C97F16;
+    --amber-text: #9A4E00;
+    --line: #B9D0E8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: #111111;
+    font-family: 'Work Sans', -apple-system, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--amber-dark); outline-offset: 3px; }
+
+  .chart-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 18px 24px 0;
+    font-size: 14px !important;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #3A4E63;
+    text-transform: uppercase;
+  }
+
+  .chart-meta a {
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 22px 24px 70px;
+  }
+
+  .pretitle {
+    display: inline-block;
+    font-size: 16px !important;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-text);
+    border: 1px solid var(--amber-text);
+    border-radius: 999px;
+    padding: 6px 16px;
+    margin: 6px 0 16px;
+  }
+
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(38px, 5.5vw, 52px) !important;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: #111111;
+  }
+
+  .tier-tag {
+    display: inline-block;
+    font-size: 15px !important;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #1F2A36;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .chart-rule {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 30px 0 32px;
+  }
+
+  .section-label {
+    font-size: 16px !important;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber-text);
+    margin: 0 0 4px;
+  }
+
+  .section-sub {
+    color: #3A4E63;
+    font-size: 18px !important;
+    margin: 0 0 26px;
+  }
+
+  .unit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .unit-row {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 20px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-decoration: none;
+    color: #111111;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .unit-row:hover {
+    background: rgba(255,255,255,0.9);
+    border-color: var(--amber-text);
+  }
+
+  .unit-num {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 18px !important;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: var(--ink);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .unit-body h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 20px !important;
+    margin: 0;
+    color: #111111;
+  }
+
+  .unit-go {
+    font-size: 15px !important;
+    font-weight: 600;
+    color: var(--amber-text);
+    white-space: nowrap;
+  }
+
+  footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 24px 40px;
+    font-size: 15px !important;
+    color: #3A4E63;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 560px) {
+    .unit-row { grid-template-columns: 32px 1fr; }
+    .unit-go { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="chart-meta" style="font-size:14px !important;">
+    <a href="english.html">&larr; Learning English the Right Way</a>
+    <span>UDC &middot; School of Education</span>
+  </div>
+
+  <div class="wrap">
+    <span class="pretitle" style="font-size:16px !important;">The Language Clinic</span>
+    <div class="header-row">
+      <h1 style="font-size:clamp(38px,5.5vw,52px) !important;">Novice Low</h1>
+      <span class="tier-tag" style="font-size:15px !important;">ACTFL &middot; Novice</span>
+    </div>
+
+    <hr class="chart-rule">
+
+    <p class="section-label" style="font-size:16px !important;">Lessons</p>
+    <p class="section-sub" style="font-size:18px !important;">Eight lessons, designed to be completed in order.</p>
+
+    <div class="unit-list">
+      <a class="unit-row" href="unit1-greetings.html">
+        <span class="unit-num" style="font-size:18px !important;">1</span>
+        <div class="unit-body">
+          <h3 style="font-size:20px !important;">Greetings and Saying Goodbye</h3>
+        </div>
+        <span class="unit-go" style="font-size:15px !important;">Start &rarr;</span>
+      </a>
+      <a class="unit-row" href="unit2-introductions.html">
+        <span class="unit-num" style="font-size:18px !important;">2</span>
+        <div class="unit-body">
+          <h3 style="font-size:20px !important;">Introducing Oneself and Others</h3>
+        </div>
+        <span class="unit-go" style="font-size:15px !important;">Start &rarr;</span>
+      </a>
+      <a class="unit-row" href="unit3-origin.html">
+        <span class="unit-num" style="font-size:18px !important;">3</span>
+        <div class="unit-body">
+          <h3 style="font-size:20px !important;">Talking about Place of Origin</h3>
+        </div>
+        <span class="unit-go" style="font-size:15px !important;">Start &rarr;</span>
+      </a>
+      <a class="unit-row" href="unit4-feelings.html">
+        <span class="unit-num" style="font-size:18px !important;">4</span>
+        <div class="unit-body">
+          <h3 style="font-size:20px !important;">Talking about Feelings</h3>
+        </div>
+        <span class="unit-go" style="font-size:15px !important;">Start &rarr;</span>
+      </a>
+      <a class="unit-row" href="unit5-pronunciation.html">
+        <span class="unit-num" style="font-size:18px !important;">5</span>
+        <div class="unit-body">
+          <h3 style="font-size:20px !important;">Practice Your Pronunciation</h3>
+        </div>
+        <span class="unit-go" style="font-size:15px !important;">Start &rarr;</span>
+      </a>
+      <a class="unit-row" href="unit6-places.html">
+        <span class="unit-num" style="font-size:18px !important;">6</span>
+        <div class="unit-body">
+          <h3 style="font-size:20px !important;">Talking about Places</h3>
+        </div>
+        <span class="unit-go" style="font-size:15px !important;">Start &rarr;</span>
+      </a>
+      <a class="unit-row" href="unit7-jobs.html">
+        <span class="unit-num" style="font-size:18px !important;">7</span>
+        <div class="unit-body">
+          <h3 style="font-size:20px !important;">Talking about Jobs and Professions</h3>
+        </div>
+        <span class="unit-go" style="font-size:15px !important;">Start &rarr;</span>
+      </a>
+      <a class="unit-row" href="unit8-review.html">
+        <span class="unit-num" style="font-size:18px !important;">8</span>
+        <div class="unit-body">
+          <h3 style="font-size:20px !important;">Putting It All Together</h3>
+        </div>
+        <span class="unit-go" style="font-size:15px !important;">Start &rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <footer style="font-size:15px !important;">
+    The Language Clinic — teaching materials built for language learners
+  </footer>
+
+</body>
+</html>

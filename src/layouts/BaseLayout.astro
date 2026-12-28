@@ -71,6 +71,8 @@ const jsonLdList = structuredData
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
 
+    <slot name="head" />
+
     {isHome && locale === 'en' && (
       <script is:inline>
         (function () {

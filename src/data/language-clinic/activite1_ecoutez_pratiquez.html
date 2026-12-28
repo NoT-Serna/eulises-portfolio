@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activité 1 : Écoutez et pratiquez</title>
+<style>
+  :root {
+    --primary: #23425e;
+    --primary-light: #4a6f92;
+    --accent: #c0392b;
+    --success: #1e7d4d;
+    --bg: #eef3f7;
+    --card-bg: #ffffff;
+    --border: #c9d9e3;
+    --text: #1e2a38;
+    --text-light: #56636f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 24px 16px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 12px 12px 0 0;
+  }
+  .header h1 { margin: 0 0 4px 0; font-size: 1.25rem; }
+  .header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 0.75rem;
+    margin-top: 8px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 24px;
+  }
+  .instructions {
+    background: #eef1f9;
+    border-left: 4px solid var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+  .instructions ol { margin: 8px 0 0 18px; padding: 0; }
+  .instructions li { margin-bottom: 4px; }
+  .audio-link-section {
+    margin-bottom: 26px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .audio-link-section h2 {
+    font-size: 1rem;
+    margin: 0 0 10px 0;
+    color: var(--primary);
+  }
+  .audio-link {
+    display: block;
+    text-align: center;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: background 0.15s;
+  }
+  .audio-link:hover { background: var(--primary-light); }
+  .audio-note {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin: 10px 0 0 0;
+    text-align: center;
+  }
+  .word-list h2 {
+    font-size: 1rem;
+    margin: 0 0 12px 0;
+    color: var(--primary);
+  }
+  .word-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .word-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+  }
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .video-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>Capitaine Marleau S4 E16 Compagnon</h1>
+    <p>Vocabulaire familier et argotique — dialogues de série</p>
+    <span class="badge">21 expressions</span>
+  </div>
+  <div class="card">
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/-C4eDHJPMqU" title="Capitaine Marleau S4 E16 Compagnon" allowfullscreen></iframe>
+    </div>
+
+    <div class="instructions">
+      <strong>Consignes :</strong>
+      <ol>
+        <li>Écoutez l'enregistrement audio ci-dessous.</li>
+        <li>Suivez la liste des expressions pendant l'écoute.</li>
+        <li>Répétez chaque expression à voix haute, en imitant le rythme et l'intonation entendus.</li>
+      </ol>
+    </div>
+
+    <div class="audio-link-section">
+      <h2>🔊 Enregistrement audio</h2>
+      <audio controls src="E16.mp3" style="width: 100%;"></audio>
+    </div>
+
+    <div class="word-list">
+      <h2>📋 Expressions à pratiquer</h2>
+      <div class="word-grid">
+        <div class="word-item">J'en ai jamais douté</div>
+        <div class="word-item">Le taiseux</div>
+        <div class="word-item">Sois bien à l'heure</div>
+        <div class="word-item">C'est sous la banche</div>
+        <div class="word-item">Tu bâilles, je te saoule déjà ?</div>
+        <div class="word-item">T'as fait la nouba ?</div>
+        <div class="word-item">Une bonne tête de déterré</div>
+        <div class="word-item">Se démerder</div>
+        <div class="word-item">Je m'en suis foutu partout</div>
+        <div class="word-item">Où qu'il est, ce macchabée ?</div>
+        <div class="word-item">Un môme</div>
+        <div class="word-item">Un vieux coup sur le citron</div>
+        <div class="word-item">Une entaille</div>
+        <div class="word-item">Ma poule</div>
+        <div class="word-item">Je bute et je rebute</div>
+        <div class="word-item">Le sol est tout caillé</div>
+        <div class="word-item">Ça fait des croûtes</div>
+        <div class="word-item">En serrurerie</div>
+        <div class="word-item">Y a de quoi buter du monde</div>
+        <div class="word-item">Elle va moins bien marcher</div>
+        <div class="word-item">Entrer chez les compagnons</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

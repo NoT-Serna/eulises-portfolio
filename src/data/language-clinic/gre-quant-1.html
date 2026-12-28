@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Language Clinic — GRE Quant Lesson 1: Fractions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0F2A44;--sage:#F2A93B;--sage-dark:#C97F16;--paper:#E1EBF6;--paper-line:#B9D0E8;--coral:#b6432f;--slate:#3A4E63;--card-bg:#fff;--good:#1f6b3f;--good-bg:#e3f4ea;--bad:#a32828;--bad-bg:#fbe6e2;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Work Sans',-apple-system,sans-serif;line-height:1.55}
+  a{color:inherit} a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+  .chart-meta{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto;padding:18px 24px 0;font-weight:600;letter-spacing:.04em;font-size:.72rem;color:var(--slate);text-transform:uppercase}
+  .chart-meta a{text-decoration:none;border-bottom:1px solid var(--paper-line)}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 24px 70px}
+  .pretitle,.activity-label{font-weight:600;letter-spacing:.08em;font-size:.72rem;text-transform:uppercase;color:var(--sage-dark);margin:6px 0 2px}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.08;margin:0}
+  .lead{margin:12px 0 0}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding:0;list-style:none}
+  .steps a{display:inline-block;text-decoration:none;font-weight:600;font-size:.8rem;background:#fff;border:1px solid var(--paper-line);border-radius:999px;padding:6px 14px}
+  .steps a:hover{border-color:var(--sage-dark)}
+  .activity-section{margin-top:44px;padding-top:32px;border-top:1px solid var(--paper-line)}
+  .activity-title{font-family:'Fraunces',serif;font-weight:600;font-size:1.4rem;margin:0 0 12px}
+  .directions,.note{font-size:.9rem;color:var(--slate);background:var(--paper);border-left:3px solid var(--sage);padding:10px 14px;border-radius:4px;margin:0 0 18px}
+  .directions b{color:var(--ink)}
+  .card{background:var(--card-bg);border:1px solid var(--paper-line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+  .card h3{font-family:'Fraunces',serif;font-size:1.08rem;margin:0 0 8px}
+  .card p{font-size:.95rem;margin:0 0 6px}
+  .topics{columns:2;column-gap:24px;margin:8px 0 0;padding-left:22px;font-size:.93rem}
+  .topics li{margin-bottom:3px;break-inside:avoid}
+  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.9em;line-height:1.05;margin:0 2px}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+  .fr>span:last-child{padding:0 3px}
+  sup{font-size:.72em}
+  .video{position:relative;width:100%;aspect-ratio:16/9;background:var(--ink);border-radius:10px;overflow:hidden;margin-bottom:16px}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  textarea{width:100%;min-height:150px;font-family:inherit;font-size:.93rem;border:1px solid var(--paper-line);border-radius:8px;padding:10px 12px;margin-top:8px;resize:vertical;color:var(--ink)}
+  .toolbar{position:sticky;top:0;z-index:5;background:rgba(225,235,246,.96);padding:10px 0;margin:0 0 6px;border-bottom:1px solid var(--paper-line);display:flex;gap:14px;align-items:center}
+  .progress-shell{flex:1;height:10px;background:var(--paper-line);border-radius:999px;overflow:hidden}
+  .progress{height:100%;width:0;background:var(--sage);transition:width .25s}
+  .score{font-weight:600;font-size:.85rem;white-space:nowrap}
+  .topic-head{font-family:'Fraunces',serif;font-weight:600;font-size:1.12rem;margin:30px 0 4px;display:flex;gap:10px;align-items:center}
+  .topic-head .tag{font-family:'Work Sans',sans-serif;font-size:.66rem;font-weight:600;letter-spacing:.06em;background:var(--ink);color:#fff;border-radius:999px;padding:3px 9px}
+  .question{background:var(--card-bg);border:1px solid var(--paper-line);border-radius:10px;padding:18px 20px;margin:12px 0}
+  .qnum{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-weight:600;font-size:.85rem;margin-right:8px;flex-shrink:0}
+  .qtext{font-size:1rem;display:flex;align-items:flex-start}
+  .qtext>span:last-child{padding-top:3px}
+  fieldset{border:0;padding:0;margin:12px 0 0;min-width:0}
+  label.choice{display:block;border:1px solid var(--paper-line);border-radius:8px;padding:9px 12px;margin:8px 0;cursor:pointer;font-size:.95rem;background:#fff}
+  label.choice:hover{background:var(--paper)}
+  label.choice input{margin-right:8px}
+  label.choice.right{background:var(--good-bg);border-color:#8cc7a3}
+  label.choice.wrong{background:var(--bad-bg);border-color:#e3a497}
+  .locked label.choice{cursor:default}
+  .locked label.choice:hover{background:#fff}
+  .locked label.choice.right:hover{background:var(--good-bg)}
+  .locked label.choice.wrong:hover{background:var(--bad-bg)}
+  button{font-family:inherit;border:0;border-radius:8px;padding:10px 18px;font-weight:600;font-size:.85rem;cursor:pointer}
+  .check{background:var(--ink);color:#fff;margin-top:10px}
+  .check:hover{background:#1b4268}
+  .check:disabled{display:none}
+  .secondary{background:#fff;color:var(--ink);border:1px solid var(--paper-line)}
+  .feedback{display:none;margin-top:14px;padding:12px 15px;border-radius:8px;font-size:.93rem}
+  .feedback.good{display:block;background:var(--good-bg);border:1px solid #b5dcc4}
+  .feedback.bad{display:block;background:var(--bad-bg);border:1px solid #efc2ba}
+  .feedback .result{font-weight:600}
+  .feedback.good .result{color:var(--good)}
+  .feedback.bad .result{color:var(--bad)}
+  .feedback h4{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin:10px 0 2px}
+  .feedback p{margin:0}
+  .msg{display:none;margin-top:10px;font-size:.85rem;color:var(--coral);font-weight:600}
+  .footer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .footer-actions .check{margin-top:0}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--paper-line);font-size:.9rem;margin-top:12px}
+  th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--paper-line)}
+  th{background:var(--ink);color:#fff;font-weight:600;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+  td.low{color:var(--bad);font-weight:600}
+  #summary{margin-top:16px}
+  #summary .big{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600}
+  footer{max-width:760px;margin:0 auto;padding:24px 24px 40px;font-weight:600;font-size:.7rem;color:var(--slate);border-top:1px solid var(--paper-line)}
+  @media (max-width:560px){.topics{columns:1}}
+</style>
+</head>
+<body>
+<div class="chart-meta"><a href="gre.html">← GRE Preparation</a><span>UDC · School of Education</span></div>
+<div class="wrap">
+  <p class="pretitle">GRE · Quantitative Reasoning · Lesson 1</p>
+  <h1>Fractions Review</h1>
+  <p class="lead">Fractions are the foundation for ratios, percents, probability, and algebra on the GRE. Learn the ten key ideas from the video, then show what you learned with 30 practice questions that grade themselves.</p>
+  <ul class="steps">
+    <li><a href="#learn">Part 1 · Learning</a></li>
+    <li><a href="#practice">Part 2 · Practice</a></li>
+  </ul>
+
+  <!-- PART 1 -->
+  <div class="activity-section" id="learn">
+    <p class="activity-label">Part 1</p>
+    <h2 class="activity-title">Learning</h2>
+    <p class="directions"><b>Instructions:</b> Watch the video several times, take notes when appropriate, then do the exercises in Part 2 to demonstrate your learning.</p>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/8XmhGjgsiVc?si=NYn_m6xVYtt1aA6t" title="Fractions review video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="card">
+      <h3>Note-taking guide</h3>
+      <p>The video covers ten topics, and Part 2 follows the same order. For each topic, write the rule in your own words and one example. You can write in English or your first language.</p>
+      <ol class="topics">
+        <li>Understanding fractions</li>
+        <li>Reducing fractions</li>
+        <li>Multiplying fractions</li>
+        <li>Dividing fractions</li>
+        <li>Adding and subtracting fractions</li>
+        <li>Proper, improper, and mixed fractions</li>
+        <li>Fractions and percentages</li>
+        <li>Equations involving fractions</li>
+        <li>Rational exponents</li>
+        <li>Rationalizing the denominator</li>
+      </ol>
+      <textarea id="notes" aria-label="My notes" placeholder="My notes…"></textarea>
+      <div class="footer-actions" style="margin-top:10px">
+        <button class="secondary" type="button" id="saveNotes">Download my notes</button>
+      </div>
+      <p class="note" style="margin:12px 0 0">Notes typed here disappear when you leave the page. Click <b>Download my notes</b> to save a copy, or copy them into your notebook.</p>
+    </div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="activity-section" id="practice">
+    <p class="activity-label">Part 2</p>
+    <h2 class="activity-title">Practice: Demonstrate Your Learning</h2>
+    <p class="directions"><b>Instructions:</b> Choose one answer (A–D) for each question, then click <b>Check answer</b>. Work on paper first. Each question is worth 1 point, and you get <b>one attempt</b> per question, so check your work before you click. If your answer is wrong, read the explanation carefully: it shows why your choice is not right and how to solve the problem step by step.</p>
+    <div class="toolbar"><div class="progress-shell"><div class="progress" id="progress"></div></div><div class="score" id="score">0 / 30 answered</div></div>
+    <div id="questions"></div>
+    <div class="footer-actions">
+      <button class="check" type="button" id="showSummary">See my results</button>
+      <button class="secondary" type="button" id="resetAll">Start over</button>
+    </div>
+    <div id="summary" aria-live="polite"></div>
+  </div>
+
+  <a href="gre.html" style="display:inline-block;margin-top:30px;font-weight:600;font-size:.8rem;color:var(--sage-dark);text-decoration:none;border-bottom:1px solid var(--paper-line);padding-bottom:2px;">← Back to GRE Preparation</a>
+</div>
+<footer>The Language Clinic — teaching materials built for language learners</footer>
+
+<script>
+(function(){
+  /* {top/bottom} becomes a stacked fraction */
+  function F(s){ return s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>'); }
+
+  var TOPICS = ['Understanding Fractions','Reducing Fractions','Multiplying Fractions','Dividing Fractions','Adding and Subtracting Fractions','Proper, Improper, and Mixed Fractions','Fractions and Percentages','Equations Involving Fractions','Rational Exponents','Rationalizing the Denominator'];
+
+  /* t = topic index; o = options; a = correct index; key = worked solution; why = explanation for each wrong option */
+  var Q = [
+    {t:0,q:'A rectangle is divided into 8 equal parts. Five parts are shaded. What fraction of the rectangle is shaded?',o:['{5/8}','{8/5}','{3/8}','{5/3}'],a:0,
+     key:'The whole has 8 equal parts, so the denominator is 8. Five parts are shaded, so the numerator is 5. The shaded fraction is {5/8}.',
+     why:{1:'This fraction is upside down. The parts you count (shaded) go on top; the total number of parts goes on the bottom.',2:'{3/8} is the <em>unshaded</em> part (8 − 5 = 3). The question asks about the shaded part.',3:'{5/3} compares shaded parts to unshaded parts. A fraction of a whole always uses the total number of parts (8) as the denominator.'}},
+    {t:0,q:'A circle is divided into 12 equal slices. Seven slices are unshaded. What fraction of the circle is shaded?',o:['{7/12}','{12/5}','{5/12}','{5/7}'],a:2,
+     key:'There are 12 slices in total. 7 are unshaded, so 12 − 7 = 5 are shaded. The shaded fraction is {5/12}.',
+     why:{0:'{7/12} is the <em>unshaded</em> part. Read carefully: the question gives the unshaded slices but asks for the shaded ones.',1:'This fraction is upside down: the total (12) must be the denominator.',3:'{5/7} compares shaded slices to unshaded slices. The denominator must be all 12 slices.'}},
+    {t:0,q:'In the fraction {9/14}, what does the denominator 14 represent?',o:['The number of selected parts','The number of equal parts in the whole','The number of unselected parts','The amount by which 9 exceeds 14'],a:1,
+     key:'The denominator (bottom number) tells how many equal parts the whole is divided into: 14. The numerator (top number) tells how many of those parts are selected: 9.',
+     why:{0:'The selected parts are shown by the <em>numerator</em> (9), not the denominator.',2:'The unselected parts would be 14 − 9 = 5. Neither number in the fraction shows this directly.',3:'A fraction does not show a difference between two numbers. Also, 9 is smaller than 14, so 9 does not exceed 14.'}},
+    {t:1,q:'Reduce {18/30} to lowest terms.',o:['{9/15}','{3/5}','{6/10}','{2/3}'],a:1,
+     key:'The greatest common factor (GCF) of 18 and 30 is 6. Divide both by 6: 18 ÷ 6 = 3 and 30 ÷ 6 = 5, so {18/30} = {3/5}. Check: 3 and 5 share no common factor except 1.',
+     why:{0:'{9/15} is equivalent, but it is not in lowest terms: 9 and 15 still share the factor 3.',2:'{6/10} is equivalent, but it is not in lowest terms: 6 and 10 still share the factor 2.',3:'{2/3} = {20/30}, not {18/30}. Remember to divide the top and bottom by the <em>same</em> number.'}},
+    {t:1,q:'Reduce {42/56} to lowest terms.',o:['{3/4}','{6/8}','{7/8}','{2/3}'],a:0,
+     key:'The GCF of 42 and 56 is 14: 42 ÷ 14 = 3 and 56 ÷ 14 = 4, so the answer is {3/4}. You can also reduce in steps: divide by 7 to get {6/8}, then by 2 to get {3/4}.',
+     why:{1:'{6/8} is equivalent, but 6 and 8 still share the factor 2. Keep reducing.',2:'You may have divided 42 by 6 and 56 by 7. You must divide the numerator and denominator by the <em>same</em> number.',3:'{2/3} ≈ 0.667, but {42/56} = 0.75. These fractions are not equal.'}},
+    {t:1,q:'Using prime factorization or the greatest common factor, simplify {45/75}.',o:['{9/15}','{5/8}','{3/5}','{2/5}'],a:2,
+     key:'Write each number as a product of primes: 45 = 3 × 3 × 5 and 75 = 3 × 5 × 5. Cancel one 3 and one 5 from the top and bottom (this is the GCF, 15). What remains is {3/5}.',
+     why:{0:'{9/15} is only divided by 5. 9 and 15 still share the factor 3, so it is not in lowest terms.',1:'{5/8} = 0.625, but {45/75} = 0.6. These are not equivalent fractions.',3:'Check by multiplying back: {2/5} = {30/75}, not {45/75}.'}},
+    {t:2,q:'Calculate {2/3} × {3/8}. Express the result in lowest terms.',o:['{6/11}','{1/4}','{5/24}','{1/8}'],a:1,
+     key:'Multiply the numerators and multiply the denominators: (2 × 3)/(3 × 8) = {6/24} = {1/4}. Faster: cancel the 3s first to get {2/8}, then reduce to {1/4}.',
+     why:{0:'You multiplied the numerators but <em>added</em> the denominators (3 + 8 = 11). When multiplying fractions, multiply both: 3 × 8 = 24.',2:'You <em>added</em> the numerators (2 + 3 = 5). When multiplying, multiply the numerators: 2 × 3 = 6.',3:'After cancelling the 3s you get {2/8}, which reduces to {1/4}, not {1/8}. Make sure you keep the numerator 2.'}},
+    {t:2,q:'Calculate {5/12} × {8/15}. Express the result in lowest terms.',o:['{2/9}','{40/27}','{1/3}','{4/9}'],a:0,
+     key:'Cross-cancel before multiplying: 5 and 15 become 1 and 3; 8 and 12 become 2 and 3. Then (1 × 2)/(3 × 3) = {2/9}. Check: 5 × 8 = 40 and 12 × 15 = 180, and {40/180} = {2/9}.',
+     why:{1:'This answer is greater than 1, but multiplying two fractions that are each less than 1 always gives an answer smaller than both. The denominator should be 12 × 15 = 180.',2:'You may have cancelled 5 and 15 (giving {1/3}) and then forgotten to multiply by the second fraction, which reduces to {2/3}.',3:'Check your cancelling of 8 and 12: both divide by 4, giving 2 and 3 (not 4 and 3).'}},
+    {t:2,q:'Calculate {7/10} × 5. Express the result as an improper fraction in lowest terms.',o:['{7/2}','{35/50}','{12/10}','{5/14}'],a:0,
+     key:'Write 5 as {5/1}. Then (7 × 5)/(10 × 1) = {35/10} = {7/2}. Faster: cancel 5 and 10 first (1 and 2) to get {7/2} directly.',
+     why:{1:'You multiplied both the numerator and the denominator by 5. A whole number is {5/1}, so the denominator is multiplied by 1, not by 5. ({35/50} is just {7/10} again.)',2:'You <em>added</em> 7 + 5. This is a multiplication problem.',3:'This looks like the numbers were flipped and treated as a division. Write 5 as {5/1} and multiply straight across.'}},
+    {t:3,q:'Calculate {3/5} ÷ {9/10}. Express the result in lowest terms.',o:['{27/50}','{2/3}','{3/2}','{1/6}'],a:1,
+     key:'Keep, change, flip: keep {3/5}, change ÷ to ×, and flip {9/10} to {10/9}. Then {3/5} × {10/9} = {30/45} = {2/3}. Faster: cancel 3 and 9 (1 and 3) and 10 and 5 (2 and 1) to get {2/3}.',
+     why:{0:'You multiplied straight across without flipping the second fraction. To divide, multiply by the reciprocal of the <em>second</em> fraction.',2:'You flipped the <em>first</em> fraction instead of the second. Only the divisor (the fraction after ÷) is flipped.',3:'This comes from a cancelling error. Redo it carefully: {3/5} × {10/9}.'}},
+    {t:3,q:'Calculate {4/7} ÷ {2/3}. Express the result in lowest terms.',o:['{8/21}','{6/7}','{7/6}','{2/7}'],a:1,
+     key:'Keep, change, flip: {4/7} × {3/2} = {12/14} = {6/7}. Or cancel 4 and 2 first: {2/7} × {3/1} = {6/7}.',
+     why:{0:'You multiplied without flipping. {8/21} is {4/7} <em>times</em> {2/3}, not divided by it.',2:'This is the reciprocal of the correct answer: you flipped the first fraction instead of the second.',3:'You divided the numerators (4 ÷ 2 = 2) but not the denominators. Use keep, change, flip instead.'}},
+    {t:3,q:'Calculate {5/9} ÷ 5. Express the result in lowest terms.',o:['{25/9}','{1/9}','{9/25}','{5/14}'],a:1,
+     key:'Write 5 as {5/1} and flip it to {1/5}. Then {5/9} × {1/5} = {5/45} = {1/9}. Sense check: dividing by 5 must make the number smaller.',
+     why:{0:'You multiplied by 5 instead of dividing. Dividing by 5 is the same as multiplying by {1/5}.',2:'You flipped the first fraction. Keep {5/9} as it is and flip only the 5 (to {1/5}).',3:'You added 9 + 5 in the denominator. Division of fractions never involves adding.'}},
+    {t:4,q:'Calculate {3/11} + {5/11}.',o:['{8/22}','{2/11}','{8/11}','{15/11}'],a:2,
+     key:'The denominators are already the same, so add the numerators and keep the denominator: (3 + 5)/11 = {8/11}.',
+     why:{0:'You added the denominators too. The size of each part (elevenths) does not change when you add; only the number of parts changes. ({8/22} is actually smaller than {8/11}.)',1:'You subtracted (5 − 3). This is an addition problem.',3:'You multiplied the numerators (3 × 5). For addition, add them.'}},
+    {t:4,q:'Calculate {7/8} − {1/4}. Express the result in lowest terms.',o:['{6/4}','{5/8}','{3/4}','{1/2}'],a:1,
+     key:'The least common denominator of 8 and 4 is 8. Convert {1/4} to {2/8}. Then {7/8} − {2/8} = {5/8}.',
+     why:{0:'You subtracted the numerators (7 − 1) and the denominators (8 − 4). You need a common denominator first, and the denominator does not get subtracted.',2:'You may have changed {1/4} into {1/8}. Correctly, {1/4} = {2/8}, so {7/8} − {2/8} = {5/8}.',3:'{1/2} = {4/8}. That would be {7/8} − {3/8}. Check how you converted {1/4}.'}},
+    {t:4,q:'Calculate 3 + {2/5}. Express the result as an improper fraction.',o:['{5/5}','{13/5}','{17/5}','{5/3}'],a:2,
+     key:'Write 3 with a denominator of 5: 3 = {15/5}. Then {15/5} + {2/5} = {17/5}. Check: {17/5} = 3{2/5}.',
+     why:{0:'You added 3 + 2 on top. But 3 means three wholes, which is {15/5}, not {3/5}.',1:'{13/5} = 2{3/5}, which is less than 3. The answer must be more than 3. Check: 3 × 5 = 15, not 13.',3:'You added 3 + 2 and placed the whole number in the denominator. Rewrite 3 as {15/5} first.'}},
+    {t:5,q:'Which of the following is a proper fraction?',o:['{11/9}','{7/7}','{4/9}','{13/6}'],a:2,
+     key:'A proper fraction has a numerator <em>smaller</em> than its denominator, so its value is less than 1. Only {4/9} fits (4 &lt; 9).',
+     why:{0:'The numerator (11) is larger than the denominator (9), so {11/9} is improper. It is greater than 1.',1:'{7/7} equals exactly 1. A proper fraction must be <em>less</em> than 1, so the numerator must be smaller than the denominator.',3:'The numerator (13) is larger than the denominator (6), so {13/6} is improper.'}},
+    {t:5,q:'Convert 3{2/7} to an improper fraction.',o:['{5/7}','{21/9}','{23/7}','{17/7}'],a:2,
+     key:'Multiply the whole number by the denominator and add the numerator: (3 × 7 + 2)/7 = {23/7}. The denominator stays 7.',
+     why:{0:'You added 3 + 2. The 3 is three <em>wholes</em>, which equals {21/7}, so you need 21 + 2.',1:'You multiplied 3 × 7 correctly but changed the denominator to 7 + 2. The denominator always stays the same (7).',3:'{17/7} = 2{3/7}, which is less than 3. Check your arithmetic: 3 × 7 = 21, and 21 + 2 = 23.'}},
+    {t:5,q:'Convert {17/5} to a mixed number.',o:['2{3/5}','3{2/5}','3{1/5}','4{1/5}'],a:1,
+     key:'Divide: 17 ÷ 5 = 3 with a remainder of 2. The quotient (3) is the whole number and the remainder (2) goes over 5: 3{2/5}. Check: 3 × 5 + 2 = 17.',
+     why:{0:'2{3/5} = {13/5}. Five goes into 17 three times (15), not twice.',2:'3{1/5} = {16/5}. The remainder of 17 ÷ 5 is 17 − 15 = 2, not 1.',3:'4{1/5} = {21/5}. Five goes into 17 three times, not four (4 × 5 = 20 is too big).'}},
+    {t:6,q:'Write 60% as a fraction in lowest terms.',o:['{6/100}','{3/5}','{2/3}','{6/5}'],a:1,
+     key:'Percent means "out of 100": 60% = {60/100}. Divide the top and bottom by 20 to get {3/5}. Check: {3/5} = 0.6 = 60%.',
+     why:{0:'{6/100} is 6%, not 60%. 60% means 60 out of 100.',2:'{2/3} ≈ 66.7%, not 60%.',3:'{6/5} = 120%, more than the whole. 60% is less than 1, so the numerator must be smaller than the denominator.'}},
+    {t:6,q:'Convert {7/20} to a percentage.',o:['7%','20%','35%','70%'],a:2,
+     key:'Make the denominator 100 by multiplying the top and bottom by 5: {7/20} = {35/100} = 35%. Or divide: 7 ÷ 20 = 0.35 = 35%.',
+     why:{0:'7% would be {7/100}. Here the denominator is 20, not 100.',1:'You used the denominator as the percentage. Convert the whole fraction to "out of 100."',3:'70% = {7/10}. You may have multiplied by 10 instead of 5. To change 20 into 100, multiply by 5.'}},
+    {t:6,q:'Convert {3/8} to a percentage.',o:['24%','37.5%','38%','62.5%'],a:1,
+     key:'Divide 3 by 8: 0.375. Multiply by 100: 37.5%. Useful benchmark: {1/8} = 12.5%, so {3/8} = 3 × 12.5% = 37.5%.',
+     why:{0:'You multiplied 3 × 8. To convert, divide the numerator by the denominator.',2:'38% is rounded. {3/8} converts exactly to 37.5%, and that exact value is an answer choice.',3:'62.5% = {5/8}, the <em>remaining</em> part (1 − {3/8}).'}},
+    {t:7,q:'Solve for x: {x/4} = {x − 3/7}',o:['−4','−7','4','7'],a:0,
+     key:'Cross-multiply: 7x = 4(x − 3). Distribute: 7x = 4x − 12. Subtract 4x from both sides: 3x = −12, so x = −4. Check: {−4/4} = −1 and {−4 − 3/7} = {−7/7} = −1 ✓.',
+     why:{1:'Check it: {−7/4} = −1.75, but {−10/7} ≈ −1.43. Not equal. Remember to distribute the 4 to both x and −3.',2:'Sign error. From 3x = −12 the answer is negative. Check x = 4: {4/4} = 1 but {1/7} ≠ 1.',3:'Check it: {7/4} = 1.75 but {4/7} ≈ 0.57. Not equal.'}},
+    {t:7,q:'Solve for x: {x/3} + {1/6} = {5/6}',o:['1','2','3','4'],a:1,
+     key:'Multiply <em>every</em> term by the least common denominator, 6: 2x + 1 = 5. Subtract 1: 2x = 4, so x = 2. Check: {2/3} + {1/6} = {4/6} + {1/6} = {5/6} ✓.',
+     why:{0:'Check it: {1/3} + {1/6} = {2/6} + {1/6} = {3/6} = {1/2}, not {5/6}.',2:'Check it: {3/3} + {1/6} = 1{1/6}, not {5/6}. When you multiply by 6, {x/3} becomes 2x (not x).',3:'Check it: {4/3} + {1/6} = {9/6}, not {5/6}. Make sure you multiply every term by 6, including {1/6} and {5/6}.'}},
+    {t:7,q:'Solve for x: {x + 2/5} = {x − 1/3}',o:['−{11/2}','{11/2}','−{1/2}','{1/2}'],a:1,
+     key:'Cross-multiply: 3(x + 2) = 5(x − 1). Distribute: 3x + 6 = 5x − 5. Subtract 3x and add 5 to both sides: 11 = 2x, so x = {11/2}. Check: (5.5 + 2)/5 = 1.5 and (5.5 − 1)/3 = 1.5 ✓.',
+     why:{0:'Sign error. From 3x + 6 = 5x − 5, move the x terms to the right and the numbers to the left: 6 + 5 = 5x − 3x, so 11 = 2x (positive).',2:'Check your distribution: 3(x + 2) = 3x + 6 and 5(x − 1) = 5x − 5. Both terms inside each parenthesis must be multiplied.',3:'Check your distribution: 3(x + 2) = 3x + 6 and 5(x − 1) = 5x − 5. Then 11 = 2x, not 1 = 2x.'}},
+    {t:8,q:'Evaluate 27<sup>2/3</sup>.',o:['3','6','9','18'],a:2,
+     key:'In a rational exponent, the denominator is the root and the numerator is the power. The denominator 3 means cube root: ∛27 = 3. The numerator 2 means square: 3² = 9.',
+     why:{0:'3 is only the cube root. You still need to apply the numerator: square it (3² = 9).',1:'You multiplied 3 × 2. The 2 in the exponent means <em>square</em>, not multiply by 2.',3:'You multiplied 27 × {2/3}. An exponent is not multiplication by the base.'}},
+    {t:8,q:'Evaluate ({16/81})<sup>1/4</sup>.',o:['{4/9}','{2/3}','{8/9}','{1/2}'],a:1,
+     key:'The exponent {1/4} means fourth root. Take the fourth root of the numerator and the denominator separately: 2<sup>4</sup> = 16 and 3<sup>4</sup> = 81, so the answer is {2/3}.',
+     why:{0:'{4/9} is the <em>square</em> root (4² = 16, 9² = 81). The exponent {1/4} means fourth root.',2:'You halved the numerator (16 ÷ 2 = 8). A root is not division. Find the number that, multiplied by itself 4 times, gives 16.',3:'The fourth root of 16 is 2, but the fourth root of 81 is 3, not 4 (4<sup>4</sup> = 256).'}},
+    {t:8,q:'Rewrite the fifth root of y³ using a rational exponent.',o:['y<sup>5/3</sup>','y<sup>3/5</sup>','y<sup>1/15</sup>','y<sup>15</sup>'],a:1,
+     key:'Rule: the n-th root of y<sup>m</sup> = y<sup>m/n</sup>. The power (3) goes on top and the root (5) goes on the bottom: y<sup>3/5</sup>.',
+     why:{0:'This is upside down. The root index (5) belongs in the <em>denominator</em> of the exponent.',2:'The power 3 should stay in the numerator. {1/15} would mean the 15th root of y.',3:'You multiplied 5 × 3. A root makes the exponent a fraction, not a larger whole number.'}},
+    {t:9,q:'Rationalize the denominator of {4/√3}.',o:['{4√3/3}','4√3','{√3/4}','{4/3}'],a:0,
+     key:'Multiply the top and bottom by √3 (this is multiplying by 1): {4 × √3/√3 × √3} = {4√3/3}, because √3 × √3 = 3.',
+     why:{1:'You multiplied only the numerator by √3. You must multiply the top <em>and</em> bottom, or the value changes.',2:'This flips the fraction upside down, which changes its value.',3:'You changed the denominator to 3 but did not multiply the numerator by √3 as well.'}},
+    {t:9,q:'Rationalize the denominator of {5/√7 + 2}.',o:['{5(√7 + 2)/3}','{5(√7 − 2)/3}','{5(√7 − 2)/11}','5√7 − 2'],a:1,
+     key:'Multiply the top and bottom by the conjugate (√7 − 2). Bottom: (√7 + 2)(√7 − 2) = (√7)² − 2² = 7 − 4 = 3. Top: 5(√7 − 2). Answer: {5(√7 − 2)/3}.',
+     why:{0:'You multiplied by (√7 + 2). The conjugate <em>changes the sign</em> in the middle: the conjugate of √7 + 2 is √7 − 2.',2:'The denominator is a difference of squares: (√7)² − 2² = 7 − 4 = 3, not 7 + 4 = 11.',3:'The denominator (3) disappeared, and the 5 was not multiplied by the 2. Keep the whole fraction.'}},
+    {t:9,q:'Rationalize the denominator of {2/√5 − 1}.',o:['{√5 + 1/2}','{2(√5 − 1)/4}','{√5 − 1/2}','√5 + 1'],a:0,
+     key:'Multiply the top and bottom by the conjugate (√5 + 1). Bottom: (√5)² − 1² = 5 − 1 = 4. Top: 2(√5 + 1). Simplify: {2(√5 + 1)/4} = {√5 + 1/2}.',
+     why:{1:'You multiplied by (√5 − 1) instead of the conjugate (√5 + 1). Also, the answer is not simplified.',2:'The conjugate of √5 − 1 is √5 <em>+</em> 1, so the numerator should contain √5 + 1.',3:'The denominator was dropped. After multiplying by the conjugate, the denominator is 4, and {2/4} = {1/2}.'}}
+  ];
+
+  var L = 'ABCD', box = document.getElementById('questions'), last = -1;
+  Q.forEach(function(q,n){
+    var i = n+1, h = '';
+    if(q.t !== last){ last = q.t; h += '<h3 class="topic-head"><span class="tag">Topic '+(q.t+1)+'</span>'+TOPICS[q.t]+'</h3>'; }
+    h += '<div class="question" id="q'+i+'"><div class="qtext"><span class="qnum">'+i+'</span><span>'+F(q.q)+'</span></div><fieldset>';
+    q.o.forEach(function(o,k){ h += '<label class="choice"><input type="radio" name="a'+i+'" value="'+k+'">'+L[k]+'. '+F(o)+'</label>'; });
+    h += '</fieldset><button class="check" type="button" data-q="'+i+'">Check answer</button><div class="msg"></div><div class="feedback" id="fb'+i+'"></div></div>';
+    box.insertAdjacentHTML('beforeend', h);
+  });
+
+  var done = {};
+  function update(){
+    var n = Object.keys(done).length, r = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    document.getElementById('score').textContent = n+' / 30 answered · '+r+' correct';
+    document.getElementById('progress').style.width = (n/30*100)+'%';
+  }
+  function grade(i){
+    var q = Q[i-1], d = document.getElementById('q'+i), el = d.querySelector('input:checked'), m = d.querySelector('.msg');
+    if(!el){ m.textContent = 'Select an answer first.'; m.style.display = 'block'; return; }
+    m.style.display = 'none';
+    var pick = +el.value, ok = pick === q.a, labels = d.querySelectorAll('label.choice'), fb = document.getElementById('fb'+i);
+    d.querySelectorAll('input').forEach(function(x){ x.disabled = true; });
+    d.classList.add('locked'); d.querySelector('button.check').disabled = true;
+    labels[q.a].classList.add('right');
+    if(ok){
+      fb.className = 'feedback good';
+      fb.innerHTML = '<div class="result">Correct! ✓</div><h4>Solution</h4><p>'+F(q.key)+'</p>';
+    } else {
+      labels[pick].classList.add('wrong');
+      fb.className = 'feedback bad';
+      fb.innerHTML = '<div class="result">Not quite. The correct answer is '+L[q.a]+'.</div>'+
+        '<h4>Why '+L[pick]+' is not correct</h4><p>'+F(q.why[pick])+'</p>'+
+        '<h4>Step-by-step solution</h4><p>'+F(q.key)+'</p>'+
+        '<h4>Review</h4><p>Rewatch the part of the video on <b>Topic '+(q.t+1)+': '+TOPICS[q.t]+'</b>, then add this rule to your notes.</p>';
+    }
+    done[i] = ok; update();
+  }
+  box.addEventListener('click', function(e){ var b = e.target.closest('button[data-q]'); if(b) grade(+b.dataset.q); });
+
+  document.getElementById('showSummary').addEventListener('click', function(){
+    var s = document.getElementById('summary'), n = Object.keys(done).length;
+    if(!n){ s.innerHTML = '<p class="note">Answer at least one question first.</p>'; return; }
+    var r = Object.keys(done).filter(function(k){ return done[k]; }).length, pct = Math.round(r/n*100);
+    var rows = '', weak = [];
+    TOPICS.forEach(function(t,ti){
+      var tot = 0, cor = 0;
+      Q.forEach(function(q,qi){ if(q.t === ti && (qi+1) in done){ tot++; if(done[qi+1]) cor++; } });
+      if(!tot) return;
+      var low = cor < tot;
+      if(low) weak.push(ti+1);
+      rows += '<tr><td>'+(ti+1)+'. '+t+'</td><td'+(low?' class="low"':'')+'>'+cor+' / '+tot+'</td></tr>';
+    });
+    var msg = n < 30 ? 'You have answered '+n+' of 30 questions. Finish the rest for a complete picture.' :
+      (pct >= 90 ? 'Excellent work. You have mastered this lesson.' : pct >= 70 ? 'Good work. Review the topics marked in red, then try those questions again.' : 'Rewatch the video for the topics marked in red, update your notes, then click Start over and try again.');
+    s.innerHTML = '<div class="card"><div class="big">Score: '+r+' / '+n+' ('+pct+'%)</div><p style="margin-top:6px">'+msg+'</p>'+
+      '<table><tr><th>Topic</th><th>Correct</th></tr>'+rows+'</table>'+
+      (weak.length ? '<p style="margin-top:12px"><b>Topics to review:</b> '+weak.join(', ')+'</p>' : '')+'</div>';
+  });
+
+  document.getElementById('resetAll').addEventListener('click', function(){
+    done = {};
+    document.querySelectorAll('#questions .question').forEach(function(d){
+      d.classList.remove('locked');
+      d.querySelectorAll('input').forEach(function(x){ x.checked = false; x.disabled = false; });
+      d.querySelectorAll('label.choice').forEach(function(l){ l.classList.remove('right','wrong'); });
+      d.querySelector('button.check').disabled = false;
+      var fb = d.querySelector('.feedback'); fb.className = 'feedback'; fb.innerHTML = '';
+      d.querySelector('.msg').style.display = 'none';
+    });
+    document.getElementById('summary').innerHTML = '';
+    update(); document.getElementById('practice').scrollIntoView({behavior:'smooth'});
+  });
+
+  document.getElementById('saveNotes').addEventListener('click', function(){
+    var t = document.getElementById('notes').value;
+    var blob = new Blob(['GRE Quant Lesson 1: Fractions Review — My Notes\n\n'+t], {type:'text/plain'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'fractions-notes.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
+</body>
+</html>

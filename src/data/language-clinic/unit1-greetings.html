@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Language Clinic — Lesson 1: Greetings and Saying Goodbye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0F2A44; --sage: #F2A93B; --sage-dark: #C97F16;
+    --paper: #E1EBF6; --paper-line: #B9D0E8; --coral: #b6432f; --slate: #3A4E63;
+    --card-bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: 'Work Sans', -apple-system, sans-serif; line-height: 1.55;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+
+  .chart-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 760px; margin: 0 auto; padding: 18px 24px 0 24px;
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em; font-size: 0.72rem;
+    letter-spacing: 0.04em; color: var(--slate); text-transform: uppercase;
+  }
+  .chart-meta a { text-decoration: none; border-bottom: 1px solid var(--paper-line); }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 24px 70px 24px; }
+
+  .pretitle {
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin: 6px 0 2px 0;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .chart-rule {
+    border: none;
+    border-top: 1px solid var(--paper-line);
+    margin: 26px 0 30px 0;
+  }
+
+  .jump-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--paper-line);
+    margin: 0 0 30px 0;
+  }
+
+  .jump-nav-label {
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin: 0 0 8px 0;
+  }
+
+  .jump-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .jump-nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 1px solid var(--paper-line);
+    color: var(--sage-dark);
+    text-decoration: none;
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.78rem;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .jump-nav-links a:hover {
+    background: var(--sage-dark);
+    color: #fff;
+    border-color: var(--sage-dark);
+  }
+
+  .jump-nav-links a.sa-link {
+    width: auto;
+    border-radius: 999px;
+    padding: 0 12px;
+    font-size: 0.72rem;
+  }
+
+  .greeting-images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .greeting-images figure {
+    margin: 0;
+  }
+
+  .greeting-images img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--paper-line);
+    display: block;
+  }
+
+  .greeting-images figcaption {
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--slate);
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .section-label {
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin: 0 0 16px 0;
+  }
+
+  .objectives-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  .objective {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 16px;
+    align-items: start;
+    background: var(--card-bg);
+    border: 1px solid var(--paper-line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  .objective-num {
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.85rem;
+    color: var(--coral);
+    font-weight: 500;
+  }
+
+  .objective p {
+    margin: 0;
+    font-size: 0.98rem;
+  }
+
+  .ipa {
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+
+  .coming-next {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid var(--paper-line);
+    text-align: center;
+  }
+
+  .coming-next p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--sage-dark);
+    font-size: 1rem;
+    margin: 0 0 4px 0;
+  }
+
+  .coming-next span {
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.78rem;
+    color: var(--slate);
+  }
+
+  .lesson-end {
+    margin-top: 44px;
+    padding: 28px 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--paper-line);
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .lesson-end .emoji {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+  }
+
+  .lesson-end p {
+    margin: 0 0 14px 0;
+    font-size: 0.98rem;
+  }
+
+  .lesson-end .es {
+    display: block;
+    color: var(--slate);
+    font-style: italic;
+    font-size: 0.92rem;
+    margin-top: 6px;
+  }
+
+  .lesson-end .signature {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--sage-dark);
+    margin-top: 18px;
+  }
+
+  .lesson-end-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.85rem;
+    color: #fff;
+    background: var(--sage-dark);
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+  }
+
+  .lesson-end-link:hover {
+    background: var(--sage);
+  }
+
+  .unlock-box {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--paper-line);
+  }
+
+  .unlock-box label {
+    display: block;
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .unlock-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .unlock-input {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.95rem;
+    padding: 10px 14px;
+    border: 1.5px solid var(--paper-line);
+    border-radius: 8px;
+    color: var(--ink);
+    background: #fff;
+    width: 220px;
+    max-width: 100%;
+  }
+
+  .unlock-btn {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    background: var(--sage-dark);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .unlock-btn:hover {
+    background: var(--sage);
+  }
+
+  .unlock-msg {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: none;
+  }
+
+  .unlock-msg.error {
+    color: var(--coral);
+    display: block;
+  }
+
+  .unlock-msg.success {
+    color: #1e7d4d;
+    display: block;
+  }
+
+  .quiz-box {
+    background: var(--card-bg);
+    border: 1px solid var(--paper-line);
+    border-radius: 10px;
+    padding: 22px;
+  }
+
+  .quiz-progress-track {
+    background: var(--paper);
+    border-radius: 999px;
+    height: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .quiz-progress-fill {
+    background: var(--sage-dark);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .quiz-count {
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.78rem;
+    color: var(--slate);
+    margin-bottom: 14px;
+  }
+
+  .quiz-play-btn {
+    background: var(--sage-dark);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .quiz-play-btn:hover {
+    background: var(--sage);
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quiz-option {
+    text-align: left;
+    padding: 12px 16px;
+    border: 1.5px solid var(--paper-line);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: var(--sage);
+    background: var(--paper);
+  }
+
+  .quiz-option:disabled { cursor: default; }
+
+  .quiz-option.correct {
+    border-color: #1e7d4d;
+    background: #e7f5ed;
+    color: #1e7d4d;
+    font-weight: 600;
+  }
+
+  .quiz-option.incorrect {
+    border-color: var(--coral);
+    background: #fbeaea;
+    color: var(--coral);
+    font-weight: 600;
+  }
+
+  .quiz-next-btn {
+    margin-top: 18px;
+    background: var(--coral);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: none;
+  }
+
+  .quiz-result {
+    text-align: center;
+    display: none;
+  }
+
+  .quiz-result-score {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--sage-dark);
+    font-family: 'Fraunces', serif;
+    margin: 8px 0;
+  }
+
+  .quiz-restart-btn {
+    margin-top: 14px;
+    background: var(--sage-dark);
+    color: #fff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .activity-section {
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid var(--paper-line);
+    scroll-margin-top: 60px;
+  }
+
+  .activity-label {
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin: 0 0 4px 0;
+  }
+
+  .activity-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .activity-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin: 0;
+  }
+
+  .activity-instruction {
+    font-size: 1rem;
+    margin: 0 0 20px 0;
+  }
+
+  .listen-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--paper-line);
+    flex-shrink: 0;
+  }
+
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--paper-line);
+  }
+
+  .video-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .wordwall-wrap {
+    text-align: center;
+  }
+
+  .wordwall-wrap iframe {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(30, 42, 56, 0.1);
+  }
+
+  .steps-box {
+    background: var(--card-bg);
+    border: 1px solid var(--paper-line);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+
+  .steps-box ol {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .steps-box li {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+
+  .steps-box li:last-child {
+    margin-bottom: 0;
+  }
+
+  .steps-note {
+    font-size: 0.82rem;
+    color: var(--slate);
+    background: var(--paper);
+    border-left: 3px solid var(--sage);
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 16px 0 22px 0;
+  }
+
+  .steps-box li .es,
+  .activity-instruction .es,
+  .steps-note .es {
+    display: block;
+    color: var(--slate);
+    font-style: italic;
+    font-size: 0.9em;
+    margin-top: 4px;
+  }
+
+  .word-groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .word-groups.three-col {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .word-groups.four-col {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+
+  .word-group h4 {
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--slate);
+    margin: 0 0 8px 0;
+  }
+
+  .word-group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .word-group li {
+    background: var(--paper);
+    border: 1px solid var(--paper-line);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 900px) {
+    .word-groups.four-col { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 700px) {
+    .word-groups.three-col { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .word-groups { grid-template-columns: 1fr; }
+  }
+
+  .email-link {
+    display: inline-block;
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.85rem;
+    color: #fff;
+    background: var(--coral);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-top: 4px;
+  }
+
+  .email-link:hover {
+    background: #9c3a28;
+  }
+
+  .goodbye-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 20px 0;
+  }
+
+  .goodbye-list div {
+    background: var(--paper);
+    border: 1px solid var(--paper-line);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.92rem;
+  }
+
+  .goodbye-list .ipa {
+    display: block;
+    background: none;
+    padding: 0;
+    color: var(--slate);
+    font-size: 0.82rem;
+    margin-top: 2px;
+  }
+
+  .video-placeholder {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 8px;
+    border: 2px dashed var(--paper-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-placeholder span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.82rem;
+    color: var(--slate);
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  @media (max-width: 480px) {
+    .goodbye-list { grid-template-columns: 1fr; }
+  }
+
+  .back-link {
+    display: inline-block;
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.8rem;
+    color: var(--sage-dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--paper-line);
+    padding-bottom: 2px;
+    margin-top: 20px;
+  }
+
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 24px 40px 24px;
+    font-family: 'Work Sans', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.7rem;
+    color: var(--slate);
+    border-top: 1px solid var(--paper-line);
+  }
+
+  @media (max-width: 520px) {
+    .greeting-images { grid-template-columns: 1fr; }
+    .greeting-images img { height: 160px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="chart-meta">
+    <a href="novice-low.html">← Novice Low</a>
+    <span>UDC · School of Education</span>
+  </div>
+
+  <div class="wrap">
+    <p class="pretitle">Novice Low · Lesson 1</p>
+    <h1>Greetings and Saying Goodbye</h1>
+
+    <div class="greeting-images">
+      <figure>
+        <img src="greet-formal.jpg" alt="Two people shaking hands as a formal greeting">
+        <figcaption>Formal</figcaption>
+      </figure>
+      <figure>
+        <img src="greet-informal.jpg" alt="Two friends giving a high five as an informal greeting">
+        <figcaption>Informal</figcaption>
+      </figure>
+      <figure>
+        <img src="greet-goodbye.jpg" alt="A man waving goodbye">
+        <figcaption>Goodbye</figcaption>
+      </figure>
+    </div>
+
+    <hr class="chart-rule">
+
+    <p class="section-label">Learning Objectives</p>
+    <div class="objectives-list">
+      <div class="objective">
+        <span class="objective-num">01</span>
+        <p>Differentiate and say formal and informal greetings.</p>
+      </div>
+      <div class="objective">
+        <span class="objective-num">02</span>
+        <p>Identify and use a greeting according to the time of day.</p>
+      </div>
+      <div class="objective">
+        <span class="objective-num">03</span>
+        <p>Identify and say ways to say goodbye.</p>
+      </div>
+      <div class="objective">
+        <span class="objective-num">04</span>
+        <p>Recognize and produce the sounds <span class="ipa">/ʊ/</span> as in <em>good</em> and <span class="ipa">/i/</span> as in <em>meet</em>.</p>
+      </div>
+    </div>
+
+    <div class="jump-nav">
+      <p class="jump-nav-label">Jump to activity <span style="text-transform:none; font-style:italic;">· Salta a la actividad</span></p>
+      <div class="jump-nav-links">
+        <a href="#activity-1">1</a>
+        <a href="#activity-2">2</a>
+        <a href="#activity-3">3</a>
+        <a href="#activity-4">4</a>
+        <a href="#activity-5">5</a>
+        <a href="#activity-6">6</a>
+        <a href="#activity-7">7</a>
+        <a href="#activity-8">8</a>
+        <a href="#activity-9">9</a>
+        <a href="#activity-10">10</a>
+        <a href="#activity-11">11</a>
+        <a href="#activity-12">12</a>
+        <a href="#activity-13">13</a>
+        <a href="#activity-14">14</a>
+      </div>
+    </div>
+
+    <div class="activity-section" id="activity-1">
+      <p class="activity-label">Activity 1</p>
+      <div class="activity-title-row">
+        <img class="listen-icon" src="listen-icon.jpg" alt="">
+        <h2 class="activity-title">Listen and Pay Attention</h2>
+      </div>
+      <p class="activity-instruction">Listen carefully and pay attention to how these words are said. <span class="es">Escucha con atención cómo se dicen estas palabras.</span></p>
+
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/sIiNCdM8qu0?si=siPKG7cEOGOpNm0C" title="Activity 1 listening video" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="activity-section" id="activity-2">
+      <p class="activity-label">Activity 2</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Listen and Practice</h2>
+      <p class="activity-instruction">Pay attention to the way the sound <span class="ipa">/ʊ/</span> is made. Study the new vocabulary. Practice makes perfect.</p>
+
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/-9G0Me8Vt2I?si=OeoVljOkWa6Lb3Cf" title="Activity 2: the /ʊ/ sound" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="activity-section" id="activity-3">
+      <p class="activity-label">Activity 3</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Listen and Repeat</h2>
+      <p class="activity-instruction">Listen and repeat. Pay attention to whether the greeting is formal or informal.</p>
+
+      <div class="wordwall-wrap">
+        <iframe style="max-width:100%" src="https://wordwall.net/embed/b542f98fe5b7409da6f23879bd237845?themeId=68&templateId=70&fontStackId=0" width="500" height="380" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="activity-section" id="activity-4">
+      <p class="activity-label">Activity 4</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Listen and Match</h2>
+      <p class="activity-instruction">Listen to the word and match it to the image it corresponds to.</p>
+
+      <div class="wordwall-wrap">
+        <iframe style="max-width:100%" src="https://wordwall.net/embed/7f789cb4d94a4c3587d015b3d0c606de?themeId=1&templateId=3&fontStackId=0" width="500" height="380" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="activity-section" id="activity-5">
+      <p class="activity-label">Activity 5</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Watch and Learn: ChatGPT Voice</h2>
+      <p class="activity-instruction">
+        Watch the following video and learn how to use ChatGPT voice to practice the target vocabulary.
+        <span class="es">Mira el siguiente video y aprende a usar la voz de ChatGPT para practicar el vocabulario de esta lección.</span>
+      </p>
+
+      <div class="video-wrap">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/iq1BkbD4-hc?si=EaV9SO65r-ssKIsA" title="How to use ChatGPT voice" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+
+      <div class="steps-box">
+        <ol>
+          <li>
+            Open ChatGPT — either the app on your phone, or chatgpt.com in a web browser.
+            <span class="es">Abre ChatGPT, ya sea la aplicación en tu teléfono o chatgpt.com en un navegador web.</span>
+          </li>
+          <li>
+            Start a new chat.
+            <span class="es">Inicia una conversación nueva.</span>
+          </li>
+          <li>
+            Tap or click the voice icon (it looks like sound waves) to begin a voice conversation, not a typed one.
+            <span class="es">Toca o haz clic en el ícono de voz (parece ondas de sonido) para iniciar una conversación por voz, no escrita.</span>
+          </li>
+          <li>
+            Greet ChatGPT out loud, just as you would greet a real person — for example, "Hi, how are you?"
+            <span class="es">Saluda a ChatGPT en voz alta, tal como saludarías a una persona real — por ejemplo, "Hi, how are you?"</span>
+          </li>
+          <li>
+            Tell ChatGPT you want to practice pronouncing the greetings from this lesson (<em>Good morning, Good afternoon, Good evening, Hi, Hey, Hello, Howdy, Yo</em>), and ask it to listen and give you feedback on your pronunciation.
+            <span class="es">Dile a ChatGPT que quieres practicar la pronunciación de los saludos de esta lección (<em>Good morning, Good afternoon, Good evening, Hi, Hey, Hello, Howdy, Yo</em>), y pídele que escuche y te dé retroalimentación sobre tu pronunciación.</span>
+          </li>
+          <li>
+            Say each greeting out loud, one at a time, and listen carefully to ChatGPT's spoken response.
+            <span class="es">Di cada saludo en voz alta, uno a la vez, y escucha con atención la respuesta hablada de ChatGPT.</span>
+          </li>
+          <li>
+            If ChatGPT corrects your pronunciation, repeat the word or phrase until you can say it clearly and confidently.
+            <span class="es">Si ChatGPT corrige tu pronunciación, repite la palabra o frase hasta que puedas decirla con claridad y confianza.</span>
+          </li>
+          <li>
+            When you finish practicing, end the conversation politely — say goodbye to ChatGPT the same way you would to a person.
+            <span class="es">Cuando termines de practicar, termina la conversación con cortesía — despídete de ChatGPT tal como lo harías con una persona.</span>
+          </li>
+        </ol>
+      </div>
+
+      <p class="steps-note">
+        This activity works with ChatGPT's voice mode, which is available in the ChatGPT mobile app and on chatgpt.com. If you don't have a ChatGPT account yet, you'll need to create a free one before starting.
+        <span class="es">Esta actividad utiliza el modo de voz de ChatGPT, disponible en la aplicación móvil de ChatGPT y en chatgpt.com. Si aún no tienes una cuenta de ChatGPT, deberás crear una gratuita antes de comenzar.</span>
+      </p>
+    </div>
+
+    <div class="activity-section" id="activity-6">
+      <p class="activity-label">Activity 6</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Record and Submit</h2>
+      <p class="activity-instruction">
+        After practicing, record a close-up video of your mouth and face saying the greetings and vocabulary from this unit, so your professor can see exactly how you shape your mouth to produce each sound. Email the video file to your professor.
+        <span class="es">Después de practicar, graba un video de primer plano de tu boca y rostro diciendo los saludos y el vocabulario de esta unidad, para que tu profesor pueda ver exactamente cómo formas tu boca al producir cada sonido. Envía el archivo de video por correo electrónico a tu profesor.</span>
+      </p>
+
+      <div class="steps-box">
+        <ol>
+          <li>
+            Open your phone's camera app and switch it to video mode (not photo mode).
+            <span class="es">Abre la aplicación de cámara de tu teléfono y cámbiala al modo de video (no al modo de foto).</span>
+          </li>
+          <li>
+            Hold the phone close enough that your mouth and face fill most of the frame in a clear close-up shot.
+            <span class="es">Sostén el teléfono lo suficientemente cerca para que tu boca y rostro llenen la mayor parte del encuadre en una toma de primer plano clara.</span>
+          </li>
+          <li>
+            Record yourself saying the greetings and vocabulary from this unit, speaking clearly and at a natural pace.
+            <span class="es">Grábate diciendo los saludos y el vocabulario de esta unidad, hablando con claridad y a un ritmo natural.</span>
+          </li>
+          <li>
+            Stop recording and save the video.
+            <span class="es">Detén la grabación y guarda el video.</span>
+          </li>
+          <li>
+            Attach the video file to an email and send it to your professor.
+            <span class="es">Adjunta el archivo de video a un correo electrónico y envíalo a tu profesor.</span>
+          </li>
+        </ol>
+      </div>
+
+      <p class="steps-note">
+        Video files are larger than audio files and may be too big to attach directly to an email. If your email won't let you attach the video, upload it to Google Drive (or a similar service) and share the link in your email instead.
+        <span class="es">Los archivos de video son más grandes que los de audio y pueden ser demasiado pesados para adjuntar directamente a un correo. Si tu correo no te permite adjuntar el video, súbelo a Google Drive (o un servicio similar) y comparte el enlace en tu correo.</span>
+      </p>
+
+      <a class="email-link" href="mailto:dravellaneda07@gmail.com?subject=Lesson%201%20Video%20-%20Greetings">✉ dravellaneda07@gmail.com</a>
+    </div>
+
+    <div class="activity-section" id="activity-7">
+      <p class="activity-label">Activity 7</p>
+      <div class="activity-title-row">
+        <img class="listen-icon" src="listen-icon.jpg" alt="">
+        <h2 class="activity-title">Listen and Pay Attention</h2>
+      </div>
+      <p class="activity-instruction">Listen carefully and pay attention to how these words are said. <span class="es">Escucha con atención cómo se dicen estas palabras.</span></p>
+
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/BCaT_hBXmLc?si=rYhDxEL5yvYFbtb-" title="Activity 7: ways to say goodbye" allowfullscreen></iframe>
+      </div>
+
+      <div class="goodbye-list">
+        <div>Good night <span class="ipa">/ɡʊd naɪt/</span></div>
+        <div>Have a good day <span class="ipa">/hævə ɡʊd deɪ/</span></div>
+        <div>Have a good night <span class="ipa">/hævə ɡʊd naɪt/</span></div>
+        <div>See you tomorrow <span class="ipa">/siɪu təˈmɑroʊ/</span></div>
+        <div>See you later <span class="ipa">/siɪu ˈleɪtər/</span></div>
+        <div>See you soon <span class="ipa">/siɪu suːn/</span></div>
+        <div>See you in [place] <span class="ipa">/siɪu ɪn .../</span></div>
+        <div>See you <span class="ipa">/siɪu/</span></div>
+        <div>Bye bye <span class="ipa">/baɪ baɪ/</span></div>
+        <div>Night night <span class="ipa">/naɪt naɪt/</span></div>
+        <div>Goodbye <span class="ipa">/ɡʊdˈbaɪ/</span></div>
+        <div>Bye <span class="ipa">/baɪ/</span></div>
+        <div>Take care <span class="ipa">/teɪk kɛr/</span></div>
+        <div>Have a nice day <span class="ipa">/hævə naɪs deɪ/</span></div>
+      </div>
+    </div>
+
+    <div class="activity-section" id="activity-8">
+      <p class="activity-label">Activity 8</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Listen and Practice</h2>
+      <p class="activity-instruction">Pay attention to the way the sound <span class="ipa">/i/</span> is made. Study the new vocabulary. Practice makes perfect.</p>
+
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/vzDwAapy7Rc?si=7LFfORHhOZfkz7T5" title="Activity 8: the /i/ sound" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="activity-section" id="activity-9">
+      <p class="activity-label">Activity 9</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Play and Learn</h2>
+      <p class="activity-instruction">Play the flashcard game to review the ways to say goodbye from this unit.</p>
+
+      <div class="wordwall-wrap">
+        <iframe style="max-width:100%" src="https://wordwall.net/embed/070ce0b3ee254f248bf7d21dc8b01938?themeId=64&templateId=76&fontStackId=0" width="500" height="380" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="activity-section" id="activity-10">
+      <p class="activity-label">Activity 10</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Listen and Choose</h2>
+      <p class="activity-instruction">Listen to the word or phrase, then choose the option that matches what you heard.</p>
+
+      <div class="quiz-box">
+        <div id="quiz9-screen">
+          <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz9-progress"></div></div>
+          <div class="quiz-count" id="quiz9-count"></div>
+          <button class="quiz-play-btn" id="quiz9-play-btn">🔊 Play audio</button>
+          <div class="quiz-options" id="quiz9-options"></div>
+          <button class="quiz-next-btn" id="quiz9-next-btn">Next →</button>
+        </div>
+        <div class="quiz-result" id="quiz9-result">
+          <div class="quiz-count">Result</div>
+          <div class="quiz-result-score" id="quiz9-score"></div>
+          <p id="quiz9-message" style="font-family: 'Fraunces', serif; font-style: italic; color: var(--sage-dark); font-size: 1.05rem; margin: 0 0 4px 0;"></p>
+          <button class="quiz-restart-btn" id="quiz9-restart-btn">Try again</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-section" id="activity-11">
+      <p class="activity-label">Activity 11</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Listen, Reply, Verify</h2>
+      <p class="activity-instruction">
+        Listen to your professor. Reply, and verify your answer with his answer.
+        <span class="es">Escucha a tu profesor. Contesta el saludo o la despedida y verifica si lo que dijiste es correcto.</span>
+      </p>
+
+      <div class="video-wrap" style="padding-top: 40%;">
+        <iframe src="https://drive.google.com/file/d/1NMskjfUY_Jwwv8bOTKLVIhjNHP1uA3HK/preview" allow="autoplay" title="Activity 10: Listen, Reply, Verify"></iframe>
+      </div>
+    </div>
+
+    <div class="activity-section" id="activity-12">
+      <p class="activity-label">Activity 12</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Practice with ChatGPT Voice</h2>
+      <p class="activity-instruction">
+        As in Activity 5, use ChatGPT voice to practice — this time with the vocabulary you haven't practiced yet with ChatGPT: goodbyes and the sound /i/.
+        <span class="es">Como en la Actividad 5, usa la voz de ChatGPT para practicar — esta vez con el vocabulario que aún no has practicado con ChatGPT: despedidas y el sonido /i/.</span>
+      </p>
+
+      <div class="video-wrap">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/iq1BkbD4-hc?si=EaV9SO65r-ssKIsA" title="How to use ChatGPT voice" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+
+      <div class="steps-box">
+        <ol>
+          <li>
+            Open ChatGPT — either the app on your phone, or chatgpt.com in a web browser.
+            <span class="es">Abre ChatGPT, ya sea la aplicación en tu teléfono o chatgpt.com en un navegador web.</span>
+          </li>
+          <li>
+            Start a new chat.
+            <span class="es">Inicia una conversación nueva.</span>
+          </li>
+          <li>
+            Tap or click the voice icon (it looks like sound waves) to begin a voice conversation, not a typed one.
+            <span class="es">Toca o haz clic en el ícono de voz (parece ondas de sonido) para iniciar una conversación por voz, no escrita.</span>
+          </li>
+          <li>
+            Greet ChatGPT out loud, just as you would greet a real person.
+            <span class="es">Saluda a ChatGPT en voz alta, tal como saludarías a una persona real.</span>
+          </li>
+          <li>
+            Tell ChatGPT you want to practice pronouncing the goodbyes and /i/ vocabulary from this lesson, and ask it to listen and give you feedback on your pronunciation.
+            <span class="es">Dile a ChatGPT que quieres practicar la pronunciación de las despedidas y el vocabulario de /i/ de esta lección, y pídele que escuche y te dé retroalimentación sobre tu pronunciación.</span>
+          </li>
+          <li>
+            Say each word or phrase out loud, one category at a time, and listen carefully to ChatGPT's spoken response.
+            <span class="es">Di cada palabra o frase en voz alta, una categoría a la vez, y escucha con atención la respuesta hablada de ChatGPT.</span>
+          </li>
+          <li>
+            If ChatGPT corrects your pronunciation, repeat the word or phrase until you can say it clearly and confidently.
+            <span class="es">Si ChatGPT corrige tu pronunciación, repite la palabra o frase hasta que puedas decirla con claridad y confianza.</span>
+          </li>
+          <li>
+            When you finish practicing, end the conversation politely — say goodbye to ChatGPT the same way you would to a person.
+            <span class="es">Cuando termines de practicar, termina la conversación con cortesía — despídete de ChatGPT tal como lo harías con una persona.</span>
+          </li>
+        </ol>
+      </div>
+
+      <p class="steps-note">
+        This activity works with ChatGPT's voice mode, which is available in the ChatGPT mobile app and on chatgpt.com. If you don't have a ChatGPT account yet, you'll need to create a free one before starting.
+        <span class="es">Esta actividad utiliza el modo de voz de ChatGPT, disponible en la aplicación móvil de ChatGPT y en chatgpt.com. Si aún no tienes una cuenta de ChatGPT, deberás crear una gratuita antes de comenzar.</span>
+      </p>
+
+      <div class="word-groups">
+        <div class="word-group">
+          <h4>Goodbyes</h4>
+          <ul>
+            <li>Good night</li>
+            <li>Have a good day</li>
+            <li>Have a good night</li>
+            <li>See you tomorrow</li>
+            <li>See you later</li>
+            <li>See you soon</li>
+            <li>See you</li>
+            <li>Bye bye</li>
+            <li>Night night</li>
+            <li>Goodbye</li>
+            <li>Bye</li>
+            <li>Take care</li>
+            <li>Have a nice day</li>
+          </ul>
+        </div>
+        <div class="word-group">
+          <h4>Vocabulary — /i/</h4>
+          <ul>
+            <li>Evening</li>
+            <li>Be</li>
+            <li>Repeat</li>
+            <li>See</li>
+            <li>Bean</li>
+            <li>Cheese</li>
+            <li>Cream</li>
+            <li>Feet</li>
+            <li>Eve</li>
+            <li>Meet</li>
+            <li>Peak</li>
+            <li>Please</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-section" id="activity-13">
+      <p class="activity-label">Activity 13</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Record and Submit</h2>
+      <p class="activity-instruction">
+        After practicing, record a close-up video of your mouth and face saying all the language from this lesson — greetings, goodbyes, and vocabulary — so your professor can see exactly how you shape your mouth to produce each sound. Email the video file to your professor.
+        <span class="es">Después de practicar, graba un video de primer plano de tu boca y rostro diciendo todo el lenguaje de esta lección —saludos, despedidas y vocabulario— para que tu profesor pueda ver exactamente cómo formas tu boca al producir cada sonido. Envía el archivo de video por correo electrónico a tu profesor.</span>
+      </p>
+
+      <div class="steps-box">
+        <ol>
+          <li>
+            Open your phone's camera app and switch it to video mode (not photo mode).
+            <span class="es">Abre la aplicación de cámara de tu teléfono y cámbiala al modo de video (no al modo de foto).</span>
+          </li>
+          <li>
+            Hold the phone close enough that your mouth and face fill most of the frame in a clear close-up shot.
+            <span class="es">Sostén el teléfono lo suficientemente cerca para que tu boca y rostro llenen la mayor parte del encuadre en una toma de primer plano clara.</span>
+          </li>
+          <li>
+            Record yourself saying all the greetings, goodbyes, and vocabulary from this lesson.
+            <span class="es">Grábate diciendo todos los saludos, despedidas y vocabulario de esta lección.</span>
+          </li>
+          <li>
+            Stop recording and save the video.
+            <span class="es">Detén la grabación y guarda el video.</span>
+          </li>
+          <li>
+            Attach the video file to an email and send it to your professor.
+            <span class="es">Adjunta el archivo de video a un correo electrónico y envíalo a tu profesor.</span>
+          </li>
+        </ol>
+      </div>
+
+      <p class="steps-note">
+        Video files are larger than audio files and may be too big to attach directly to an email. If your email won't let you attach the video, upload it to Google Drive (or a similar service) and share the link in your email instead.
+        <span class="es">Los archivos de video son más grandes que los de audio y pueden ser demasiado pesados para adjuntar directamente a un correo. Si tu correo no te permite adjuntar el video, súbelo a Google Drive (o un servicio similar) y comparte el enlace en tu correo.</span>
+      </p>
+
+      <a class="email-link" href="mailto:dravellaneda07@gmail.com?subject=Lesson%201%20Video%20-%20Full%20Lesson">✉ dravellaneda07@gmail.com</a>
+    </div>
+
+    <div class="activity-section" id="activity-14">
+      <p class="activity-label">Activity 14</p>
+      <h2 class="activity-title" style="margin-bottom: 16px;">Check Your Understanding</h2>
+      <p class="activity-instruction">
+        Complete this self-assessment to check what you've learned in this lesson. Before you begin, you'll be asked to enter your name.
+        <span class="es">Completa esta autoevaluación para verificar lo que has aprendido en esta lección. Antes de comenzar, se te pedirá que escribas tu nombre.</span>
+      </p>
+
+      <p class="steps-note">📝 <strong>Name = Nombre</strong> — write your name where it says "Name" to start the quiz. <span class="es">Escribe tu nombre donde dice "Name" para comenzar la autoevaluación.</span></p>
+
+      <div class="wordwall-wrap">
+        <iframe style="max-width:100%" src="https://wordwall.net/embed/16a15b6b0cac46cf900c87318a4b5475?themeId=49&templateId=5&fontStackId=0" width="500" height="380" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="lesson-end">
+      <div class="emoji">🎉</div>
+      <p>
+        Congratulations! You've completed Lesson 1. There are no more activities in this lesson. If you scored 80% or higher on the self-assessment, you're ready to move on to Lesson 2. If not, review the activities above and try the self-assessment again before continuing.
+        <span class="es">¡Felicidades! Has completado la Lección 1. No hay más actividades en esta lección. Si obtuviste un 80% o más en la autoevaluación, estás listo/a para continuar con la Lección 2. Si no, repasa las actividades anteriores e intenta la autoevaluación de nuevo antes de continuar.</span>
+      </p>
+      <a class="lesson-end-link" id="lesson2Link" href="unit2-introductions.html" style="display:none;">Continue to Lesson 2 →</a>
+
+      <div class="unlock-box" id="unlockBox">
+        <label for="unlockInput">
+          To continue to Lesson 2, enter the code your professor gave you after your check-in meeting.
+          <span class="es" style="display:block; margin-top:4px;">Para continuar a la Lección 2, ingresa el código que tu profesor te dio después de tu reunión de seguimiento.</span>
+        </label>
+        <div class="unlock-row">
+          <input type="text" id="unlockInput" class="unlock-input" placeholder="Enter code" autocomplete="off">
+          <button class="unlock-btn" id="unlockBtn">Unlock Lesson 2</button>
+        </div>
+        <p class="unlock-msg" id="unlockMsg"></p>
+      </div>
+
+      <p class="signature">— Dr. Avellaneda</p>
+    </div>
+
+    <a class="back-link" href="novice-low.html">← Back to Novice Low units</a>
+  </div>
+
+  <footer>
+    The Language Clinic — teaching materials built for language learners
+  </footer>
+
+  <script>
+    const quiz9Questions = [
+      { target: "Good morning", options: ["Good morning", "Good afternoon", "Good evening", "Good night"] },
+      { target: "Good afternoon", options: ["Good morning", "Good afternoon", "Good evening", "Good night"] },
+      { target: "Good evening", options: ["Good afternoon", "Good evening", "Good night", "Good morning"] },
+      { target: "Hi", options: ["Hi", "Hey", "Hello", "Bye"] },
+      { target: "Hello", options: ["Hi", "Hey", "Hello", "Howdy"] },
+      { target: "Howdy", options: ["Hi", "Hey", "Howdy", "Yo"] },
+      { target: "See you later", options: ["See you later", "See you soon", "See you tomorrow", "See you"] },
+      { target: "See you tomorrow", options: ["See you later", "See you soon", "See you tomorrow", "See you"] },
+      { target: "Bye bye", options: ["Bye bye", "Night night", "Bye", "Goodbye"] },
+      { target: "Take care", options: ["Take care", "Have a nice day", "Have a good day", "Goodbye"] }
+    ];
+
+    let quiz9Current = 0;
+    let quiz9Score = 0;
+    let quiz9Answered = false;
+    let quiz9Order = [];
+
+    function quiz9Shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const q9Screen = document.getElementById('quiz9-screen');
+    const q9Result = document.getElementById('quiz9-result');
+    const q9Count = document.getElementById('quiz9-count');
+    const q9Progress = document.getElementById('quiz9-progress');
+    const q9PlayBtn = document.getElementById('quiz9-play-btn');
+    const q9Options = document.getElementById('quiz9-options');
+    const q9NextBtn = document.getElementById('quiz9-next-btn');
+    const q9Score = document.getElementById('quiz9-score');
+    const q9Message = document.getElementById('quiz9-message');
+    const q9RestartBtn = document.getElementById('quiz9-restart-btn');
+
+    function quiz9Speak(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function quiz9Load() {
+      quiz9Answered = false;
+      const q = quiz9Questions[quiz9Current];
+      q9Count.textContent = `Question ${quiz9Current + 1} of ${quiz9Questions.length}`;
+      q9Progress.style.width = `${(quiz9Current / quiz9Questions.length) * 100}%`;
+      q9Options.innerHTML = '';
+      q9NextBtn.style.display = 'none';
+
+      quiz9Order = quiz9Shuffle(q.options);
+      quiz9Order.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => quiz9Select(opt, btn, q.target));
+        q9Options.appendChild(btn);
+      });
+    }
+
+    q9PlayBtn.addEventListener('click', () => {
+      quiz9Speak(quiz9Questions[quiz9Current].target);
+    });
+
+    function quiz9Select(chosen, btn, target) {
+      if (quiz9Answered) return;
+      quiz9Answered = true;
+      const correct = chosen === target;
+      if (correct) quiz9Score++;
+
+      document.querySelectorAll('.quiz-option').forEach(b => {
+        b.disabled = true;
+        if (b.textContent === target) b.classList.add('correct');
+        if (b.textContent === chosen && !correct) b.classList.add('incorrect');
+      });
+
+      q9NextBtn.style.display = 'inline-block';
+      q9NextBtn.textContent = quiz9Current === quiz9Questions.length - 1 ? 'See result →' : 'Next →';
+    }
+
+    q9NextBtn.addEventListener('click', () => {
+      quiz9Current++;
+      if (quiz9Current < quiz9Questions.length) {
+        quiz9Load();
+      } else {
+        q9Screen.style.display = 'none';
+        q9Result.style.display = 'block';
+        q9Score.textContent = `${quiz9Score} / ${quiz9Questions.length}`;
+
+        const pct = quiz9Score / quiz9Questions.length;
+        let msg;
+        if (pct === 1) msg = "🎉 Congratulations! Perfect score — your listening skills are excellent!";
+        else if (pct >= 0.8) msg = "Great job! You're really getting the hang of this.";
+        else if (pct >= 0.5) msg = "Good effort! A bit more practice and you'll have it down.";
+        else msg = "Keep practicing — listen to the audio a few more times and try again.";
+        q9Message.textContent = msg;
+      }
+    });
+
+    q9RestartBtn.addEventListener('click', () => {
+      quiz9Current = 0;
+      quiz9Score = 0;
+      q9Result.style.display = 'none';
+      q9Screen.style.display = 'block';
+      quiz9Load();
+    });
+
+    quiz9Load();
+
+    // ---- Lesson 2 unlock code gate ----
+    // IMPORTANT: change this to the real code before publishing.
+    // This is a client-side check only (visible in page source) — it stops
+    // casual skipping ahead, but is not a secure access control.
+    const LESSON2_CODE = "HELLOCLASS";
+
+    const unlockInput = document.getElementById('unlockInput');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const unlockMsg = document.getElementById('unlockMsg');
+    const unlockBox = document.getElementById('unlockBox');
+    const lesson2Link = document.getElementById('lesson2Link');
+
+    function tryUnlock() {
+      const entered = unlockInput.value.trim().toLowerCase();
+      const correct = LESSON2_CODE.trim().toLowerCase();
+
+      if (entered.length === 0) {
+        unlockMsg.textContent = "Please enter a code.";
+        unlockMsg.className = 'unlock-msg error';
+        return;
+      }
+
+      if (entered === correct) {
+        unlockMsg.textContent = "Code accepted! You may continue to Lesson 2.";
+        unlockMsg.className = 'unlock-msg success';
+        unlockBox.style.display = 'none';
+        lesson2Link.href = 'unit2-introductions.html?code=' + encodeURIComponent(LESSON2_CODE);
+        lesson2Link.style.display = 'inline-block';
+      } else {
+        unlockMsg.textContent = "That code isn't correct. Check with your professor and try again.";
+        unlockMsg.className = 'unlock-msg error';
+      }
+    }
+
+    unlockBtn.addEventListener('click', tryUnlock);
+    unlockInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') tryUnlock();
+    });
+  </script>
+
+</body>
+</html>

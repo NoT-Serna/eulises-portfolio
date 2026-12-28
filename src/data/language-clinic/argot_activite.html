@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activité 3 : Argot et registre de langue</title>
+<style>
+  :root {
+    --primary: #23425e;
+    --primary-light: #4a6f92;
+    --accent: #c0392b;
+    --success: #1e7d4d;
+    --error: #b23b3b;
+    --bg: #eef3f7;
+    --card-bg: #ffffff;
+    --border: #c9d9e3;
+    --text: #1e2a38;
+    --text-light: #56636f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 24px 16px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 12px 12px 0 0;
+  }
+  .header h1 { margin: 0 0 4px 0; font-size: 1.25rem; }
+  .header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 0.75rem;
+    margin-top: 8px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 24px;
+  }
+  .instructions {
+    background: #eef1f9;
+    border-left: 4px solid var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+  .progress-track {
+    background: #e6e8f0;
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    background: var(--primary);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .q-count { font-size: 0.85rem; color: var(--text-light); margin-bottom: 8px; }
+  .prompt { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+  .prompt-sub { font-size: 0.85rem; color: var(--text-light); margin-bottom: 16px; font-style: italic; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    text-align: left;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover:not(:disabled) { border-color: var(--primary-light); background: #f2f4fa; }
+  .option:disabled { cursor: default; }
+  .option.correct { border-color: var(--success); background: #e7f5ed; color: var(--success); font-weight: 600; }
+  .option.incorrect { border-color: var(--error); background: #fbeaea; color: var(--error); font-weight: 600; }
+  .hint-btn { background: none; border: none; color: var(--primary-light); font-size: 0.85rem; cursor: pointer; padding: 0; margin-bottom: 14px; text-decoration: underline; }
+  .hint-box { font-size: 0.85rem; color: var(--text-light); background: #f2f4fa; border-left: 3px solid var(--primary-light); padding: 8px 12px; margin-bottom: 14px; display: none; }
+  .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 8px; font-size: 0.92rem; display: none; }
+  .feedback.correct { background: #e7f5ed; color: var(--success); }
+  .feedback.incorrect { background: #fbeaea; color: var(--error); }
+  .feedback strong { display: block; margin-bottom: 4px; }
+  .next-btn { margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 10px 22px; border-radius: 8px; font-size: 0.95rem; cursor: pointer; display: none; }
+  .next-btn:hover { background: var(--primary-light); }
+  .result-screen { text-align: center; display: none; }
+  .result-score { font-size: 2.4rem; font-weight: 700; color: var(--primary); margin: 8px 0; }
+  .result-msg { color: var(--text-light); margin-bottom: 20px; }
+  .restart-btn { background: var(--accent); color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-size: 0.95rem; cursor: pointer; }
+  .restart-btn:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>Activité 3 : Argot et registre de langue</h1>
+    <p>Comprendre le français familier dans les dialogues de série</p>
+    <span class="badge">12 questions</span>
+  </div>
+  <div class="card">
+    <div class="instructions">
+      <strong>Consigne :</strong> Pour chaque expression familière ou argotique tirée d'un dialogue, choisissez le sens correct en français standard.
+    </div>
+    <div id="quiz-screen">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="q-count" id="q-count"></div>
+      <div class="prompt" id="prompt"></div>
+      <div class="prompt-sub" id="prompt-sub"></div>
+      <button class="hint-btn" id="hint-btn">Afficher un indice</button>
+      <div class="hint-box" id="hint-box"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="next-btn">Question suivante →</button>
+    </div>
+    <div class="result-screen" id="result-screen">
+      <div class="q-count">Résultat final</div>
+      <div class="result-score" id="result-score"></div>
+      <div class="result-msg" id="result-msg"></div>
+      <button class="restart-btn" id="restart-btn">Recommencer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    prompt: "« T'as fait la nouba ? »",
+    sub: "expression familière",
+    options: ["Tu as fait la fête ?", "Tu as bien dormi ?", "Tu as travaillé tard ?", "Tu as fait des courses ?"],
+    correct: 0,
+    hint: "Le mot vient de l'arabe et désigne une soirée bruyante.",
+    explanation: "« La nouba » désigne une fête, souvent bruyante et arrosée."
+  },
+  {
+    prompt: "« Une bonne tête de déterré ! »",
+    sub: "expression imagée",
+    options: ["Un air en pleine forme", "Un air épuisé, malade", "Un air joyeux", "Un air inquiet"],
+    correct: 1,
+    hint: "Pense à quelqu'un qu'on viendrait de sortir d'une tombe.",
+    explanation: "Cette expression imagée décrit une personne qui a l'air épuisée ou malade — littéralement, l'air de quelqu'un qu'on aurait déterré."
+  },
+  {
+    prompt: "« Ma femme va se démerder seule. »",
+    sub: "verbe familier",
+    options: ["se reposer", "se débrouiller", "se fâcher", "se perdre"],
+    correct: 1,
+    hint: "C'est un synonyme familier (et un peu vulgaire) de « se débrouiller ».",
+    explanation: "« Se démerder » signifie se débrouiller seul, gérer une situation sans aide. C'est familier, voire grossier."
+  },
+  {
+    prompt: "« Où qu'il est, ce macchabée ? »",
+    sub: "argot policier",
+    options: ["ce témoin", "ce suspect", "ce cadavre", "ce policier"],
+    correct: 2,
+    hint: "C'est un terme d'argot très utilisé dans les enquêtes criminelles.",
+    explanation: "« Un macchabée » est un terme d'argot pour désigner un cadavre."
+  },
+  {
+    prompt: "« C'est un môme. »",
+    sub: "argot courant",
+    options: ["un enfant", "un adulte", "un vieillard", "un animal"],
+    correct: 0,
+    hint: "Terme argotique très courant pour désigner une jeune personne.",
+    explanation: "« Un môme » est un terme familier pour désigner un enfant."
+  },
+  {
+    prompt: "« Il a pris un vieux coup sur le citron. »",
+    sub: "argot du corps",
+    options: ["sur le bras", "sur la tête", "sur le dos", "sur la jambe"],
+    correct: 1,
+    hint: "« Le citron » désigne une partie du corps ronde et jaune... enfin, façon de parler.",
+    explanation: "« Le citron » est un terme argotique pour désigner la tête."
+  },
+  {
+    prompt: "« Le sol, il est tout caillé. »",
+    sub: "vocabulaire de scène de crime",
+    options: ["tout mouillé", "tout couvert de sang coagulé", "tout sale de boue", "tout couvert de poussière"],
+    correct: 1,
+    hint: "Pense au lait qui « caille » quand il tourne.",
+    explanation: "« Cailler » signifie normalement coaguler, comme le lait. Ici, ça décrit du sang séché et coagulé sur le sol."
+  },
+  {
+    prompt: "« Ça fait des croûtes. »",
+    sub: "vocabulaire médical familier",
+    options: ["des cicatrices en formation", "des bleus", "des brûlures", "des égratignures superficielles"],
+    correct: 0,
+    hint: "C'est ce qui se forme sur une plaie qui commence à guérir.",
+    explanation: "« Une croûte » est la couche qui se forme sur une blessure en cours de cicatrisation."
+  },
+  {
+    prompt: "« Y a de quoi buter du monde, là. »",
+    sub: "argot policier",
+    options: ["de quoi nourrir des gens", "de quoi aider des gens", "de quoi tuer des gens", "de quoi soigner des gens"],
+    correct: 2,
+    hint: "« Buter » quelqu'un, dans ce contexte, n'a rien à voir avec heurter un objet.",
+    explanation: "« Buter » est un terme d'argot signifiant tuer. « Buter du monde » = tuer des gens."
+  },
+  {
+    prompt: "« Pour entrer chez les compagnons. »",
+    sub: "vocabulaire des métiers",
+    options: ["une guilde traditionnelle d'artisans", "une entreprise de transport", "un syndicat étudiant", "une association sportive"],
+    correct: 0,
+    hint: "C'est un système français traditionnel de formation par les métiers manuels.",
+    explanation: "« Les Compagnons du Devoir » forment une guilde traditionnelle française d'artisans (menuisiers, serruriers, etc.), avec un système de formation par compagnonnage."
+  },
+  {
+    prompt: "« Tu bâilles, je te saoule déjà ? »",
+    sub: "expression figurée",
+    options: ["Je t'ennuie déjà ?", "Je te fais rire déjà ?", "Je te fatigue physiquement ?", "Je t'énerve déjà ?"],
+    correct: 0,
+    hint: "Pense au sens figuré de « saoûler » — pas littéralement enivrer quelqu'un.",
+    explanation: "Au sens figuré, « saoûler quelqu'un » signifie l'ennuyer ou le fatiguer par ses paroles."
+  },
+  {
+    prompt: "« Le taiseux »",
+    sub: "surnom d'un personnage",
+    options: ["la personne bavarde", "la personne silencieuse", "la personne en colère", "la personne joyeuse"],
+    correct: 1,
+    hint: "Le mot vient du verbe « se taire ».",
+    explanation: "« Le taiseux » désigne une personne réservée, qui parle peu — dérivé du verbe « se taire »."
+  }
+];
+
+let current = 0, score = 0, answered = false;
+const promptEl = document.getElementById('prompt');
+const promptSubEl = document.getElementById('prompt-sub');
+const optionsEl = document.getElementById('options');
+const feedbackEl = document.getElementById('feedback');
+const nextBtn = document.getElementById('next-btn');
+const qCountEl = document.getElementById('q-count');
+const progressFill = document.getElementById('progress-fill');
+const hintBtn = document.getElementById('hint-btn');
+const hintBox = document.getElementById('hint-box');
+const quizScreen = document.getElementById('quiz-screen');
+const resultScreen = document.getElementById('result-screen');
+const resultScore = document.getElementById('result-score');
+const resultMsg = document.getElementById('result-msg');
+const restartBtn = document.getElementById('restart-btn');
+
+function loadQuestion() {
+  answered = false;
+  const q = questions[current];
+  qCountEl.textContent = `Question ${current + 1} sur ${questions.length}`;
+  progressFill.style.width = `${(current / questions.length) * 100}%`;
+  promptEl.textContent = q.prompt;
+  promptSubEl.textContent = q.sub || '';
+  optionsEl.innerHTML = '';
+  feedbackEl.style.display = 'none';
+  feedbackEl.className = 'feedback';
+  nextBtn.style.display = 'none';
+  hintBox.style.display = 'none';
+  hintBox.textContent = q.hint || '';
+  hintBtn.style.display = q.hint ? 'inline-block' : 'none';
+  hintBtn.textContent = 'Afficher un indice';
+
+  q.options.forEach((text, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = text;
+    btn.dataset.idx = i;
+    btn.addEventListener('click', () => selectAnswer(i, btn));
+    optionsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const correct = idx === q.correct;
+  if (correct) score++;
+
+  document.querySelectorAll('.option').forEach(b => {
+    b.disabled = true;
+    if (parseInt(b.dataset.idx) === q.correct) b.classList.add('correct');
+    if (parseInt(b.dataset.idx) === idx && !correct) b.classList.add('incorrect');
+  });
+
+  feedbackEl.style.display = 'block';
+  feedbackEl.className = 'feedback ' + (correct ? 'correct' : 'incorrect');
+  feedbackEl.innerHTML = `<strong>${correct ? 'Exact !' : 'Pas tout à fait.'}</strong>${q.explanation}`;
+  nextBtn.style.display = 'inline-block';
+  nextBtn.textContent = current === questions.length - 1 ? 'Voir le résultat →' : 'Question suivante →';
+}
+
+hintBtn.addEventListener('click', () => {
+  hintBox.style.display = hintBox.style.display === 'none' ? 'block' : 'none';
+});
+
+nextBtn.addEventListener('click', () => {
+  current++;
+  if (current < questions.length) loadQuestion();
+  else showResult();
+});
+
+function showResult() {
+  quizScreen.style.display = 'none';
+  resultScreen.style.display = 'block';
+  resultScore.textContent = `${score} / ${questions.length}`;
+  let msg;
+  if (score === questions.length) msg = "Excellent ! Tu maîtrises bien ce registre familier.";
+  else if (score >= questions.length * 0.7) msg = "Très bien ! Quelques expressions à revoir.";
+  else msg = "Bon début — ce vocabulaire demande de la pratique, c'est normal.";
+  resultMsg.textContent = msg;
+}
+
+restartBtn.addEventListener('click', () => {
+  current = 0; score = 0;
+  resultScreen.style.display = 'none';
+  quizScreen.style.display = 'block';
+  loadQuestion();
+});
+
+loadQuestion();
+</script>
+</body>
+</html>
