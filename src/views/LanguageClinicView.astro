@@ -32,6 +32,19 @@ const currentPath = getLocalizedPath(basePath, locale);
       </>
     )}
     <style is:inline set:html={page.scopedCss} />
+    <style is:inline>
+      .lc-root .chart-meta,
+      .lc-root .wrap,
+      .lc-root .page,
+      .lc-root footer {
+        max-width: 1152px;
+      }
+
+      .lc-root .welcome-text,
+      .lc-root p.body-text {
+        max-width: none;
+      }
+    </style>
   </Fragment>
 
   <div class="lc-root" set:html={page.bodyHtml} />

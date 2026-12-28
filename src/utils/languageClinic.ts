@@ -164,7 +164,7 @@ export function rewriteLanguageClinicBody(
 
   // 4. Add a consistent back-link bar on standalone French pages that lack one
   if (PAGES_NEEDING_BACKLINK.has(slug)) {
-    const backBar = `<div style="display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto;padding:18px 16px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.74rem;letter-spacing:0.04em;color:#55606d;text-transform:uppercase;"><a href="${baseHref}" style="color:inherit;text-decoration:none;border-bottom:1px solid #b9c6d6;">&larr; The Language Clinic</a><span>UDC &middot; School of Education</span></div>`;
+    const backBar = `<div style="display:flex;justify-content:space-between;align-items:center;max-width:1152px;margin:0 auto;padding:18px 16px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.74rem;letter-spacing:0.04em;color:#55606d;text-transform:uppercase;"><a href="${baseHref}" style="color:inherit;text-decoration:none;border-bottom:1px solid #b9c6d6;">&larr; The Language Clinic</a><span>UDC &middot; School of Education</span></div>`;
     html = `${backBar}\n${html}`;
   }
 
