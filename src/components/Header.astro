@@ -17,7 +17,17 @@ const { locale, currentPath, profile, isHome = false } = Astro.props;
 const activeBase = stripLocalePrefix(currentPath);
 const homeHref = getLocalizedPath('/', locale);
 
-// Top utility bar links: Language Clinic, My Trips, and Contact
+// Dropdown items inside "My UDC Portfolio"
+const udcPortfolioLinks = (['teaching', 'service', 'research', 'narrative'] as const).map((slug) => ({
+  slug,
+  label: t(locale, `nav.${slug}` as const),
+  href: getLocalizedPath(`/${slug}`, locale),
+  isActive: activeBase === `/${slug}` || activeBase.startsWith(`/${slug}/`),
+}));
+
+const isPortfolioActive = udcPortfolioLinks.some((item) => item.isActive);
+
+// Direct top bar links following "My UDC Portfolio"
 const topLinks = (['language-clinic', 'trips', 'contact'] as const).map((slug) => ({
   slug,
   label: t(locale, `nav.${slug}` as const),
@@ -25,7 +35,7 @@ const topLinks = (['language-clinic', 'trips', 'contact'] as const).map((slug) =
   isActive: activeBase === `/${slug}` || activeBase.startsWith(`/${slug}/`),
 }));
 
-// Full navigation items for the slide-out drawer & interior sub-bar
+// Full navigation items for the interior crimson sub-bar
 const navItems = PAGE_SLUGS.map((slug) => ({
   slug,
   label: t(locale, `nav.${slug}` as const),
@@ -44,7 +54,7 @@ const deptShort = getLocalizedText(profile.department, locale).text;
       : 'sticky top-0 bg-black/95 shadow-sm',
   ]}
 >
-  <div class="mx-auto flex max-w-[1440px] items-start justify-between gap-4 px-3 sm:px-5">
+  <div class="mx-auto flex max-w-[1440px] items-start justify-between gap-3 px-3 sm:px-5">
     <!-- Left: UDC Hanging Crimson Logo Badge -->
     <a
       href={homeHref}
@@ -61,24 +71,87 @@ const deptShort = getLocalizedText(profile.department, locale).text;
       />
     </a>
 
-    <!-- Center: Top Bar Links (Language Clinic, My Trips & Contact) -->
+    <!-- Center: Main Top Bar (My UDC Portfolio ▾ | My Language Clinic | My Trips | My Contact) -->
     <nav
       aria-label={t(locale, 'nav.mainNavigation')}
-      class="hidden items-center pt-5 md:flex sm:pt-7"
+      class="hidden items-center pt-5 lg:flex lg:pt-7"
     >
       <ul class="flex items-center">
+        <!-- 1. My UDC Portfolio Dropdown -->
+        <li class="relative border-r border-white/45 px-4 xl:px-7" data-portfolio-dropdown>
+          <button
+            type="button"
+            id="udc-portfolio-toggle"
+            aria-expanded="false"
+            aria-haspopup="menu"
+            aria-controls="udc-portfolio-menu"
+            class:list={[
+              'group inline-flex cursor-pointer items-center gap-1.5 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-all duration-200 hover:-translate-y-0.5 xl:text-sm',
+              isPortfolioActive ? 'text-gold' : 'text-white hover:text-gold',
+            ]}
+          >
+            <span>{t(locale, 'nav.udcPortfolio')}</span>
+            <svg
+              class="h-4 w-4 transition-transform duration-200"
+              data-portfolio-chevron
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+
+          <!-- Dropdown Menu Panel -->
+          <div
+            id="udc-portfolio-menu"
+            role="menu"
+            aria-labelledby="udc-portfolio-toggle"
+            class="pointer-events-none invisible absolute left-0 top-full z-50 mt-2 w-60 origin-top translate-y-1.5 border-t-4 border-t-gold bg-ink/98 opacity-0 shadow-[0_16px_38px_rgba(0,0,0,0.42)] ring-1 ring-white/15 backdrop-blur-md transition-all duration-200"
+          >
+            <ul class="divide-y divide-white/10 py-1.5">
+              {udcPortfolioLinks.map((item) => (
+                <li role="none">
+                  <a
+                    href={item.href}
+                    role="menuitem"
+                    aria-current={item.isActive ? 'page' : undefined}
+                    class:list={[
+                      'group/item flex items-center justify-between px-5 py-3 text-xs font-semibold uppercase tracking-[0.11em] no-underline transition-colors',
+                      item.isActive
+                        ? 'border-l-4 border-l-gold bg-accent/85 text-gold'
+                        : 'text-white/95 hover:bg-accent hover:text-gold',
+                    ]}
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      class="text-gold opacity-70 transition-transform duration-150 group-hover/item:translate-x-1 group-hover/item:opacity-100"
+                      aria-hidden="true"
+                    >
+                      &rsaquo;
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+
+        <!-- 2–4. My Language Clinic | My Trips | My Contact -->
         {topLinks.map((item, idx) => (
           <li
             class:list={[
-              'px-5 lg:px-10',
-              idx < topLinks.length - 1 && 'border-r border-white/50',
+              'px-4 xl:px-7',
+              idx < topLinks.length - 1 && 'border-r border-white/45',
             ]}
           >
             <a
               href={item.href}
               aria-current={item.isActive ? 'page' : undefined}
               class:list={[
-                'relative inline-block py-2 text-sm font-semibold uppercase tracking-[0.1em] no-underline transition-transform duration-200 hover:-translate-y-0.5 sm:text-base',
+                'relative inline-block py-2 text-xs font-semibold uppercase tracking-[0.1em] no-underline transition-transform duration-200 hover:-translate-y-0.5 xl:text-sm',
                 item.isActive ? 'text-gold' : 'text-white hover:text-gold',
               ]}
             >
@@ -118,7 +191,7 @@ const deptShort = getLocalizedText(profile.department, locale).text;
     </div>
   </div>
 
-  <!-- Interior Pages: Lowered Crimson Sub-Bar for Quick Section Access -->
+  <!-- Interior Pages: Lowered Crimson Quick Sub-Bar for Section Access -->
   {!isHome && (
     <div class="border-t border-white/15 bg-accent">
       <nav aria-label={t(locale, 'nav.mainNavigation')} class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -148,7 +221,7 @@ const deptShort = getLocalizedText(profile.department, locale).text;
     class="hidden border-t-4 border-t-gold border-b border-taupe bg-canvas text-ink shadow-xl"
   >
     <div class="mx-auto max-w-6xl px-5 py-6 sm:px-8">
-      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-taupe/70 pb-4">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-taupe/70 pb-4">
         <div>
           <p class="font-serif text-xl font-semibold text-ink">{profile.name}</p>
           <p class="text-xs text-ink-muted">{deptShort}</p>
@@ -158,31 +231,77 @@ const deptShort = getLocalizedText(profile.department, locale).text;
         </div>
       </div>
 
-      <nav aria-label={t(locale, 'nav.mainNavigation')}>
-        <ul class="grid gap-1 sm:grid-cols-2 lg:grid-cols-4">
-          {navItems.map((item) => (
+      <nav aria-label={t(locale, 'nav.mainNavigation')} class="grid gap-6 md:grid-cols-2">
+        <!-- Group 1: My UDC Portfolio -->
+        <div>
+          <p class="mb-2 border-l-2 border-gold pl-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+            {t(locale, 'nav.udcPortfolio')}
+          </p>
+          <ul class="grid gap-1 sm:grid-cols-2">
+            {udcPortfolioLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={item.isActive ? 'page' : undefined}
+                  class:list={[
+                    'block border-b border-taupe/50 py-2.5 font-serif text-lg font-semibold no-underline transition-colors sm:border-b-0 sm:px-3',
+                    item.isActive
+                      ? 'border-l-4 border-l-accent bg-surface pl-3 text-accent'
+                      : 'text-accent hover:bg-surface hover:text-accent-hover',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Group 2: Direct Links -->
+        <div>
+          <p class="mb-2 border-l-2 border-accent pl-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+            {t(locale, 'nav.mainNavigation')}
+          </p>
+          <ul class="grid gap-1 sm:grid-cols-2">
             <li>
               <a
-                href={item.href}
-                aria-current={item.isActive ? 'page' : undefined}
+                href={homeHref}
+                aria-current={activeBase === '/' || activeBase === '/bio' ? 'page' : undefined}
                 class:list={[
-                  'block border-b border-taupe/60 py-3 font-serif text-lg font-semibold no-underline transition-colors sm:border-b-0 sm:px-3',
-                  item.isActive
-                    ? 'bg-surface text-accent border-l-4 border-l-accent pl-3'
+                  'block border-b border-taupe/50 py-2.5 font-serif text-lg font-semibold no-underline transition-colors sm:border-b-0 sm:px-3',
+                  activeBase === '/' || activeBase === '/bio'
+                    ? 'border-l-4 border-l-accent bg-surface pl-3 text-accent'
                     : 'text-accent hover:bg-surface hover:text-accent-hover',
                 ]}
               >
-                {item.label}
+                {t(locale, 'nav.home')} / {t(locale, 'nav.bio')}
               </a>
             </li>
-          ))}
-        </ul>
+            {topLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={item.isActive ? 'page' : undefined}
+                  class:list={[
+                    'block border-b border-taupe/50 py-2.5 font-serif text-lg font-semibold no-underline transition-colors sm:border-b-0 sm:px-3',
+                    item.isActive
+                      ? 'border-l-4 border-l-accent bg-surface pl-3 text-accent'
+                      : 'text-accent hover:bg-surface hover:text-accent-hover',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
     </div>
   </div>
 </header>
 
 <script>
+  // Slide-out drawer toggle
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-nav-drawer');
 
@@ -190,7 +309,7 @@ const deptShort = getLocalizedText(profile.department, locale).text;
     const openIcon = toggleBtn.querySelector('[data-icon-open]');
     const closeIcon = toggleBtn.querySelector('[data-icon-close]');
 
-    const setExpanded = (expanded: boolean) => {
+    const setDrawerExpanded = (expanded: boolean) => {
       toggleBtn.setAttribute('aria-expanded', String(expanded));
       toggleBtn.setAttribute(
         'aria-label',
@@ -205,13 +324,75 @@ const deptShort = getLocalizedText(profile.department, locale).text;
 
     toggleBtn.addEventListener('click', () => {
       const current = toggleBtn.getAttribute('aria-expanded') === 'true';
-      setExpanded(!current);
+      setDrawerExpanded(!current);
     });
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
-        setExpanded(false);
+        setDrawerExpanded(false);
         toggleBtn.focus();
+      }
+    });
+  }
+
+  // "My UDC Portfolio" desktop dropdown menu
+  const portfolioWrapper = document.querySelector<HTMLElement>('[data-portfolio-dropdown]');
+  const portfolioToggle = document.getElementById('udc-portfolio-toggle');
+  const portfolioMenu = document.getElementById('udc-portfolio-menu');
+  const portfolioChevron = portfolioToggle?.querySelector('[data-portfolio-chevron]');
+
+  if (portfolioWrapper && portfolioToggle && portfolioMenu) {
+    let closeTimeout: number | undefined;
+
+    const setPortfolioOpen = (open: boolean) => {
+      portfolioToggle.setAttribute('aria-expanded', String(open));
+      portfolioMenu.classList.toggle('opacity-100', open);
+      portfolioMenu.classList.toggle('translate-y-0', open);
+      portfolioMenu.classList.toggle('visible', open);
+      portfolioMenu.classList.toggle('pointer-events-auto', open);
+
+      portfolioMenu.classList.toggle('opacity-0', !open);
+      portfolioMenu.classList.toggle('translate-y-1.5', !open);
+      portfolioMenu.classList.toggle('invisible', !open);
+      portfolioMenu.classList.toggle('pointer-events-none', !open);
+
+      portfolioChevron?.classList.toggle('rotate-180', open);
+    };
+
+    const cancelClose = () => {
+      if (closeTimeout !== undefined) {
+        window.clearTimeout(closeTimeout);
+        closeTimeout = undefined;
+      }
+    };
+
+    portfolioToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      cancelClose();
+      const isOpen = portfolioToggle.getAttribute('aria-expanded') === 'true';
+      setPortfolioOpen(!isOpen);
+    });
+
+    portfolioWrapper.addEventListener('mouseenter', () => {
+      cancelClose();
+      setPortfolioOpen(true);
+    });
+
+    portfolioWrapper.addEventListener('mouseleave', () => {
+      cancelClose();
+      closeTimeout = window.setTimeout(() => setPortfolioOpen(false), 160);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!portfolioWrapper.contains(event.target as Node)) {
+        setPortfolioOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && portfolioToggle.getAttribute('aria-expanded') === 'true') {
+        setPortfolioOpen(false);
+        portfolioToggle.focus();
       }
     });
   }

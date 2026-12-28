@@ -1,0 +1,476 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import FallbackNotice from '@components/FallbackNotice.astro';
+import JourneyTimeline from '@components/JourneyTimeline.astro';
+import { portraitEulises, UNIVERSITY_LOGOS } from '@assets/images/index';
+import type { Locale } from '@i18n/config';
+import { getLocalizedPath, getLocalizedText, t } from '@i18n/utils';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  locale: Locale;
+  profile: CollectionEntry<'profile'>['data'];
+  entry: CollectionEntry<'pages'>;
+  isFallback?: boolean;
+  isHome?: boolean;
+}
+
+const { locale, profile, entry, isFallback = false, isHome = false } = Astro.props;
+const { Content } = await render(entry);
+
+const timelineItems = profile.timeline ?? [];
+
+const highlightStats = [
+  {
+    value: t(locale, 'bio.statsYearsValue'),
+    label: t(locale, 'bio.statsYearsLabel'),
+  },
+  {
+    value: t(locale, 'bio.statsLanguagesValue'),
+    label: t(locale, 'bio.statsLanguagesLabel'),
+  },
+  {
+    value: t(locale, 'bio.statsDegreeValue'),
+    label: t(locale, 'bio.statsDegreeLabel'),
+  },
+  {
+    value: t(locale, 'bio.statsFacultyValue'),
+    label: t(locale, 'bio.statsFacultyLabel'),
+  },
+];
+
+const portfolioPillars = (['teaching', 'service', 'research', 'narrative'] as const).map((slug) => ({
+  slug,
+  label: t(locale, `nav.${slug}` as const),
+  href: getLocalizedPath(`/${slug}`, locale),
+}));
+---
+
+<div id="biography" class="bg-canvas">
+  {isFallback && (
+    <div class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
+      <FallbackNotice locale={locale} />
+    </div>
+  )}
+
+  <!-- 1. Principal Editorial Intro Band -->
+  <section class="relative overflow-hidden bg-canvas py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <!-- Left: Layered Architectural Portrait Frame -->
+        <div class="lg:col-span-5" data-reveal="left">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Offset Crimson & Gold Decorative Backdrop -->
+            <div
+              class="absolute -bottom-4 -right-4 h-full w-full border-2 border-gold bg-accent/10"
+              aria-hidden="true"
+            />
+            <div
+              class="absolute -left-3 -top-3 h-16 w-16 border-l-4 border-t-4 border-accent"
+              aria-hidden="true"
+            />
+
+            <div class="relative overflow-hidden border border-taupe/70 bg-surface p-3 shadow-[0_18px_42px_rgba(0,0,0,0.12)] transition-transform duration-500 hover:-translate-y-1">
+              <Image
+                src={portraitEulises}
+                alt={profile.name}
+                width={540}
+                height={660}
+                loading="eager"
+                class="aspect-[4/5] w-full object-cover object-top"
+              />
+              <div class="mt-3 flex items-center justify-between gap-3 border-t border-taupe/40 px-1 pt-3">
+                <div>
+                  <p class="font-serif text-xl font-semibold text-ink">{profile.name}</p>
+                  <p class="text-xs font-medium text-ink-muted">
+                    {getLocalizedText(profile.university, locale).text}
+                  </p>
+                </div>
+                <span class="shrink-0 bg-gold px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink">
+                  UDC
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={profile.cvPath}
+              download={profile.cvPath.split('/').pop() || 'CV.docx'}
+              class="inline-flex flex-1 items-center justify-center gap-2 bg-accent px-5 py-3 text-xs font-semibold uppercase tracking-[0.11em] text-white no-underline shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:text-white"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>{t(locale, 'bio.downloadCv')}</span>
+            </a>
+            <a
+              href={getLocalizedPath('/contact', locale)}
+              class="inline-flex flex-1 items-center justify-center gap-2 bg-gold px-5 py-3 text-xs font-semibold uppercase tracking-[0.11em] text-ink no-underline shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-hover hover:text-ink"
+            >
+              <span>{t(locale, 'nav.contact')}</span>
+              <span aria-hidden="true">&rsaquo;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Editorial Headline, Lead & Highlight Metrics -->
+        <div class="space-y-6 lg:col-span-7" data-reveal="right">
+          <div class="space-y-3">
+            <p class="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              <span class="h-[2px] w-8 bg-gold" aria-hidden="true" />
+              <span>{t(locale, 'bio.eyebrow')}</span>
+            </p>
+
+            <h2 class="font-serif text-3xl font-normal leading-tight text-ink sm:text-5xl">
+              {profile.name}
+            </h2>
+
+            <p class="text-sm font-semibold uppercase tracking-[0.08em] text-accent sm:text-base">
+              {getLocalizedText(profile.honorificTitle, locale).text}
+            </p>
+            <p class="text-sm text-ink-muted">
+              {getLocalizedText(profile.department, locale).text}
+            </p>
+          </div>
+
+          {entry.data.lead && (
+            <p class="border-l-4 border-l-gold bg-surface px-5 py-4 font-serif text-lg italic leading-relaxed text-ink sm:text-xl">
+              “{entry.data.lead}”
+            </p>
+          )}
+
+          <p class="text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
+            {getLocalizedText(profile.shortBio, locale).text}
+          </p>
+
+          <!-- Animated Highlight Metrics Strip -->
+          <div class="grid grid-cols-2 gap-3.5 pt-2 sm:grid-cols-4">
+            {highlightStats.map((stat, idx) => (
+              <div
+                data-reveal="scale"
+                data-reveal-delay={String(idx + 1)}
+                class="border-t-4 border-t-gold bg-surface px-4 py-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-t-accent hover:shadow-md"
+              >
+                <p class="font-serif text-2xl font-semibold text-accent sm:text-3xl">
+                  {stat.value}
+                </p>
+                <p class="mt-1 text-xs font-medium leading-snug text-ink-muted">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Photo Timeline (The 5 New Photos + UDC Present) -->
+  {timelineItems.length > 0 && (
+    <JourneyTimeline locale={locale} items={timelineItems} />
+  )}
+
+  <!-- 3. Full Narrative Biography & Academic Philosophy -->
+  <section class="bg-canvas py-16 sm:py-22">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <!-- Sticky Left Accent Card -->
+        <aside class="space-y-5 lg:sticky lg:top-28 lg:col-span-4" data-reveal="left">
+          <div class="border-t-4 border-t-accent bg-surface p-6 shadow-xs">
+            <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+              {t(locale, 'bio.shortBioHeading')}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink">
+              {getLocalizedText(profile.shortBio, locale).text}
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2 border-t border-taupe/40 pt-4">
+              {profile.profiles.map((item) => (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 border border-taupe/70 bg-canvas px-3 py-1.5 text-xs font-semibold text-ink no-underline transition-colors hover:border-accent hover:bg-accent hover:text-white"
+                >
+                  <span>{item.label}</span>
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: Editorial Markdown Biography -->
+        <article class="academic-prose lg:col-span-8" data-reveal="right">
+          <Content />
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive Academic Record (Appointments, Education & Awards) -->
+  <section
+    aria-labelledby="academic-record-heading"
+    class="border-t border-taupe/35 bg-surface py-16 sm:py-22"
+    data-bio-records
+  >
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div>
+          <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            <span class="h-[2px] w-7 bg-gold" aria-hidden="true" />
+            <span>{t(locale, 'bio.recordsEyebrow')}</span>
+          </p>
+          <h2
+            id="academic-record-heading"
+            class="mt-2 font-serif text-3xl font-normal text-ink sm:text-[2.5rem]"
+          >
+            {t(locale, 'bio.recordsHeading')}
+          </h2>
+        </div>
+
+        <!-- Tab Controls -->
+        <div
+          role="tablist"
+          aria-label={t(locale, 'bio.recordsHeading')}
+          class="flex flex-wrap gap-2"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="tab-appointments"
+            aria-selected="true"
+            aria-controls="panel-appointments"
+            data-record-tab="appointments"
+            class="cursor-pointer border-b-2 border-accent bg-accent px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
+          >
+            {t(locale, 'bio.appointmentsHeading')}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-education"
+            aria-selected="false"
+            aria-controls="panel-education"
+            data-record-tab="education"
+            class="cursor-pointer border-b-2 border-transparent bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-gold hover:text-accent"
+          >
+            {t(locale, 'bio.educationHeading')}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-awards"
+            aria-selected="false"
+            aria-controls="panel-awards"
+            data-record-tab="awards"
+            class="cursor-pointer border-b-2 border-transparent bg-canvas px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-gold hover:text-accent"
+          >
+            {t(locale, 'bio.awardsHeading')}
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 1: Academic Appointments -->
+      <div
+        id="panel-appointments"
+        role="tabpanel"
+        aria-labelledby="tab-appointments"
+        data-record-panel="appointments"
+        class="mt-8"
+      >
+        <ul class="grid gap-4 md:grid-cols-2">
+          {profile.appointments.map((item) => (
+            <li class="border-l-4 border-l-accent bg-canvas p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-serif text-lg font-medium leading-snug text-ink">
+                  {getLocalizedText(item.role, locale).text}
+                </h3>
+                <span class="bg-gold/30 px-2.5 py-0.5 text-xs font-semibold text-ink">
+                  {item.period}
+                </span>
+              </div>
+              <p class="mt-1.5 text-sm text-ink-muted">{item.institution}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Panel 2: Education -->
+      <div
+        id="panel-education"
+        role="tabpanel"
+        aria-labelledby="tab-education"
+        data-record-panel="education"
+        class="mt-8 hidden"
+      >
+        <ul class="grid gap-5 md:grid-cols-3">
+          {profile.education.map((item) => {
+            const logo = item.logoKey ? UNIVERSITY_LOGOS[item.logoKey] : undefined;
+            return (
+              <li class="flex flex-col justify-between border-t-4 border-t-accent bg-canvas p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div>
+                  <div class="flex items-center justify-between gap-3">
+                    {logo && (
+                      <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded border border-taupe/50 bg-canvas p-1.5">
+                        <Image
+                          src={logo}
+                          alt={item.institution}
+                          width={112}
+                          height={112}
+                          loading="lazy"
+                          class="h-full w-full object-contain"
+                        />
+                      </div>
+                    )}
+                    <span class="bg-gold px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-ink">
+                      {item.year}
+                    </span>
+                  </div>
+                  <h3 class="mt-4 font-serif text-xl font-medium leading-snug text-ink">
+                    {getLocalizedText(item.degree, locale).text}
+                  </h3>
+                  <p class="mt-2 text-sm text-ink-muted">{item.institution}</p>
+                </div>
+                {item.notes && (
+                  <p class="mt-3 border-t border-taupe/35 pt-3 text-xs text-ink-subtle">
+                    {getLocalizedText(item.notes, locale).text}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <!-- Panel 3: Awards & Fellowships -->
+      <div
+        id="panel-awards"
+        role="tabpanel"
+        aria-labelledby="tab-awards"
+        data-record-panel="awards"
+        class="mt-8 hidden"
+      >
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {profile.awards.map((item) => (
+            <li class="flex items-start justify-between gap-4 border-l-4 border-l-gold bg-canvas p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+              <div>
+                <h3 class="font-serif text-lg font-medium text-ink">
+                  {getLocalizedText(item.title, locale).text}
+                </h3>
+                <p class="mt-1 text-sm text-ink-muted">{item.organization}</p>
+              </div>
+              <span class="shrink-0 bg-accent px-2.5 py-1 text-xs font-bold text-white">
+                {item.year}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Closing UDC Portfolio Showcase Band (Home Page) -->
+  {isHome && (
+    <section class="bg-canvas px-4 py-12 sm:px-6 lg:px-8">
+      <div
+        data-reveal="scale"
+        class="mx-auto max-w-[1440px] border-t-[10px] border-t-gold bg-accent px-6 py-14 text-white shadow-[0_8px_28px_rgba(0,0,0,0.16)] sm:px-10 sm:py-16"
+      >
+        <div class="mx-auto max-w-6xl">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              {t(locale, 'bio.portfolioBannerEyebrow')}
+            </p>
+            <h2 class="mt-2 font-serif text-3xl font-normal text-white sm:text-[2.6rem]">
+              {t(locale, 'bio.portfolioBannerHeading')}
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-white/90 sm:text-base">
+              {t(locale, 'bio.portfolioBannerLead')}
+            </p>
+          </div>
+
+          <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {portfolioPillars.map((pillar) => (
+              <a
+                href={pillar.href}
+                class="group flex items-center justify-between border border-white/25 bg-accent-dark/45 px-5 py-5 text-white no-underline transition-all duration-200 hover:-translate-y-1 hover:border-gold hover:bg-accent-hover hover:text-gold"
+              >
+                <span class="font-serif text-xl font-medium">{pillar.label}</span>
+                <span
+                  class="inline-flex h-7 w-7 items-center justify-center bg-gold text-sm font-bold text-ink transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                >
+                  &rsaquo;
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+</div>
+
+<script>
+  // 1. Scroll-reveal IntersectionObserver
+  const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+  }
+
+  // 2. Interactive Academic Record Tabs
+  document.querySelectorAll<HTMLElement>('[data-bio-records]').forEach((section) => {
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-record-tab]'));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-record-panel]'));
+
+    const activateTab = (targetKey: string) => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.recordTab === targetKey;
+        tab.setAttribute('aria-selected', String(active));
+        tab.classList.toggle('bg-accent', active);
+        tab.classList.toggle('text-white', active);
+        tab.classList.toggle('border-accent', active);
+
+        tab.classList.toggle('bg-canvas', !active);
+        tab.classList.toggle('text-ink', !active);
+        tab.classList.toggle('border-transparent', !active);
+      });
+
+      panels.forEach((panel) => {
+        const active = panel.dataset.recordPanel === targetKey;
+        panel.classList.toggle('hidden', !active);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.recordTab) {
+          activateTab(tab.dataset.recordTab);
+        }
+      });
+    });
+  });
+</script>

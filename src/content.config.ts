@@ -66,6 +66,20 @@ const profile = defineCollection({
         year: z.string(),
       }),
     ),
+    timeline: z
+      .array(
+        z.object({
+          id: z.string(),
+          period: localizedString,
+          title: localizedString,
+          location: localizedString,
+          caption: localizedString,
+          imageKey: z.enum(['school', 'unal-grad', 'trip', 'usm-grad', 'usf-grad', 'udc-present']),
+          logoKey: z.enum(['usf', 'usm', 'unal']).optional(),
+          imagePosition: z.enum(['top', 'center']).optional(),
+        }),
+      )
+      .optional(),
   }),
 });
 

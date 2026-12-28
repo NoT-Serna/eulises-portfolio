@@ -32,6 +32,11 @@ import branchEdPhoto1 from './BranchED_1.jpeg';
 import branchEdPhoto2 from './BranchED_2.jpeg';
 import nxtGenPhoto1 from './NxtGen.jpeg';
 import nxtGenPhoto2 from './NxtGen_2_hero.jpeg';
+import timelineSchool from './school.jpeg';
+import timelineUnalGrad from './UNAL_grad.jpeg';
+import timelineTrip from './trip.jpeg';
+import timelineUsmGrad from './USM_grad.jpeg';
+import timelineUsfGrad from './USF_grad.jpeg';
 
 export const HERO_IMAGES = {
   'hero-img1': heroImg1,
@@ -74,6 +79,17 @@ export const CONFERENCE_EVENT_PHOTOS = {
 } as const;
 
 export type ConferenceEventPhotoKey = keyof typeof CONFERENCE_EVENT_PHOTOS;
+
+export const TIMELINE_IMAGES = {
+  school: timelineSchool,
+  'unal-grad': timelineUnalGrad,
+  trip: timelineTrip,
+  'usm-grad': timelineUsmGrad,
+  'usf-grad': timelineUsfGrad,
+  'udc-present': portraitEulises,
+} as const;
+
+export type TimelineImageKey = keyof typeof TIMELINE_IMAGES;
 
 export {
   portraitEulises,
