@@ -216,6 +216,21 @@
     "errorMessage": "Ocurrió un problema al enviar el mensaje. Inténtelo de nuevo o utilice el correo directo.",
     "validationError": "Por favor, complete todos los campos obligatorios con un correo electrónico válido."
   },
+  "languageClinic": {
+    "eyebrow": "University of the District of Columbia · Cuaderno Interactivo de Idiomas",
+    "coverBadge": "UDC · School of Education",
+    "coverTitle": "My Language Clinic",
+    "coverTagline": "Aprender idiomas de la manera correcta",
+    "coverDescription": "Materiales auténticos de aprendizaje tomados de películas, televisión y entrevistas reales con hablantes nativos, junto con preparación estructurada para el GRE.",
+    "coverAuthor": "Dr. Eulises Avellaneda",
+    "coverAuthorRole": "Profesor Asistente de Educación Bi/Multilingüe",
+    "coverTab": "Portada",
+    "welcomeTab": "Bienvenida e Idiomas",
+    "openClinicBook": "Abrir My Language Clinic",
+    "backToCover": "Volver a la Portada",
+    "backToHub": "Volver al Índice",
+    "exitSpotlight": "Salir de Enfoque"
+  },
   "fallback": {
     "notice": "Esta sección se muestra actualmente en inglés. Próximamente se añadirá su traducción al español."
   },

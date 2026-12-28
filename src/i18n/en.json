@@ -216,6 +216,21 @@
     "errorMessage": "Something went wrong while sending your message. Please try again or use the direct email address.",
     "validationError": "Please complete all required fields with a valid email address."
   },
+  "languageClinic": {
+    "eyebrow": "University of the District of Columbia · Interactive Language Workbook",
+    "coverBadge": "UDC · School of Education",
+    "coverTitle": "My Language Clinic",
+    "coverTagline": "Learning languages the right way",
+    "coverDescription": "Authentic language-learning materials drawn from movies, television, and real native-speaker interviews—alongside structured GRE preparation.",
+    "coverAuthor": "Dr. Eulises Avellaneda",
+    "coverAuthorRole": "Assistant Professor of Bi/Multilingual Education",
+    "coverTab": "Cover",
+    "welcomeTab": "Welcome & Languages",
+    "openClinicBook": "Open My Language Clinic",
+    "backToCover": "Back to Cover",
+    "backToHub": "Back to Clinic Hub",
+    "exitSpotlight": "Exit Spotlight"
+  },
   "fallback": {
     "notice": "This section is currently available in English. A translated version will be added soon."
   },

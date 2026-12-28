@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  getLanguageClinicNavContext,
   getLanguageClinicSlugs,
   loadLanguageClinicPage,
   scopeLanguageClinicCss,
@@ -57,5 +58,22 @@ describe('Language Clinic loader and rewriter', () => {
 
     const french = loadLanguageClinicPage('french', 'fr');
     expect(french.bodyHtml).toContain('href="/fr/language-clinic"');
+  });
+
+  it('builds notebook navigation context covering every Language Clinic slug', () => {
+    const allSlugs = getLanguageClinicSlugs();
+    const hubNav = getLanguageClinicNavContext('index', 'en');
+    const groupedSlugs = hubNav.groups.flatMap((g) => g.items.map((i) => i.slug));
+
+    expect(groupedSlugs.sort()).toEqual(allSlugs);
+    expect(hubNav.current.slug).toBe('index');
+    expect(hubNav.prev).toBeNull();
+    expect(hubNav.next?.slug).toBe('spanish');
+
+    const greNav = getLanguageClinicNavContext('gre-quant-1', 'es');
+    expect(greNav.current.track).toBe('GRE Prep');
+    expect(greNav.current.href).toBe('/es/language-clinic/gre-quant-1');
+    expect(greNav.prev?.slug).toBe('gre');
+    expect(greNav.next?.slug).toBe('gre-quant-2');
   });
 });

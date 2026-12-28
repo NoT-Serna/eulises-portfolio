@@ -164,7 +164,7 @@ export function rewriteLanguageClinicBody(
 
   // 4. Add a consistent back-link bar on standalone French pages that lack one
   if (PAGES_NEEDING_BACKLINK.has(slug)) {
-    const backBar = `<div style="display:flex;justify-content:space-between;align-items:center;max-width:1152px;margin:0 auto;padding:18px 16px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.74rem;letter-spacing:0.04em;color:#55606d;text-transform:uppercase;"><a href="${baseHref}" style="color:inherit;text-decoration:none;border-bottom:1px solid #b9c6d6;">&larr; The Language Clinic</a><span>UDC &middot; School of Education</span></div>`;
+    const backBar = `<div class="lc-injected-backbar" style="display:flex;justify-content:space-between;align-items:center;max-width:1152px;margin:0 auto;padding:18px 16px 0;font-family:var(--font-sans,sans-serif);font-size:0.74rem;font-weight:600;letter-spacing:0.08em;color:#5F5F5F;text-transform:uppercase;"><a href="${baseHref}" style="color:#B7312C;text-decoration:none;border-bottom:2px solid #EFBD47;padding-bottom:2px;">&larr; My Language Clinic</a><span>UDC &middot; School of Education</span></div>`;
     html = `${backBar}\n${html}`;
   }
 
@@ -200,5 +200,128 @@ export function loadLanguageClinicPage(slug: string, locale: Locale): LanguageCl
     fontHrefs,
     scopedCss,
     bodyHtml,
+  };
+}
+
+export interface LanguageClinicNavItem {
+  slug: string;
+  label: string;
+  href: string;
+  track: string;
+}
+
+export interface LanguageClinicNavGroup {
+  id: string;
+  label: string;
+  items: LanguageClinicNavItem[];
+}
+
+export interface LanguageClinicNavContext {
+  current: LanguageClinicNavItem;
+  currentIndex: number;
+  totalPages: number;
+  prev: LanguageClinicNavItem | null;
+  next: LanguageClinicNavItem | null;
+  groups: LanguageClinicNavGroup[];
+}
+
+const RAW_CLINIC_GROUPS: Array<{
+  id: string;
+  label: string;
+  items: Array<{ slug: string; label: string }>;
+}> = [
+  {
+    id: 'hub',
+    label: 'My Language Clinic',
+    items: [{ slug: 'index', label: 'Welcome & Language Selector' }],
+  },
+  {
+    id: 'spanish',
+    label: 'Español',
+    items: [{ slug: 'spanish', label: 'Español — Overview' }],
+  },
+  {
+    id: 'english',
+    label: 'English',
+    items: [
+      { slug: 'english', label: 'English — Proficiency Map' },
+      { slug: 'novice-low', label: 'Novice Low' },
+      { slug: 'novice-mid', label: 'Novice Mid' },
+      { slug: 'novice-high', label: 'Novice High' },
+      { slug: 'intermediate-low', label: 'Intermediate Low' },
+      { slug: 'intermediate-mid', label: 'Intermediate Mid' },
+      { slug: 'intermediate-high', label: 'Intermediate High' },
+      { slug: 'advanced-low', label: 'Advanced Low' },
+      { slug: 'advanced-mid', label: 'Advanced Mid' },
+      { slug: 'advanced-high', label: 'Advanced High' },
+      { slug: 'superior', label: 'Superior' },
+      { slug: 'unit1-greetings', label: 'Unit 1 — Greetings & Saying Goodbye' },
+      { slug: 'unit2-introductions', label: 'Unit 2 — Introductions' },
+      { slug: 'unit3-origin', label: 'Unit 3 — Origin' },
+      { slug: 'unit4-feelings', label: 'Unit 4 — Feelings' },
+      { slug: 'unit5-appearance', label: 'Unit 5 — Appearance' },
+      { slug: 'unit6-places', label: 'Unit 6 — Places' },
+      { slug: 'unit7-jobs', label: 'Unit 7 — Jobs' },
+      { slug: 'unit8-review', label: 'Unit 8 — Review' },
+    ],
+  },
+  {
+    id: 'french',
+    label: 'Français',
+    items: [
+      { slug: 'french', label: 'Français — Course Hub' },
+      { slug: 'activite1_ecoutez_pratiquez', label: 'Activité 1 — Écoutez et Pratiquez' },
+      { slug: 'argot_activite', label: 'Activité — Argot Français' },
+      { slug: 'matching_activite', label: 'Activité — Associations' },
+    ],
+  },
+  {
+    id: 'gre',
+    label: 'GRE Prep',
+    items: [
+      { slug: 'gre', label: 'GRE Prep — Overview' },
+      { slug: 'gre-quant-1', label: 'GRE Quantitative — Practice 1' },
+      { slug: 'gre-quant-2', label: 'GRE Quantitative — Practice 2' },
+      { slug: 'gre-quant-3', label: 'GRE Quantitative — Practice 3' },
+      { slug: 'gre-verbal-1', label: 'GRE Verbal — Practice 1' },
+      { slug: 'gre-verbal-2', label: 'GRE Verbal — Practice 2' },
+      { slug: 'gre-verbal-3', label: 'GRE Verbal — Practice 3' },
+    ],
+  },
+];
+
+export function getLanguageClinicNavContext(
+  slug: string,
+  locale: Locale,
+): LanguageClinicNavContext {
+  const toHref = (targetSlug: string) =>
+    getLocalizedPath(
+      targetSlug === 'index' ? '/language-clinic' : `/language-clinic/${targetSlug}`,
+      locale,
+    );
+
+  const groups: LanguageClinicNavGroup[] = RAW_CLINIC_GROUPS.map((group) => ({
+    id: group.id,
+    label: group.label,
+    items: group.items.map((item) => ({
+      slug: item.slug,
+      label: item.label,
+      href: toHref(item.slug),
+      track: group.label,
+    })),
+  }));
+
+  const flat = groups.flatMap((g) => g.items);
+  const foundIdx = flat.findIndex((item) => item.slug === slug);
+  const currentIndex = foundIdx >= 0 ? foundIdx : 0;
+  const current = flat[currentIndex];
+
+  return {
+    current,
+    currentIndex,
+    totalPages: flat.length,
+    prev: currentIndex > 0 ? flat[currentIndex - 1] : null,
+    next: currentIndex < flat.length - 1 ? flat[currentIndex + 1] : null,
+    groups,
   };
 }

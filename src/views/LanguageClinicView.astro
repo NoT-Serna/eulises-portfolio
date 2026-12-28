@@ -1,8 +1,13 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import LanguageClinicNotebook from '@components/LanguageClinicNotebook.astro';
+import udcThemeCss from '@styles/languageClinicUdc.css?raw';
 import type { Locale } from '@i18n/config';
-import { getLocalizedPath } from '@i18n/utils';
-import { loadLanguageClinicPage } from '@utils/languageClinic';
+import { getLocalizedPath, t } from '@i18n/utils';
+import {
+  getLanguageClinicNavContext,
+  loadLanguageClinicPage,
+} from '@utils/languageClinic';
 
 interface Props {
   locale: Locale;
@@ -11,14 +16,16 @@ interface Props {
 
 const { locale, slug } = Astro.props;
 const page = loadLanguageClinicPage(slug, locale);
+const nav = getLanguageClinicNavContext(slug, locale);
 const basePath = slug === 'index' ? '/language-clinic' : `/language-clinic/${slug}`;
 const currentPath = getLocalizedPath(basePath, locale);
+const isHub = slug === 'index';
 ---
 
 <BaseLayout
   locale={locale}
-  title={page.title}
-  description="The Language Clinic — authentic language-learning materials and GRE preparation by Dr. Eulises Avellaneda at the University of the District of Columbia."
+  title={isHub ? t(locale, 'languageClinic.coverTitle') : page.title}
+  description="My Language Clinic — authentic language-learning materials and GRE preparation by Dr. Eulises Avellaneda at the University of the District of Columbia."
   currentPath={currentPath}
 >
   <Fragment slot="head">
@@ -31,21 +38,17 @@ const currentPath = getLocalizedPath(basePath, locale);
         ))}
       </>
     )}
-    <style is:inline set:html={page.scopedCss} />
-    <style is:inline>
-      .lc-root .chart-meta,
-      .lc-root .wrap,
-      .lc-root .page,
-      .lc-root footer {
-        max-width: 1152px;
-      }
-
-      .lc-root .welcome-text,
-      .lc-root p.body-text {
-        max-width: none;
-      }
-    </style>
+    <style is:inline data-lc-page-css set:html={page.scopedCss} />
+    <style is:inline data-lc-udc-css set:html={udcThemeCss} />
   </Fragment>
 
-  <div class="lc-root" set:html={page.bodyHtml} />
+  <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+    <LanguageClinicNotebook
+      locale={locale}
+      slug={slug}
+      pageTitle={page.title}
+      bodyHtml={page.bodyHtml}
+      nav={nav}
+    />
+  </div>
 </BaseLayout>

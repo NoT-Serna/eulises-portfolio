@@ -1,0 +1,186 @@
+/* ==========================================================================
+   UDC Color Palette & Editorial Theme Layer for My Language Clinic (.lc-root)
+   Loaded after each page's scopedCss so all 31 HTML pages harmonize with
+   UDC's official Crimson (#B7312C), Dark Crimson (#6E1512), Gold (#EFBD47),
+   Charcoal Ink (#303030), and crisp editorial surfaces without altering any
+   underlying HTML, audio players, quizzes, or interactive scripts.
+   ========================================================================== */
+
+.lc-root {
+  /* Core Clinic / English / Spanish / GRE variables */
+  --ink: #303030 !important;
+  --sage: #B7312C !important;
+  --sage-dark: #6E1512 !important;
+  --paper: #FFFFFF !important;
+  --paper-line: #D4D5D4 !important;
+  --coral: #B7312C !important;
+  --slate: #5F5F5F !important;
+  --card-bg: #F4F4F4 !important;
+
+  /* French activity variables */
+  --primary: #6E1512 !important;
+  --primary-light: #B7312C !important;
+  --accent: #EFBD47 !important;
+  --bg: #FFFFFF !important;
+  --border: #D4D5D4 !important;
+  --text: #303030 !important;
+  --text-light: #5F5F5F !important;
+
+  /* French hub variables */
+  --navy: #303030 !important;
+  --orange: #B7312C !important;
+  --orange-fill: #EFBD47 !important;
+  --orange-fill-text: #303030 !important;
+  --gris-bordure: #D4D5D4 !important;
+  --gris-texte: #5F5F5F !important;
+  --note-bg: #F4F4F4 !important;
+  --note-bordure: #C8C9C8 !important;
+
+  /* Preserve accessible semantic quiz feedback */
+  --good: #1f6b3f;
+  --good-bg: #e3f4ea;
+  --bad: #a32828;
+  --bad-bg: #fbe6e2;
+  --success: #1f6b3f;
+  --error: #a32828;
+
+  background: #FFFFFF !important;
+  color: #303030 !important;
+  font-family: var(--font-sans, "Inter Variable", system-ui, sans-serif) !important;
+}
+
+.lc-root .chart-meta,
+.lc-root .wrap,
+.lc-root .page,
+.lc-root footer {
+  max-width: 100% !important;
+}
+
+.lc-root .wrap {
+  padding: 28px 32px 44px 32px !important;
+}
+
+.lc-root .chart-meta {
+  padding: 18px 32px 0 32px !important;
+  color: #5F5F5F !important;
+  font-family: var(--font-sans, "Inter Variable", system-ui, sans-serif) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+}
+
+.lc-root .welcome-text,
+.lc-root p.body-text {
+  max-width: none !important;
+}
+
+.lc-root h1,
+.lc-root h2,
+.lc-root h3,
+.lc-root .tagline,
+.lc-root .signature,
+.lc-root .lang-btn .name {
+  font-family: var(--font-serif, "Newsreader Variable", Georgia, serif) !important;
+}
+
+.lc-root h1 {
+  color: #6E1512 !important;
+}
+
+.lc-root .tagline,
+.lc-root .section-label,
+.lc-root .select-label,
+.lc-root .pretitle {
+  color: #B7312C !important;
+}
+
+.lc-root .chart-rule {
+  border-top: 2px solid #EFBD47 !important;
+  opacity: 0.75;
+}
+
+.lc-root .id-photo img {
+  border: 2px solid #EFBD47 !important;
+  border-radius: 4px !important;
+  filter: none !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Welcome EN/ES/FR pills */
+.lc-root .lang-toggle button {
+  border-color: #A2A4A3 !important;
+  color: #303030 !important;
+  font-weight: 600 !important;
+}
+
+.lc-root .lang-toggle button:hover {
+  border-color: #B7312C !important;
+  color: #B7312C !important;
+}
+
+.lc-root .lang-toggle button.active {
+  background: #B7312C !important;
+  border-color: #B7312C !important;
+  color: #FFFFFF !important;
+}
+
+/* Track selection cards on Hub */
+.lc-root .lang-btn {
+  background: #F4F4F4 !important;
+  border: 1px solid #D4D5D4 !important;
+  border-top: 4px solid #B7312C !important;
+  border-radius: 2px !important;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease !important;
+}
+
+.lc-root .lang-btn:hover {
+  background: #FFFFFF !important;
+  border-color: #EFBD47 !important;
+  border-top-color: #EFBD47 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(110, 21, 18, 0.12);
+}
+
+.lc-root .lang-btn .code {
+  color: #B7312C !important;
+  font-weight: 700 !important;
+}
+
+.lc-root .lang-btn .name {
+  color: #303030 !important;
+}
+
+.lc-root footer {
+  padding: 20px 32px 28px 32px !important;
+  border-top: 1px solid #D4D5D4 !important;
+  color: #5F5F5F !important;
+  background: #F4F4F4 !important;
+}
+
+/* Harmonize common interactive buttons inside activities/units */
+.lc-root .btn-primary,
+.lc-root .check-btn,
+.lc-root .submit-btn {
+  background-color: #B7312C !important;
+  border-color: #B7312C !important;
+  color: #FFFFFF !important;
+}
+
+.lc-root .btn-primary:hover,
+.lc-root .check-btn:hover,
+.lc-root .submit-btn:hover {
+  background-color: #8F221E !important;
+}
+
+@media (max-width: 640px) {
+  .lc-root .wrap {
+    padding: 20px 18px 32px 18px !important;
+  }
+
+  .lc-root .chart-meta {
+    padding: 14px 18px 0 18px !important;
+  }
+
+  .lc-root footer {
+    padding: 16px 18px 24px 18px !important;
+  }
+}

@@ -1,0 +1,1058 @@
+---
+import { Image } from 'astro:assets';
+import { udcLogoWhite } from '@assets/images/index';
+import type { Locale } from '@i18n/config';
+import { getLocalizedPath, t } from '@i18n/utils';
+import type { LanguageClinicNavContext } from '@utils/languageClinic';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  pageTitle: string;
+  bodyHtml: string;
+  nav: LanguageClinicNavContext;
+}
+
+const { locale, slug, pageTitle, bodyHtml, nav } = Astro.props;
+const isHub = slug === 'index';
+const hubHref = getLocalizedPath('/language-clinic', locale);
+
+const quickTracks = [
+  { code: 'ES', name: 'Español', href: getLocalizedPath('/language-clinic/spanish', locale) },
+  { code: 'EN', name: 'English', href: getLocalizedPath('/language-clinic/english', locale) },
+  { code: 'FR', name: 'Français', href: getLocalizedPath('/language-clinic/french', locale) },
+  { code: 'GRE', name: 'GRE Prep', href: getLocalizedPath('/language-clinic/gre', locale) },
+];
+
+const labels = {
+  previousPage: t(locale, 'notebook.previousPage'),
+  nextPage: t(locale, 'notebook.nextPage'),
+  pageOf: t(locale, 'notebook.pageOf'),
+  focusMode: t(locale, 'notebook.focusMode'),
+  exitSpotlight: t(locale, 'languageClinic.exitSpotlight'),
+  turnPageHint: t(locale, 'notebook.turnPageHint'),
+  jumpToPage: t(locale, 'notebook.jumpToPage'),
+  coverTab: t(locale, 'languageClinic.coverTab'),
+  welcomeTab: t(locale, 'languageClinic.welcomeTab'),
+};
+---
+
+<div
+  data-lc-notebook
+  data-is-hub={isHub ? 'true' : 'false'}
+  data-hub-href={hubHref}
+  data-current-index={nav.currentIndex}
+  class="relative"
+>
+  <!-- Spotlight Backdrop -->
+  <div
+    data-lc-spotlight-backdrop
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-40 bg-black/86 opacity-0 backdrop-blur-sm transition-opacity duration-300 print:hidden"
+  />
+
+  <div
+    data-lc-book-shell
+    class="relative z-10 mx-auto w-full max-w-6xl space-y-5 transition-all duration-300"
+  >
+    <!-- Sticky Interactive Book Toolbar (Matches Teaching Course Notebooks) -->
+    <div class="sticky top-0 z-30 border border-taupe/70 bg-canvas/95 p-3.5 shadow-md backdrop-blur-md sm:px-6 print:hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Left: Cover / Hub Button + Grouped Page Jump Selector -->
+        <div class="flex flex-wrap items-center gap-2" data-lc-toolbar-left>
+          {isHub ? (
+            <button
+              type="button"
+              data-lc-goto="0"
+              data-lc-cover-btn
+              aria-current="page"
+              class="inline-flex cursor-pointer items-center gap-2 bg-accent px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent-hover"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span>{labels.coverTab}</span>
+            </button>
+          ) : (
+            <a
+              href={hubHref}
+              class="inline-flex items-center gap-2 bg-accent px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-white no-underline transition-colors hover:bg-accent-hover hover:text-white"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span>{labels.coverTab}</span>
+            </a>
+          )}
+
+          <label class="sr-only" for="lc-book-select">{labels.jumpToPage}</label>
+          <select
+            id="lc-book-select"
+            data-lc-select
+            aria-label={labels.jumpToPage}
+            class="max-w-[240px] cursor-pointer border border-taupe bg-surface px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-accent focus:border-accent focus:outline-none sm:max-w-[320px]"
+          >
+            {isHub && (
+              <optgroup label={t(locale, 'languageClinic.coverTitle')}>
+                <option value="hub:0" selected>
+                  0. {labels.coverTab} — {t(locale, 'languageClinic.coverTitle')}
+                </option>
+                <option value="hub:1">
+                  1. {labels.welcomeTab}
+                </option>
+              </optgroup>
+            )}
+            {nav.groups.map((group) => (
+              <optgroup label={group.label}>
+                {group.items.map((item) => {
+                  if (isHub && item.slug === 'index') return null;
+                  return (
+                    <option
+                      value={item.href}
+                      selected={!isHub && item.slug === slug}
+                    >
+                      {item.label}
+                    </option>
+                  );
+                })}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+
+        <!-- Right: Page-Turn Controls + Spotlight Mode -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2" data-lc-toolbar-nav>
+          {isHub ? (
+            <>
+              <button
+                type="button"
+                data-lc-prev
+                disabled
+                class="inline-flex cursor-pointer items-center gap-1.5 border border-taupe bg-surface px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span class="hidden sm:inline">{labels.previousPage}</span>
+              </button>
+
+              <span
+                data-lc-indicator
+                class="px-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted"
+              >
+                {labels.pageOf.replace('{current}', '1').replace('{total}', '2')}
+              </span>
+
+              <button
+                type="button"
+                data-lc-next
+                class="inline-flex cursor-pointer items-center gap-1.5 bg-gold px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-gold-hover disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <span class="hidden sm:inline">{labels.nextPage}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </>
+          ) : (
+            <>
+              {nav.prev ? (
+                <a
+                  href={nav.prev.href}
+                  class="inline-flex items-center gap-1.5 border border-taupe bg-surface px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink no-underline transition-colors hover:border-accent hover:text-accent"
+                >
+                  <span aria-hidden="true">&larr;</span>
+                  <span class="hidden sm:inline">{labels.previousPage}</span>
+                </a>
+              ) : (
+                <span class="inline-flex items-center gap-1.5 border border-taupe/50 bg-surface px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink/40">
+                  &larr;
+                </span>
+              )}
+
+              <span class="px-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                {labels.pageOf
+                  .replace('{current}', String(nav.currentIndex + 1))
+                  .replace('{total}', String(nav.totalPages))}
+              </span>
+
+              {nav.next ? (
+                <a
+                  href={nav.next.href}
+                  class="inline-flex items-center gap-1.5 bg-gold px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink"
+                >
+                  <span class="hidden sm:inline">{labels.nextPage}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              ) : (
+                <a
+                  href={hubHref}
+                  class="inline-flex items-center gap-1.5 bg-gold px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink"
+                >
+                  <span class="hidden sm:inline">{labels.coverTab}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              )}
+            </>
+          )}
+          </div>
+
+          <button
+            type="button"
+            data-lc-spotlight-toggle
+            data-label-enter={labels.focusMode}
+            data-label-exit={labels.exitSpotlight}
+            aria-pressed="false"
+            class="inline-flex cursor-pointer items-center gap-1.5 bg-accent px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent-hover"
+          >
+            <span data-lc-spotlight-label>{labels.focusMode}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Interactive Book Frame -->
+    <div
+      data-lc-book-viewport
+      class="lc-book-stage relative overflow-hidden border border-taupe/80 border-l-[8px] border-l-accent-dark bg-canvas shadow-[4px_4px_0_#E5E7E9,8px_8px_0_#D8D9DA,0_18px_42px_rgba(0,0,0,0.22)] transition-[height] duration-500 ease-out print:overflow-visible print:border-l print:shadow-none"
+    >
+      <!-- Realistic Book Spine Crease Shadow -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-y-0 left-0 z-20 w-7 bg-gradient-to-r from-black/14 via-black/4 to-transparent print:hidden"
+      />
+
+      <div data-lc-pages-container class="relative w-full">
+      {isHub ? (
+        <>
+          <!-- PAGE 0: Designed UDC Hardcover Cover Page ("My Language Clinic") -->
+          <article
+            id="lc-cover-page"
+            data-lc-page="0"
+            class="lc-book-page relative z-10 w-full bg-gradient-to-br from-accent-dark via-accent to-accent-dark text-white"
+          >
+            <!-- Subtle woven hardcover pattern -->
+            <div
+              class="pointer-events-none absolute inset-0 opacity-[0.07]"
+              style="background-image: repeating-linear-gradient(45deg, #EFBD47 0, #EFBD47 1px, transparent 1px, transparent 14px);"
+              aria-hidden="true"
+            />
+
+            <div class="relative p-6 sm:p-10 lg:p-12">
+              <!-- Outer Gold Bookplate Border -->
+              <div class="relative border-2 border-gold/80 p-6 sm:p-10 lg:p-12">
+                <!-- Inner Hairline Gold Frame -->
+                <div
+                  class="pointer-events-none absolute inset-2.5 border border-gold/30"
+                  aria-hidden="true"
+                />
+
+                <div class="relative z-10 flex flex-col justify-between gap-10">
+                  <!-- Top Institutional Header -->
+                  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gold/30 pb-6">
+                    <Image
+                      src={udcLogoWhite}
+                      alt="University of the District of Columbia — 1851"
+                      width={220}
+                      height={74}
+                      loading="eager"
+                      class="h-10 w-auto sm:h-12"
+                    />
+                    <span class="border border-gold/60 bg-black/25 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+                      {t(locale, 'languageClinic.coverBadge')}
+                    </span>
+                  </div>
+
+                  <!-- Centerpiece Cover Title -->
+                  <div class="mx-auto max-w-3xl py-4 text-center sm:py-8">
+                    <p class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+                      <span class="h-[1px] w-8 bg-gold/80" aria-hidden="true" />
+                      <span>{t(locale, 'languageClinic.eyebrow')}</span>
+                      <span class="h-[1px] w-8 bg-gold/80" aria-hidden="true" />
+                    </p>
+
+                    <h1 class="mt-5 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
+                      {t(locale, 'languageClinic.coverTitle')}
+                    </h1>
+
+                    <div class="mx-auto my-6 flex items-center justify-center gap-3" aria-hidden="true">
+                      <span class="h-[2px] w-14 bg-gold" />
+                      <span class="h-2.5 w-2.5 rotate-45 bg-gold" />
+                      <span class="h-[2px] w-14 bg-gold" />
+                    </div>
+
+                    <p class="font-serif text-xl italic text-gold sm:text-2xl">
+                      “{t(locale, 'languageClinic.coverTagline')}”
+                    </p>
+
+                    <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
+                      {t(locale, 'languageClinic.coverDescription')}
+                    </p>
+
+                    <!-- Primary Open Book CTA -->
+                    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                      <button
+                        type="button"
+                        data-lc-goto="1"
+                        class="group inline-flex cursor-pointer items-center gap-2.5 bg-gold px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-ink shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-hover sm:text-sm"
+                      >
+                        <span>{t(locale, 'languageClinic.openClinicBook')}</span>
+                        <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
+                          &rarr;
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Quick-Jump Track Cards Strip -->
+                  <div class="grid gap-3 border-t border-gold/30 pt-7 sm:grid-cols-2 lg:grid-cols-4">
+                    {quickTracks.map((track) => (
+                      <a
+                        href={track.href}
+                        class="group flex items-center justify-between border border-gold/45 bg-black/25 px-4 py-3.5 text-white no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-ink"
+                      >
+                        <div>
+                          <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-gold transition-colors group-hover:text-accent-dark">
+                            {track.code}
+                          </span>
+                          <span class="font-serif text-lg font-medium">{track.name}</span>
+                        </div>
+                        <span
+                          class="text-base font-bold text-gold transition-transform group-hover:translate-x-1 group-hover:text-ink"
+                          aria-hidden="true"
+                        >
+                          &rsaquo;
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+
+                  <!-- Bottom Author Plate -->
+                  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-xs text-white/80">
+                    <div>
+                      <p class="font-serif text-base font-medium text-white">
+                        {t(locale, 'languageClinic.coverAuthor')}
+                      </p>
+                      <p class="text-white/75">{t(locale, 'languageClinic.coverAuthorRole')}</p>
+                    </div>
+                    <span class="font-semibold uppercase tracking-[0.14em] text-gold">
+                      {labels.pageOf.replace('{current}', '1').replace('{total}', '2')}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tactile Folded Page-Corner Curl (Top-Right -> Page 2) -->
+            <button
+              type="button"
+              data-lc-goto="1"
+              title={labels.turnPageHint}
+              aria-label={t(locale, 'languageClinic.openClinicBook')}
+              class="lc-book-corner-next print:hidden"
+            />
+          </article>
+
+          <!-- PAGE 1: Original Language Clinic Hub (Welcome + Language Selector) -->
+          <article
+            id="lc-welcome-page"
+            data-lc-page="1"
+            class="lc-book-page relative z-10 hidden w-full bg-canvas"
+          >
+            <header class="border-b-[5px] border-b-gold bg-accent-dark px-6 py-6 pr-16 text-white sm:px-10 sm:pr-20">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="inline-block bg-gold px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink">
+                    {t(locale, 'languageClinic.coverTitle')}
+                  </span>
+                  <h2 class="mt-2 font-serif text-2xl font-medium text-white sm:text-3xl">
+                    {labels.welcomeTab}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  data-lc-goto="0"
+                  class="inline-flex cursor-pointer items-center gap-1.5 border border-white/35 bg-white/10 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:border-gold hover:text-gold"
+                >
+                  <span aria-hidden="true">&larr;</span>
+                  <span>{t(locale, 'languageClinic.backToCover')}</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="lc-root" set:html={bodyHtml} />
+
+            <!-- Book Page Footer Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/50 bg-surface px-6 py-4 sm:px-10 print:hidden">
+              <button
+                type="button"
+                data-lc-goto="0"
+                class="inline-flex cursor-pointer items-center gap-2 border border-taupe bg-canvas px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:border-accent hover:text-accent"
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>{t(locale, 'languageClinic.backToCover')}</span>
+              </button>
+              {nav.next && (
+                <a
+                  href={nav.next.href}
+                  class="inline-flex items-center gap-2 bg-gold px-5 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink"
+                >
+                  <span>{labels.nextPage}: {nav.next.label}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              )}
+            </div>
+
+            <!-- Folded Corner Curl back to Cover -->
+            <button
+              type="button"
+              data-lc-goto="0"
+              title={t(locale, 'languageClinic.backToCover')}
+              aria-label={t(locale, 'languageClinic.backToCover')}
+              class="lc-book-corner-next print:hidden"
+            />
+          </article>
+        </>
+      ) : (
+        <article class="relative z-10 w-full bg-canvas">
+          <header class="border-b-[5px] border-b-gold bg-accent-dark px-6 py-6 pr-16 text-white sm:px-10 sm:pr-20">
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <span class="bg-gold px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink">
+                {nav.current.track}
+              </span>
+              <span class="border border-white/35 bg-white/10 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+                {labels.pageOf
+                  .replace('{current}', String(nav.currentIndex + 1))
+                  .replace('{total}', String(nav.totalPages))}
+              </span>
+            </div>
+            <h2 class="font-serif text-2xl font-medium leading-snug text-white sm:text-3xl">
+              {pageTitle}
+            </h2>
+          </header>
+
+          <div class="lc-root" set:html={bodyHtml} />
+
+          <!-- Chapter Prev / Next Book Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-4 border-t border-taupe/50 bg-surface px-6 py-4 sm:px-10 print:hidden">
+            {nav.prev ? (
+              <a
+                href={nav.prev.href}
+                class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:border-accent hover:text-accent"
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>{nav.prev.label}</span>
+              </a>
+            ) : (
+              <a
+                href={hubHref}
+                class="inline-flex items-center gap-2 border border-taupe bg-canvas px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:border-accent hover:text-accent"
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>{t(locale, 'languageClinic.backToHub')}</span>
+              </a>
+            )}
+
+            {nav.next ? (
+              <a
+                href={nav.next.href}
+                class="inline-flex items-center gap-2 bg-gold px-5 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink"
+              >
+                <span>{nav.next.label}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            ) : (
+              <a
+                href={hubHref}
+                class="inline-flex items-center gap-2 bg-gold px-5 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink"
+              >
+                <span>{t(locale, 'languageClinic.backToHub')}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            )}
+          </div>
+
+          {nav.next && (
+            <a
+              href={nav.next.href}
+              title={`${labels.nextPage}: ${nav.next.label}`}
+              aria-label={`${labels.nextPage}: ${nav.next.label}`}
+              class="lc-book-corner-next print:hidden"
+            />
+          )}
+        </article>
+      )}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  [data-lc-notebook] .lc-book-stage {
+    perspective: 2200px;
+    transform-style: preserve-3d;
+  }
+
+  [data-lc-notebook] .lc-book-page-turning-out {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 25;
+    transform-origin: left center;
+    animation: lcBookFlipOut 520ms cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    pointer-events: none;
+  }
+
+  [data-lc-notebook] .lc-book-page-turning-in {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 25;
+    transform-origin: left center;
+    animation: lcBookFlipIn 520ms cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    pointer-events: none;
+  }
+
+  @keyframes lcBookFlipOut {
+    0% {
+      transform: rotateY(0deg);
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      opacity: 1;
+    }
+    45% {
+      box-shadow: 22px 0 44px rgba(0, 0, 0, 0.34);
+      opacity: 0.96;
+    }
+    100% {
+      transform: rotateY(-108deg);
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.14);
+      opacity: 0.15;
+    }
+  }
+
+  @keyframes lcBookFlipIn {
+    0% {
+      transform: rotateY(-108deg);
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.14);
+      opacity: 0.15;
+    }
+    55% {
+      box-shadow: 22px 0 44px rgba(0, 0, 0, 0.34);
+      opacity: 0.96;
+    }
+    100% {
+      transform: rotateY(0deg);
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      opacity: 1;
+    }
+  }
+
+  [data-lc-notebook] .lc-book-corner-next {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 20;
+    display: block;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    background: linear-gradient(225deg, #d8d9da 48%, #b7312c 50%, #efbd47 54%, #f4f4f4 86%);
+    box-shadow: -3px 3px 8px rgba(0, 0, 0, 0.22);
+    transition: width 220ms ease, height 220ms ease, filter 220ms ease;
+  }
+
+  [data-lc-notebook] .lc-book-corner-next:hover {
+    width: 58px;
+    height: 58px;
+    filter: brightness(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-lc-notebook] .lc-book-page-turning-out,
+    [data-lc-notebook] .lc-book-page-turning-in {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  interface CachedClinicPage {
+    title: string;
+    pageCss: string;
+    isHub: boolean;
+    currentIndex: number;
+    toolbarLeftHtml: string;
+    toolbarNavHtml: string;
+    pagesHtml: string;
+  }
+
+  const pageCache = new Map<string, Promise<CachedClinicPage>>();
+
+  const normalizeUrl = (href: string): string => {
+    const u = new URL(href, window.location.origin);
+    return u.pathname.replace(/\/+$/, '') || '/';
+  };
+
+  const isClinicRoute = (href: string): boolean => {
+    try {
+      const u = new URL(href, window.location.origin);
+      if (u.origin !== window.location.origin) return false;
+      return /^(\/(?:es|fr|it))?\/language-clinic(\/|$)/.test(u.pathname);
+    } catch {
+      return false;
+    }
+  };
+
+  const fetchClinicPage = (href: string): Promise<CachedClinicPage> => {
+    const key = normalizeUrl(href);
+    const existing = pageCache.get(key);
+    if (existing) return existing;
+
+    const promise = fetch(href, { headers: { Accept: 'text/html' } })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.text();
+      })
+      .then((html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const nextRoot = doc.querySelector<HTMLElement>('[data-lc-notebook]');
+        const nextPages = nextRoot?.querySelector<HTMLElement>('[data-lc-pages-container]');
+        const nextLeft = nextRoot?.querySelector<HTMLElement>('[data-lc-toolbar-left]');
+        const nextNav = nextRoot?.querySelector<HTMLElement>('[data-lc-toolbar-nav]');
+        if (!nextRoot || !nextPages || !nextLeft || !nextNav) {
+          throw new Error('Missing notebook payload');
+        }
+        return {
+          title: doc.title || document.title,
+          pageCss: doc.querySelector('style[data-lc-page-css]')?.textContent || '',
+          isHub: nextRoot.dataset.isHub === 'true',
+          currentIndex: Number(nextRoot.dataset.currentIndex || '0'),
+          toolbarLeftHtml: nextLeft.innerHTML,
+          toolbarNavHtml: nextNav.innerHTML,
+          pagesHtml: nextPages.innerHTML,
+        };
+      })
+      .catch((err) => {
+        pageCache.delete(key);
+        throw err;
+      });
+
+    pageCache.set(key, promise);
+    return promise;
+  };
+
+  /**
+   * Executes inline scripts inside a newly swapped Language Clinic page safely:
+   * wraps in an IIFE so top-level `const`/`let` never collide across visits, while
+   * exposing top-level `function` declarations on `window` for inline `onclick=` handlers.
+   */
+  const runScopedScripts = (container: HTMLElement) => {
+    const scripts = Array.from(container.querySelectorAll('script'));
+    scripts.forEach((oldScript) => {
+      if (oldScript.src) return;
+      const code = oldScript.textContent || '';
+      if (!code.trim()) return;
+
+      const fnNames = Array.from(
+        new Set(
+          Array.from(code.matchAll(/(?:^|[;\n\r{}])\s*function\s+([a-zA-Z_$][\w$]*)\s*\(/g)).map(
+            (m) => m[1],
+          ),
+        ),
+      );
+      const exportLines = fnNames
+        .map((name) => `if (typeof ${name} === 'function') window['${name}'] = ${name};`)
+        .join('\n');
+
+      const wrapped = `(function(){\n${code}\n${exportLines}\n})();`;
+      const fresh = document.createElement('script');
+      fresh.textContent = wrapped;
+      oldScript.replaceWith(fresh);
+    });
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-lc-notebook]').forEach((root) => {
+    const viewport = root.querySelector<HTMLElement>('[data-lc-book-viewport]');
+    const pagesContainer = root.querySelector<HTMLElement>('[data-lc-pages-container]');
+    const toolbarLeft = root.querySelector<HTMLElement>('[data-lc-toolbar-left]');
+    const toolbarNav = root.querySelector<HTMLElement>('[data-lc-toolbar-nav]');
+    const spotlightToggle = root.querySelector<HTMLButtonElement>('[data-lc-spotlight-toggle]');
+    const spotlightLabel = root.querySelector<HTMLElement>('[data-lc-spotlight-label]');
+    const spotlightBackdrop = root.querySelector<HTMLElement>('[data-lc-spotlight-backdrop]');
+    const bookShell = root.querySelector<HTMLElement>('[data-lc-book-shell]');
+
+    if (!viewport || !pagesContainer || !toolbarLeft || !toolbarNav) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isHub = root.dataset.isHub === 'true';
+    let currentRouteIndex = Number(root.dataset.currentIndex || '0');
+    let currentHubPage = 0;
+    let isAnimating = false;
+
+    // 1. Persistent Spotlight Mode (stays active seamlessly across page turns)
+    const SPOTLIGHT_KEY = 'lc-spotlight-mode';
+    let isSpotlight = false;
+
+    const readStoredSpotlight = (): boolean => {
+      try {
+        return window.sessionStorage.getItem(SPOTLIGHT_KEY) === 'true';
+      } catch {
+        return false;
+      }
+    };
+
+    const writeStoredSpotlight = (active: boolean) => {
+      try {
+        if (active) {
+          window.sessionStorage.setItem(SPOTLIGHT_KEY, 'true');
+        } else {
+          window.sessionStorage.removeItem(SPOTLIGHT_KEY);
+        }
+      } catch {
+        /* ignore storage errors */
+      }
+    };
+
+    const setSpotlight = (active: boolean, { persist = true, instant = false } = {}) => {
+      isSpotlight = active;
+      if (persist) writeStoredSpotlight(active);
+      spotlightToggle?.setAttribute('aria-pressed', String(active));
+      if (spotlightLabel && spotlightToggle) {
+        spotlightLabel.textContent = active
+          ? spotlightToggle.dataset.labelExit || 'Exit Spotlight'
+          : spotlightToggle.dataset.labelEnter || 'Spotlight Mode';
+      }
+      if (spotlightBackdrop) {
+        if (instant) spotlightBackdrop.classList.add('transition-none');
+        spotlightBackdrop.classList.toggle('opacity-100', active);
+        spotlightBackdrop.classList.toggle('pointer-events-auto', active);
+        spotlightBackdrop.classList.toggle('opacity-0', !active);
+        spotlightBackdrop.classList.toggle('pointer-events-none', !active);
+        if (instant) {
+          requestAnimationFrame(() => spotlightBackdrop.classList.remove('transition-none'));
+        }
+      }
+      if (bookShell) {
+        bookShell.classList.toggle('z-50', active);
+        bookShell.classList.toggle('z-10', !active);
+      }
+    };
+
+    if (readStoredSpotlight()) {
+      setSpotlight(true, { persist: false, instant: true });
+    }
+
+    spotlightToggle?.addEventListener('click', () => setSpotlight(!isSpotlight));
+    spotlightBackdrop?.addEventListener('click', () => setSpotlight(false));
+
+    // Seed cache with initial page so Back navigation is instant too
+    pageCache.set(
+      normalizeUrl(window.location.href),
+      Promise.resolve({
+        title: document.title,
+        pageCss: document.querySelector('style[data-lc-page-css]')?.textContent || '',
+        isHub,
+        currentIndex: currentRouteIndex,
+        toolbarLeftHtml: toolbarLeft.innerHTML,
+        toolbarNavHtml: toolbarNav.innerHTML,
+        pagesHtml: pagesContainer.innerHTML,
+      }),
+    );
+
+    // 2. Hub 2-Page 3D Flip Logic (Cover <-> Welcome)
+    const updateHubControls = () => {
+      if (!isHub) return;
+      const pages = Array.from(pagesContainer.querySelectorAll<HTMLElement>('[data-lc-page]'));
+      const prevBtn = root.querySelector<HTMLButtonElement>('[data-lc-prev]');
+      const nextBtn = root.querySelector<HTMLButtonElement>('[data-lc-next]');
+      const indicatorEl = root.querySelector<HTMLElement>('[data-lc-indicator]');
+      const selectEl = root.querySelector<HTMLSelectElement>('[data-lc-select]');
+      const coverBtn = root.querySelector<HTMLButtonElement>('[data-lc-cover-btn]');
+
+      if (prevBtn) prevBtn.disabled = currentHubPage === 0;
+      if (nextBtn) nextBtn.disabled = currentHubPage >= pages.length - 1;
+      if (indicatorEl) {
+        indicatorEl.textContent =
+          indicatorEl.textContent?.replace(/\d+/, String(currentHubPage + 1)) ||
+          `Page ${currentHubPage + 1} of 2`;
+      }
+      if (selectEl) {
+        selectEl.value = `hub:${currentHubPage}`;
+      }
+      if (coverBtn) {
+        coverBtn.setAttribute('aria-current', currentHubPage === 0 ? 'page' : 'false');
+      }
+    };
+
+    const showOnlyHubPage = (idx: number) => {
+      const pages = Array.from(pagesContainer.querySelectorAll<HTMLElement>('[data-lc-page]'));
+      pages.forEach((p, i) => {
+        p.classList.toggle('hidden', i !== idx);
+        p.classList.remove('lc-book-page-turning-out', 'lc-book-page-turning-in');
+      });
+    };
+
+    const goToHubPage = (targetIdx: number) => {
+      const pages = Array.from(pagesContainer.querySelectorAll<HTMLElement>('[data-lc-page]'));
+      if (!isHub || isAnimating || targetIdx === currentHubPage || targetIdx < 0 || targetIdx >= pages.length) {
+        return;
+      }
+
+      const outgoing = pages[currentHubPage];
+      const incoming = pages[targetIdx];
+      const direction = targetIdx > currentHubPage ? 'forward' : 'backward';
+
+      if (prefersReducedMotion || !outgoing || !incoming) {
+        currentHubPage = targetIdx;
+        showOnlyHubPage(currentHubPage);
+        updateHubControls();
+        return;
+      }
+
+      isAnimating = true;
+      const startHeight = outgoing.offsetHeight;
+      viewport.style.height = `${startHeight}px`;
+
+      incoming.classList.remove('hidden');
+      const endHeight = incoming.offsetHeight;
+
+      if (direction === 'forward') {
+        outgoing.classList.add('lc-book-page-turning-out');
+      } else {
+        incoming.classList.add('lc-book-page-turning-in');
+      }
+
+      requestAnimationFrame(() => {
+        viewport.style.height = `${endHeight}px`;
+      });
+
+      window.setTimeout(() => {
+        currentHubPage = targetIdx;
+        showOnlyHubPage(currentHubPage);
+        viewport.style.height = '';
+        updateHubControls();
+        isAnimating = false;
+      }, 530);
+    };
+
+    // 3. Smooth In-Book Navigation Between All 31 Language Clinic Pages
+    const prefetchAdjacent = () => {
+      const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href]'))
+        .map((a) => a.href)
+        .filter((href) => isClinicRoute(href) && normalizeUrl(href) !== normalizeUrl(window.location.href));
+
+      // Prioritize first 4 links (prev/next/track cards)
+      Array.from(new Set(links))
+        .slice(0, 4)
+        .forEach((href) => {
+          fetchClinicPage(href).catch(() => {});
+        });
+    };
+
+    const navigateToClinicPage = async (
+      href: string,
+      { pushHistory = true, forceDirection }: { pushHistory?: boolean; forceDirection?: 'forward' | 'backward' } = {},
+    ) => {
+      if (isAnimating) return;
+
+      const targetUrl = new URL(href, window.location.origin);
+      const currentPath = normalizeUrl(window.location.href);
+      const targetPath = normalizeUrl(targetUrl.href);
+
+      if (targetPath === currentPath) {
+        if (targetUrl.hash) {
+          const anchor = document.querySelector(targetUrl.hash);
+          anchor?.scrollIntoView({ behavior: 'smooth' });
+        }
+        return;
+      }
+
+      isAnimating = true;
+      viewport.style.opacity = '0.96';
+
+      try {
+        const nextData = await fetchClinicPage(targetUrl.href);
+        const direction =
+          forceDirection || (nextData.currentIndex < currentRouteIndex ? 'backward' : 'forward');
+
+        // Swap page-specific scoped CSS (UDC theme CSS remains right after it)
+        const pageStyleEl = document.querySelector('style[data-lc-page-css]');
+        if (pageStyleEl) {
+          pageStyleEl.textContent = nextData.pageCss;
+        }
+
+        document.title = nextData.title;
+        toolbarLeft.innerHTML = nextData.toolbarLeftHtml;
+        toolbarNav.innerHTML = nextData.toolbarNavHtml;
+
+        if (pushHistory) {
+          window.history.pushState({ url: targetUrl.href }, '', targetUrl.href);
+        }
+
+        const outgoingWrap = document.createElement('div');
+        outgoingWrap.className = 'w-full';
+        while (pagesContainer.firstChild) {
+          outgoingWrap.appendChild(pagesContainer.firstChild);
+        }
+
+        const incomingWrap = document.createElement('div');
+        incomingWrap.className = 'w-full';
+        incomingWrap.innerHTML = nextData.pagesHtml;
+
+        const finishSwap = () => {
+          pagesContainer.innerHTML = '';
+          while (incomingWrap.firstChild) {
+            pagesContainer.appendChild(incomingWrap.firstChild);
+          }
+          viewport.style.height = '';
+          viewport.style.opacity = '';
+          isHub = nextData.isHub;
+          currentRouteIndex = nextData.currentIndex;
+          currentHubPage = targetUrl.hash === '#welcome' ? 1 : 0;
+          root.dataset.isHub = isHub ? 'true' : 'false';
+          root.dataset.currentIndex = String(currentRouteIndex);
+
+          if (isHub) {
+            showOnlyHubPage(currentHubPage);
+            updateHubControls();
+          }
+
+          runScopedScripts(pagesContainer);
+          isAnimating = false;
+
+          if (targetUrl.hash && targetUrl.hash !== '#welcome') {
+            document.querySelector(targetUrl.hash)?.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            const top = bookShell ? bookShell.getBoundingClientRect().top + window.scrollY - 24 : 0;
+            if (window.scrollY > top + 80) {
+              window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            }
+          }
+
+          prefetchAdjacent();
+        };
+
+        if (prefersReducedMotion) {
+          finishSwap();
+          return;
+        }
+
+        const startHeight = viewport.offsetHeight;
+        viewport.style.height = `${startHeight}px`;
+        viewport.style.opacity = '';
+
+        pagesContainer.appendChild(outgoingWrap);
+        pagesContainer.appendChild(incomingWrap);
+
+        // Measure incoming height
+        const endHeight = incomingWrap.offsetHeight || startHeight;
+
+        if (direction === 'forward') {
+          outgoingWrap.classList.add('lc-book-page-turning-out');
+        } else {
+          incomingWrap.classList.add('lc-book-page-turning-in');
+        }
+
+        requestAnimationFrame(() => {
+          viewport.style.height = `${endHeight}px`;
+        });
+
+        window.setTimeout(finishSwap, 530);
+      } catch {
+        isAnimating = false;
+        viewport.style.opacity = '';
+        window.location.href = href;
+      }
+    };
+
+    // 4. Delegated Click, Hover-Prefetch & Select Listeners (persist across swaps!)
+    root.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+
+      const gotoBtn = target.closest<HTMLButtonElement>('[data-lc-goto]');
+      if (gotoBtn) {
+        const idx = Number(gotoBtn.dataset.lcGoto);
+        if (!Number.isNaN(idx)) goToHubPage(idx);
+        return;
+      }
+
+      if (target.closest('[data-lc-prev]')) {
+        goToHubPage(currentHubPage - 1);
+        return;
+      }
+
+      if (target.closest('[data-lc-next]')) {
+        goToHubPage(currentHubPage + 1);
+        return;
+      }
+
+      const link = target.closest<HTMLAnchorElement>('a[href]');
+      if (!link) return;
+      if (link.target === '_blank' || link.hasAttribute('download')) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const rawHref = link.getAttribute('href') || '';
+      if (rawHref.startsWith('#')) return;
+
+      if (isClinicRoute(link.href)) {
+        e.preventDefault();
+        navigateToClinicPage(link.href);
+      }
+    });
+
+    root.addEventListener(
+      'pointerenter',
+      (e) => {
+        const link = (e.target as HTMLElement | null)?.closest?.<HTMLAnchorElement>('a[href]');
+        if (link && isClinicRoute(link.href)) {
+          fetchClinicPage(link.href).catch(() => {});
+        }
+      },
+      true,
+    );
+
+    root.addEventListener('change', (e) => {
+      const selectEl = (e.target as HTMLElement | null)?.closest?.<HTMLSelectElement>('[data-lc-select]');
+      if (!selectEl) return;
+      const val = selectEl.value;
+      if (val.startsWith('hub:')) {
+        const idx = Number(val.split(':')[1]);
+        goToHubPage(idx);
+      } else if (val && isClinicRoute(val)) {
+        navigateToClinicPage(val);
+      }
+    });
+
+    // Browser Back / Forward support
+    window.addEventListener('popstate', () => {
+      if (isClinicRoute(window.location.href)) {
+        navigateToClinicPage(window.location.href, { pushHistory: false });
+      }
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isSpotlight) {
+        setSpotlight(false);
+        return;
+      }
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+      if (isHub) {
+        if (e.key === 'ArrowRight' && currentHubPage === 0) goToHubPage(1);
+        if (e.key === 'ArrowLeft' && currentHubPage === 1) goToHubPage(0);
+      }
+    });
+
+    if (isHub) {
+      if (window.location.hash === '#welcome') {
+        currentHubPage = 1;
+        showOnlyHubPage(1);
+      }
+      updateHubControls();
+    }
+
+    // Warm adjacent page cache right after load
+    window.setTimeout(prefetchAdjacent, 300);
+  });
+</script>
