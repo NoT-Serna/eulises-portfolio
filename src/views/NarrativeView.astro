@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
-import PageHeader from '@components/PageHeader.astro';
+import { NARRATIVE_IMAGES } from '@assets/images/index';
+import { NARRATIVE_STORY } from '@data/narrativeStory';
 import type { Locale } from '@i18n/config';
 import { getLocalizedPath, t } from '@i18n/utils';
 
@@ -10,6 +12,35 @@ interface Props {
 
 const { locale } = Astro.props;
 const currentPath = getLocalizedPath('/narrative', locale);
+const story = NARRATIVE_STORY;
+
+const allPhotos = [
+  story.photos.busRide,
+  story.photos.caribbeanSea,
+  story.photos.bogotaToMiami,
+  story.photos.southBeachWaves,
+  story.photos.orlandoPark,
+  story.photos.disneyCastle,
+];
+
+const photoIndexMap = new Map(allPhotos.map((p, idx) => [p.id, idx]));
+
+const getPhotoMeta = (photo: (typeof allPhotos)[number]) => ({
+  index: photoIndexMap.get(photo.id) ?? 0,
+  asset: NARRATIVE_IMAGES[photo.imageKey],
+  chapter: photo.chapterLabel[locale],
+  location: photo.location[locale],
+  caption: photo.caption[locale],
+  alt: photo.alt[locale],
+  objectPosClass: photo.objectPosition === 'top' ? 'object-top' : 'object-center',
+});
+
+const busPhoto = getPhotoMeta(story.photos.busRide);
+const caribbeanPhoto = getPhotoMeta(story.photos.caribbeanSea);
+const flightPhoto = getPhotoMeta(story.photos.bogotaToMiami);
+const southBeachPhoto = getPhotoMeta(story.photos.southBeachWaves);
+const orlandoPhoto = getPhotoMeta(story.photos.orlandoPark);
+const castlePhoto = getPhotoMeta(story.photos.disneyCastle);
 ---
 
 <BaseLayout
@@ -18,15 +49,645 @@ const currentPath = getLocalizedPath('/narrative', locale);
   description={t(locale, 'narrative.description')}
   currentPath={currentPath}
 >
-  <PageHeader
-    eyebrow={t(locale, 'narrative.eyebrow')}
-    title={t(locale, 'narrative.title')}
-  />
-
-  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-    <section
-      aria-label={t(locale, 'narrative.title')}
-      class="min-h-[420px] border border-taupe/70 bg-surface p-6 sm:p-10"
+  <!-- Hairline Reading Progress Bar -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-transparent"
+  >
+    <div
+      data-narrative-progress
+      class="h-full w-0 bg-gradient-to-r from-accent via-gold to-accent transition-[width] duration-100 ease-out"
     />
   </div>
+
+  <article data-narrative-essay class="bg-canvas text-ink">
+    <!-- Cinematic Photo-Essay Masthead -->
+    <header class="relative overflow-hidden border-b-[6px] border-b-gold bg-accent-dark text-white">
+      <div class="absolute inset-0" aria-hidden="true">
+        <Image
+          src={southBeachPhoto.asset}
+          alt=""
+          width={1400}
+          height={820}
+          loading="eager"
+          class="h-full w-full object-cover object-center opacity-35"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-accent-dark/88 via-accent-dark/78 to-ink/95" />
+      </div>
+
+      <div class="relative mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 sm:py-24 lg:px-8">
+        <p class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+          <span class="h-[1px] w-8 bg-gold/80" aria-hidden="true" />
+          <span>{t(locale, 'narrative.eyebrow')}</span>
+          <span class="h-[1px] w-8 bg-gold/80" aria-hidden="true" />
+        </p>
+
+        <h1 class="mx-auto mt-5 max-w-4xl font-serif text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-6xl">
+          {t(locale, 'narrative.storyTitle')}
+        </h1>
+
+        <p class="mx-auto mt-5 max-w-2xl font-serif text-lg italic leading-relaxed text-white/90 sm:text-xl">
+          {t(locale, 'narrative.storySubtitle')}
+        </p>
+
+        <!-- Journey Route Breadcrumb Trail -->
+        <ol class="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">
+          {story.routeStops[locale].map((stop, idx) => (
+            <li class="inline-flex items-center gap-2">
+              <span class="border border-gold/45 bg-black/30 px-3 py-1 backdrop-blur-xs">
+                {stop}
+              </span>
+              {idx < story.routeStops[locale].length - 1 && (
+                <span class="text-gold" aria-hidden="true">&rarr;</span>
+              )}
+            </li>
+          ))}
+        </ol>
+
+        <p class="mt-7 text-xs font-medium uppercase tracking-[0.16em] text-gold/90">
+          Dr. Eulises Avellaneda &middot; {t(locale, 'narrative.readingTime')}
+        </p>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         CHAPTER I — From the Andes to the Caribbean
+         ================================================================ -->
+    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <!-- Chapter Heading -->
+      <div class="mx-auto max-w-3xl text-center" data-reveal>
+        <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">
+          <span class="h-[2px] w-7 bg-gold" aria-hidden="true" />
+          <span>{t(locale, 'narrative.chapterLabel')} {story.chapter1.roman}</span>
+          <span class="h-[2px] w-7 bg-gold" aria-hidden="true" />
+        </p>
+        <h2 class="mt-3 font-serif text-3xl font-normal text-ink sm:text-[2.6rem]">
+          {story.chapter1.title[locale]}
+        </h2>
+        <p class="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+          {story.chapter1.route[locale]}
+        </p>
+      </div>
+
+      <!-- Opening Narrative + Archival Bus Photo (Asymmetric Editorial Split) -->
+      <div class="mt-12 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div class="space-y-6 lg:col-span-7" data-reveal="left">
+          <p class="narrative-dropcap font-serif text-xl leading-[1.85] text-ink sm:text-[1.32rem]">
+            {story.chapter1.p1[locale]}
+          </p>
+          <p class="text-base leading-[1.9] text-ink-muted sm:text-[1.08rem]">
+            {story.chapter1.p2[locale]}
+          </p>
+        </div>
+
+        <figure class="lg:col-span-5" data-reveal="right">
+          <button
+            type="button"
+            data-story-photo-trigger
+            data-photo-index={busPhoto.index}
+            data-photo-src={busPhoto.asset.src}
+            data-photo-chapter={busPhoto.chapter}
+            data-photo-location={busPhoto.location}
+            data-photo-caption={busPhoto.caption}
+            aria-label={`${t(locale, 'narrative.viewPhoto')}: ${busPhoto.location}`}
+            class="group block w-full cursor-pointer border border-taupe/70 bg-surface p-3 text-left shadow-[0_14px_34px_rgba(0,0,0,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_20px_44px_rgba(110,21,18,0.14)]"
+          >
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-alt">
+              <Image
+                src={busPhoto.asset}
+                alt={busPhoto.alt}
+                width={720}
+                height={540}
+                loading="eager"
+                class:list={[
+                  'h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]',
+                  busPhoto.objectPosClass,
+                ]}
+              />
+              <span class="absolute bottom-3 right-3 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-xs transition-colors group-hover:bg-accent">
+                {t(locale, 'narrative.viewPhoto')}
+              </span>
+            </div>
+            <figcaption class="mt-3 px-1 pb-1">
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                {busPhoto.location}
+              </p>
+              <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+                {busPhoto.caption}
+              </p>
+            </figcaption>
+          </button>
+        </figure>
+      </div>
+
+      <!-- Wide Magazine Photo Spread: First Glimpse of the Caribbean -->
+      <figure class="mt-14 sm:mt-20" data-reveal="scale">
+        <button
+          type="button"
+          data-story-photo-trigger
+          data-photo-index={caribbeanPhoto.index}
+          data-photo-src={caribbeanPhoto.asset.src}
+          data-photo-chapter={caribbeanPhoto.chapter}
+          data-photo-location={caribbeanPhoto.location}
+          data-photo-caption={caribbeanPhoto.caption}
+          aria-label={`${t(locale, 'narrative.viewPhoto')}: ${caribbeanPhoto.location}`}
+          class="group block w-full cursor-pointer border border-taupe/70 border-t-4 border-t-accent bg-surface p-3 text-left shadow-[0_18px_46px_rgba(0,0,0,0.1)] transition-all duration-300 hover:border-gold sm:p-4"
+        >
+          <div class="relative aspect-[16/9] w-full overflow-hidden bg-surface-alt sm:aspect-[21/10]">
+            <Image
+              src={caribbeanPhoto.asset}
+              alt={caribbeanPhoto.alt}
+              width={1280}
+              height={620}
+              loading="lazy"
+              class:list={[
+                'h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]',
+                caribbeanPhoto.objectPosClass,
+              ]}
+            />
+            <span class="absolute bottom-3.5 right-3.5 bg-ink/85 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-xs transition-colors group-hover:bg-accent">
+              {t(locale, 'narrative.viewPhoto')}
+            </span>
+          </div>
+          <figcaption class="mt-3.5 flex flex-wrap items-baseline justify-between gap-2 px-1 pb-1">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-accent">
+              {caribbeanPhoto.location}
+            </p>
+            <p class="max-w-2xl text-xs leading-relaxed text-ink-muted sm:text-sm">
+              {caribbeanPhoto.caption}
+            </p>
+          </figcaption>
+        </button>
+      </figure>
+
+      <!-- First Sea Reflection & Architectural Pull-Quote -->
+      <div class="mx-auto mt-12 max-w-3xl space-y-6" data-reveal>
+        <p class="text-base leading-[1.9] text-ink sm:text-[1.1rem]">
+          {story.chapter1.p3[locale]}
+        </p>
+        <p class="text-base leading-[1.9] text-ink-muted sm:text-[1.08rem]">
+          {story.chapter1.p4[locale]}
+        </p>
+
+        <blockquote class="relative my-10 border-y-2 border-y-gold bg-surface px-6 py-8 text-center sm:px-10">
+          <span
+            class="block font-serif text-5xl leading-none text-accent/35"
+            aria-hidden="true"
+          >
+            &ldquo;
+          </span>
+          <p class="-mt-2 font-serif text-2xl italic leading-snug text-accent-dark sm:text-3xl">
+            {story.chapter1.pullQuote[locale]}
+          </p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER II — Bogotá to Miami: Hearing a Language Live
+         ================================================================ -->
+    <section class="border-y border-taupe/40 bg-surface py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <!-- Left: Narrative Prose -->
+          <div class="space-y-6 lg:col-span-7" data-reveal="left">
+            <div>
+              <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">
+                <span class="h-[2px] w-7 bg-gold" aria-hidden="true" />
+                <span>{t(locale, 'narrative.chapterLabel')} {story.chapter2.roman}</span>
+              </p>
+              <h2 class="mt-2.5 font-serif text-3xl font-normal text-ink sm:text-[2.5rem]">
+                {story.chapter2.title[locale]}
+              </h2>
+              <p class="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+                {story.chapter2.route[locale]}
+              </p>
+            </div>
+
+            <p class="text-base leading-[1.9] text-ink sm:text-[1.08rem]">
+              {story.chapter2.p5[locale]}
+            </p>
+
+            <p class="text-base leading-[1.9] text-ink-muted sm:text-[1.08rem]">
+              {story.chapter2.p6[locale]}
+            </p>
+          </div>
+
+          <!-- Right: Vintage Boarding-Pass Archival Flight Keepsake (trip.jpeg) -->
+          <figure class="lg:col-span-5" data-reveal="right">
+            <button
+              type="button"
+              data-story-photo-trigger
+              data-photo-index={flightPhoto.index}
+              data-photo-src={flightPhoto.asset.src}
+              data-photo-chapter={flightPhoto.chapter}
+              data-photo-location={flightPhoto.location}
+              data-photo-caption={flightPhoto.caption}
+              aria-label={`${t(locale, 'narrative.viewPhoto')}: ${flightPhoto.location}`}
+              class="group block w-full cursor-pointer overflow-hidden border border-taupe/70 border-t-4 border-t-gold bg-canvas text-left shadow-[0_18px_42px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-accent"
+            >
+              <!-- Boarding Pass Header Strip -->
+              <div class="flex items-center justify-between border-b border-dashed border-taupe/70 bg-accent-dark px-4 py-2.5 text-white">
+                <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
+                  {story.chapter2.boardingStamp}
+                </span>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80">
+                  {t(locale, 'narrative.viewPhoto')}
+                </span>
+              </div>
+
+              <div class="p-3.5">
+                <div class="relative aspect-[4/4] w-full overflow-hidden bg-surface-alt">
+                  <Image
+                    src={flightPhoto.asset}
+                    alt={flightPhoto.alt}
+                    width={640}
+                    height={640}
+                    loading="lazy"
+                    class:list={[
+                      'h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]',
+                      flightPhoto.objectPosClass,
+                    ]}
+                  />
+                </div>
+                <figcaption class="mt-3.5 px-1 pb-1">
+                  <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                    {flightPhoto.location}
+                  </p>
+                  <p class="mt-1.5 font-serif text-sm italic leading-relaxed text-ink-muted">
+                    {flightPhoto.caption}
+                  </p>
+                </figcaption>
+              </div>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER III — Florida: A Journey into the Future
+         ================================================================ -->
+    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <!-- Chapter Heading -->
+      <div class="mx-auto max-w-3xl text-center" data-reveal>
+        <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">
+          <span class="h-[2px] w-7 bg-gold" aria-hidden="true" />
+          <span>{t(locale, 'narrative.chapterLabel')} {story.chapter3.roman}</span>
+          <span class="h-[2px] w-7 bg-gold" aria-hidden="true" />
+        </p>
+        <h2 class="mt-3 font-serif text-3xl font-normal text-ink sm:text-[2.6rem]">
+          {story.chapter3.title[locale]}
+        </h2>
+        <p class="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+          {story.chapter3.route[locale]}
+        </p>
+      </div>
+
+      <!-- South Beach Narrative + Ocean Surf Photo -->
+      <div class="mt-12 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <figure class="lg:col-span-6" data-reveal="left">
+          <button
+            type="button"
+            data-story-photo-trigger
+            data-photo-index={southBeachPhoto.index}
+            data-photo-src={southBeachPhoto.asset.src}
+            data-photo-chapter={southBeachPhoto.chapter}
+            data-photo-location={southBeachPhoto.location}
+            data-photo-caption={southBeachPhoto.caption}
+            aria-label={`${t(locale, 'narrative.viewPhoto')}: ${southBeachPhoto.location}`}
+            class="group block w-full cursor-pointer border border-taupe/70 bg-surface p-3 text-left shadow-[0_14px_34px_rgba(0,0,0,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-gold"
+          >
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-alt">
+              <Image
+                src={southBeachPhoto.asset}
+                alt={southBeachPhoto.alt}
+                width={840}
+                height={525}
+                loading="lazy"
+                class:list={[
+                  'h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]',
+                  southBeachPhoto.objectPosClass,
+                ]}
+              />
+              <span class="absolute bottom-3 right-3 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-xs transition-colors group-hover:bg-accent">
+                {t(locale, 'narrative.viewPhoto')}
+              </span>
+            </div>
+            <figcaption class="mt-3 px-1 pb-1">
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                {southBeachPhoto.location}
+              </p>
+              <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+                {southBeachPhoto.caption}
+              </p>
+            </figcaption>
+          </button>
+        </figure>
+
+        <div class="space-y-6 lg:col-span-6" data-reveal="right">
+          <p class="text-base leading-[1.9] text-ink sm:text-[1.1rem]">
+            {story.chapter3.p7[locale]}
+          </p>
+          <p class="text-base leading-[1.9] text-ink-muted sm:text-[1.08rem]">
+            {story.chapter3.p8[locale]}
+          </p>
+        </div>
+      </div>
+
+      <!-- Magazine Two-Photo Diptych: Orlando & Magic Kingdom -->
+      <div class="mt-14 grid gap-7 md:grid-cols-2">
+        {[orlandoPhoto, castlePhoto].map((photo, idx) => (
+          <figure data-reveal={idx === 0 ? 'left' : 'right'} data-reveal-delay={String(idx + 1)}>
+            <button
+              type="button"
+              data-story-photo-trigger
+              data-photo-index={photo.index}
+              data-photo-src={photo.asset.src}
+              data-photo-chapter={photo.chapter}
+              data-photo-location={photo.location}
+              data-photo-caption={photo.caption}
+              aria-label={`${t(locale, 'narrative.viewPhoto')}: ${photo.location}`}
+              class="group block h-full w-full cursor-pointer border border-taupe/70 bg-surface p-3 text-left shadow-[0_14px_34px_rgba(0,0,0,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-gold"
+            >
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-alt">
+                <Image
+                  src={photo.asset}
+                  alt={photo.alt}
+                  width={760}
+                  height={570}
+                  loading="lazy"
+                  class:list={[
+                    'h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]',
+                    photo.objectPosClass,
+                  ]}
+                />
+                <span class="absolute bottom-3 right-3 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-xs transition-colors group-hover:bg-accent">
+                  {t(locale, 'narrative.viewPhoto')}
+                </span>
+              </div>
+              <figcaption class="mt-3 px-1 pb-1">
+                <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                  {photo.location}
+                </p>
+                <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+                  {photo.caption}
+                </p>
+              </figcaption>
+            </button>
+          </figure>
+        ))}
+      </div>
+
+      <!-- Closing Signature Epigraph -->
+      <div class="mx-auto mt-14 max-w-2xl border-t border-taupe/60 pt-10 text-center" data-reveal>
+        <p class="font-serif text-2xl italic text-accent-dark sm:text-3xl">
+          “{story.chapter3.closingQuote[locale]}”
+        </p>
+        <div class="mx-auto my-4 h-[2px] w-14 bg-gold" aria-hidden="true" />
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-subtle">
+          — Dr. Eulises Avellaneda
+        </p>
+      </div>
+    </section>
+
+    <!-- Closing Story Bridge (Links to My Trips & Bio) -->
+    <section class="bg-canvas px-4 pb-16 sm:px-6 lg:px-8">
+      <div
+        data-reveal="scale"
+        class="mx-auto max-w-6xl border-t-[8px] border-t-gold bg-accent px-6 py-12 text-white shadow-[0_12px_32px_rgba(0,0,0,0.16)] sm:px-10 sm:py-14"
+      >
+        <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              {t(locale, 'narrative.continueEyebrow')}
+            </p>
+            <h2 class="mt-2 font-serif text-3xl font-normal text-white">
+              {t(locale, 'narrative.continueHeading')}
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-white/90 sm:text-base">
+              {t(locale, 'narrative.continueLead')}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={getLocalizedPath('/trips', locale)}
+              class="inline-flex items-center gap-2 bg-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-ink no-underline transition-colors hover:bg-gold-hover hover:text-ink"
+            >
+              <span>{t(locale, 'narrative.exploreTripsCta')}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href={getLocalizedPath('/', locale)}
+              class="inline-flex items-center gap-2 border border-white/45 bg-accent-dark/45 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white no-underline transition-colors hover:border-gold hover:text-gold"
+            >
+              <span>{t(locale, 'narrative.backToBioCta')}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <!-- Accessible Photo Lightbox Modal -->
+  <div
+    id="narrative-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="narrative-lightbox-location"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/88 p-4 backdrop-blur-sm sm:p-8"
+  >
+    <div class="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden border-t-4 border-t-gold bg-ink text-white shadow-2xl">
+      <div class="flex items-center justify-between gap-4 border-b border-white/15 px-5 py-3.5">
+        <div class="flex items-center gap-3">
+          <span
+            id="narrative-lightbox-chapter"
+            class="bg-gold px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.12em] text-ink"
+          />
+          <span id="narrative-lightbox-counter" class="text-xs font-medium text-white/70" />
+        </div>
+        <button
+          type="button"
+          id="narrative-lightbox-close"
+          aria-label={t(locale, 'narrative.closePhoto')}
+          class="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-white/30 text-white transition-colors hover:border-gold hover:text-gold"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="relative flex flex-1 items-center justify-center overflow-hidden bg-black/60 p-4 sm:p-6">
+        <img
+          id="narrative-lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[60vh] w-auto max-w-full object-contain shadow-lg"
+        />
+
+        <button
+          type="button"
+          id="narrative-lightbox-prev"
+          aria-label={t(locale, 'narrative.previousPhoto')}
+          class="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-black/65 text-white transition-colors hover:border-gold hover:bg-accent"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="narrative-lightbox-next"
+          aria-label={t(locale, 'narrative.nextPhoto')}
+          class="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-black/65 text-white transition-colors hover:border-gold hover:bg-accent"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="border-t border-white/15 bg-ink px-5 py-4 sm:px-6">
+        <h3 id="narrative-lightbox-location" class="font-serif text-xl font-medium text-gold" />
+        <p id="narrative-lightbox-caption" class="mt-1.5 text-sm leading-relaxed text-white/90" />
+      </div>
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  .narrative-dropcap::first-letter {
+    float: left;
+    margin-right: 0.65rem;
+    margin-top: 0.15rem;
+    font-family: var(--font-serif);
+    font-size: 3.75rem;
+    font-weight: 600;
+    line-height: 0.82;
+    color: var(--color-accent);
+  }
+</style>
+
+<script>
+  // 1. Live reading progress bar
+  const progressBar = document.querySelector<HTMLElement>('[data-narrative-progress]');
+  const essayEl = document.querySelector<HTMLElement>('[data-narrative-essay]');
+
+  if (progressBar && essayEl) {
+    let ticking = false;
+    const updateProgress = () => {
+      const rect = essayEl.getBoundingClientRect();
+      const totalScrollable = Math.max(essayEl.offsetHeight - window.innerHeight, 1);
+      const scrolled = Math.max(0, -rect.top);
+      const pct = Math.min(100, Math.max(0, (scrolled / totalScrollable) * 100));
+      progressBar.style.width = `${pct}%`;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateProgress);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateProgress();
+  }
+
+  // 2. Scroll-reveal animations
+  const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+  }
+
+  // 3. Interactive Lightbox Modal
+  const triggers = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-story-photo-trigger]'),
+  ).sort((a, b) => Number(a.dataset.photoIndex || 0) - Number(b.dataset.photoIndex || 0));
+
+  const lightbox = document.getElementById('narrative-lightbox');
+  const lbImg = document.getElementById('narrative-lightbox-img') as HTMLImageElement | null;
+  const lbChapter = document.getElementById('narrative-lightbox-chapter');
+  const lbLocation = document.getElementById('narrative-lightbox-location');
+  const lbCaption = document.getElementById('narrative-lightbox-caption');
+  const lbCounter = document.getElementById('narrative-lightbox-counter');
+  const lbClose = document.getElementById('narrative-lightbox-close');
+  const lbPrev = document.getElementById('narrative-lightbox-prev');
+  const lbNext = document.getElementById('narrative-lightbox-next');
+
+  if (lightbox && lbImg && triggers.length > 0) {
+    let currentIdx = 0;
+    let lastFocused: HTMLElement | null = null;
+
+    const renderPhoto = (idx: number) => {
+      currentIdx = (idx + triggers.length) % triggers.length;
+      const item = triggers[currentIdx];
+      lbImg.src = item.dataset.photoSrc || '';
+      lbImg.alt = item.dataset.photoLocation || '';
+      if (lbChapter) lbChapter.textContent = item.dataset.photoChapter || '';
+      if (lbLocation) lbLocation.textContent = item.dataset.photoLocation || '';
+      if (lbCaption) lbCaption.textContent = item.dataset.photoCaption || '';
+      if (lbCounter) lbCounter.textContent = `${currentIdx + 1} / ${triggers.length}`;
+    };
+
+    const openLightbox = (idx: number, opener: HTMLElement) => {
+      lastFocused = opener;
+      renderPhoto(idx);
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      lbClose?.focus();
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      lastFocused?.focus();
+    };
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => openLightbox(idx, btn));
+    });
+
+    lbClose?.addEventListener('click', closeLightbox);
+    lbPrev?.addEventListener('click', () => renderPhoto(currentIdx - 1));
+    lbNext?.addEventListener('click', () => renderPhoto(currentIdx + 1));
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (lightbox.getAttribute('aria-hidden') === 'true') return;
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') renderPhoto(currentIdx - 1);
+      if (event.key === 'ArrowRight') renderPhoto(currentIdx + 1);
+    });
+  }
+</script>

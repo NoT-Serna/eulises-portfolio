@@ -162,9 +162,22 @@
     }
   },
   "narrative": {
-    "eyebrow": "Portfolio Accademico",
+    "eyebrow": "Narrativa Personale · Saggio Fotografico",
     "title": "Narrativa",
-    "description": "Narrativa — Dr. Avellaneda."
+    "description": "Dalle Ande colombiane alla costa caraibica fino al primo volo verso la Florida — il racconto di viaggio personale del Dr. Eulises Avellaneda.",
+    "storyTitle": "L'Inizio di una Vita da Viaggiatore",
+    "storySubtitle": "Dal primo sguardo sul Mar dei Caraibi da un autobus scolastico a un indimenticabile primo volo da Bogotá a Miami, South Beach e Orlando.",
+    "chapterLabel": "Capitolo",
+    "readingTime": "3 min di lettura · 6 fotografie d'archivio",
+    "continueEyebrow": "Continua il Viaggio",
+    "continueHeading": "Dove Ha Portato il Cammino",
+    "continueLead": "Esplora la mappa interattiva degli scambi accademici e dei viaggi internazionali del Dr. Avellaneda, oppure torna alla sua biografia completa.",
+    "exploreTripsCta": "Esplora I Miei Viaggi",
+    "backToBioCta": "Leggi la Biografia Completa",
+    "viewPhoto": "Ingrandisci foto",
+    "previousPhoto": "Foto precedente",
+    "nextPhoto": "Foto successiva",
+    "closePhoto": "Chiudi foto"
   },
   "trips": {
     "eyebrow": "Prospettive Globali",

@@ -37,6 +37,11 @@ import timelineUnalGrad from './UNAL_grad.jpeg';
 import timelineTrip from './trip.jpeg';
 import timelineUsmGrad from './USM_grad.jpeg';
 import timelineUsfGrad from './USF_grad.jpeg';
+import narrativeTrip1 from './trip_1.jpeg';
+import narrativeTrip2 from './trip_2.jpeg';
+import narrativeTrip3 from './trip_3.jpeg';
+import narrativeTrip4 from './trip_4.jpeg';
+import narrativeTrip5 from './trip_5.jpeg';
 
 export const HERO_IMAGES = {
   'hero-img1': heroImg1,
@@ -90,6 +95,17 @@ export const TIMELINE_IMAGES = {
 } as const;
 
 export type TimelineImageKey = keyof typeof TIMELINE_IMAGES;
+
+export const NARRATIVE_IMAGES = {
+  'trip-1': narrativeTrip1,
+  'trip-2': narrativeTrip2,
+  flight: timelineTrip,
+  'trip-3': narrativeTrip3,
+  'trip-4': narrativeTrip4,
+  'trip-5': narrativeTrip5,
+} as const;
+
+export type NarrativeImageKey = keyof typeof NARRATIVE_IMAGES;
 
 export {
   portraitEulises,
