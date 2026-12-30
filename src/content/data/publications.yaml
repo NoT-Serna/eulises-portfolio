@@ -222,6 +222,139 @@ conferences:
     acceptanceLetterUrl: "/conferences/icfte-acceptance-letter.pdf"
     programUrl: "/conferences/icfte-program-2026.pdf"
 
+  - id: "uh-alternative-textbook-2020"
+    date: "2020-04-01"
+    status: "past"
+    dateDisplay:
+      en: "2020"
+      es: "2020"
+      fr: "2020"
+      it: "2020"
+    year: 2020
+    title: "Alternative Textbook Incentive Program: Faculty Insights"
+    authors: "Eulises Avellaneda, Ph.D."
+    event: "University of Houston"
+    location: "Houston, Texas"
+    role:
+      en: "Faculty Presentation"
+      es: "Presentación Docente"
+      fr: "Présentation Universitaire"
+      it: "Presentazione Accademica"
+
+  - id: "uh-clrt-online-2019"
+    date: "2019-10-01"
+    status: "past"
+    dateDisplay:
+      en: "2019"
+      es: "2019"
+      fr: "2019"
+      it: "2019"
+    year: 2019
+    title: "Preparing Culturally and Linguistically Responsive Teachers in the Era of Online Asynchronous Instruction"
+    authors: "Eulises Avellaneda, Ph.D."
+    event: "University of Houston"
+    location: "Houston, Texas"
+    role:
+      en: "Conference Presentation"
+      es: "Ponencia"
+      fr: "Communication"
+      it: "Relazione"
+
+  - id: "paris-diderot-vblogs-2019"
+    date: "2019-06-01"
+    status: "past"
+    dateDisplay:
+      en: "2019"
+      es: "2019"
+      fr: "2019"
+      it: "2019"
+    year: 2019
+    title: "Los Vblogs y el Desarrollo de las Habilidades Lingüísticas en Español de Candidatas a Profesoras Bilingües"
+    authors: "Eulises Avellaneda, Ph.D."
+    event: "Université Paris Diderot"
+    location: "Paris, France"
+    role:
+      en: "International Conference Presentation"
+      es: "Ponencia Internacional"
+      fr: "Communication Internationale"
+      it: "Relazione Internazionale"
+
+  - id: "lasalle-web20-2019"
+    date: "2019-05-01"
+    status: "past"
+    dateDisplay:
+      en: "2019"
+      es: "2019"
+      fr: "2019"
+      it: "2019"
+    year: 2019
+    title: "Fostering Foreign Language Skills through Web 2.0 Technologies"
+    authors: "Eulises Avellaneda, Ph.D."
+    event: "Universidad de La Salle"
+    location: "Bogotá, Colombia"
+    role:
+      en: "International Conference Presentation"
+      es: "Ponencia Internacional"
+      fr: "Communication Internationale"
+      it: "Relazione Internazionale"
+
+  - id: "sabana-vblogging-2019"
+    date: "2019-04-01"
+    status: "past"
+    dateDisplay:
+      en: "2019"
+      es: "2019"
+      fr: "2019"
+      it: "2019"
+    year: 2019
+    title: "Fostering Authentic Input, Interaction, and Output Through Vblogging"
+    authors: "Eulises Avellaneda, Ph.D."
+    event: "Universidad de La Sabana"
+    location: "Bogotá, Colombia"
+    role:
+      en: "International Conference Presentation"
+      es: "Ponencia Internacional"
+      fr: "Communication Internationale"
+      it: "Relazione Internazionale"
+
+  - id: "grenoble-web20-2018"
+    date: "2018-06-01"
+    status: "past"
+    dateDisplay:
+      en: "2018"
+      es: "2018"
+      fr: "2018"
+      it: "2018"
+    year: 2018
+    title: "Improving Foreign Language College Achievement through the Infusion of Web 2.0 Technologies: A Mixed Case Study"
+    authors: "Eulises Avellaneda, Ph.D."
+    event: "University of Grenoble"
+    location: "Grenoble, France"
+    role:
+      en: "International Conference Presentation"
+      es: "Ponencia Internacional"
+      fr: "Communication Internationale"
+      it: "Relazione Internazionale"
+
+  - id: "uh-vblogging-cop-2018"
+    date: "2018-03-01"
+    status: "past"
+    dateDisplay:
+      en: "2018 (Two Presentations)"
+      es: "2018 (Dos Presentaciones)"
+      fr: "2018 (Deux Communications)"
+      it: "2018 (Due Presentazioni)"
+    year: 2018
+    title: "Vblogging to Foster a Community of Practice, Content Learning, and Academic Discourse in an Online Asynchronous Class"
+    authors: "Eulises Avellaneda, Ph.D."
+    event: "University of Houston"
+    location: "Houston, Texas"
+    role:
+      en: "Faculty Presentations (Two Sessions)"
+      es: "Ponencias Docentes (Dos Sesiones)"
+      fr: "Communications Universitaires (Deux Sessions)"
+      it: "Presentazioni Accademiche (Due Sessioni)"
+
 projects:
   - id: "amplifying-pedagogical-wisdom"
     title:
@@ -260,3 +393,79 @@ projects:
       es: "Examina evidencia empírica sobre cómo el modelado docente y la integración intencional de la IA generativa en cursos de formación influyen en el juicio crítico, la ética y el desarrollo profesional docente."
       fr: "Recueille des preuves empiriques sur la manière dont la modélisation universitaire et l'intégration raisonnée de l'IA générative façonnent le jugement critique et le développement professionnel des enseignants."
       it: "Raccoglie evidenze empiriche su come il modellamento accademico e l'integrazione intenzionale dell'IA generativa nei corsi di formazione influenzino il giudizio critico e lo sviluppo professionale dei docenti."
+
+  - id: "uh-free-book-initiative-2019"
+    title:
+      en: "Free Book Initiative Award ($500)"
+      es: "Premio Iniciativa de Libros Gratuitos ($500)"
+      fr: "Prix Free Book Initiative (500 $)"
+      it: "Premio Free Book Initiative ($500)"
+    funder: "University of Houston"
+    period: "2019"
+    role:
+      en: "Grant Recipient"
+      es: "Beneficiario de Subvención"
+      fr: "Lauréat de la Bourse"
+      it: "Beneficiario del Finanziamento"
+    description:
+      en: "Awarded to support the adoption of open and zero-cost instructional materials in bilingual and second-language teacher preparation courses, expanding textbook affordability and equitable access for students."
+      es: "Otorgado para impulsar la adopción de materiales didácticos abiertos y gratuitos en cursos de formación docente bilingüe y de segundas lenguas, ampliando el acceso equitativo para los estudiantes."
+      fr: "Attribué pour soutenir l'adoption de ressources pédagogiques libres et gratuites dans les cours de formation des enseignants bilingues, renforçant l'accessibilité pour les étudiants."
+      it: "Assegnato per sostenere l'adozione di materiali didattici aperti e gratuiti nei corsi di formazione docente bilingue, promuovendo l'accesso equo per gli studenti."
+
+  - id: "uh-provost-instructional-tech-2018"
+    title:
+      en: "Provost Instructional Technology Grant ($16,000)"
+      es: "Subvención de Tecnología Instruccional del Rectorado ($16,000)"
+      fr: "Bourse de Technologie Éducative du Provost (16 000 $)"
+      it: "Finanziamento Provost per le Tecnologie Didattiche ($16,000)"
+    funder: "University of Houston"
+    period: "2018"
+    role:
+      en: "Principal Grant Recipient"
+      es: "Investigador y Beneficiario Principal"
+      fr: "Lauréat Principal"
+      it: "Beneficiario Principale"
+    description:
+      en: "Competitive university grant supporting instructional technology innovation, online asynchronous course design, and vblogging integration in bilingual and second language teacher preparation."
+      es: "Subvención universitaria competitiva orientada a la innovación en tecnología instruccional, el diseño de cursos en línea asincrónicos y la integración de videoblogs en la formación docente bilingüe."
+      fr: "Subvention universitaire compétitive soutenant l'innovation technologique, la conception de cours asynchrones en ligne et l'intégration du vblogging en formation des enseignants bilingues."
+      it: "Finanziamento universitario competitivo a sostegno dell'innovazione tecnologica didattica, della progettazione di corsi online asincroni e dell'integrazione del vblogging nella formazione docente bilingue."
+
+  - id: "actfl-first-time-attendee-2013"
+    title:
+      en: "First-Time Attendee Grant ($500)"
+      es: "Beca para Asistentes por Primera Vez ($500)"
+      fr: "Bourse Première Participation (500 $)"
+      it: "Borsa per la Prima Partecipazione ($500)"
+    funder: "American Council on the Teaching of Foreign Languages (ACTFL)"
+    period: "2013"
+    role:
+      en: "Grant Recipient"
+      es: "Becario"
+      fr: "Lauréat"
+      it: "Borsista"
+    description:
+      en: "National professional development grant awarded by ACTFL to support participation in annual world-language scholarship, standards-aligned pedagogy, and educator networking."
+      es: "Beca nacional otorgada por ACTFL para respaldar la participación en congresos de enseñanza de lenguas extranjeras, pedagogía alineada a estándares y redes docentes."
+      fr: "Bourse nationale attribuée par l'ACTFL pour soutenir la participation au congrès annuel sur l'enseignement des langues étrangères et la pédagogie alignée sur les normes."
+      it: "Borsa nazionale assegnata da ACTFL a sostegno della partecipazione al convegno annuale sulla didattica delle lingue straniere e la pedagogia allineata agli standard."
+
+  - id: "usf-graduate-fellowship-2010"
+    title:
+      en: "Graduate Fellowship ($38,000)"
+      es: "Beca de Posgrado ($38,000)"
+      fr: "Bourse d'Études Supérieures (38 000 $)"
+      it: "Borsa di Dottorato ($38,000)"
+    funder: "University of South Florida"
+    period: "2010 – 2012"
+    role:
+      en: "Doctoral Fellow"
+      es: "Becario Doctoral"
+      fr: "Doctorant Boursier"
+      it: "Dottorando Borsista"
+    description:
+      en: "Merit-based doctoral fellowship supporting graduate study and research in Second Language Acquisition and Instructional Technology at the University of South Florida."
+      es: "Beca doctoral por mérito académico en apoyo a los estudios e investigación en Adquisición de Segundas Lenguas y Tecnología Instruccional en la University of South Florida."
+      fr: "Bourse doctorale d'excellence soutenant les études et la recherche en acquisition des langues secondes et technologie éducative à l'University of South Florida."
+      it: "Borsa di dottorato per merito a sostegno degli studi e della ricerca in Acquisizione delle Lingue Seconde e Tecnologie Didattiche presso la University of South Florida."

@@ -37,6 +37,7 @@ import timelineUnalGrad from './UNAL_grad.jpeg';
 import timelineTrip from './trip.jpeg';
 import timelineUsmGrad from './USM_grad.jpeg';
 import timelineUsfGrad from './USF_grad.jpeg';
+import timelineUdcPresent from './img2_red_gown.jpg';
 import narrativeTrip1 from './trip_1.jpeg';
 import narrativeTrip2 from './trip_2.jpeg';
 import narrativeTrip3 from './trip_3.jpeg';
@@ -91,7 +92,7 @@ export const TIMELINE_IMAGES = {
   trip: timelineTrip,
   'usm-grad': timelineUsmGrad,
   'usf-grad': timelineUsfGrad,
-  'udc-present': portraitEulises,
+  'udc-present': timelineUdcPresent,
 } as const;
 
 export type TimelineImageKey = keyof typeof TIMELINE_IMAGES;

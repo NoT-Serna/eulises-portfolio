@@ -207,42 +207,42 @@ committees:
       fr: "Co-conception d'un parcours de résidence d'enseignants bilingues pour les classes bilingues et multilingues de Washington, DC via la Residency Design Academy du NCTR — incluant planification, visite de site en Illinois et consultations — au service direct de l'UDC et des écoles publiques du District."
 
   - role:
-      en: "Chair, Graduate Studies & Curriculum Committee"
-      es: "Presidente, Comité de Posgrado y Plan de Estudios"
-      it: "Presidente, Commissione Dottorato e Didattica"
-      fr: "Président, Commission des Études Doctorales"
+      en: "Member, World Language Committee"
+      es: "Miembro, Comité de Lenguas del Mundo"
+      it: "Membro, Comitato per le Lingue del Mondo"
+      fr: "Membre, Comité des Langues du Monde"
     body:
-      en: "Department of Comparative Humanities"
-      es: "Departamento de Humanidades Comparadas"
-      it: "Dipartimento di Studi Umanistici Comparati"
-      fr: "Département d'Humanités Comparées"
-    period: "2024 – Present"
+      en: "University of Delaware, Newark, DE"
+      es: "University of Delaware, Newark, DE"
+      it: "University of Delaware, Newark, DE"
+      fr: "University of Delaware, Newark, DE"
+    period: "2021 – 2022"
     featured: true
 
   - role:
-      en: "Member, University Open Science & Library Board"
-      es: "Miembro, Junta Universitaria de Ciencia Abierta y Bibliotecas"
-      it: "Membro, Comitato di Ateneo per la Scienza Aperta e le Biblioteche"
-      fr: "Membre, Conseil Universitaire de la Science Ouverte"
+      en: "Member, Faculty Search Committees & Bilingual/SL Program Lead"
+      es: "Miembro, Comités de Selección Docente y Líder del Programa Bilingüe"
+      it: "Membro, Comitati di Selezione Docente e Responsabile Programma Bilingue"
+      fr: "Membre, Comités de Recrutement et Responsable du Programme Bilingue"
     body:
-      en: "Mediterranean Institute of Higher Studies"
-      es: "Instituto Mediterráneo de Estudios Superiores"
-      it: "Istituto Mediterraneo di Studi Superiori"
-      fr: "Institut Méditerranéen des Hautes Études"
-    period: "2022 – Present"
+      en: "University of Houston, Houston, TX"
+      es: "University of Houston, Houston, TX"
+      it: "University of Houston, Houston, TX"
+      fr: "University of Houston, Houston, TX"
+    period: "2017 – 2020"
     featured: true
 
   - role:
-      en: "Faculty Representative, Academic Senate"
-      es: "Representante Docente, Senado Académico"
-      it: "Rappresentante dei Docenti, Senato Accademico"
-      fr: "Représentant des Enseignants, Sénat Académique"
+      en: "Member, Research Committees"
+      es: "Miembro, Comités de Investigación"
+      it: "Membro, Comitati di Ricerca"
+      fr: "Membre, Comités de Recherche"
     body:
-      en: "Mediterranean Institute of Higher Studies"
-      es: "Instituto Mediterráneo de Estudios Superiores"
-      it: "Istituto Mediterraneo di Studi Superiori"
-      fr: "Institut Méditerranéen des Hautes Études"
-    period: "2020 – 2024"
+      en: "INTO University of South Florida, Tampa, FL"
+      es: "INTO University of South Florida, Tampa, FL"
+      it: "INTO University of South Florida, Tampa, FL"
+      fr: "INTO University of South Florida, Tampa, FL"
+    period: "2012 – 2013"
     featured: false
 
 editorial:
