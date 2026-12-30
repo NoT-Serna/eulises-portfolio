@@ -14,6 +14,7 @@ import BookM1MappingPage from './notebook/BookM1MappingPage.astro';
 import BookM1ObjectivesPage from './notebook/BookM1ObjectivesPage.astro';
 import BookM1MaterialsPage from './notebook/BookM1MaterialsPage.astro';
 import BookM1TimePage from './notebook/BookM1TimePage.astro';
+import BookActivityHtmlPage from './notebook/BookActivityHtmlPage.astro';
 
 interface Props {
   mode?: 'inline' | 'modal';
@@ -189,6 +190,36 @@ const notebookPayload = JSON.stringify({
       <BookM1ObjectivesPage mode={mode} labels={labels} />
       <BookM1MaterialsPage mode={mode} labels={labels} />
       <BookM1TimePage mode={mode} labels={labels} />
+      <BookActivityHtmlPage
+        mode={mode}
+        labels={labels}
+        page={NOTEBOOK_PAGES[8]}
+        filename="page6.txt"
+      />
+      <BookActivityHtmlPage
+        mode={mode}
+        labels={labels}
+        page={NOTEBOOK_PAGES[9]}
+        filename="page7.txt"
+      />
+      <BookActivityHtmlPage
+        mode={mode}
+        labels={labels}
+        page={NOTEBOOK_PAGES[10]}
+        filename="page8.txt"
+      />
+      <BookActivityHtmlPage
+        mode={mode}
+        labels={labels}
+        page={NOTEBOOK_PAGES[11]}
+        filename="page9.txt"
+      />
+      <BookActivityHtmlPage
+        mode={mode}
+        labels={labels}
+        page={NOTEBOOK_PAGES[12]}
+        filename="page10.txt"
+      />
     </div>
   </div>
 

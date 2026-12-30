@@ -23,15 +23,34 @@ entries:
       fr: "Racines, voix communautaires et mission publique de l'éducation"
       it: "Radici, voci della comunità e missione pubblica dell'istruzione"
     reflection:
-      en: "Growing up in a Colombian mining town before moving to Bogotá at 17 shaped my deepest belief that education is a catalyst for social mobility and equity. Returning to collaborate with Colombian universities and local educators continually renews my commitment to public-serving education."
-      es: "Crecer en un pueblo minero de Colombia antes de mudarme a Bogotá a los 17 años forjó mi convicción de que la educación es un motor de movilidad social y equidad. Volver a colaborar con universidades y docentes colombianos renueva mi compromiso con la universidad pública."
-      fr: "Grandir dans une ville minière colombienne avant de partir à Bogotá à 17 ans a forgé ma conviction que l'éducation est un levier de mobilité sociale et d'équité. Revenir collaborer avec des universités colombiennes renouvelle cet engagement."
-      it: "Crescere in una cittadina mineraria colombiana prima di trasferirmi a Bogotá a 17 anni ha formato la mia convinzione che l'istruzione sia motore di mobilità sociale ed equità. Tornare a collaborare con università colombiane rinnova questo impegno."
+      en: "Growing up in the Colombian Andes, I was familiar with mountains, plains, rivers, and crops—the idea of the sea was completely foreign to me until our senior high school trip to Santa Marta, Barranquilla, and Cartagena, funded by months of making and selling tamales with my classmates. That first glimpse of the Caribbean horizon was the beginning of my life as a traveler, and moving to Bogotá at 17 shaped my belief in public education as a catalyst for equity."
+      es: "Al crecer en los Andes colombianos conocía montañas, llanuras y ríos, pero el mar me era completamente ajeno hasta nuestro viaje de último año de bachillerato a Santa Marta, Barranquilla y Cartagena, costeado vendiendo tamales con mis compañeros. Ese primer vistazo al Caribe marcó el comienzo de mi vida como viajero."
+      fr: "En grandissant dans les Andes colombiennes, la mer m'était totalement étrangère jusqu'au voyage scolaire de terminale à Santa Marta, Barranquilla et Carthagène, financé en préparant et vendant des tamales. Ce premier aperçu des Caraïbes a marqué le début de ma vie de voyageur."
+      it: "Crescendo nelle Ande colombiane, il mare mi era del tutto estraneo fino al viaggio dell'ultimo anno di liceo a Santa Marta, Barranquilla e Cartagena, finanziato preparando e vendendo tamales con i compagni. Quel primo sguardo sui Caraibi ha segnato l'inizio della mia vita da viaggiatore."
     highlight:
-      en: "Education reaches its highest purpose when scholarship stays rooted in the communities it serves."
-      es: "La educación alcanza su propósito más alto cuando la investigación permanece arraigada en la comunidad a la que sirve."
-      fr: "L'éducation atteint sa plus haute vocation lorsque le savoir reste ancré dans les communautés qu'il sert."
-      it: "L'istruzione raggiunge il suo scopo più alto quando la ricerca resta radicata nelle comunità che serve."
+      en: "That trip to the Colombian coast was the beginning of my life as a traveler."
+      es: "Ese viaje a la costa colombiana fue el comienzo de mi vida como viajero."
+      fr: "Ce voyage sur la côte colombienne a marqué le début de ma vie de voyageur."
+      it: "Quel viaggio sulla costa colombiana fu l'inizio della mia vita da viaggiatore."
+    photos:
+      - src: "asset:trip-1"
+        caption:
+          en: "Resting aboard the overnight bus with high school classmates en route from the Andes to Colombia’s Caribbean coast."
+          es: "Descansando en el autobús nocturno junto a mis compañeros de bachillerato rumbo a la costa Caribe de Colombia."
+          fr: "Repos dans le bus de nuit avec mes camarades de lycée en route vers la côte caraïbe colombienne."
+          it: "Riposando sull'autobus notturno con i compagni di liceo verso la costa caraibica colombiana."
+      - src: "asset:trip-2"
+        caption:
+          en: "Celebrating in the warm Caribbean waves with the senior class after months of selling tamales and fundraising together."
+          es: "Celebrando entre las olas del Caribe con toda la promoción tras meses vendiendo tamales juntos."
+          fr: "Célébration dans les vagues chaudes des Caraïbes avec toute la classe après des mois de collectes de fonds."
+          it: "Festeggiando tra le onde dei Caraibi con tutta la classe dopo mesi di raccolta fondi insieme."
+      - src: "asset:flight"
+        caption:
+          en: "Delighted aboard my first international flight from Bogotá to Miami after teaching at the Centro Colombo-Americano."
+          es: "Encantado a bordo de mi primer vuelo internacional de Bogotá a Miami tras mi etapa en el Centro Colombo-Americano."
+          fr: "Ravi à bord de mon premier vol international de Bogotá à Miami après le Centro Colombo-Americano."
+          it: "Felicissimo a bordo del mio primo volo internazionale da Bogotá a Miami dopo il Centro Colombo-Americano."
     cities:
       - id: "colombia-bogota"
         name:
@@ -43,20 +62,96 @@ entries:
         lng: -74.0721
         year: "1989 – 2019"
         purpose:
-          en: "Universidad Nacional de Colombia, Centro Colombo Americano & Conferences"
-          es: "Universidad Nacional de Colombia, Centro Colombo Americano y Conferencias"
-          fr: "Universidad Nacional de Colombia, Centro Colombo Americano et Conférences"
-          it: "Universidad Nacional de Colombia, Centro Colombo Americano e Conferenze"
+          en: "Universidad Nacional de Colombia, Centro Colombo-Americano & First Flight Abroad"
+          es: "Universidad Nacional de Colombia, Centro Colombo-Americano y Primer Vuelo al Exterior"
+          fr: "Universidad Nacional de Colombia, Centro Colombo-Americano et Premier Vol à l'Étranger"
+          it: "Universidad Nacional de Colombia, Centro Colombo-Americano e Primo Volo all'Estero"
         reflection:
-          en: "Moving to Bogotá at 17 to study Philology and Languages at the Universidad Nacional de Colombia opened the world of linguistics and teaching to me. Years later, returning to present on Web 2.0 and vblogging pedagogy at Universidad de La Salle and Universidad de la Sabana felt like coming full circle."
-          es: "Mudarme a Bogotá a los 17 años para estudiar Filología e Idiomas en la Universidad Nacional de Colombia me abrió las puertas de la lingüística y la docencia. Regresar años después como conferencista a la Universidad de La Salle y la Universidad de la Sabana fue cerrar un círculo lleno de gratitud."
-          fr: "Arriver à Bogotá à 17 ans pour étudier la philologie et les langues à l'Universidad Nacional de Colombia m'a ouvert l'univers de la linguistique. Y revenir comme conférencier à l'Universidad de La Salle et à l'Universidad de la Sabana fut un moment profondément symbolique."
-          it: "Trasferirmi a Bogotá a 17 anni per studiare Filologia e Lingue all'Universidad Nacional de Colombia mi ha aperto il mondo della linguistica. Tornarci anni dopo come relatore all'Universidad de La Salle e all'Universidad de la Sabana è stato come chiudere un cerchio."
+          en: "Moving to Bogotá at 17 to study Philology and Languages at the Universidad Nacional de Colombia opened the world of linguistics to me. Obtaining my teaching position at the Centro Colombo-Americano transformed my life—and a year later, after losing my mother, I boarded my first international flight from Bogotá to Miami with colleagues from the English for Children Program to hear English spoken natively."
+          es: "Mudarme a Bogotá a los 17 años para estudiar Filología e Idiomas en la Universidad Nacional me abrió las puertas de la docencia. Mi puesto en el Centro Colombo-Americano transformó mi vida, y desde Bogotá tomé con gran ilusión mi primer vuelo internacional rumbo a Miami."
+          fr: "Arriver à Bogotá à 17 ans pour étudier à l'Universidad Nacional a ouvert ma vocation. Mon poste au Centro Colombo-Americano a transformé ma vie, et c'est depuis Bogotá que j'ai pris mon premier vol international vers Miami."
+          it: "Trasferirmi a Bogotá a 17 anni per studiare all'Universidad Nacional ha aperto il mio percorso linguistico. L'incarico al Centro Colombo-Americano ha cambiato la mia vita, e da Bogotá sono partito per il mio primo volo internazionale verso Miami."
         highlight:
-          en: "Moving from welding in a mining town to lecture halls in Bogotá taught me that origin never defines the horizon."
-          es: "Pasar de estudiar soldadura en un pueblo minero a las aulas de Bogotá me enseñó que el origen nunca define el horizonte."
-          fr: "Passer de la soudure dans une ville minière aux amphithéâtres de Bogotá m'a appris que nos origines ne limitent jamais notre horizon."
-          it: "Passare dalla saldatura in una cittadina mineraria alle aule di Bogotá mi ha insegnato che le origini non limitano mai l'orizzonte."
+          en: "As you can see in the photograph, I was delighted to be on that plane from Bogotá to Miami—three and a half hours seemed an eternity."
+          es: "Estaba encantado de estar en ese avión de Bogotá a Miami; tres horas y media me parecieron una eternidad."
+          fr: "J'étais ravi d'être dans cet avion entre Bogotá et Miami ; trois heures et demie m'ont semblé une éternité."
+          it: "Ero felicissimo di essere su quell'aereo da Bogotá a Miami: tre ore e mezza mi sembrarono un'eternità."
+        photos:
+          - src: "asset:flight"
+            caption:
+              en: "Delighted aboard the plane from Bogotá to Miami—my very first trip abroad."
+              es: "Encantado a bordo del avión de Bogotá a Miami, mi primer viaje al extranjero."
+              fr: "Ravi à bord de l'avion de Bogotá à Miami, mon tout premier voyage à l'étranger."
+              it: "Felicissimo a bordo dell'aereo da Bogotá a Miami, il mio primo viaggio all'estero."
+          - src: "asset:unal-grad"
+            caption:
+              en: "Graduating with my B.A. in Philology and Languages at Universidad Nacional de Colombia."
+              es: "Graduación de Filología e Idiomas en la Universidad Nacional de Colombia."
+              fr: "Remise de ma licence en Philologie et Langues à l'Universidad Nacional de Colombia."
+              it: "Laurea in Filologia e Lingue presso l'Universidad Nacional de Colombia."
+      - id: "colombia-santa-marta"
+        name:
+          en: "Santa Marta"
+          es: "Santa Marta"
+          fr: "Santa Marta"
+          it: "Santa Marta"
+        lat: 11.2408
+        lng: -74.199
+        year: "High School Senior Trip"
+        purpose:
+          en: "First Glimpse of the Sea · Caribbean Coast Senior Trip"
+          es: "Primer Vistazo al Mar · Viaje de Promoción a la Costa Caribe"
+          fr: "Premier Regard sur la Mer · Voyage Scolaire sur la Côte Caraïbe"
+          it: "Primo Sguardo sul Mare · Gita Scolastica sulla Costa Caraibica"
+        reflection:
+          en: "After months of making and selling tamales with my senior high school classmates to fund the journey, seeing a thin line widen on the horizon from our bus in Santa Marta gave me my very first glimpse of the sea—the warmth of the sand underfoot and the splash of Caribbean waves remain unforgettable."
+          es: "Tras meses haciendo y vendiendo tamales con mis compañeros de último año para costear el viaje, ver ensancharse aquella fina línea en el horizonte desde el autobús en Santa Marta me regaló mi primer encuentro con el mar y la calidez de la arena bajo mis pies."
+          fr: "Après des mois à préparer et vendre des tamales avec mes camarades pour financer le voyage, voir cette fine ligne s'élargir à l'horizon depuis le bus à Santa Marta fut mon tout premier regard sur la mer."
+          it: "Dopo mesi a preparare e vendere tamales con i compagni per finanziare il viaggio, vedere quella linea sottile allargarsi all'orizzonte dall'autobus a Santa Marta mi regalò il primo sguardo sul mare."
+        highlight:
+          en: "I will always remember the warmth of the sand under my feet and the splash of the waves against them."
+          es: "Siempre recordaré la calidez de la arena bajo mis pies y el golpe de las olas contra ellos."
+          fr: "Je me souviendrai toujours de la chaleur du sable sous mes pieds et de l'éclaboussure des vagues."
+          it: "Ricorderò per sempre il calore della sabbia sotto i piedi e lo spruzzo delle onde."
+        photos:
+          - src: "asset:trip-2"
+            caption:
+              en: "Splashing in the Caribbean waves with my senior high school classmates."
+              es: "Celebrando entre las olas del Caribe con mis compañeros de último año."
+              fr: "Dans les vagues des Caraïbes avec mes camarades de terminale."
+              it: "Tra le onde dei Caraibi con i compagni dell'ultimo anno di liceo."
+          - src: "asset:trip-1"
+            caption:
+              en: "Fast asleep on the overnight bus from the Andes to the Caribbean coast."
+              es: "Durmiendo en el autobús nocturno desde los Andes hasta la costa Caribe."
+              fr: "Endormis dans le bus de nuit des Andes vers la côte caraïbe."
+              it: "Addormentati sull'autobus notturno dalle Ande alla costa caraibica."
+      - id: "colombia-barranquilla"
+        name:
+          en: "Barranquilla"
+          es: "Barranquilla"
+          fr: "Barranquilla"
+          it: "Barranquilla"
+        lat: 10.9685
+        lng: -74.7813
+        year: "High School Senior Trip"
+        purpose:
+          en: "Caribbean Coast Senior Trip"
+          es: "Viaje de Promoción a la Costa Caribe"
+          fr: "Voyage Scolaire sur la Côte Caraïbe"
+          it: "Gita Scolastica sulla Costa Caraibica"
+        reflection:
+          en: "Part of the unforgettable senior high school route connecting Santa Marta, Barranquilla, and Cartagena. Even with a memorable stop at the doctor for stomach trouble—and a lasting lesson about drinking purified water—it sparked a lifelong love of travel."
+          es: "Parte de la inolvidable ruta de último año por Santa Marta, Barranquilla y Cartagena. Incluso con una memorable visita al médico y la lección de beber siempre agua purificada, este viaje encendió mi pasión por viajar."
+          fr: "Étape de notre inoubliable itinéraire scolaire reliant Santa Marta, Barranquilla et Carthagène — un voyage qui, même avec une visite chez le médecin, a éveillé ma passion pour le voyage."
+          it: "Tappa dell'indimenticabile itinerario scolastico tra Santa Marta, Barranquilla e Cartagena che, pur con una memorabile visita dal medico, ha acceso la mia passione per i viaggi."
+        photos:
+          - src: "asset:trip-1"
+            caption:
+              en: "Resting between coastal stops aboard the senior trip bus."
+              es: "Descansando entre paradas costeras en el autobús de la excursión."
+              fr: "Repos entre deux étapes côtières dans le bus du voyage scolaire."
+              it: "Riposo tra una tappa costiera e l'altra sull'autobus della gita."
       - id: "colombia-cartagena"
         name:
           en: "Cartagena"
@@ -65,17 +160,24 @@ entries:
           it: "Cartagena"
         lat: 10.391
         lng: -75.4794
-        year: "2022"
+        year: "High School & 2022"
         purpose:
-          en: "Public Humanities & Cultural Heritage Exchange"
-          es: "Humanidades Públicas e Intercambio de Patrimonio Cultural"
-          fr: "Humanités Publiques et Échange Culturel"
-          it: "Public Humanities e Scambio Culturale"
+          en: "First Coastal Journey & Cultural Heritage Exchange"
+          es: "Primer Viaje a la Costa e Intercambio Cultural"
+          fr: "Premier Voyage Côtier et Échange Culturel"
+          it: "Primo Viaggio Costiero e Scambio Culturale"
         reflection:
-          en: "Walking Cartagena's historic streets and conversing with local educators highlighted how Caribbean heritage, oral histories, and multilingual identity enrich every classroom when treated as intellectual assets."
-          es: "Recorrer las calles históricas de Cartagena y dialogar con educadores locales puso de relieve cómo el patrimonio caribeño y la identidad multilingüe enriquecen el aula cuando se valoran como activos intelectuales."
-          fr: "Parcourir les rues historiques de Carthagène et échanger avec des enseignants locaux a illustré combien le patrimoine caribéen et l'identité multilingue enrichissent la classe."
-          it: "Camminare per le strade storiche di Cartagena e dialogare con docenti locali ha mostrato quanto il patrimonio caraibico e l'identità multilingue arricchiscano ogni aula."
+          en: "First visited during my senior high school trip to Colombia’s Caribbean coast—the journey that began my life as a traveler—and revisited years later to dialogue with local educators on how Caribbean heritage and multilingual identity enrich every classroom."
+          es: "Visitada por primera vez en nuestro viaje de último año a la costa Caribe —el comienzo de mi vida como viajero— y revisitada años después para dialogar con educadores locales sobre patrimonio caribeño e identidad multilingüe."
+          fr: "Découverte lors de mon voyage de terminale sur la côte caraïbe — le début de ma vie de voyageur — puis revisitée des années plus tard pour échanger avec des enseignants locaux."
+          it: "Visitata per la prima volta nella gita dell'ultimo anno di liceo sulla costa caraibica — l'inizio della mia vita da viaggiatore — e rivisitata anni dopo per dialogare con docenti locali."
+        photos:
+          - src: "asset:trip-2"
+            caption:
+              en: "Joyful memories in the Caribbean surf with high school classmates."
+              es: "Alegres recuerdos en el mar Caribe junto a mis compañeros de bachillerato."
+              fr: "Joyeux souvenirs dans les vagues des Caraïbes avec mes camarades de lycée."
+              it: "Ricordi gioiosi tra le onde dei Caraibi con i compagni di liceo."
 
   - id: "united-states"
     isoNumeric: "840"
@@ -89,27 +191,46 @@ entries:
       es: "Norteamérica"
       fr: "Amérique du Nord"
       it: "Nord America"
-    year: "1999 – Present"
+    year: "Late 1990s – Present"
     purpose:
-      en: "Graduate Studies, Faculty Appointments & Teacher Preparation"
-      es: "Estudios de Posgrado, Cátedras Universitarias y Formación Docente"
-      fr: "Études Supérieures, Postes Universitaires et Formation des Enseignants"
-      it: "Studi Post-Laurea, Incarichi Accademici e Formazione Docente"
+      en: "First International Journey, Graduate Studies & Faculty Appointments"
+      es: "Primer Viaje Internacional, Estudios de Posgrado y Cátedras Universitarias"
+      fr: "Premier Voyage International, Études Supérieures et Postes Universitaires"
+      it: "Primo Viaggio Internazionale, Studi Post-Laurea e Incarichi Accademici"
     title:
-      en: "A Journey Across Eight Academic Communities"
-      es: "Un recorrido por ocho comunidades académicas"
-      fr: "Un parcours à travers huit communautés universitaires"
-      it: "Un percorso attraverso otto comunità accademiche"
+      en: "From a First Flight to Florida to Eight Academic Communities"
+      es: "De un primer vuelo a Florida a ocho comunidades académicas"
+      fr: "D'un premier vol vers la Floride à huit communautés universitaires"
+      it: "Dal primo volo verso la Florida a otto comunità accademiche"
     reflection:
-      en: "From graduate school in Mississippi and doctoral research in Tampa to faculty appointments in North Carolina, Indiana, Texas, Delaware, and Washington, D.C., each campus broadened my perspective on how culturally and linguistically responsive education empowers diverse learners."
-      es: "Desde mi maestría en Misisipi y el doctorado en Tampa hasta mis cargos docentes en Carolina del Norte, Indiana, Texas, Delaware y Washington, D.C., cada campus amplió mi visión sobre cómo la educación cultural y lingüísticamente receptiva transforma vidas."
-      fr: "De mon master dans le Mississippi et mon doctorat à Tampa jusqu'aux postes universitaires en Caroline du Nord, Indiana, Texas, Delaware et Washington, D.C., chaque campus a enrichi ma vision de l'éducation inclusive."
-      it: "Dal master in Mississippi e il dottorato a Tampa agli incarichi accademici in North Carolina, Indiana, Texas, Delaware e Washington, D.C., ogni ateneo ha ampliato la mia visione sull'educazione inclusiva."
+      en: "My relationship with the United States began with an unforgettable first trip from Bogotá to Miami, South Beach, Orlando, and Tampa—a journey that felt like stepping into the future. Years later, graduate school in Mississippi, doctoral research in Tampa, and faculty appointments across North Carolina, Indiana, Texas, Delaware, and Washington, D.C. shaped my life’s work in culturally and linguistically responsive education."
+      es: "Mi relación con Estados Unidos comenzó con un primer viaje inolvidable de Bogotá a Miami, South Beach, Orlando y Tampa que se sintió como un viaje al futuro. Años después, la maestría en Misisipi, el doctorado en Tampa y mis cargos docentes en todo el país forjaron mi vocación en educación bilingüe."
+      fr: "Mon lien avec les États-Unis a commencé par un premier voyage inoubliable de Bogotá à Miami, South Beach, Orlando et Tampa, tel un voyage dans le futur, suivi d'études supérieures et de postes universitaires à travers le pays."
+      it: "Il mio legame con gli Stati Uniti è iniziato con un primo viaggio indimenticabile da Bogotá a Miami, South Beach, Orlando e Tampa — come un viaggio nel futuro — proseguito poi con studi post-laurea e incarichi accademici in tutto il Paese."
     highlight:
-      en: "The best part of traveling across institutions is bringing every lesson back to the students waiting in your classroom."
-      es: "Lo mejor de recorrer diversas instituciones es traer cada aprendizaje de vuelta a los estudiantes que esperan en el aula."
-      fr: "Le plus beau dans ce parcours est de rapporter chaque enseignement aux étudiants qui vous attendent en classe."
-      it: "La parte più bella di questo percorso è riportare ogni lezione agli studenti che ti aspettano in aula."
+      en: "The ride from Miami International Airport to South Beach felt like a journey into the future—everything was big, organized, and, above all, clean."
+      es: "El trayecto desde el Aeropuerto Internacional de Miami hasta South Beach se sintió como un viaje al futuro: todo era grande, organizado y limpio."
+      fr: "Le trajet de l'aéroport international de Miami à South Beach ressemblait à un voyage dans le futur : tout était grand, organisé et propre."
+      it: "Il tragitto dall'Aeroporto Internazionale di Miami a South Beach sembrò un viaggio nel futuro: tutto era grande, organizzato e pulito."
+    photos:
+      - src: "asset:trip-3"
+        caption:
+          en: "In the bright blue Atlantic surf at South Beach during my first trip to Florida."
+          es: "Entre las olas azules de South Beach durante mi primer viaje a Florida."
+          fr: "Dans les vagues bleues de South Beach lors de mon premier voyage en Floride."
+          it: "Tra le onde azzurre di South Beach durante il mio primo viaggio in Florida."
+      - src: "asset:trip-4"
+        caption:
+          en: "Visiting the amusement parks in Orlando and Tampa on my unforgettable first U.S. journey."
+          es: "Visitando los parques de atracciones en Orlando y Tampa en mi primer viaje a Estados Unidos."
+          fr: "Visite des parcs d'attractions d'Orlando et Tampa lors de mon premier voyage aux États-Unis."
+          it: "Visita ai parchi divertimenti di Orlando e Tampa durante il mio primo viaggio negli Stati Uniti."
+      - src: "asset:trip-5"
+        caption:
+          en: "Golden-hour memory in front of Cinderella’s Castle in Orlando, Florida."
+          es: "Recuerdo al atardecer frente al Castillo de Cenicienta en Orlando, Florida."
+          fr: "Souvenir au coucher du soleil devant le château de Cendrillon à Orlando, Floride."
+          it: "Ricordo al tramonto davanti al Castello di Cenerentola a Orlando, Florida."
     cities:
       - id: "us-washington-dc"
         name:
@@ -214,36 +335,98 @@ entries:
           it: "Tampa, Florida"
         lat: 27.9506
         lng: -82.4572
-        year: "2010 – 2016"
+        year: "First Visit & 2010 – 2016"
         purpose:
-          en: "Ph.D. & Senior Instructor — University of South Florida"
-          es: "Doctorado e Instructor Senior — University of South Florida"
-          fr: "Doctorat et Instructeur Principal — University of South Florida"
-          it: "Dottorato e Istruttore Senior — University of South Florida"
+          en: "First U.S. Trip Amusement Parks & Ph.D. at University of South Florida"
+          es: "Primer Viaje a EE. UU. y Doctorado en University of South Florida"
+          fr: "Premier Voyage aux États-Unis et Doctorat à l'University of South Florida"
+          it: "Primo Viaggio negli USA e Dottorato alla University of South Florida"
         reflection:
-          en: "Six transformative years at USF—completing my Ph.D. in Second Language Acquisition and Instructional Technology while teaching international graduate students and preservice teachers—anchored my research identity."
-          es: "Seis años transformadores en USF, completando mi doctorado en Adquisición de Segundas Lenguas y Tecnología Instruccional mientras enseñaba a estudiantes internacionales y futuros docentes."
-          fr: "Six années décisives à l'USF, entre mon doctorat en acquisition des langues secondes et l'accompagnement d'étudiants internationaux et futurs enseignants."
-          it: "Sei anni decisivi alla USF, completando il dottorato in Second Language Acquisition and Instructional Technology accanto all'insegnamento universitario."
+          en: "First visited for its amusement parks during my magnificent inaugural trip to Florida, Tampa later became my academic home for six transformative years—completing my Ph.D. in Second Language Acquisition and Instructional Technology at USF while teaching international students and preservice teachers."
+          es: "Visitada por primera vez por sus parques de atracciones durante mi primer viaje a Florida, Tampa se convirtió años después en mi hogar académico durante seis años transformadores al completar mi doctorado en USF."
+          fr: "Découverte pour ses parcs d'attractions lors de mon premier voyage en Floride, Tampa est devenue plus tard mon foyer universitaire pendant six années décisives de doctorat à l'USF."
+          it: "Visitata per la prima volta per i suoi parchi divertimenti nel mio primo viaggio in Florida, Tampa è poi diventata la mia casa accademica per sei anni decisivi di dottorato alla USF."
+        photos:
+          - src: "asset:usf-grad"
+            caption:
+              en: "In doctoral regalia beside the University of South Florida sign in Tampa."
+              es: "Con toga doctoral junto al emblema de la University of South Florida en Tampa."
+              fr: "En tenue doctorale devant le panneau de l'University of South Florida à Tampa."
+              it: "In toga dottorale accanto all'insegna della University of South Florida a Tampa."
+      - id: "us-orlando-fl"
+        name:
+          en: "Orlando, Florida"
+          es: "Orlando, Florida"
+          fr: "Orlando, Floride"
+          it: "Orlando, Florida"
+        lat: 28.5383
+        lng: -81.3792
+        year: "First U.S. Trip"
+        purpose:
+          en: "First Trip Abroad — Orlando Amusement Parks"
+          es: "Primer Viaje al Extranjero — Parques de Atracciones de Orlando"
+          fr: "Premier Voyage à l'Étranger — Parcs d'Attractions d'Orlando"
+          it: "Primo Viaggio all'Estero — Parchi Divertimenti di Orlando"
+        reflection:
+          en: "Visiting Orlando’s amusement parks with colleagues from Bogotá capped off my first journey to the United States. Every minute—from Magic Kingdom to the lively crowds and conversations in English—made it a truly magnificent trip."
+          es: "Visitar los parques de atracciones de Orlando junto a colegas de Bogotá coronó mi primer viaje a Estados Unidos. Cada minuto lo convirtió en un viaje verdaderamente magnífico."
+          fr: "Visiter les parcs d'attractions d'Orlando avec des collègues de Bogotá a couronné mon premier voyage aux États-Unis — un séjour véritablement magnifique."
+          it: "Visitare i parchi divertimenti di Orlando con colleghi di Bogotá ha coronato il mio primo viaggio negli Stati Uniti: un'esperienza davvero magnifica."
+        highlight:
+          en: "I enjoyed every minute of the trip, from my time by the ocean to my visits to the amusement parks in Orlando and Tampa. What a magnificent trip it was."
+          es: "Disfruté cada minuto del viaje, desde el océano hasta los parques de atracciones en Orlando y Tampa. Qué viaje tan magnífico fue."
+          fr: "J'ai savouré chaque minute du voyage, de l'océan aux parcs d'attractions d'Orlando et Tampa. Quel magnifique voyage ce fut."
+          it: "Mi godei ogni minuto del viaggio, dall'oceano ai parchi divertimenti di Orlando e Tampa. Che viaggio magnifico fu."
+        photos:
+          - src: "asset:trip-4"
+            caption:
+              en: "Smiling alongside a character and young visitors during the Orlando theme park visit."
+              es: "Sonriendo junto a un personaje y niños durante la visita a los parques de Orlando."
+              fr: "Souriant aux côtés d'un personnage et d'enfants lors de la visite des parcs d'Orlando."
+              it: "Sorridente accanto a un personaggio e bambini durante la visita ai parchi di Orlando."
+          - src: "asset:trip-5"
+            caption:
+              en: "At golden hour in front of Cinderella’s Castle in Magic Kingdom, Orlando."
+              es: "Al atardecer frente al Castillo de Cenicienta en Magic Kingdom, Orlando."
+              fr: "Au crépuscule devant le château de Cendrillon à Magic Kingdom, Orlando."
+              it: "Al tramonto davanti al Castello di Cenerentola a Magic Kingdom, Orlando."
       - id: "us-miami-fl"
         name:
-          en: "Miami & Hollywood, Florida"
-          es: "Miami y Hollywood, Florida"
-          fr: "Miami et Hollywood, Floride"
-          it: "Miami e Hollywood, Florida"
+          en: "Miami & South Beach, Florida"
+          es: "Miami y South Beach, Florida"
+          fr: "Miami et South Beach, Floride"
+          it: "Miami e South Beach, Florida"
         lat: 25.7617
         lng: -80.1918
-        year: "2001 – 2014"
+        year: "First Visit & 2001 – 2014"
         purpose:
-          en: "ESL Instructor & Heritage Spanish Educator — South Florida"
-          es: "Instructor de ESL y Docente de Español para Hablantes de Herencia"
-          fr: "Instructeur ESL et Enseignant d'Espagnol Langue d'Héritage"
-          it: "Istruttore ESL e Docente di Spagnolo per Parlanti di Eredità"
+          en: "First Arrival in the U.S. & Decade of Bilingual Teaching in South Florida"
+          es: "Primera Llegada a EE. UU. y Década de Docencia Bilingüe en el Sur de Florida"
+          fr: "Première Arrivée aux États-Unis et Décennie d'Enseignement Bilingue"
+          it: "Primo Arrivo negli USA e Decennio di Didattica Bilingue in South Florida"
         reflection:
-          en: "Over a decade teaching ESOL to new immigrants and heritage Spanish at Miami Dade College, Broward College, and South Broward High School taught me what authentic bilingual advocacy looks like every single day."
-          es: "Más de una década enseñando ESOL a nuevos inmigrantes y español de herencia en Miami Dade College, Broward College y South Broward High School me mostró el valor cotidiano de la educación bilingüe."
-          fr: "Plus d'une décennie à enseigner l'ESOL et l'espagnol langue d'héritage en Floride du Sud m'a appris le sens concret de l'éducation bilingue au quotidien."
-          it: "Oltre un decennio di insegnamento ESOL e spagnolo di eredità nel Sud della Florida mi ha insegnato il valore concreto dell'educazione bilingue."
+          en: "Arriving from the chaos of Bogotá, the ride from Miami International Airport to South Beach felt like a journey into the future—enormous highways, a brilliant blue sea, and massive cruise ships. Years later, I returned to spend over a decade teaching ESOL and heritage Spanish at Miami Dade College, Broward College, and South Broward High School."
+          es: "Al llegar desde el caos de Bogotá, el trayecto del aeropuerto de Miami a South Beach se sintió como un viaje al futuro: enormes autopistas, un hermoso mar azul y cruceros gigantes. Años después, enseñé allí más de una década en Miami Dade College y Broward College."
+          fr: "En arrivant de Bogotá, le trajet de l'aéroport de Miami à South Beach ressemblait à un voyage dans le futur — autoroutes immenses, mer bleue et paquebots géants. Des années plus tard, j'y ai enseigné l'ESOL et l'espagnol pendant plus d'une décennie."
+          it: "Arrivando dal caos di Bogotá, il tragitto dall'aeroporto di Miami a South Beach sembrò un viaggio nel futuro: autostrade enormi, mare blu e grandi navi da crociera. Anni dopo vi ho insegnato ESOL e spagnolo per oltre un decennio."
+        highlight:
+          en: "The ride from Miami International Airport to South Beach felt like a journey into the future."
+          es: "El trayecto desde el Aeropuerto Internacional de Miami hasta South Beach se sintió como un viaje al futuro."
+          fr: "Le trajet de l'aéroport international de Miami à South Beach ressemblait à un voyage dans le futur."
+          it: "Il tragitto dall'Aeroporto Internazionale di Miami a South Beach sembrò un viaggio nel futuro."
+        photos:
+          - src: "asset:trip-3"
+            caption:
+              en: "In the bright blue Atlantic ocean waves along South Beach, Florida."
+              es: "Entre las olas azules del Atlántico en South Beach, Florida."
+              fr: "Dans les vagues bleues de l'Atlantique à South Beach, Floride."
+              it: "Tra le onde azzurre dell'Atlantico a South Beach, Florida."
+          - src: "asset:flight"
+            caption:
+              en: "En route from Bogotá to Miami International Airport on my first flight to the United States."
+              es: "En camino de Bogotá al Aeropuerto Internacional de Miami en mi primer vuelo a Estados Unidos."
+              fr: "En route de Bogotá vers l'aéroport international de Miami pour mon premier vol aux États-Unis."
+              it: "In volo da Bogotá all'Aeroporto Internazionale di Miami nel mio primo viaggio negli Stati Uniti."
       - id: "us-hattiesburg-ms"
         name:
           en: "Hattiesburg, Mississippi"

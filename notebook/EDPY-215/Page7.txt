@@ -1,0 +1,133 @@
+<!-- EDPY 215 | MODULE 1 &#8211; PAGE 7: ACTIVITY 2 MEET YOUR PROFESSOR | Metallic blue theme -->
+<div id="m1p7" style="width:100%; max-width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:17px; line-height:1.65; color:#1E2630; background:#F6F9FC; border:1px solid #C9D6E3; border-radius:14px; overflow:hidden; margin:0 auto;">
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap");
+    @media (max-width:760px) {
+      #m1p7 .m1pad { padding-left:16px !important; padding-right:16px !important; }
+      #m1p7 .m1card { padding:22px 18px !important; }
+      #m1p7 .m1h1 { font-size:26px !important; }
+      #m1p7 .m1sub { font-size:20px !important; }
+      #m1p7 .m1h2 { font-size:21px !important; }
+    }
+  </style>
+
+  <!-- HEADER -->
+  <div class="m1pad" style="background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.10) 46%,rgba(255,255,255,0) 62%),linear-gradient(120deg,#0F3463 0%,#1E5A96 45%,#13406E 100%); padding:28px 44px 34px 44px; box-sizing:border-box;">
+    <div style="overflow:hidden; margin-bottom:22px;">
+      <span style="float:left; background:linear-gradient(180deg,#F4F7FA,#C9D6E3); color:#0B2545; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold;">Module 1</span>
+      <span style="float:right; background:#FFFFFF; color:#0F3A68; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold;">Page 7</span>
+    </div>
+    <h1 class="m1h1" style="margin:0 0 8px 0; color:#FFFFFF; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:34px; font-weight:800; letter-spacing:1px; line-height:1.25; text-shadow:0 2px 8px rgba(0,0,0,.45);">Activity 2: Meet Your Professor</h1>
+    <p class="m1sub" style="margin:0 0 18px 0; color:#E3F4FB; font-size:25px; line-height:1.3;">Video Observation and Learning Check</p>
+    <span style="display:inline-block; background:linear-gradient(180deg,#F4F7FA,#C9D6E3); color:#0B2545; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold; margin:0 8px 6px 0;">MLO 1.2</span>
+    <span style="display:inline-block; background:#FFFFFF; color:#0F3A68; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold; margin:0 8px 6px 0;">10 points</span>
+  </div>
+  <div style="height:6px; background:linear-gradient(90deg,#8FA6BE,#E8EEF5 25%,#5FD3F3 50%,#E8EEF5 75%,#8FA6BE);"></div>
+
+  <!-- CONTENT -->
+  <div class="m1pad" style="padding:32px 44px 36px 44px; box-sizing:border-box;">
+
+    <!-- WHY THIS MATTERS -->
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; ">
+      <h2 class="m1h2" style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; letter-spacing:.5px; line-height:1.3;">Why This Matters</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:18px;"></div>
+      <p style="margin:0 0 14px 0;">In this activity, you will learn more about your professor&rsquo;s academic preparation, professional experiences, and educational journey.</p>
+      <p style="margin:0;">Knowing who your professor is, and the experiences that shaped his teaching, helps you understand the approach and expectations of this course.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+        <div style="flex:1 1 180px; display:flex; gap:10px; align-items:flex-start; padding:12px; background:linear-gradient(180deg,#FFFFFF,#E8EEF5); border:1px solid #C9D6E3; border-radius:12px;"><span style="flex:0 0 30px; width:30px; height:30px; line-height:30px; text-align:center; border-radius:50%; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; font-weight:bold; font-size:15px;">1</span><span style="font-size:15px; line-height:1.35;"><strong style="display:block; color:#0F3A68;">Watch the video</strong>Professor&rsquo;s introduction</span></div>
+        <div style="flex:1 1 180px; display:flex; gap:10px; align-items:flex-start; padding:12px; background:linear-gradient(180deg,#FFFFFF,#E8EEF5); border:1px solid #C9D6E3; border-radius:12px;"><span style="flex:0 0 30px; width:30px; height:30px; line-height:30px; text-align:center; border-radius:50%; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; font-weight:bold; font-size:15px;">2</span><span style="font-size:15px; line-height:1.35;"><strong style="display:block; color:#0F3A68;">Complete the learning check</strong>10 questions in Blackboard</span></div>
+      </div>
+      <div style="margin-top:16px; padding:12px 16px; background:#EEF3F9; border-radius:10px; font-size:16px;">
+        <strong style="color:#0F3A68;">MLO 1.2:</strong> Recognize key information about my professor&rsquo;s educational and professional background by selecting the correct answers in the professor introduction learning check.
+      </div>
+    </div>
+
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 class="m1h2" style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; letter-spacing:.5px; line-height:1.3;">Part 1: Watch the Video</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:18px;"></div>
+      <p style="margin:0 0 16px 0;">Watch your professor&rsquo;s introduction video carefully. Pay attention to the experiences that influenced his education, professional development, and teaching career.</p>
+      <!-- VIDEO: paste the YouTube embed URL into VIDEO_URL in the generator, or replace this block with the iframe -->
+      <div style="position:relative; width:100%; padding-top:56.25%; border-radius:14px; overflow:hidden; background:radial-gradient(circle at 80% 10%,rgba(95,211,243,.35),rgba(95,211,243,0) 45%),linear-gradient(135deg,#0B2545 0%,#13406E 55%,#0F3463 100%); box-shadow:0 10px 26px rgba(11,37,69,.3);">
+          <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; padding:12px; color:#FFFFFF;">
+            <span aria-hidden="true" style="flex:0 0 auto; width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,.14); border:2px solid #5FD3F3; display:flex; align-items:center; justify-content:center; box-shadow:0 0 24px rgba(95,211,243,.45);"><span style="display:block; width:0; height:0; border-top:15px solid transparent; border-bottom:15px solid transparent; border-left:24px solid #FFFFFF; margin-left:6px;"></span></span>
+            <span style="font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:20px; font-weight:700; letter-spacing:1px;">Video Coming Soon</span>
+            <span style="font-size:15px; color:#CFEAF7;">Your professor&rsquo;s introduction video will appear here.</span>
+          </div>
+      </div>
+      <p style="margin:20px 0 10px 0; font-weight:bold; color:#0F3A68;">As you watch, look for</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div style="flex:1 1 200px; min-width:0; box-sizing:border-box; padding:14px 16px; background:#F6F9FC; border:1px solid #C9D6E3; border-top:4px solid #1E5A96; border-radius:10px;"><strong style="display:block; color:#0F3A68; margin-bottom:4px;">Academic preparation</strong><span style="font-size:15px; line-height:1.5;">Where and what your professor studied.</span></div>
+        <div style="flex:1 1 200px; min-width:0; box-sizing:border-box; padding:14px 16px; background:#F6F9FC; border:1px solid #C9D6E3; border-top:4px solid #1E5A96; border-radius:10px;"><strong style="display:block; color:#0F3A68; margin-bottom:4px;">Professional experiences</strong><span style="font-size:15px; line-height:1.5;">The work that shaped him as an educator.</span></div>
+        <div style="flex:1 1 200px; min-width:0; box-sizing:border-box; padding:14px 16px; background:#F6F9FC; border:1px solid #C9D6E3; border-top:4px solid #1E5A96; border-radius:10px;"><strong style="display:block; color:#0F3A68; margin-bottom:4px;">Educational journey</strong><span style="font-size:15px; line-height:1.5;">The people, places, and turning points along the way.</span></div>
+      </div>
+      <p style="margin:0 0 18px 0; background:#EEF3F9; border-left:5px solid #1E5A96; border-radius:8px; padding:12px 16px; font-size:16px; margin:16px 0 0 0;"><strong style="color:#0F3A68;">Take notes as you watch.</strong> You may pause and replay the video as many times as you need.</p>
+
+    </div>
+
+
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 class="m1h2" style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; letter-spacing:.5px; line-height:1.3;">Part 2: Complete the Learning Check</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:18px;"></div>
+      <p style="margin:0 0 12px 0;">After watching the video, complete the <strong>10-question multiple-choice learning check</strong> in Blackboard.</p>
+      <ul style="margin:0 0 16px 0; padding-left:24px;">
+        <li style="margin:0 0 6px 0;">Each question has <strong>four answer options</strong>.</li>
+        <li style="margin:0 0 6px 0;">The learning check is worth <strong>10 points</strong>, one point per question.</li>
+        <li style="margin:0 0 6px 0;">Select the <strong>one correct answer</strong> for each question.</li>
+        <li style="margin:0 0 6px 0;">Base your answers on the information presented in the video.</li>
+        <li style="margin:0;">Review your answers before submitting the learning check.</li>
+      </ul>
+      <p style="margin:0 0 18px 0; background:#EEF3F9; border-left:5px solid #1E5A96; border-radius:8px; padding:12px 16px; font-size:16px; margin:0;">This learning check helps you show your familiarity with your professor before we begin our work together in Technology for Teachers.</p>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* Height reporter v3 for Blackboard Ultra frames */
+(function(){
+  if (window.parent === window) return;
+  var root = document.getElementById('m1p7'); if (!root) return;
+  try { document.documentElement.style.overflowY='hidden'; document.body.style.overflowY='hidden'; } catch(e){}
+  var lastH=0, lastW=window.innerWidth, hist=[], paused=false, settleT=null, recent=[];
+  function measure(){
+    var r=root.getBoundingClientRect().bottom + window.scrollY;
+    var b=document.body.getBoundingClientRect().bottom + window.scrollY;
+    return Math.ceil(Math.max(r,b));
+  }
+  function post(h){
+    var p=window, msg={type:'bb-auto-resize', height:h};
+    while (p !== p.parent) { p=p.parent; try { p.postMessage(msg,'*'); } catch(e){} }
+    try { window.parent.postMessage(msg,'*'); } catch(e){}
+  }
+  function send(force){
+    if (paused && !force) return;
+    var w=window.innerWidth, h=measure();
+    if (!force && Math.abs(w-lastW)<=40 && h<lastH) return;
+    var now=Date.now();
+    hist.push({h:h,w:w,t:now}); hist=hist.filter(function(x){return now-x.t<2000;});
+    var flips=0; for (var i=2;i<hist.length;i++){ if(hist[i].w===w && hist[i].h===hist[i-2].h && hist[i].h!==hist[i-1].h) flips++; }
+    if (flips>=3){ paused=true; return; }
+    if (h===lastH && !force) return;
+    lastH=h; lastW=w; post(h);
+  }
+  function settle(){
+    clearTimeout(settleT);
+    settleT=setTimeout(function(){
+      var now=Date.now(); recent=recent.filter(function(t){return now-t<3000;});
+      if (recent.length>=2) return; recent.push(now);
+      lastH=0; send(true);
+    },350);
+  }
+  window.addEventListener('load', function(){ send(true); setTimeout(function(){send(true);},600); });
+  window.addEventListener('resize', function(){ if (Math.abs(window.innerWidth-lastW)>40){ paused=false; lastH=0; } send(false); settle(); });
+  if (window.ResizeObserver) new ResizeObserver(function(){ send(false); }).observe(root);
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('button,label,input,select,summary,a')) { paused=false; lastH=0; setTimeout(function(){send(true);},50); }
+  }, true);
+  document.addEventListener('toggle', function(){ paused=false; lastH=0; setTimeout(function(){send(true);},50); }, true);
+  document.addEventListener('input', function(){ send(false); }, true);
+  send(true);
+})();
+</script>

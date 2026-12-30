@@ -1,0 +1,179 @@
+<!-- MODULE 1 – PAGE 7: ACTIVITY 2 BEFORE YOU READ (VIDEO + QUIZ) -->
+<div id="m1p7" style="width:100%; max-width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:17px; line-height:1.65; color:#2B2B2B; background:#F6F2F2; border:1px solid #D8C6C8; border-radius:14px; overflow:hidden; margin:0 auto;">
+
+  <!-- HEADER -->
+  <div style="background:#7A0019; padding:28px 44px 30px; color:#ffffff;">
+    <div style="overflow:hidden; margin-bottom:18px;">
+      <span style="float:left; display:inline-block; background:#F8E3E6; color:#5E0A16; font-weight:bold; font-size:15px; letter-spacing:0.5px; padding:6px 16px; border-radius:20px;">Module 1</span>
+      <span style="float:right; display:inline-block; background:#ffffff; color:#7A0019; font-weight:bold; font-size:15px; padding:6px 16px; border-radius:20px;">Page 7</span>
+    </div>
+    <h1 style="margin:0; font-size:38px; font-weight:700; line-height:1.2; color:#ffffff;">Activity 2: Before You Read</h1>
+    <p style="margin:10px 0 16px; font-size:27px; line-height:1.3; color:#F8E3E6;">Video Preview: Educational Psychology and Intentional Teaching</p>
+    <div><span style="display:inline-block; border:1px solid rgba(255,255,255,0.7); color:#ffffff; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:20px; margin:0 8px 8px 0;">MLO 1.1 &middot; 1.2 &middot; 1.3 &middot; 1.4</span><span style="display:inline-block; border:1px solid rgba(255,255,255,0.7); color:#ffffff; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:20px; margin:0 8px 8px 0;">25 points</span><span style="display:inline-block; border:1px solid rgba(255,255,255,0.7); color:#ffffff; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:20px; margin:0 8px 8px 0;">Before you read</span></div>
+  </div>
+
+  <!-- STRIPE -->
+  <div style="height:6px; background:#D98C96;"></div>
+
+  <!-- CONTENT -->
+  <div style="padding:32px 44px 36px;">
+
+    <!-- ACTIVITY OVERVIEW -->
+    <div style="background:#ffffff; border:1px solid #E6D9DA; border-radius:14px; padding:26px 28px; box-sizing:border-box;">
+      <h2 style="margin:0; font-size:30px; font-weight:700; line-height:1.25; color:#4A0010;">Activity Overview</h2>
+      <div style="width:48px; height:4px; background:#D98C96; border-radius:2px; margin:10px 0 18px;"></div>
+      <p style="margin:0 0 14px;">Before you read Chapter 1, you will watch a video about educational psychology and intentional teaching. The video explains how great teaching is not based only on natural talent, but on intentionality, reflection, teacher efficacy, research-informed decision-making, and continuous professional growth.</p>
+      <p style="margin:0;">This activity has two steps: <strong>watch the video</strong>, then <strong>take the self-graded True/False quiz</strong>. Previewing these ideas now will give you background knowledge to connect to as you read.</p>
+    </div>
+
+    <!-- VIDEO -->
+    <div style="background:#ffffff; border:1px solid #E6D9DA; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 style="margin:0; font-size:30px; font-weight:700; line-height:1.25; color:#4A0010;">Watch: Educational Psychology and Intentional Teaching</h2>
+      <div style="width:48px; height:4px; background:#D98C96; border-radius:2px; margin:10px 0 18px;"></div>
+      <p style="margin:0 0 18px;">Watch the whole video (about 9 minutes) before you take the quiz. As you watch, pay attention to the connections among educational psychology, intentional teaching, teacher efficacy, reflection, research-based practice, and effective classroom decision-making.</p>
+      <div style="position:relative; width:100%; max-width:900px; margin:0 auto; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; background:#000000;">
+        <iframe src="https://www.youtube.com/embed/Ccmaf4nc77Q?si=9BTyoXuN2N8YYu_V" title="Educational Psychology and Intentional Teaching" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"></iframe>
+      </div>
+    </div>
+
+    <!-- PART A: TRUE/FALSE QUIZ -->
+    <div style="background:#ffffff; border:1px solid #E6D9DA; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <div style="margin-bottom:12px;"><span style="display:inline-block; background:#7A0019; color:#ffffff; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:20px;">25 points</span></div>
+      <h2 style="margin:0; font-size:30px; font-weight:700; line-height:1.25; color:#4A0010;">True/False Video Quiz</h2>
+      <div style="width:48px; height:4px; background:#D98C96; border-radius:2px; margin:10px 0 18px;"></div>
+      <p style="margin:0 0 18px;">Read each statement and select <strong>True</strong> or <strong>False</strong>, then click <strong>Check Answer</strong> to see if you are right and why. The quiz grades itself. Each attempt shows <strong>10 statements chosen at random</strong> from a bank of 22, so no two attempts are the same. When you finish, take a screenshot of your results and paste it into your Word document.</p>
+
+      <div id="m1a2-quiz" style="background:#FBF2F3; border:1px solid #E6D9DA; border-radius:12px; padding:20px 22px;">
+        <div id="m1a2-play">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:16px; font-weight:bold; color:#5E0A16;">
+            <span id="m1a2-progress">Statement 1 of 10</span><span id="m1a2-score">Score so far: 0</span>
+          </div>
+          <div style="height:8px; background:#ffffff; border:1px solid #E6D9DA; border-radius:6px; margin:8px 0 18px; overflow:hidden;"><div id="m1a2-bar" style="height:100%; width:0; background:#7A0019;"></div></div>
+          <fieldset style="border:0; margin:0; padding:0; min-width:0;">
+            <legend id="m1a2-stmt" tabindex="-1" style="font-size:19px; font-weight:bold; line-height:1.5; color:#4A0010; padding:0; margin-bottom:14px; outline:none;"></legend>
+            <div id="m1a2-opts" style="display:flex; flex-wrap:wrap; gap:12px;"></div>
+          </fieldset>
+          <div id="m1a2-fb" aria-live="polite" style="margin-top:16px;"></div>
+          <div style="margin-top:16px;">
+            <button type="button" id="m1a2-back" style="font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; padding:10px 20px; border-radius:22px; cursor:pointer; border:2px solid #7A0019; background:#ffffff; color:#7A0019; margin:0 10px 10px 0;">Back</button>
+            <button type="button" id="m1a2-check" disabled style="font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; padding:10px 20px; border-radius:22px; cursor:pointer; border:2px solid #7A0019; background:#7A0019; color:#ffffff; margin:0 10px 10px 0; opacity:0.5;">Check Answer</button>
+            <button type="button" id="m1a2-next" hidden style="font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; padding:10px 20px; border-radius:22px; cursor:pointer; border:2px solid #7A0019; background:#7A0019; color:#ffffff; margin:0 10px 10px 0;">Next Statement &rarr;</button>
+            <button type="button" id="m1a2-finish" hidden style="font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; padding:10px 20px; border-radius:22px; cursor:pointer; border:2px solid #7A0019; background:#7A0019; color:#ffffff; margin:0 10px 10px 0;">See My Results</button>
+          </div>
+        </div>
+        <div id="m1a2-results" hidden>
+          <p id="m1a2-final" tabindex="-1" style="margin:0 0 6px; font-size:23px; font-weight:bold; color:#4A0010; outline:none;"></p>
+          <p style="margin:0 0 14px; font-size:16px;"><strong>Take a screenshot of this results table</strong> (Windows + Shift + S, or Shift + Command + 4 on a Mac) and paste it into your Word document.</p>
+          <div style="overflow-x:auto;"><table id="m1a2-table" style="width:100%; border-collapse:collapse; font-size:15px; background:#ffffff;"></table></div>
+          <div style="margin-top:16px;">
+            <button type="button" id="m1a2-review" style="font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; padding:10px 20px; border-radius:22px; cursor:pointer; border:2px solid #7A0019; background:#ffffff; color:#7A0019; margin:0 10px 10px 0;">Review the Statements</button>
+            <button type="button" id="m1a2-restart" style="font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; padding:10px 20px; border-radius:22px; cursor:pointer; border:2px solid #7A0019; background:#ffffff; color:#7A0019; margin:0 10px 10px 0;">Try a New Set</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD TO WORD DOCUMENT -->
+    <div style="background:#FBF2F3; border:1px solid #E6D9DA; border-left:4px solid #B03A48; border-radius:12px; padding:18px 22px; margin-top:24px;">
+      <p style="margin:0 0 4px; font-size:21px; font-weight:700; color:#4A0010;">Ready to submit?</p>
+      <p style="margin:0;">Paste the screenshot of your quiz results into your Module 1 Word document under the heading <strong>Activity 2: Before You Read</strong>, after Activity 1. Follow the setup and APA instructions from Activity 1.</p>
+    </div>
+
+    <!-- WHAT YOU MUST SUBMIT -->
+    <div style="background:#ffffff; border:1px solid #E6D9DA; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 style="margin:0; font-size:30px; font-weight:700; line-height:1.25; color:#4A0010;">What You Must Submit</h2>
+      <div style="width:48px; height:4px; background:#D98C96; border-radius:2px; margin:10px 0 18px;"></div>
+      <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:16px;">
+        <thead><tr><th style="border:1px solid #E6D9DA; padding:12px 14px; background:#F8E3E6; color:#5E0A16; text-align:left;">Activity</th><th style="border:1px solid #E6D9DA; padding:12px 14px; background:#F8E3E6; color:#5E0A16; text-align:left;">What to include in your Word document</th><th style="border:1px solid #E6D9DA; padding:12px 14px; background:#F8E3E6; color:#5E0A16; text-align:left; white-space:nowrap;">Points</th></tr></thead>
+        <tbody>
+          <tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Activity 2:</strong> Before You Read</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;">A screenshot of your True/False Video Quiz results table, showing your score out of 10</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;">25 pts</td></tr>
+          <tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#FBF2F3; font-weight:bold;" colspan="2">Total</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#FBF2F3; font-weight:bold;">25 pts</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('m1a2-quiz');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+  var BANK = [{"s": "The &ldquo;teach a horse&rdquo; joke shows that knowing your subject well is enough to teach it well.", "a": false, "r": "Knowing more than the learner is only the first requirement. Like the rancher who knows how a horse should act but cannot train it, a teacher also needs the skills to help students learn."}, {"s": "Ellen&rsquo;s and Leah&rsquo;s classrooms differ mainly because Leah knows more about English and writing.", "a": false, "r": "The video says the difference is not their knowledge of English. Leah has mastered pedagogy: mini lessons, small groups, peer editing, and engaging topics."}, {"s": "Pedagogy includes adapting your approach to the cultural and social traits of the students in front of you.", "a": true, "r": "The video describes pedagogy as motivating students, managing the classroom, finding out what students already know, and modifying instruction for their cultural and social traits."}, {"s": "A puzzle that keeps students quiet for an hour while they cut out and color words is an example of intentional teaching.", "a": false, "r": "This is the video&rsquo;s example of unintentional teaching: the activity keeps students busy, but the teacher loses sight of the goal of learning synonyms."}, {"s": "Teacher efficacy is the belief that a student&rsquo;s home environment and inborn intelligence are the main keys to learning.", "a": false, "r": "Teacher efficacy is the opposite: the belief that the teacher&rsquo;s own efforts are a primary key to student learning."}, {"s": "When a lesson falls flat, a teacher with high efficacy tries new strategies and consults colleagues instead of deciding some students cannot learn.", "a": true, "r": "The video says intentional teachers with high efficacy do not give up. They try new strategies, consult colleagues, and adjust their methods until every student succeeds."}, {"s": "If Tom threw the paper airplane to get attention from his classmates, scolding him in front of the class could actually reward the behavior.", "a": true, "r": "Scolding Tom publicly might raise his status with his peers, which would reward the behavior instead of stopping it."}, {"s": "Educational research gives Mr. Harris one correct response to the paper airplane incident.", "a": false, "r": "Research does not give one magic answer. It gives a menu of proven options, and the teacher chooses among them with educated common sense."}, {"s": "In the five-step reflective inquiry method, a teacher considers the student&rsquo;s perspective before consulting theory and research.", "a": true, "r": "The order is: perceive the problem, consider the student&rsquo;s perspective, consult theory and research, choose an action, and evaluate whether it worked."}, {"s": "Earning a teaching certificate means a teacher has completed the learning needed to become an intentional teacher.", "a": false, "r": "The video calls certification the starting line, not the finish line. Intentional teachers keep growing through mentors, colleagues, professional development, and professional reading."}, {"s": "According to the video, one year with an outstanding teacher can have a measurable economic impact on a student&rsquo;s life.", "a": true, "r": "The video reports that a year with a top teacher adds about $50,000 to a student&rsquo;s lifetime earnings."}, {"s": "The video describes pedagogy as the link between what a teacher wants students to learn and what students actually learn.", "a": true, "r": "Pedagogy connects the teacher&rsquo;s goals to students&rsquo; real learning. Knowing the content alone does not make that connection."}, {"s": "Leah&rsquo;s students were more engaged partly because she used collaborative mini lessons and peer editing.", "a": true, "r": "Leah&rsquo;s classroom was full of small-group work, mini lessons, peer editing, and topics students cared about, while Ellen relied on worksheets."}, {"s": "An intentional teacher regularly compares classroom choices with actual student outcomes.", "a": true, "r": "Intentionality means doing things for a reason and constantly measuring your choices against what students actually learn."}, {"s": "In the paper airplane example, sending Tom to the office would remove the peer attention that may be rewarding his behavior.", "a": true, "r": "The video lists this as one option: removing Tom from the room takes away the peer support for the behavior."}, {"s": "The video&rsquo;s formula for effective teaching is research plus common sense.", "a": true, "r": "No theory or book can tell a teacher what to do in every situation, so teachers combine scientific principles with educated common sense."}, {"s": "The InTASC standards organize 10 teaching competencies into four groups, including the learner and learning and professional responsibility.", "a": true, "r": "The four groups are the learner and learning, content, instructional practice, and professional responsibility."}, {"s": "According to the video, if telling students information were all it took to teach, teachers would be more important than textbooks.", "a": false, "r": "The video says the opposite: if telling were all it took, textbooks would be enough. Teaching requires much more than delivering facts."}, {"s": "Ignoring Tom&rsquo;s paper airplane is always the wrong choice because it lets the behavior go unaddressed.", "a": false, "r": "The video presents ignoring as a reasonable option: if Tom wants attention, ignoring him takes away that reward."}, {"s": "The first step of the reflective inquiry method is choosing an action to change the student&rsquo;s behavior.", "a": false, "r": "The first step is to perceive the problem, for example noticing whether a student is bored, tired, or shy. Choosing an action comes fourth."}, {"s": "The video argues that today&rsquo;s teachers should prioritize rote memorization to prepare students for the modern economy.", "a": false, "r": "The video says modern educators should prioritize flexible, creative problem solving over rote memorization."}, {"s": "Intentional teachers mostly work on their own and avoid sharing their failures with colleagues.", "a": false, "r": "The video encourages teachers to talk with colleagues and share both their wins and their failures."}];
+  var PICK = 10, Q = [], N = PICK, cur = 0, chosen = [], checked = [];
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function draw() {
+    var T = shuffle(BANK.filter(function (q) { return q.a; })), F = shuffle(BANK.filter(function (q) { return !q.a; }));
+    var nT = 4 + Math.floor(Math.random() * 3);
+    Q = shuffle(T.slice(0, nT).concat(F.slice(0, PICK - nT)));
+    N = Q.length; cur = 0; chosen = []; checked = [];
+  }
+  draw();
+  var $ = function (id) { return document.getElementById(id); };
+  var GOOD = '#E4F5E4', BAD = '#FDECEC';
+  function score() { var s = 0; for (var i = 0; i < N; i++) if (checked[i] && chosen[i] === Q[i].a) s++; return s; }
+  function optStyle(sel) {
+    return 'display:flex; align-items:center; gap:10px; flex:1 1 180px; box-sizing:border-box; padding:14px 18px; border-radius:10px; cursor:pointer; font-size:18px; font-weight:bold; background:#ffffff; border:2px solid ' + (sel ? '#7A0019' : '#E6D9DA') + '; color:#4A0010;';
+  }
+  function render() {
+    var q = Q[cur];
+    $('m1a2-progress').textContent = 'Statement ' + (cur + 1) + ' of ' + N;
+    $('m1a2-score').textContent = 'Score so far: ' + score();
+    $('m1a2-bar').style.width = (checked.filter(Boolean).length / N * 100) + '%';
+    $('m1a2-stmt').innerHTML = (cur + 1) + '. ' + q.s;
+    var opts = $('m1a2-opts'); opts.innerHTML = '';
+    [true, false].forEach(function (v) {
+      var lab = document.createElement('label');
+      var sel = chosen[cur] === v;
+      lab.style.cssText = optStyle(sel);
+      if (checked[cur]) {
+        if (v === q.a) lab.style.background = GOOD;
+        else if (sel) lab.style.background = BAD;
+        lab.style.cursor = 'default';
+      }
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = 'm1a2-opt'; inp.value = v ? 'true' : 'false';
+      inp.checked = sel; inp.disabled = !!checked[cur];
+      inp.style.cssText = 'width:20px; height:20px; accent-color:#7A0019; margin:0;';
+      lab.appendChild(inp); lab.appendChild(document.createTextNode(v ? 'True' : 'False'));
+      opts.appendChild(lab);
+    });
+    var fb = $('m1a2-fb');
+    if (checked[cur]) {
+      var ok = chosen[cur] === q.a;
+      fb.innerHTML = '<div style="background:' + (ok ? GOOD : BAD) + '; border-radius:10px; padding:14px 16px; font-size:16px;"><strong>' + (ok ? 'Correct.' : 'Not quite.') + '</strong> The statement is <strong>' + (q.a ? 'True' : 'False') + '</strong>. ' + q.r + '</div>';
+    } else fb.innerHTML = '';
+    var c = $('m1a2-check');
+    c.hidden = !!checked[cur];
+    c.disabled = chosen[cur] === undefined; c.style.opacity = c.disabled ? '0.5' : '1';
+    $('m1a2-next').hidden = !(checked[cur] && cur < N - 1);
+    $('m1a2-finish').hidden = !(checked[cur] && cur === N - 1);
+    $('m1a2-back').hidden = cur === 0;
+  }
+  $('m1a2-opts').addEventListener('change', function (e) {
+    if (e.target && e.target.name === 'm1a2-opt' && !checked[cur]) { chosen[cur] = e.target.value === 'true'; render(); }
+  });
+  $('m1a2-check').addEventListener('click', function () { if (chosen[cur] === undefined) return; checked[cur] = true; render(); });
+  $('m1a2-next').addEventListener('click', function () { cur++; render(); $('m1a2-stmt').focus({preventScroll: true}); });
+  $('m1a2-back').addEventListener('click', function () { if (cur > 0) { cur--; render(); $('m1a2-stmt').focus({preventScroll: true}); } });
+  $('m1a2-finish').addEventListener('click', function () {
+    var s = score();
+    $('m1a2-final').textContent = 'Your score: ' + s + ' out of ' + N;
+    var cell = 'border:1px solid #E6D9DA; padding:8px 10px; text-align:left; vertical-align:top;';
+    var h = '<thead><tr><th style="' + cell + ' background:#F8E3E6; color:#5E0A16;">#</th><th style="' + cell + ' background:#F8E3E6; color:#5E0A16;">Statement</th><th style="' + cell + ' background:#F8E3E6; color:#5E0A16;">Your answer</th><th style="' + cell + ' background:#F8E3E6; color:#5E0A16;">Correct answer</th><th style="' + cell + ' background:#F8E3E6; color:#5E0A16;">Result</th></tr></thead><tbody>';
+    for (var i = 0; i < N; i++) {
+      var ok = chosen[i] === Q[i].a;
+      h += '<tr><td style="' + cell + '">' + (i + 1) + '</td><td style="' + cell + '">' + Q[i].s + '</td><td style="' + cell + '">' + (chosen[i] ? 'True' : 'False') + '</td><td style="' + cell + '">' + (Q[i].a ? 'True' : 'False') + '</td><td style="' + cell + ' background:' + (ok ? GOOD : BAD) + '; font-weight:bold;">' + (ok ? '&#10003; Correct' : '&#10007; Incorrect') + '</td></tr>';
+    }
+    $('m1a2-table').innerHTML = h + '</tbody>';
+    $('m1a2-play').hidden = true; $('m1a2-results').hidden = false;
+    $('m1a2-final').focus({preventScroll: true});
+  });
+  $('m1a2-review').addEventListener('click', function () { cur = 0; $('m1a2-results').hidden = true; $('m1a2-play').hidden = false; render(); });
+  $('m1a2-restart').addEventListener('click', function () { draw(); $('m1a2-results').hidden = true; $('m1a2-play').hidden = false; render(); });
+  render();
+})();
+</script>

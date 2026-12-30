@@ -1,0 +1,438 @@
+<!-- MODULE 1 – PAGE 10: ACTIVITY 5 LEARNING CHECK -->
+<div id="m1p10" style="width:100%;max-width:100%;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;color:#2B2B2B;background:#F6F2F2;border:1px solid #D8C6C8;border-radius:14px;overflow:hidden;margin:0 auto;">
+
+  <!-- HEADER -->
+  <div style="background:#7A0019;padding:28px 44px 30px;color:#ffffff;">
+    <div style="overflow:hidden;margin-bottom:18px;">
+      <span style="float:left;display:inline-block;background:#F8E3E6;color:#5E0A16;font-weight:bold;font-size:15px;letter-spacing:0.5px;padding:6px 16px;border-radius:20px;">Module 1</span>
+      <span style="float:right;display:inline-block;background:#ffffff;color:#7A0019;font-weight:bold;font-size:15px;padding:6px 16px;border-radius:20px;">Page 10</span>
+    </div>
+    <h1 style="margin:0;font-size:38px;font-weight:700;line-height:1.2;color:#ffffff;">Activity 5: Learning Check</h1>
+    <p style="margin:10px 0 16px;font-size:27px;line-height:1.3;color:#F8E3E6;">Educational Psychology: A Foundation for Teaching</p>
+    <div>
+      <span style="display:inline-block;border:1px solid rgba(255,255,255,0.7);color:#ffffff;font-weight:bold;font-size:15px;padding:5px 14px;border-radius:20px;margin:0 8px 8px 0;">MLOs 1.1–1.3</span>
+      <span style="display:inline-block;border:1px solid rgba(255,255,255,0.7);color:#ffffff;font-weight:bold;font-size:15px;padding:5px 14px;border-radius:20px;margin:0 8px 8px 0;">12 points</span>
+    </div>
+  </div>
+
+  <div style="height:6px;background:#D98C96;"></div>
+
+  <div style="padding:32px 44px 36px;">
+
+    <!-- ACTIVITY OVERVIEW -->
+    <div style="background:#ffffff;border:1px solid #E6D9DA;border-radius:14px;padding:26px 28px;box-sizing:border-box;">
+      <h2 style="margin:0;font-size:30px;font-weight:700;line-height:1.25;color:#4A0010;">Activity Overview</h2>
+      <div style="width:48px;height:4px;background:#D98C96;border-radius:2px;margin:10px 0 18px;"></div>
+      <p style="margin:0;">This learning check shows how well you can <strong>apply</strong> the main ideas of Chapter 1. Most questions describe a classroom situation and ask you to decide which concept fits or which choice a teacher should make. Each question has one best answer. After you answer, you will see why it is correct.</p>
+    </div>
+
+    <!-- INTERACTIVE LEARNING CHECK -->
+    <div style="background:#ffffff;border:1px solid #E6D9DA;border-radius:14px;padding:26px 28px;box-sizing:border-box;margin-top:24px;">
+      <h2 style="margin:0;font-size:30px;font-weight:700;line-height:1.25;color:#4A0010;">Chapter 1 Learning Check</h2>
+      <div style="width:48px;height:4px;background:#D98C96;border-radius:2px;margin:10px 0 18px;"></div>
+      <p style="margin:0 0 18px;">Choose the best answer and click <strong>Check Answer</strong>. When you finish all 12 questions, take a screenshot of your results and paste it into your Word document.</p>
+
+      <div id="m1a5-quiz" style="background:#FBF2F3;border:1px solid #E6D9DA;border-radius:12px;padding:20px 22px;">
+        <div id="m1a5-play">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:16px;font-weight:bold;color:#5E0A16;">
+            <span id="m1a5-progress"></span>
+            <span id="m1a5-score"></span>
+          </div>
+          <div style="height:8px;background:#ffffff;border:1px solid #E6D9DA;border-radius:6px;margin:8px 0 18px;overflow:hidden;">
+            <div id="m1a5-bar" style="height:100%;width:0;background:#7A0019;"></div>
+          </div>
+          <fieldset style="border:0;margin:0;padding:0;min-width:0;">
+            <legend id="m1a5-stmt" tabindex="-1" style="font-size:19px;font-weight:bold;line-height:1.5;color:#4A0010;padding:0;margin-bottom:14px;outline:none;"></legend>
+            <div id="m1a5-opts" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </fieldset>
+          <div id="m1a5-fb" aria-live="polite" style="margin-top:16px;"></div>
+          <div style="margin-top:16px;">
+            <button type="button" id="m1a5-back" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;padding:10px 20px;border-radius:22px;cursor:pointer;border:2px solid #7A0019;background:#ffffff;color:#7A0019;margin:0 10px 10px 0;">Back</button>
+            <button type="button" id="m1a5-check" disabled style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;padding:10px 20px;border-radius:22px;cursor:pointer;border:2px solid #7A0019;background:#7A0019;color:#ffffff;margin:0 10px 10px 0;opacity:0.5;">Check Answer</button>
+            <button type="button" id="m1a5-next" hidden style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;padding:10px 20px;border-radius:22px;cursor:pointer;border:2px solid #7A0019;background:#7A0019;color:#ffffff;margin:0 10px 10px 0;">Next Question &rarr;</button>
+            <button type="button" id="m1a5-finish" hidden style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;padding:10px 20px;border-radius:22px;cursor:pointer;border:2px solid #7A0019;background:#7A0019;color:#ffffff;margin:0 10px 10px 0;">See My Results</button>
+          </div>
+        </div>
+
+        <div id="m1a5-results" hidden>
+          <p id="m1a5-final" tabindex="-1" style="margin:0 0 6px;font-size:23px;font-weight:bold;color:#4A0010;outline:none;"></p>
+          <p style="margin:0 0 14px;font-size:16px;"><strong>Take a screenshot of this results table</strong> (Windows + Shift + S, or Shift + Command + 4 on a Mac) and paste it into your Word document.</p>
+          <div style="overflow-x:auto;">
+            <table id="m1a5-table" style="width:100%;border-collapse:collapse;font-size:15px;background:#ffffff;"></table>
+          </div>
+          <div style="margin-top:16px;">
+            <button type="button" id="m1a5-review" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;padding:10px 20px;border-radius:22px;cursor:pointer;border:2px solid #7A0019;background:#ffffff;color:#7A0019;margin:0 10px 10px 0;">Review the Questions</button>
+            <button type="button" id="m1a5-restart" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;padding:10px 20px;border-radius:22px;cursor:pointer;border:2px solid #7A0019;background:#ffffff;color:#7A0019;margin:0 10px 10px 0;">Start Over</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- READY TO SUBMIT -->
+    <div style="background:#FBF2F3;border:1px solid #E6D9DA;border-left:4px solid #B03A48;border-radius:12px;padding:18px 22px;margin-top:24px;">
+      <p style="margin:0 0 4px;font-size:21px;font-weight:700;color:#4A0010;">Ready to submit?</p>
+      <p style="margin:0;">Paste the screenshot of your results into your Module 1 Word document under the heading <strong>Activity 5: Learning Check</strong>, after Activity 4. Follow the setup and APA instructions from Activity 1.</p>
+    </div>
+
+    <!-- WHAT YOU MUST SUBMIT -->
+    <div style="background:#ffffff;border:1px solid #E6D9DA;border-radius:14px;padding:26px 28px;box-sizing:border-box;margin-top:24px;">
+      <h2 style="margin:0;font-size:30px;font-weight:700;line-height:1.25;color:#4A0010;">What You Must Submit</h2>
+      <div style="width:48px;height:4px;background:#D98C96;border-radius:2px;margin:10px 0 18px;"></div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:16px;">
+          <thead>
+            <tr>
+              <th style="border:1px solid #E6D9DA;padding:12px 14px;vertical-align:top;background:#F8E3E6;color:#5E0A16;text-align:left;">Activity</th>
+              <th style="border:1px solid #E6D9DA;padding:12px 14px;vertical-align:top;background:#F8E3E6;color:#5E0A16;text-align:left;">What to include in your Word document</th>
+              <th style="border:1px solid #E6D9DA;padding:12px 14px;vertical-align:top;background:#F8E3E6;color:#5E0A16;text-align:left;white-space:nowrap;">Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border:1px solid #E6D9DA;padding:12px 14px;vertical-align:top;"><strong>Activity 5:</strong> Learning Check</td>
+              <td style="border:1px solid #E6D9DA;padding:12px 14px;vertical-align:top;">A screenshot of your results table showing your score out of 12</td>
+              <td style="border:1px solid #E6D9DA;padding:12px 14px;vertical-align:top;">12 pts</td>
+            </tr>
+            <tr>
+              <td colspan="2" style="border:1px solid #E6D9DA;padding:12px 14px;vertical-align:top;background:#FBF2F3;font-weight:bold;">Total</td>
+              <td style="border:1px solid #E6D9DA;padding:12px 14px;vertical-align:top;background:#FBF2F3;font-weight:bold;">12 pts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('m1a5-quiz');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+
+  var Q = [
+    {
+      s: "Mr. Ortiz has a master&rsquo;s degree in chemistry, but his students struggle to follow his explanations and rarely ask questions. According to Slavin, what is Mr. Ortiz most likely missing?",
+      o: [
+        "Subject matter knowledge",
+        "Teacher efficacy",
+        "Pedagogy: the skills to communicate content and help students learn it",
+        "Familiarity with the InTASC standards"
+      ],
+      a: 2,
+      r: "Knowing the subject is necessary but not enough. Pedagogy is the link between what a teacher knows and what students actually learn."
+    },
+    {
+      s: "Which teacher is acting most intentionally?",
+      o: [
+        "Ms. Kim gives a word-search puzzle to keep students quiet after a test.",
+        "Mr. Adeyemi chooses partner discussions because his exit tickets show students can define new terms but cannot yet apply them.",
+        "Ms. L&oacute;pez follows the textbook&rsquo;s pacing guide exactly so she can cover every chapter.",
+        "Mr. Reed repeats last year&rsquo;s lesson because students enjoyed it."
+      ],
+      a: 1,
+      r: "Intentional teachers choose activities for a reason and base the choice on evidence about what students need. The other teachers are filling time, covering material, or repeating what felt good."
+    },
+    {
+      s: "A fractions lesson did not work for several English learners in Ms. Grant&rsquo;s class. Which response shows the highest teacher efficacy?",
+      o: [
+        "&ldquo;These students need to learn more English before they can learn fractions.&rdquo;",
+        "&ldquo;Their home environment doesn&rsquo;t support math, so there is little I can do.&rdquo;",
+        "&ldquo;Some students are just not math people.&rdquo;",
+        "&ldquo;I&rsquo;ll reteach with visuals and small groups, and I&rsquo;ll ask a colleague what has worked for her.&rdquo;"
+      ],
+      a: 3,
+      r: "Teacher efficacy is the belief that your own efforts make a difference. High-efficacy teachers try new strategies and seek help instead of attributing failure to students&rsquo; language, homes, or ability."
+    },
+    {
+      s: "A grade-level team meets every week to look at student work, share strategies, and take shared responsibility for every student&rsquo;s progress. Which concept from Chapter 1 does this team show?",
+      o: [
+        "Collective efficacy",
+        "Teacher efficacy",
+        "Intentionality",
+        "Pedagogy"
+      ],
+      a: 0,
+      r: "Collective efficacy is the shared belief that educators working together can raise achievement. Teacher efficacy is an individual teacher&rsquo;s belief."
+    },
+    {
+      s: "A finding has been confirmed by decades of studies across many grade levels, subjects, and countries, and it holds true in nearly every situation tested. In Slavin&rsquo;s terms, this finding is best described as a:",
+      o: [
+        "Principle",
+        "Theory",
+        "Law",
+        "Myth"
+      ],
+      a: 2,
+      r: "A law is a principle that has been tested so thoroughly that it holds across a wide variety of situations."
+    },
+    {
+      s: "Which statement is the best example of a theory rather than a principle?",
+      o: [
+        "Specific feedback improves student performance.",
+        "Grading policies affect student motivation.",
+        "Praise increases effort for some students.",
+        "An integrated explanation of how children&rsquo;s thinking develops through a series of stages."
+      ],
+      a: 3,
+      r: "A principle explains one relationship between factors. A theory ties many principles and laws together to explain a broad aspect of learning or development, as Piaget&rsquo;s stage theory does."
+    },
+    {
+      s: "Why does Slavin argue that teachers need research and not only common sense?",
+      o: [
+        "Some practices that seem obvious, such as scolding a student in front of the class, can have the opposite of the intended effect.",
+        "Research gives one correct answer for every classroom situation.",
+        "Common sense should never guide teaching decisions.",
+        "Teachers are required to cite research in every lesson plan."
+      ],
+      a: 0,
+      r: "Research tests &ldquo;obvious&rdquo; assumptions, and some of them turn out to be wrong. Effective teaching combines research with educated common sense; research alone does not give one magic answer."
+    },
+    {
+      s: "A school wants its graduates to be ready for today&rsquo;s workforce. Which classroom practice best builds 21st century skills?",
+      o: [
+        "Daily timed drills of memorized facts",
+        "Teams solving a real community problem, researching it online, and presenting their solutions",
+        "Silent individual worksheets completed at students&rsquo; desks",
+        "Lectures followed by short recall quizzes"
+      ],
+      a: 1,
+      r: "21st century skills include critical thinking, creative problem solving, collaboration, and technological literacy. The team project uses all four."
+    },
+    {
+      s: "Which assignment best reflects college- and career-ready standards such as the Common Core?",
+      o: [
+        "Copying vocabulary definitions from the glossary",
+        "Choosing the correct spelling of ten words",
+        "Writing an argument that uses evidence from two texts",
+        "Matching historical dates to events"
+      ],
+      a: 2,
+      r: "College- and career-ready standards emphasize argumentation, writing, evidence, and real-world problem solving rather than simple recall."
+    },
+    {
+      s: "A new teacher has just earned her teaching certificate. According to Slavin, what is the best next step for her to keep growing as an intentional teacher?",
+      o: [
+        "Teach the way her favorite teachers taught her",
+        "Work independently so she can develop her own style",
+        "Rely on her certification exam results as proof of mastery",
+        "Seek a mentor, join professional development and learning communities, and read professional journals"
+      ],
+      a: 3,
+      r: "Certification is a starting point. Intentional teachers keep growing through mentors, professional development, colleagues, and professional reading."
+    },
+    {
+      s: "Which description best fits the InTASC standards?",
+      o: [
+        "A federal law that requires every teacher to hold a master&rsquo;s degree",
+        "A list of approved textbooks for teacher preparation programs",
+        "Ten core standards describing what effective teachers should know and be able to do, used as the basis for many licensure exams",
+        "Standards that K&ndash;12 students must meet to graduate"
+      ],
+      a: 2,
+      r: "The Interstate Teacher Assessment and Support Consortium (InTASC) standards describe the knowledge and skills of effective teachers and underlie many certification exams."
+    },
+    {
+      s: "According to the research Slavin describes, what most distinguishes expert teachers from novice teachers?",
+      o: [
+        "Expert teachers are critical thinkers who continually reflect on their practice and adjust it.",
+        "Expert teachers have more natural charisma.",
+        "Expert teachers use stricter discipline.",
+        "Expert teachers reuse the same lesson plans year after year."
+      ],
+      a: 0,
+      r: "Expertise comes from critical thinking and reflection: evaluating what works, staying open to new ideas, and adapting instruction."
+    }
+  ];
+
+  var N = Q.length;
+  var cur = 0;
+  var chosen = [];
+  var checked = [];
+  var L = ['A', 'B', 'C', 'D'];
+  var GOOD = '#E4F5E4';
+  var BAD = '#FDECEC';
+
+  var $ = function (id) {
+    return document.getElementById(id);
+  };
+
+  function score() {
+    var s = 0;
+    for (var i = 0; i < N; i++) {
+      if (checked[i] && chosen[i] === Q[i].a) s++;
+    }
+    return s;
+  }
+
+  function render() {
+    var q = Q[cur];
+
+    $('m1a5-progress').textContent =
+      'Question ' + (cur + 1) + ' of ' + N;
+
+    $('m1a5-score').textContent =
+      'Score so far: ' + score();
+
+    $('m1a5-bar').style.width =
+      (checked.filter(Boolean).length / N * 100) + '%';
+
+    $('m1a5-stmt').innerHTML =
+      (cur + 1) + '. ' + q.s;
+
+    var opts = $('m1a5-opts');
+    opts.innerHTML = '';
+
+    q.o.forEach(function (t, k) {
+      var lab = document.createElement('label');
+      var sel = chosen[cur] === k;
+
+      lab.style.cssText =
+        'display:flex;align-items:flex-start;gap:10px;' +
+        'padding:12px 14px;border-radius:10px;cursor:pointer;' +
+        'font-size:16px;line-height:1.5;background:#ffffff;' +
+        'border:2px solid ' + (sel ? '#7A0019' : '#E6D9DA') + ';';
+
+      if (checked[cur]) {
+        if (k === q.a) lab.style.background = GOOD;
+        else if (sel) lab.style.background = BAD;
+        lab.style.cursor = 'default';
+      }
+
+      var inp = document.createElement('input');
+      inp.type = 'radio';
+      inp.name = 'm1a5-opt';
+      inp.value = k;
+      inp.checked = sel;
+      inp.disabled = !!checked[cur];
+
+      inp.style.cssText =
+        'width:18px;height:18px;margin:3px 0 0;' +
+        'flex:0 0 auto;accent-color:#7A0019;';
+
+      var sp = document.createElement('span');
+      sp.innerHTML = '<strong>' + L[k] + '.</strong> ' + t;
+
+      lab.appendChild(inp);
+      lab.appendChild(sp);
+      opts.appendChild(lab);
+    });
+
+    var fb = $('m1a5-fb');
+
+    if (checked[cur]) {
+      var ok = chosen[cur] === q.a;
+
+      fb.innerHTML =
+        '<div style="background:' + (ok ? GOOD : BAD) +
+        ';border-radius:10px;padding:14px 16px;font-size:16px;">' +
+        '<strong>' + (ok ? 'Correct.' : 'Not quite.') +
+        '</strong> The best answer is <strong>' +
+        L[q.a] + '</strong>. ' + q.r + '</div>';
+    } else {
+      fb.innerHTML = '';
+    }
+
+    var c = $('m1a5-check');
+    c.hidden = !!checked[cur];
+    c.disabled = chosen[cur] === undefined;
+    c.style.opacity = c.disabled ? '0.5' : '1';
+
+    $('m1a5-next').hidden =
+      !(checked[cur] && cur < N - 1);
+
+    $('m1a5-finish').hidden =
+      !(checked[cur] && cur === N - 1);
+
+    $('m1a5-back').hidden = cur === 0;
+  }
+
+  $('m1a5-opts').addEventListener('change', function (e) {
+    if (e.target.name === 'm1a5-opt' && !checked[cur]) {
+      chosen[cur] = +e.target.value;
+      render();
+    }
+  });
+
+  $('m1a5-check').addEventListener('click', function () {
+    if (chosen[cur] === undefined) return;
+    checked[cur] = true;
+    render();
+  });
+
+  $('m1a5-next').addEventListener('click', function () {
+    cur++;
+    render();
+    $('m1a5-stmt').focus({preventScroll:true});
+  });
+
+  $('m1a5-back').addEventListener('click', function () {
+    if (cur > 0) {
+      cur--;
+      render();
+      $('m1a5-stmt').focus({preventScroll:true});
+    }
+  });
+
+  $('m1a5-finish').addEventListener('click', function () {
+    var s = score();
+
+    $('m1a5-final').textContent =
+      'Your score: ' + s + ' out of ' + N;
+
+    var cell =
+      'border:1px solid #E6D9DA;padding:8px 10px;' +
+      'text-align:left;vertical-align:top;';
+
+    var hd =
+      cell + 'background:#F8E3E6;color:#5E0A16;';
+
+    var h =
+      '<thead><tr>' +
+      '<th style="' + hd + '">#</th>' +
+      '<th style="' + hd + '">Your answer</th>' +
+      '<th style="' + hd + '">Best answer</th>' +
+      '<th style="' + hd + '">Result</th>' +
+      '</tr></thead><tbody>';
+
+    for (var i = 0; i < N; i++) {
+      var ok = chosen[i] === Q[i].a;
+
+      h +=
+        '<tr>' +
+        '<td style="' + cell + '">' + (i + 1) + '</td>' +
+        '<td style="' + cell + '">' + L[chosen[i]] + '</td>' +
+        '<td style="' + cell + '">' + L[Q[i].a] + '</td>' +
+        '<td style="' + cell + 'background:' +
+        (ok ? GOOD : BAD) +
+        ';font-weight:bold;">' +
+        (ok ? '✓ Correct' : '✗ Incorrect') +
+        '</td></tr>';
+    }
+
+    $('m1a5-table').innerHTML = h + '</tbody>';
+    $('m1a5-play').hidden = true;
+    $('m1a5-results').hidden = false;
+    $('m1a5-final').focus({preventScroll:true});
+  });
+
+  $('m1a5-review').addEventListener('click', function () {
+    cur = 0;
+    $('m1a5-results').hidden = true;
+    $('m1a5-play').hidden = false;
+    render();
+  });
+
+  $('m1a5-restart').addEventListener('click', function () {
+    cur = 0;
+    chosen = [];
+    checked = [];
+    $('m1a5-results').hidden = true;
+    $('m1a5-play').hidden = false;
+    render();
+  });
+
+  render();
+})();
+</script>

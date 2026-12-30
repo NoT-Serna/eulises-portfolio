@@ -1,0 +1,446 @@
+<!-- EDPY 215 | MODULE 1 &#8211; PAGE 6: ACTIVITY 1 WARM-UP | Metallic blue theme -->
+<div id="m1p6" style="width:100%; max-width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:17px; line-height:1.65; color:#1E2630; background:#F6F9FC; border:1px solid #C9D6E3; border-radius:14px; overflow:hidden; margin:0 auto;">
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap");
+    #m1p6 .m1app:hover { border-color:#5FD3F3 !important; box-shadow:0 6px 16px rgba(15,52,99,.18) !important; }
+    #m1p6 .m1app:focus-visible { outline:3px solid #5FD3F3; outline-offset:2px; }
+    #m1p6 .m1let { flex:0 0 46px; width:46px; height:46px; line-height:46px; text-align:center; border-radius:50%; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:21px; font-weight:800; color:#FFFFFF; background:linear-gradient(180deg,#2A6DAE,#13406E); box-shadow:0 2px 6px rgba(15,52,99,.25); }
+    #m1p6 .m1x { background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; }
+    @media (max-width:760px) {
+      #m1p6 .m1pad { padding-left:16px !important; padding-right:16px !important; }
+      #m1p6 .m1card { padding:22px 18px !important; }
+      #m1p6 .m1h1 { font-size:26px !important; }
+      #m1p6 .m1sub { font-size:20px !important; }
+      #m1p6 .m1h2 { font-size:21px !important; }
+    }
+
+    #m1p6 .qz{position:relative;overflow:hidden;border-radius:18px;padding:26px 28px 22px;color:#fff;
+      background:radial-gradient(circle at 85% 0%,rgba(95,211,243,.35),rgba(95,211,243,0) 45%),radial-gradient(circle at 0% 100%,rgba(42,109,174,.55),rgba(42,109,174,0) 50%),linear-gradient(135deg,#0B2545 0%,#13406E 55%,#0F3463 100%);
+      box-shadow:0 10px 30px rgba(11,37,69,.35);min-height:470px;box-sizing:border-box}
+    #m1p6 .qz:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+      background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px}
+    #m1p6 .qz *{box-sizing:border-box}
+    #m1p6 .qz-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    #m1p6 .qz-pill{font-family:'Orbitron','Arial Black',Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;color:#0B2545;background:#5FD3F3;border-radius:999px;padding:5px 14px}
+    #m1p6 .qz-dots{display:flex;gap:8px}
+    #m1p6 .qz-dots span{width:34px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transition:background .3s}
+    #m1p6 .qz-dots span.on{background:#5FD3F3;box-shadow:0 0 10px rgba(95,211,243,.8)}
+    #m1p6 .qz-scr{position:relative;display:none}
+    #m1p6 .qz-scr.on{display:block;animation:m1fade .45s ease}
+    #m1p6 .qz-big{font-family:'Orbitron','Arial Black',Arial,sans-serif;font-weight:800;line-height:1.2;margin:0 0 10px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+    #m1p6 .qz-intro{text-align:center;padding:34px 10px 20px}
+    #m1p6 .qz-intro .qz-big{font-size:34px}
+    #m1p6 .qz-intro p{color:#CFEAF7;font-size:19px;margin:0 0 8px}
+    #m1p6 .qz-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+    #m1p6 .qz-chips span{border:1px solid rgba(95,211,243,.6);background:rgba(255,255,255,.08);border-radius:999px;padding:6px 16px;font-size:15px;font-weight:700}
+    #m1p6 .qz-rt{font-size:15px;font-weight:700;letter-spacing:2px;color:#5FD3F3;margin:0 0 4px}
+    #m1p6 .qz-h{font-size:28px}
+    #m1p6 .qz-list{margin:16px 0 0}
+    #m1p6 .qz-card{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.96);color:#13283F;border-radius:14px;padding:16px 20px;margin:0 0 12px;
+      box-shadow:0 6px 18px rgba(0,0,0,.25);border-left:6px solid #5FD3F3;font-size:19px;line-height:1.45;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .5s ease,transform .5s ease;visibility:hidden}
+    #m1p6 .qz-card.show{opacity:1;transform:none;visibility:visible}
+    #m1p6 .qz-card.ghost{visibility:visible;opacity:.18;transform:none;background:rgba(255,255,255,.12);box-shadow:none;border-left-color:rgba(95,211,243,.35);color:transparent}
+    #m1p6 .qz-card.ghost .qz-l{background:rgba(255,255,255,.15);color:rgba(255,255,255,.6);box-shadow:none}
+    #m1p6 .qz-l{flex:0 0 60px;width:60px;height:60px;line-height:60px;text-align:center;border-radius:14px;font-family:'Orbitron','Arial Black',Arial,sans-serif;font-size:28px;font-weight:800;color:#fff;
+      background:linear-gradient(160deg,#2A6DAE,#0F3463);box-shadow:0 4px 10px rgba(15,52,99,.4)}
+    #m1p6 .qz-card:nth-child(2) .qz-l{background:linear-gradient(160deg,#1C9CC7,#13406E)}
+    #m1p6 .qz-card:nth-child(3) .qz-l{background:linear-gradient(160deg,#3A86C8,#0B2545)}
+    #m1p6 .qz-vote{display:none;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin:14px 0 0;padding:16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(95,211,243,.45)}
+    #m1p6 .qz-vote.on{display:flex;animation:m1fade .35s ease}
+    #m1p6 .qz-ring{position:relative;width:86px;height:86px}
+    #m1p6 .qz-ring svg{transform:rotate(-90deg)}
+    #m1p6 .qz-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Orbitron','Arial Black',Arial,sans-serif;font-size:28px}
+    #m1p6 .qz-msg{font-family:'Orbitron','Arial Black',Arial,sans-serif;font-size:22px;font-weight:700;text-align:center}
+    #m1p6 .qz-msg.go{color:#5FD3F3;animation:m1pulse 1s ease infinite}
+    #m1p6 .qz-cards{display:flex;gap:10px}
+    #m1p6 .qz-cards span{width:46px;height:58px;border-radius:8px;background:#fff;color:#0F3463;font-family:'Orbitron','Arial Black',Arial,sans-serif;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+    #m1p6 .qz-cards.up span{animation:m1raise .9s ease infinite alternate}
+    #m1p6 .qz-cards.up span:nth-child(2){animation-delay:.15s}
+    #m1p6 .qz-cards.up span:nth-child(3){animation-delay:.3s}
+    #m1p6 .qz-nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15)}
+    #m1p6 .qz-btn{font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;border-radius:999px;padding:11px 24px;cursor:pointer;border:2px solid transparent}
+    #m1p6 .qz-go{background:linear-gradient(180deg,#7FE0F8,#38BDE6);color:#0B2545;box-shadow:0 4px 14px rgba(95,211,243,.45)}
+    #m1p6 .qz-go:hover{filter:brightness(1.06)}
+    #m1p6 .qz-back{background:transparent;color:#CFEAF7;border-color:rgba(255,255,255,.35)}
+    #m1p6 .qz-back[disabled]{opacity:.35;cursor:default}
+    #m1p6 .qz-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+    #m1p6 .qz-hint{font-size:13px;color:#9FC3DD}
+    #m1p6 .qz-fs{position:absolute;top:0;right:0}
+    #m1p6 .qz:fullscreen{border-radius:0;padding:4vh 6vw;display:flex;flex-direction:column;justify-content:center}
+    #m1p6 .qz:fullscreen .qz-card{font-size:26px}
+    #m1p6 .qz:fullscreen .qz-h{font-size:40px}
+    @keyframes m1fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @keyframes m1pulse{50%{transform:scale(1.06)}}
+    @keyframes m1raise{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+    @media (max-width:760px){
+      #m1p6 .qz{padding:20px 16px 16px;min-height:0}
+      #m1p6 .qz-intro .qz-big{font-size:24px}
+      #m1p6 .qz-h{font-size:21px}
+      #m1p6 .qz-card{font-size:16px;gap:12px;padding:12px 14px}
+      #m1p6 .qz-l{flex-basis:44px;width:44px;height:44px;line-height:44px;font-size:20px;border-radius:10px}
+      #m1p6 .qz-dots span{width:22px}
+      #m1p6 .qz-hint{display:none}
+    }
+    #m1p6 .qz-tag{display:none;margin-left:auto;flex:0 0 auto;align-self:center;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+    #m1p6 .qz.pick .qz-card.show{cursor:pointer}
+    #m1p6 .qz.pick .qz-card.show:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 3px #5FD3F3}
+    #m1p6 .qz-card.ok{border-left-color:#2BD48A;box-shadow:0 0 0 3px #2BD48A,0 10px 26px rgba(43,212,138,.35);animation:m1pop .5s ease}
+    #m1p6 .qz-card.ok .qz-l{background:linear-gradient(160deg,#2BD48A,#11875A)}
+    #m1p6 .qz-card.ok .qz-tag{display:inline-block;background:#11875A;color:#fff}
+    #m1p6 .qz-card.no{border-left-color:#F2B33D;box-shadow:0 0 0 3px #F2B33D;animation:m1shake .45s ease}
+    #m1p6 .qz-card.no .qz-tag,#m1p6 .qz-card.acc .qz-tag{display:inline-block;background:#E8EEF5;color:#0F3A68}
+    #m1p6 .qz-card.acc{opacity:.75}
+    #m1p6 .qz-fact{display:none;margin:14px 0 0;padding:14px 18px;border-radius:12px;background:rgba(43,212,138,.14);border:1px solid rgba(43,212,138,.6);font-size:17px;color:#E6FFF3}
+    #m1p6 .qz-fact b{display:block;font-family:'Orbitron','Arial Black',Arial,sans-serif;font-size:13px;letter-spacing:1.5px;color:#7DF0BC;margin-bottom:4px}
+    #m1p6 .qz-fact.on{display:block;animation:m1fade .45s ease}
+    #m1p6 .qz-msg.win{color:#7DF0BC}
+    #m1p6 .qz-msg.miss{color:#FFD27A}
+    @keyframes m1pop{40%{transform:scale(1.03)}}
+    @keyframes m1shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+    @media (max-width:760px){ #m1p6 .qz-card{flex-wrap:wrap} #m1p6 .qz-tag{margin-left:0} }
+    @media (prefers-reduced-motion:reduce){#m1p6 .qz *{animation:none !important;transition:none !important}}
+  </style>
+
+  <!-- HEADER -->
+  <div class="m1pad" style="background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.10) 46%,rgba(255,255,255,0) 62%),linear-gradient(120deg,#0F3463 0%,#1E5A96 45%,#13406E 100%); padding:28px 44px 34px 44px; box-sizing:border-box;">
+    <div style="overflow:hidden; margin-bottom:22px;">
+      <span style="float:left; background:linear-gradient(180deg,#F4F7FA,#C9D6E3); color:#0B2545; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold;">Module 1</span>
+      <span style="float:right; background:#FFFFFF; color:#0F3A68; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold;">Page 6</span>
+    </div>
+    <h1 class="m1h1" style="margin:0 0 8px 0; color:#FFFFFF; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:34px; font-weight:800; letter-spacing:1px; line-height:1.25; text-shadow:0 2px 8px rgba(0,0,0,.45);">Activity 1: Warm-Up</h1>
+    <p class="m1sub" style="margin:0 0 18px 0; color:#E3F4FB; font-size:25px; line-height:1.3;">Meeting the Members of My Learning Community</p>
+    <span style="display:inline-block; background:linear-gradient(180deg,#F4F7FA,#C9D6E3); color:#0B2545; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold; margin:0 8px 6px 0;">MLOs 1.2, 1.3</span>
+    <span style="display:inline-block; background:#FFFFFF; color:#0F3A68; padding:5px 16px; border-radius:999px; font-size:15px; font-weight:bold; margin:0 8px 6px 0;">In class &middot; 20 minutes</span>
+  </div>
+  <div style="height:6px; background:linear-gradient(90deg,#8FA6BE,#E8EEF5 25%,#5FD3F3 50%,#E8EEF5 75%,#8FA6BE);"></div>
+
+  <!-- CONTENT -->
+  <div class="m1pad" style="padding:32px 44px 36px 44px; box-sizing:border-box;">
+
+    <!-- WHY THIS MATTERS -->
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; ">
+      <h2 class="m1h2" style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; letter-spacing:.5px; line-height:1.3;">Why This Matters</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:18px;"></div>
+      <p style="margin:0 0 14px 0;">Strong learning communities begin when we take time to know one another. In this activity, you will learn about your professor and your colleagues while showing the digital skills you already bring to this course.</p>
+      <p style="margin:0;">Every teacher arrives with technology knowledge. Before we build new skills, we start by recognizing and sharing the ones you already have.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+        <div style="flex:1 1 180px; display:flex; gap:10px; align-items:flex-start; padding:12px; background:linear-gradient(180deg,#FFFFFF,#E8EEF5); border:1px solid #C9D6E3; border-radius:12px;"><span style="flex:0 0 30px; width:30px; height:30px; line-height:30px; text-align:center; border-radius:50%; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; font-weight:bold; font-size:15px;">1</span><span style="font-size:15px; line-height:1.35;"><strong style="display:block; color:#0F3A68;">Meeting my professor</strong>5 minutes</span></div>
+        <div style="flex:1 1 180px; display:flex; gap:10px; align-items:flex-start; padding:12px; background:linear-gradient(180deg,#FFFFFF,#E8EEF5); border:1px solid #C9D6E3; border-radius:12px;"><span style="flex:0 0 30px; width:30px; height:30px; line-height:30px; text-align:center; border-radius:50%; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; font-weight:bold; font-size:15px;">2</span><span style="font-size:15px; line-height:1.35;"><strong style="display:block; color:#0F3A68;">Introducing myself</strong>10 minutes</span></div>
+        <div style="flex:1 1 180px; display:flex; gap:10px; align-items:flex-start; padding:12px; background:linear-gradient(180deg,#FFFFFF,#E8EEF5); border:1px solid #C9D6E3; border-radius:12px;"><span style="flex:0 0 30px; width:30px; height:30px; line-height:30px; text-align:center; border-radius:50%; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; font-weight:bold; font-size:15px;">3</span><span style="font-size:15px; line-height:1.35;"><strong style="display:block; color:#0F3A68;">Meeting other members</strong>5 minutes</span></div>
+      </div>
+      <p style="margin:12px 0 0 0; font-size:16px; color:#4A5A6C;"><strong style="color:#0F3A68;">Materials:</strong> your computer and three index cards labeled <strong>A</strong>, <strong>B</strong>, and <strong>C</strong>.</p>
+    </div>
+
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 class="m1h2" style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; letter-spacing:.5px; line-height:1.3;">Part 1: Meeting My Professor</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:18px;"></div>
+      <p style="margin:0 0 12px 0;">Your professor will share three rounds of statements about his life. <strong>In each round, two statements are accurate, and one is inaccurate.</strong> His rounds are also an example of the activity you will create in Part 2.</p>
+      <ol style="margin:0 0 18px 0; padding-left:24px;">
+        <li style="margin:0 0 6px 0;">Read or listen to the three statements in the round.</li>
+        <li style="margin:0 0 6px 0;">Decide which statement is inaccurate.</li>
+        <li style="margin:0 0 6px 0;">Raise your <strong>A</strong>, <strong>B</strong>, or <strong>C</strong> index card to identify the inaccurate statement.</li>
+        <li style="margin:0;">Listen as your professor reveals the answer and shares the accurate information.</li>
+      </ol>
+      <p style="margin:0 0 18px 0; background:#EEF3F9; border-left:5px solid #1E5A96; border-radius:8px; padding:12px 16px; font-size:16px;"><strong style="color:#0F3A68;">Your professor will project this activity.</strong> Each round shows one statement at a time, followed by a 15-second vote. Then your professor will select a statement to check the answer.</p>
+      <div class="qz" id="m1qz" tabindex="-1" aria-live="polite">
+        <div class="qz-top"><span class="qz-pill" id="m1qz-pill">READY</span><div class="qz-dots" id="m1qz-dots" aria-hidden="true"><span></span><span></span><span></span></div></div>
+        
+        <div class="qz-scr qz-intro on" data-s="0">
+          <p class="qz-rt">MEETING MY PROFESSOR</p>
+          <p class="qz-big">Accurate or Inaccurate?</p>
+          <p>Two statements are accurate. One is inaccurate. Can you find it?</p>
+          <div class="qz-chips"><span>3 rounds</span><span>3 statements per round</span><span>15 seconds to decide</span></div>
+          <div class="qz-cards" style="justify-content:center"><span>A</span><span>B</span><span>C</span></div>
+          <p style="margin-top:14px;font-size:16px">Have your A, B, and C index cards ready.</p>
+        </div>
+        <div class="qz-scr" data-s="1" data-x="15">
+          <p class="qz-big qz-h">My Academic Preparation</p>
+          <div class="qz-list"><div class="qz-card" role="button" tabindex="-1" data-k="0"><span class="qz-l">A</span><span class="qz-tx">During my undergraduate studies, I developed my linguistic skills in English and French while learning the pedagogy to teach English as a foreign language.</span><span class="qz-tag"></span></div><div class="qz-card" role="button" tabindex="-1" data-k="1"><span class="qz-l">B</span><span class="qz-tx">Before becoming a university professor, I attended a technical high school where I studied welding.</span><span class="qz-tag"></span></div><div class="qz-card" role="button" tabindex="-1" data-k="2"><span class="qz-l">C</span><span class="qz-tx">Before becoming a university professor, I worked as a professional translator and interpreter.</span><span class="qz-tag"></span></div></div>
+          <div class="qz-vote">
+            <div class="qz-ring"><svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="37" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="7"/><circle class="qz-arc" cx="43" cy="43" r="37" fill="none" stroke="#5FD3F3" stroke-width="7" stroke-linecap="round" stroke-dasharray="232.5" stroke-dashoffset="0"/></svg><b class="qz-sec">15</b></div>
+            <p class="qz-msg" style="margin:0">Which one is inaccurate?</p>
+            <div class="qz-cards"><span>A</span><span>B</span><span>C</span></div>
+          </div>
+          <div class="qz-fact"><b>The accurate information</b>I did not work professionally as a translator and interpreter before becoming a university professor.</div>
+        </div>
+        <div class="qz-scr" data-s="2" data-x="28">
+          <p class="qz-big qz-h">My Childhood and Education</p>
+          <div class="qz-list"><div class="qz-card" role="button" tabindex="-1" data-k="0"><span class="qz-l">A</span><span class="qz-tx">I grew up on a farm, my grandmother was illiterate, and I had access to only rudimentary technology during my childhood.</span><span class="qz-tag"></span></div><div class="qz-card" role="button" tabindex="-1" data-k="1"><span class="qz-l">B</span><span class="qz-tx">I graduated from technical high school at the age of 17 with a qualification in welding.</span><span class="qz-tag"></span></div><div class="qz-card" role="button" tabindex="-1" data-k="2"><span class="qz-l">C</span><span class="qz-tx">I studied at the Universidad Nacional de Colombia because one of my parents had attended that university.</span><span class="qz-tag"></span></div></div>
+          <div class="qz-vote">
+            <div class="qz-ring"><svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="37" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="7"/><circle class="qz-arc" cx="43" cy="43" r="37" fill="none" stroke="#5FD3F3" stroke-width="7" stroke-linecap="round" stroke-dasharray="232.5" stroke-dashoffset="0"/></svg><b class="qz-sec">15</b></div>
+            <p class="qz-msg" style="margin:0">Which one is inaccurate?</p>
+            <div class="qz-cards"><span>A</span><span>B</span><span>C</span></div>
+          </div>
+          <div class="qz-fact"><b>The accurate information</b>My decision to attend the Universidad Nacional de Colombia was not because one of my parents had attended that university.</div>
+        </div>
+        <div class="qz-scr" data-s="3" data-x="41">
+          <p class="qz-big qz-h">My Professional Life</p>
+          <div class="qz-list"><div class="qz-card" role="button" tabindex="-1" data-k="0"><span class="qz-l">A</span><span class="qz-tx">My first job was working as a welder&rsquo;s aide at a metalworking company.</span><span class="qz-tag"></span></div><div class="qz-card" role="button" tabindex="-1" data-k="1"><span class="qz-l">B</span><span class="qz-tx">I worked as a tutor while completing my undergraduate studies.</span><span class="qz-tag"></span></div><div class="qz-card" role="button" tabindex="-1" data-k="2"><span class="qz-l">C</span><span class="qz-tx">I began teaching during my undergraduate teaching practicum, near the end of my university studies.</span><span class="qz-tag"></span></div></div>
+          <div class="qz-vote">
+            <div class="qz-ring"><svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="37" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="7"/><circle class="qz-arc" cx="43" cy="43" r="37" fill="none" stroke="#5FD3F3" stroke-width="7" stroke-linecap="round" stroke-dasharray="232.5" stroke-dashoffset="0"/></svg><b class="qz-sec">15</b></div>
+            <p class="qz-msg" style="margin:0">Which one is inaccurate?</p>
+            <div class="qz-cards"><span>A</span><span>B</span><span>C</span></div>
+          </div>
+          <div class="qz-fact"><b>The accurate information</b>I began teaching private lessons long before my undergraduate teaching practicum.</div>
+        </div>
+        <div class="qz-scr qz-intro" data-s="END">
+          <p class="qz-rt">ALL ROUNDS COMPLETE</p>
+          <p class="qz-big">Now It&rsquo;s Your Turn</p>
+          <p>You saw how three short statements can tell a story about a person.</p>
+          <p>In Part 2, create one round about yourself.</p>
+        </div>
+        <div class="qz-nav">
+          <button type="button" class="qz-btn qz-back" id="m1qz-back" disabled>&larr; Back</button>
+          <span class="qz-hint">Tip: click a statement, or press A, B, or C, to check the answer.</span>
+          <span><button type="button" class="qz-btn qz-back" id="m1qz-fs" style="display:none;margin-right:6px">Full Screen</button><button type="button" class="qz-btn qz-go" id="m1qz-next">Start Round 1 &rarr;</button></span>
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 class="m1h2" style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; letter-spacing:.5px; line-height:1.3;">Part 2: Introducing Myself</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:18px;"></div>
+      <p style="margin:0 0 12px 0;">Now it is your turn. Following your professor&rsquo;s example, use your computer to create <strong>one round</strong> that helps your colleagues learn something about you.</p>
+      <ol style="margin:0 0 18px 0; padding-left:24px;">
+        <li style="margin:0 0 6px 0;">Choose a digital application you <strong>already know how to use</strong>, such as one of the applications below, or another application you prefer.</li>
+        <li style="margin:0 0 6px 0;">Create <strong>one slide or screen</strong> with three statements about yourself.</li>
+        <li style="margin:0 0 6px 0;">Make <strong>two statements accurate and one inaccurate</strong>. At least one statement should be about how you use technology.</li>
+        <li style="margin:0 0 6px 0;">Label your statements <strong>A</strong>, <strong>B</strong>, and <strong>C</strong>.</li>
+        <li style="margin:0;">Prepare to display your slide to your colleagues.</li>
+      </ol>
+      <p style="margin:0 0 10px 0; font-weight:bold; color:#0F3A68;">Suggested applications</p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; margin:0 0 20px 0;">
+        <a href="https://www.microsoft.com/microsoft-365/powerpoint" target="_blank" rel="noopener" class="m1app" style="box-sizing:border-box; flex:1 1 190px; min-width:0; display:flex; flex-direction:column; gap:10px; padding:16px; background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; text-decoration:none; color:#1E2630; box-shadow:0 2px 8px rgba(15,52,99,.08);">
+          <span style="display:block; height:130px; margin:-16px -16px 2px -16px; border-radius:13px 13px 0 0; overflow:hidden; background:#EF9B75; padding:0;"><img src="data:image/webp;base64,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" alt="Microsoft PowerPoint logo" style="display:block; width:100%; height:100%; object-fit:contain;"></span>
+          <strong style="color:#0F3A68; font-size:17px; line-height:1.3;">Microsoft PowerPoint</strong>
+          <span style="font-size:15px; line-height:1.45; flex:1 1 auto;">Classic slide software. Available through your UDC Microsoft 365 account.</span>
+          <span style="align-self:flex-start; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; border-radius:999px; padding:5px 14px; font-size:14px; font-weight:bold;">Open PowerPoint &#8599;</span>
+        </a>
+        <a href="https://slides.google.com" target="_blank" rel="noopener" class="m1app" style="box-sizing:border-box; flex:1 1 190px; min-width:0; display:flex; flex-direction:column; gap:10px; padding:16px; background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; text-decoration:none; color:#1E2630; box-shadow:0 2px 8px rgba(15,52,99,.08);">
+          <span style="display:block; height:130px; margin:-16px -16px 2px -16px; border-radius:13px 13px 0 0; overflow:hidden; background:#1D49A7; padding:0;"><img src="data:image/webp;base64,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" alt="Google Slides logo" style="display:block; width:100%; height:100%; object-fit:contain;"></span>
+          <strong style="color:#0F3A68; font-size:17px; line-height:1.3;">Google Slides</strong>
+          <span style="font-size:15px; line-height:1.45; flex:1 1 auto;">Free, web-based slides you can create with any Google account.</span>
+          <span style="align-self:flex-start; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; border-radius:999px; padding:5px 14px; font-size:14px; font-weight:bold;">Open Slides &#8599;</span>
+        </a>
+        <a href="https://www.canva.com/education/" target="_blank" rel="noopener" class="m1app" style="box-sizing:border-box; flex:1 1 190px; min-width:0; display:flex; flex-direction:column; gap:10px; padding:16px; background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; text-decoration:none; color:#1E2630; box-shadow:0 2px 8px rgba(15,52,99,.08);">
+          <span style="display:block; height:130px; margin:-16px -16px 2px -16px; border-radius:13px 13px 0 0; overflow:hidden; background:#6FEFC6; padding:0;"><img src="data:image/webp;base64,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" alt="Canva logo" style="display:block; width:100%; height:100%; object-fit:cover;"></span>
+          <strong style="color:#0F3A68; font-size:17px; line-height:1.3;">Canva</strong>
+          <span style="font-size:15px; line-height:1.45; flex:1 1 auto;">Design templates with images and layouts. Free accounts are available for educators.</span>
+          <span style="align-self:flex-start; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; border-radius:999px; padding:5px 14px; font-size:14px; font-weight:bold;">Open Canva &#8599;</span>
+        </a>
+        <a href="https://www.adobe.com/express/" target="_blank" rel="noopener" class="m1app" style="box-sizing:border-box; flex:1 1 190px; min-width:0; display:flex; flex-direction:column; gap:10px; padding:16px; background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; text-decoration:none; color:#1E2630; box-shadow:0 2px 8px rgba(15,52,99,.08);">
+          <span style="display:block; height:130px; margin:-16px -16px 2px -16px; border-radius:13px 13px 0 0; overflow:hidden; background:#020B1C; padding:0;"><img src="data:image/webp;base64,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" alt="Adobe Express logo" style="display:block; width:100%; height:100%; object-fit:contain;"></span>
+          <strong style="color:#0F3A68; font-size:17px; line-height:1.3;">Adobe Express</strong>
+          <span style="font-size:15px; line-height:1.45; flex:1 1 auto;">Quick graphics and one-page designs from ready-made templates.</span>
+          <span style="align-self:flex-start; background:linear-gradient(180deg,#2A6DAE,#13406E); color:#FFFFFF; border-radius:999px; padding:5px 14px; font-size:14px; font-weight:bold;">Open Express &#8599;</span>
+        </a></div>
+      <div style="display:flex; gap:14px; align-items:flex-start; background:#EEF3F9; border:1px solid #C9D6E3; border-left:5px solid #5FD3F3; border-radius:10px; padding:14px 18px; margin:0 0 18px 0;">
+        <span aria-hidden="true" style="flex:0 0 40px; width:40px; height:40px; line-height:40px; text-align:center; border-radius:10px; background:linear-gradient(160deg,#38BDE6,#0F3463); color:#FFFFFF; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:14px; font-weight:800;">AI</span>
+        <p style="margin:0; font-size:16px;"><strong style="color:#0F3A68;">Already familiar with an AI tool?</strong> You may use it to help design your slide, for example Copilot in PowerPoint, Gemini in Google Slides, or Magic Design in Canva. Use AI only if you already know how; this is not the time to learn a new tool. <strong>Your three statements must be your own.</strong></p>
+      </div>
+      
+      <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; background:#EEF3F9; border:1px solid #C9D6E3; border-radius:14px; padding:18px; margin:0 0 18px 0;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Example slide titled Get to Know Me with three statements labeled A, B, and C" style="flex:1 1 300px; max-width:440px; width:100%; height:auto; border-radius:10px; box-shadow:0 8px 20px rgba(15,52,99,.25);">
+          <defs><linearGradient id="m1sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13406E"/><stop offset="1" stop-color="#1E5A96"/></linearGradient></defs>
+          <rect width="480" height="270" fill="url(#m1sl)"/>
+          <circle cx="430" cy="30" r="70" fill="#5FD3F3" opacity=".18"/>
+          <text x="32" y="52" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold">Get to Know Me</text>
+          <text x="32" y="74" fill="#BFE9F8" font-family="Arial, Helvetica, sans-serif" font-size="13">Two are accurate. One is inaccurate.</text>
+          <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1E2630">
+            <rect x="32" y="92" width="416" height="44" rx="8" fill="#FFFFFF"/><rect x="42" y="100" width="28" height="28" rx="6" fill="#1E5A96"/><text x="50" y="119" fill="#FFFFFF" font-weight="bold">A</text><text x="82" y="119">I have visited five countries.</text>
+            <rect x="32" y="144" width="416" height="44" rx="8" fill="#FFFFFF"/><rect x="42" y="152" width="28" height="28" rx="6" fill="#1C9CC7"/><text x="50" y="171" fill="#FFFFFF" font-weight="bold">B</text><text x="82" y="171">I edit videos on my phone every week.</text>
+            <rect x="32" y="196" width="416" height="44" rx="8" fill="#FFFFFF"/><rect x="42" y="204" width="28" height="28" rx="6" fill="#0F3463"/><text x="50" y="223" fill="#FFFFFF" font-weight="bold">C</text><text x="82" y="223">I speak three languages.</text>
+          </g>
+        </svg>
+        <div style="flex:1 1 220px; min-width:0;">
+          <p style="margin:0 0 6px 0; font-weight:bold; color:#0F3A68; font-size:18px;">What your slide could look like</p>
+          <p style="margin:0; font-size:16px;">A clear title, three short statements, large letters, and strong contrast. Statement B is about technology.</p>
+        </div>
+      </div>
+      <div style="background:#FFF6E5; border-left:5px solid #A46A13; border-radius:8px; padding:14px 18px; margin:0 0 16px 0;">
+        <p style="margin:0;"><strong style="color:#6B4508;">You have 10 minutes.</strong> Use a technology you already know. The goal is to show your current technology knowledge, not to learn a new application or build an elaborate presentation.</p>
+      </div>
+      <p style="margin:0 0 8px 0; font-weight:bold; color:#0F3A68;">Quick check before you share</p>
+      <ul style="margin:0; padding-left:22px;">
+        <li style="margin:0 0 6px 0;">The text is large enough to read from across the room.</li>
+        <li style="margin:0 0 6px 0;">Each statement is short: one sentence.</li>
+        <li style="margin:0;">The inaccurate statement is believable, so your colleagues must think before they decide.</li>
+      </ul>
+
+    </div>
+
+
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 class="m1h2" style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; letter-spacing:.5px; line-height:1.3;">Part 3: Meeting Other Members</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:18px;"></div>
+      <ol style="margin:0 0 16px 0; padding-left:24px;">
+        <li style="margin:0 0 6px 0;">Display your three statements to your group on your computer screen.</li>
+        <li style="margin:0 0 6px 0;">Ask your colleagues to identify the inaccurate statement with their <strong>A</strong>, <strong>B</strong>, or <strong>C</strong> card.</li>
+        <li style="margin:0 0 6px 0;">Reveal the inaccurate statement and briefly share the accurate information.</li>
+        <li style="margin:0;">Take part in your colleagues&rsquo; activities and learn about their experiences.</li>
+      </ol>
+      <p style="margin:0 0 18px 0; background:#EEF3F9; border-left:5px solid #1E5A96; border-radius:8px; padding:12px 16px; font-size:16px; margin:0;"><strong style="color:#0F3A68;">Notice the tools.</strong> As your colleagues share, notice which applications they chose and how they designed their slides. You may learn a new tool from a classmate today.</p>
+
+    </div>
+
+    <!-- CONNECTION -->
+    <div class="m1card" style="background:#FFFFFF; border:1px solid #C9D6E3; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 class="m1h2" style="margin:0 0 6px 0; color:#0F3A68; font-family:'Orbitron','Eurostile','Arial Black',Arial,sans-serif; font-size:26px; font-weight:700; letter-spacing:.5px; line-height:1.3;">Connection to Module Learning</h2>
+      <div style="width:48px; height:4px; background:linear-gradient(90deg,#1E5A96,#5FD3F3); border-radius:2px; margin-bottom:18px;"></div>
+      <p style="margin:0 0 14px 0;">This activity helps you get to know the members of our learning community and shows your current ability to use digital technology to communicate information.</p>
+      <p style="margin:0;">You will build on this experience when you create your <strong>professional introduction video</strong> later in this module. The decisions you made today about what to share, and how to present it clearly, are the same decisions you will make in your video.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var qz = document.getElementById('m1qz'); if (!qz) return;
+  var scr = qz.querySelectorAll('.qz-scr'), dots = qz.querySelectorAll('#m1qz-dots span');
+  var nxt = document.getElementById('m1qz-next'), back = document.getElementById('m1qz-back'), pill = document.getElementById('m1qz-pill'), fs = document.getElementById('m1qz-fs');
+  var R = scr.length - 2, s = 0, rev = 0, phase = 'show', t = null, C = 232.5, LET = 'ABC', picked = false;
+  function cards(){ return scr[s].querySelectorAll('.qz-card'); }
+  function stopT(){ if (t) { clearInterval(t); t = null; } }
+  function paint(){
+    for (var i = 0; i < scr.length; i++) scr[i].className = scr[i].className.replace(/ ?on/g,'') + (i === s ? ' on' : '');
+    for (var d = 0; d < dots.length; d++) dots[d].className = (d < s && s <= R) || s > R ? 'on' : '';
+    back.disabled = s === 0;
+    if (s === 0) { pill.textContent = 'READY'; nxt.innerHTML = 'Start Round 1 &rarr;'; return; }
+    if (s > R) { pill.textContent = 'COMPLETE'; nxt.innerHTML = 'Play Again &#8635;'; return; }
+    pill.textContent = 'ROUND ' + s + ' / ' + R;
+    var cs = cards();
+    if (!picked) for (var k = 0; k < cs.length; k++) { cs[k].className = 'qz-card' + (k < rev ? ' show' : ' ghost'); cs[k].querySelector('.qz-tag').textContent = ''; cs[k].tabIndex = rev === 3 ? 0 : -1; }
+    qz.className = 'qz' + (rev === 3 && !picked ? ' pick' : '');
+    scr[s].querySelector('.qz-fact').className = 'qz-fact' + (picked ? ' on' : '');
+    var v = scr[s].querySelector('.qz-vote');
+    v.className = 'qz-vote' + (phase !== 'show' ? ' on' : '');
+    if (rev < 3) nxt.innerHTML = 'Show Statement ' + LET.charAt(rev) + ' &rarr;';
+    else if (picked) nxt.innerHTML = s < R ? 'Next Round &rarr;' : 'Finish &#10003;';
+    else if (phase === 'show') nxt.innerHTML = 'Start the Vote &#9201;';
+    else if (phase === 'timer') nxt.innerHTML = 'Skip Timer &raquo;';
+    else nxt.innerHTML = 'Show the Answer &rarr;';
+  }
+  function timer(){
+    var v = scr[s].querySelector('.qz-vote'), arc = v.querySelector('.qz-arc'), sec = v.querySelector('.qz-sec'), msg = v.querySelector('.qz-msg'), up = v.querySelectorAll('.qz-cards')[0];
+    var n = 15; phase = 'timer'; msg.className = 'qz-msg'; msg.textContent = 'Which one is inaccurate?'; up.className = 'qz-cards'; arc.style.strokeDashoffset = 0; sec.textContent = n;
+    stopT(); t = setInterval(function(){ n--; sec.textContent = Math.max(n,0); arc.style.strokeDashoffset = C * (15 - n) / 15; if (n <= 0) cardsUp(); }, 1000);
+    paint();
+  }
+  function cardsUp(){
+    stopT(); phase = 'up';
+    var v = scr[s].querySelector('.qz-vote'), msg = v.querySelector('.qz-msg');
+    v.querySelector('.qz-sec').textContent = '0'; v.querySelector('.qz-arc').style.strokeDashoffset = C;
+    msg.className = 'qz-msg go'; msg.textContent = 'Cards up! Raise A, B, or C';
+    v.querySelector('.qz-cards').style.display = '';
+    v.querySelectorAll('.qz-cards')[0].className = 'qz-cards up';
+    paint();
+  }
+  function go(to, full){ stopT(); s = to; rev = full ? 3 : 0; phase = full ? 'up' : 'show'; picked = false; resetVote();
+    if (full) phase = 'show';
+    paint(); }
+  function advance(){
+    if (s === 0) return go(1);
+    if (s > R) return go(0);
+    if (rev < 3) { rev++; return paint(); }
+    if (picked) return go(s + 1);
+    if (phase === 'show') return timer();
+    if (phase === 'timer') return cardsUp();
+    pick(-1);
+  }
+
+  function resetVote(){
+    if (s < 1 || s > R) return;
+    var v = scr[s].querySelector('.qz-vote'); v.className = 'qz-vote';
+    var m = v.querySelector('.qz-msg'); m.className = 'qz-msg'; m.textContent = 'Which one is inaccurate?';
+    v.querySelector('.qz-cards').style.display = ''; v.querySelector('.qz-ring').style.display = '';
+  }
+  function pick(k){
+    if (s < 1 || s > R || rev < 3 || picked || k > 2) return;
+    stopT(); picked = true; phase = 'up';
+    var ans = parseInt(scr[s].getAttribute('data-x'), 10) - s * 13, cs = cards();
+    for (var i = 0; i < cs.length; i++) {
+      var tg = cs[i].querySelector('.qz-tag');
+      if (i === ans) { cs[i].className = 'qz-card show ok'; tg.innerHTML = '&#10003; Inaccurate'; }
+      else if (i === k) { cs[i].className = 'qz-card show no'; tg.innerHTML = 'Accurate'; }
+      else { cs[i].className = 'qz-card show acc'; tg.innerHTML = 'Accurate'; }
+    }
+    var v = scr[s].querySelector('.qz-vote'), m = v.querySelector('.qz-msg');
+    v.className = 'qz-vote on'; v.querySelector('.qz-sec').textContent = '0'; v.querySelector('.qz-arc').style.strokeDashoffset = C;
+    v.querySelector('.qz-cards').style.display = 'none'; v.querySelector('.qz-ring').style.display = 'none';
+    if (k === ans) { m.className = 'qz-msg win'; m.textContent = 'Correct! Statement ' + LET.charAt(ans) + ' is inaccurate.'; }
+    else if (k < 0) { m.className = 'qz-msg win'; m.textContent = 'The inaccurate statement is ' + LET.charAt(ans) + '.'; }
+    else { m.className = 'qz-msg miss'; m.textContent = 'Statement ' + LET.charAt(k) + ' is accurate. The inaccurate statement is ' + LET.charAt(ans) + '.'; }
+    paint();
+  }
+  qz.addEventListener('click', function(e){
+    var c = e.target.closest ? e.target.closest('.qz-card') : null;
+    if (c && c.className.indexOf('show') > -1) pick(parseInt(c.getAttribute('data-k'), 10));
+  });
+  nxt.addEventListener('click', advance);
+  back.addEventListener('click', function(){ if (s > 0) go(s - 1, s - 1 > 0); });
+  qz.addEventListener('keydown', function(e){
+    if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+    if (e.target.className && String(e.target.className).indexOf('qz-card') > -1 && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(parseInt(e.target.getAttribute('data-k'), 10)); return; }
+    if (e.key === 'a' || e.key === 'b' || e.key === 'c' || e.key === 'A' || e.key === 'B' || e.key === 'C') { pick('abc'.indexOf(e.key.toLowerCase())); return; }
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); advance(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); back.click(); }
+  });
+  if (qz.requestFullscreen && document.fullscreenEnabled) {
+    fs.style.display = 'inline-block';
+    fs.addEventListener('click', function(){ try { if (document.fullscreenElement) document.exitFullscreen(); else qz.requestFullscreen(); } catch(e){} });
+    document.addEventListener('fullscreenchange', function(){ fs.textContent = document.fullscreenElement ? 'Exit Full Screen' : 'Full Screen'; });
+  }
+  paint();
+})();
+</script>
+
+<script>
+/* Height reporter v3 for Blackboard Ultra frames */
+(function(){
+  if (window.parent === window) return;
+  var root = document.getElementById('m1p6'); if (!root) return;
+  try { document.documentElement.style.overflowY='hidden'; document.body.style.overflowY='hidden'; } catch(e){}
+  var lastH=0, lastW=window.innerWidth, hist=[], paused=false, settleT=null, recent=[];
+  function measure(){
+    var r=root.getBoundingClientRect().bottom + window.scrollY;
+    var b=document.body.getBoundingClientRect().bottom + window.scrollY;
+    return Math.ceil(Math.max(r,b));
+  }
+  function post(h){
+    var p=window, msg={type:'bb-auto-resize', height:h};
+    while (p !== p.parent) { p=p.parent; try { p.postMessage(msg,'*'); } catch(e){} }
+    try { window.parent.postMessage(msg,'*'); } catch(e){}
+  }
+  function send(force){
+    if (paused && !force) return;
+    var w=window.innerWidth, h=measure();
+    if (!force && Math.abs(w-lastW)<=40 && h<lastH) return;
+    var now=Date.now();
+    hist.push({h:h,w:w,t:now}); hist=hist.filter(function(x){return now-x.t<2000;});
+    var flips=0; for (var i=2;i<hist.length;i++){ if(hist[i].w===w && hist[i].h===hist[i-2].h && hist[i].h!==hist[i-1].h) flips++; }
+    if (flips>=3){ paused=true; return; }
+    if (h===lastH && !force) return;
+    lastH=h; lastW=w; post(h);
+  }
+  function settle(){
+    clearTimeout(settleT);
+    settleT=setTimeout(function(){
+      var now=Date.now(); recent=recent.filter(function(t){return now-t<3000;});
+      if (recent.length>=2) return; recent.push(now);
+      lastH=0; send(true);
+    },350);
+  }
+  window.addEventListener('load', function(){ send(true); setTimeout(function(){send(true);},600); });
+  window.addEventListener('resize', function(){ if (Math.abs(window.innerWidth-lastW)>40){ paused=false; lastH=0; } send(false); settle(); });
+  if (window.ResizeObserver) new ResizeObserver(function(){ send(false); }).observe(root);
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('button,label,input,select,summary,a')) { paused=false; lastH=0; setTimeout(function(){send(true);},50); }
+  }, true);
+  document.addEventListener('toggle', function(){ paused=false; lastH=0; setTimeout(function(){send(true);},50); }, true);
+  document.addEventListener('input', function(){ send(false); }, true);
+  send(true);
+})();
+</script>

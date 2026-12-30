@@ -99,6 +99,28 @@ export const EDPY215_NOTEBOOK_PAGES: readonly NotebookPageMeta[] = [
     summary: '5 hr 30 min workload breakdown, time-by-page schedule (Pages 1–10 and journal), and 5-session study plan.',
     metaLabel: '~5 hr 30 min',
   },
+  {
+    index: 9,
+    id: 'm1p6',
+    section: 'module-1',
+    badge: 'Module 1 · Page 6',
+    shortTitle: 'Activity 1: Warm-Up',
+    fullTitle: 'Activity 1: Warm-Up',
+    subtitle: 'Building our learning community from day one',
+    summary: 'Interactive warm-up activity: Meeting My Professor, Introducing Myself, and Meeting Other Members.',
+    metaLabel: '15 min · Interactive',
+  },
+  {
+    index: 10,
+    id: 'm1p7',
+    section: 'module-1',
+    badge: 'Module 1 · Page 7',
+    shortTitle: 'Activity 2: Meet Your Professor',
+    fullTitle: 'Activity 2: Meet Your Professor',
+    subtitle: 'Watch the introduction video and complete the learning check',
+    summary: 'Instructor introduction video paired with an interactive 10-question learning check.',
+    metaLabel: '25 min · Video + Quiz',
+  },
 ] as const;
 
 export const EDPY215_M1_CONCEPT_GROUPS = [

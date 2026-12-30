@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { NARRATIVE_IMAGES } from '@assets/images/index';
 import { NARRATIVE_STORY } from '@data/narrativeStory';
@@ -25,22 +25,30 @@ const allPhotos = [
 
 const photoIndexMap = new Map(allPhotos.map((p, idx) => [p.id, idx]));
 
-const getPhotoMeta = (photo: (typeof allPhotos)[number]) => ({
-  index: photoIndexMap.get(photo.id) ?? 0,
-  asset: NARRATIVE_IMAGES[photo.imageKey],
-  chapter: photo.chapterLabel[locale],
-  location: photo.location[locale],
-  caption: photo.caption[locale],
-  alt: photo.alt[locale],
-  objectPosClass: photo.objectPosition === 'top' ? 'object-top' : 'object-center',
-});
+const getPhotoMeta = async (photo: (typeof allPhotos)[number]) => {
+  const asset = NARRATIVE_IMAGES[photo.imageKey];
+  const full = await getImage({ src: asset, width: Math.min(asset.width, 1400), format: 'webp' });
+  return {
+    index: photoIndexMap.get(photo.id) ?? 0,
+    asset,
+    lightboxSrc: full.src,
+    chapter: photo.chapterLabel[locale],
+    location: photo.location[locale],
+    caption: photo.caption[locale],
+    alt: photo.alt[locale],
+    objectPosClass: photo.objectPosition === 'top' ? 'object-top' : 'object-center',
+  };
+};
 
-const busPhoto = getPhotoMeta(story.photos.busRide);
-const caribbeanPhoto = getPhotoMeta(story.photos.caribbeanSea);
-const flightPhoto = getPhotoMeta(story.photos.bogotaToMiami);
-const southBeachPhoto = getPhotoMeta(story.photos.southBeachWaves);
-const orlandoPhoto = getPhotoMeta(story.photos.orlandoPark);
-const castlePhoto = getPhotoMeta(story.photos.disneyCastle);
+const [busPhoto, caribbeanPhoto, flightPhoto, southBeachPhoto, orlandoPhoto, castlePhoto] =
+  await Promise.all([
+    getPhotoMeta(story.photos.busRide),
+    getPhotoMeta(story.photos.caribbeanSea),
+    getPhotoMeta(story.photos.bogotaToMiami),
+    getPhotoMeta(story.photos.southBeachWaves),
+    getPhotoMeta(story.photos.orlandoPark),
+    getPhotoMeta(story.photos.disneyCastle),
+  ]);
 ---
 
 <BaseLayout
@@ -145,7 +153,7 @@ const castlePhoto = getPhotoMeta(story.photos.disneyCastle);
             type="button"
             data-story-photo-trigger
             data-photo-index={busPhoto.index}
-            data-photo-src={busPhoto.asset.src}
+            data-photo-src={busPhoto.lightboxSrc}
             data-photo-chapter={busPhoto.chapter}
             data-photo-location={busPhoto.location}
             data-photo-caption={busPhoto.caption}
@@ -186,7 +194,7 @@ const castlePhoto = getPhotoMeta(story.photos.disneyCastle);
           type="button"
           data-story-photo-trigger
           data-photo-index={caribbeanPhoto.index}
-          data-photo-src={caribbeanPhoto.asset.src}
+          data-photo-src={caribbeanPhoto.lightboxSrc}
           data-photo-chapter={caribbeanPhoto.chapter}
           data-photo-location={caribbeanPhoto.location}
           data-photo-caption={caribbeanPhoto.caption}
@@ -279,7 +287,7 @@ const castlePhoto = getPhotoMeta(story.photos.disneyCastle);
               type="button"
               data-story-photo-trigger
               data-photo-index={flightPhoto.index}
-              data-photo-src={flightPhoto.asset.src}
+              data-photo-src={flightPhoto.lightboxSrc}
               data-photo-chapter={flightPhoto.chapter}
               data-photo-location={flightPhoto.location}
               data-photo-caption={flightPhoto.caption}
@@ -351,7 +359,7 @@ const castlePhoto = getPhotoMeta(story.photos.disneyCastle);
             type="button"
             data-story-photo-trigger
             data-photo-index={southBeachPhoto.index}
-            data-photo-src={southBeachPhoto.asset.src}
+            data-photo-src={southBeachPhoto.lightboxSrc}
             data-photo-chapter={southBeachPhoto.chapter}
             data-photo-location={southBeachPhoto.location}
             data-photo-caption={southBeachPhoto.caption}
@@ -403,7 +411,7 @@ const castlePhoto = getPhotoMeta(story.photos.disneyCastle);
               type="button"
               data-story-photo-trigger
               data-photo-index={photo.index}
-              data-photo-src={photo.asset.src}
+              data-photo-src={photo.lightboxSrc}
               data-photo-chapter={photo.chapter}
               data-photo-location={photo.location}
               data-photo-caption={photo.caption}
@@ -645,7 +653,8 @@ const castlePhoto = getPhotoMeta(story.photos.disneyCastle);
     const renderPhoto = (idx: number) => {
       currentIdx = (idx + triggers.length) % triggers.length;
       const item = triggers[currentIdx];
-      lbImg.src = item.dataset.photoSrc || '';
+      const thumb = item.querySelector('img');
+      lbImg.src = item.dataset.photoSrc || thumb?.currentSrc || thumb?.src || '';
       lbImg.alt = item.dataset.photoLocation || '';
       if (lbChapter) lbChapter.textContent = item.dataset.photoChapter || '';
       if (lbLocation) lbLocation.textContent = item.dataset.photoLocation || '';

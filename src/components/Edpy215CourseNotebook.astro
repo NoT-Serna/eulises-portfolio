@@ -15,6 +15,7 @@ import Edpy215M1MappingPage from './notebook/edpy215/Edpy215M1MappingPage.astro'
 import Edpy215M1ObjectivesPage from './notebook/edpy215/Edpy215M1ObjectivesPage.astro';
 import Edpy215M1MaterialsPage from './notebook/edpy215/Edpy215M1MaterialsPage.astro';
 import Edpy215M1TimePage from './notebook/edpy215/Edpy215M1TimePage.astro';
+import Edpy215ActivityHtmlPage from './notebook/edpy215/Edpy215ActivityHtmlPage.astro';
 
 interface Props {
   mode?: 'inline' | 'modal';
@@ -191,6 +192,18 @@ const notebookPayload = JSON.stringify({
       <Edpy215M1ObjectivesPage mode={mode} labels={labels} />
       <Edpy215M1MaterialsPage mode={mode} labels={labels} />
       <Edpy215M1TimePage mode={mode} labels={labels} />
+      <Edpy215ActivityHtmlPage
+        mode={mode}
+        labels={labels}
+        page={EDPY215_NOTEBOOK_PAGES[9]}
+        filename="Page6.txt"
+      />
+      <Edpy215ActivityHtmlPage
+        mode={mode}
+        labels={labels}
+        page={EDPY215_NOTEBOOK_PAGES[10]}
+        filename="Page7.txt"
+      />
     </div>
   </div>
 

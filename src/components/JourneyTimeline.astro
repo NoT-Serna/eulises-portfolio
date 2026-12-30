@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { TIMELINE_IMAGES, UNIVERSITY_LOGOS } from '@assets/images/index';
 import type { Locale } from '@i18n/config';
 import { getLocalizedText, t } from '@i18n/utils';
@@ -14,20 +14,24 @@ interface Props {
 
 const { locale, items } = Astro.props;
 
-const localizedItems = items.map((item, index) => {
-  const image = TIMELINE_IMAGES[item.imageKey];
-  const logo = item.logoKey ? UNIVERSITY_LOGOS[item.logoKey] : undefined;
-  return {
-    ...item,
-    index,
-    image,
-    logo,
-    periodText: getLocalizedText(item.period, locale).text,
-    titleText: getLocalizedText(item.title, locale).text,
-    locationText: getLocalizedText(item.location, locale).text,
-    captionText: getLocalizedText(item.caption, locale).text,
-  };
-});
+const localizedItems = await Promise.all(
+  items.map(async (item, index) => {
+    const image = TIMELINE_IMAGES[item.imageKey];
+    const full = await getImage({ src: image, width: Math.min(image.width, 1400), format: 'webp' });
+    const logo = item.logoKey ? UNIVERSITY_LOGOS[item.logoKey] : undefined;
+    return {
+      ...item,
+      index,
+      image,
+      lightboxSrc: full.src,
+      logo,
+      periodText: getLocalizedText(item.period, locale).text,
+      titleText: getLocalizedText(item.title, locale).text,
+      locationText: getLocalizedText(item.location, locale).text,
+      captionText: getLocalizedText(item.caption, locale).text,
+    };
+  }),
+);
 ---
 
 <section
@@ -106,7 +110,7 @@ const localizedItems = items.map((item, index) => {
                   type="button"
                   data-timeline-photo-trigger
                   data-photo-index={idx}
-                  data-photo-src={item.image.src}
+                  data-photo-src={item.lightboxSrc}
                   data-photo-title={item.titleText}
                   data-photo-period={item.periodText}
                   data-photo-location={item.locationText}
@@ -344,7 +348,8 @@ const localizedItems = items.map((item, index) => {
     const renderLightboxItem = (idx: number) => {
       currentIdx = (idx + triggers.length) % triggers.length;
       const item = triggers[currentIdx];
-      lbImg.src = item.dataset.photoSrc || '';
+      const thumb = item.querySelector('img');
+      lbImg.src = item.dataset.photoSrc || thumb?.currentSrc || thumb?.src || '';
       lbImg.alt = item.dataset.photoTitle || '';
       if (lbTitle) lbTitle.textContent = item.dataset.photoTitle || '';
       if (lbPeriod) lbPeriod.textContent = item.dataset.photoPeriod || '';

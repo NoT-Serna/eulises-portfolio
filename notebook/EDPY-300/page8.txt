@@ -1,0 +1,227 @@
+<!-- MODULE 1 – PAGE 8: ACTIVITY 3 ACTIVE READING (WHILE YOU READ) -->
+<div id="m1p8" style="width:100%; max-width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:17px; line-height:1.65; color:#2B2B2B; background:#F6F2F2; border:1px solid #D8C6C8; border-radius:14px; overflow:hidden; margin:0 auto;">
+
+  <!-- HEADER -->
+  <div style="background:#7A0019; padding:28px 44px 30px; color:#ffffff;">
+    <div style="overflow:hidden; margin-bottom:18px;">
+      <span style="float:left; display:inline-block; background:#F8E3E6; color:#5E0A16; font-weight:bold; font-size:15px; letter-spacing:0.5px; padding:6px 16px; border-radius:20px;">Module 1</span>
+      <span style="float:right; display:inline-block; background:#ffffff; color:#7A0019; font-weight:bold; font-size:15px; padding:6px 16px; border-radius:20px;">Page 8</span>
+    </div>
+    <h1 style="margin:0; font-size:38px; font-weight:700; line-height:1.2; color:#ffffff;">Activity 3: Active Reading</h1>
+    <p style="margin:10px 0 16px; font-size:27px; line-height:1.3; color:#F8E3E6;">Educational Psychology: A Foundation for Teaching</p>
+    <div><span style="display:inline-block; border:1px solid rgba(255,255,255,0.7); color:#ffffff; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:20px; margin:0 8px 8px 0;">MLO 1.1 &middot; 1.2 &middot; 1.3 &middot; 1.5</span><span style="display:inline-block; border:1px solid rgba(255,255,255,0.7); color:#ffffff; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:20px; margin:0 8px 8px 0;">30 points</span><span style="display:inline-block; border:1px solid rgba(255,255,255,0.7); color:#ffffff; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:20px; margin:0 8px 8px 0;">While you read</span></div>
+  </div>
+
+  <!-- STRIPE -->
+  <div style="height:6px; background:#D98C96;"></div>
+
+  <!-- CONTENT -->
+  <div style="padding:32px 44px 36px;">
+
+    <!-- OVERVIEW -->
+    <div style="background:#ffffff; border:1px solid #E6D9DA; border-radius:14px; padding:26px 28px; box-sizing:border-box;">
+      <h2 style="margin:0; font-size:30px; font-weight:700; line-height:1.25; color:#4A0010;">Activity Overview</h2>
+      <div style="width:48px; height:4px; background:#D98C96; border-radius:2px; margin:10px 0 18px;"></div>
+      <p style="margin:0;">In this activity, you will read Chapter 1, <strong>Educational Psychology: A Foundation for Teaching</strong> (Slavin, 2021), and complete a chart of the chapter&rsquo;s main constructs while you read. For each construct, you will find the author&rsquo;s exact words and page number, then explain what the construct means for your teaching. Working with the author&rsquo;s exact words builds the evidence and APA citation skills you will use throughout this course.</p>
+    </div>
+
+    <!-- CONSTRUCT CHART -->
+    <div style="background:#ffffff; border:1px solid #E6D9DA; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <div style="margin-bottom:12px;"><span style="display:inline-block; background:#7A0019; color:#ffffff; font-weight:bold; font-size:15px; padding:5px 14px; border-radius:20px;">30 points</span></div>
+      <h2 style="margin:0; font-size:30px; font-weight:700; line-height:1.25; color:#4A0010;">Key Constructs Chart</h2>
+      <div style="width:48px; height:4px; background:#D98C96; border-radius:2px; margin:10px 0 18px;"></div>
+      <p style="margin:0 0 18px;">Complete the chart directly on this page as you read. The chapter is right below the chart. Column A is completed for you. Write Columns B and C for <strong>all 11 constructs</strong>, and click <strong>Save My Chart</strong> often so you can come back and finish later.</p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:16px; margin:0 0 20px;">
+        <div style="flex:1 1 230px; box-sizing:border-box; background:#ffffff; border:1px solid #E6D9DA; border-top:4px solid #7A0019; border-radius:10px; padding:16px 18px;">
+          <p style="margin:0; font-size:14px; font-weight:bold; letter-spacing:0.5px; color:#B03A48;">COLUMN A</p>
+          <p style="margin:4px 0 6px; font-size:21px; font-weight:700; line-height:1.3; color:#4A0010;">Construct</p>
+          <p style="margin:0; font-size:16px;">Given to you. These are the main constructs Slavin presents in Chapter 1.</p>
+        </div>
+        <div style="flex:1 1 230px; box-sizing:border-box; background:#ffffff; border:1px solid #E6D9DA; border-top:4px solid #7A0019; border-radius:10px; padding:16px 18px;">
+          <p style="margin:0; font-size:14px; font-weight:bold; letter-spacing:0.5px; color:#B03A48;">COLUMN B</p>
+          <p style="margin:4px 0 6px; font-size:21px; font-weight:700; line-height:1.3; color:#4A0010;">Direct Quotation and Page</p>
+          <p style="margin:0; font-size:16px;">Find where Slavin explains the construct. Copy his words exactly, in quotation marks, followed by an APA citation with the page number.</p>
+        </div>
+        <div style="flex:1 1 230px; box-sizing:border-box; background:#ffffff; border:1px solid #E6D9DA; border-top:4px solid #7A0019; border-radius:10px; padding:16px 18px;">
+          <p style="margin:0; font-size:14px; font-weight:bold; letter-spacing:0.5px; color:#B03A48;">COLUMN C</p>
+          <p style="margin:4px 0 6px; font-size:21px; font-weight:700; line-height:1.3; color:#4A0010;">Implications for Teaching</p>
+          <p style="margin:0; font-size:16px;">In your own words, explain what this construct means for how you will teach. Write 2&ndash;3 sentences.</p>
+        </div>
+      </div>
+
+      <div style="background:#FBF2F3; border:1px solid #E6D9DA; border-left:4px solid #B03A48; border-radius:10px; padding:14px 18px; margin:0 0 20px;">
+        <p style="margin:0 0 6px; font-weight:bold; color:#4A0010;">How to write Column B</p>
+        <p style="margin:0 0 6px; font-size:16px;">Use this format: <strong>&ldquo;Exact words from the textbook&rdquo; (Slavin, 2021, p. 00).</strong></p>
+        <ul style="margin:0; padding-left:22px; font-size:16px;">
+          <li style="margin:0 0 4px;">Copy the words exactly as they appear, including punctuation. Do not paraphrase.</li>
+          <li style="margin:0 0 4px;">Choose the sentence that best explains the construct, and keep each quotation under 40 words.</li>
+          <li style="margin:0;">Use the page number printed on the textbook page, not the page number shown by the PDF viewer.</li>
+        </ul>
+      </div>
+
+      <div id="m1a3-chart" style="background:#FBF2F3; border:1px solid #E6D9DA; border-radius:12px; padding:6px 20px 20px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:12px 0 4px;">
+          <span style="font-size:18px; font-weight:bold; color:#4A0010;">Your chart</span>
+          <span id="m1a3-progress" aria-live="polite" style="font-size:16px; font-weight:bold; color:#5E0A16;">0 of 11 constructs complete</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; padding:16px 0; border-top:1px solid #E6D9DA;">
+          <div style="flex:0 0 190px; min-width:0;"><p style="margin:0; font-size:14px; font-weight:bold; color:#B03A48;">A. CONSTRUCT</p><p style="margin:2px 0 0; font-size:19px; font-weight:700; line-height:1.3; color:#4A0010;">1. Educational Psychology</p><p id="m1a3-ok0" style="margin:6px 0 0; font-size:14px; font-weight:bold; color:#2E6B3F;"></p></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-b0" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">B. Direct quotation and page</label><textarea id="m1a3-b0" data-m1a3 rows="4" placeholder="&ldquo;Exact words&rdquo; (Slavin, 2021, p. 00)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-c0" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">C. Implications for teaching</label><textarea id="m1a3-c0" data-m1a3 rows="4" placeholder="What this means for your teaching (2&ndash;3 sentences)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+        </div><div style="display:flex; flex-wrap:wrap; gap:14px; padding:16px 0; border-top:1px solid #E6D9DA;">
+          <div style="flex:0 0 190px; min-width:0;"><p style="margin:0; font-size:14px; font-weight:bold; color:#B03A48;">A. CONSTRUCT</p><p style="margin:2px 0 0; font-size:19px; font-weight:700; line-height:1.3; color:#4A0010;">2. Pedagogy</p><p id="m1a3-ok1" style="margin:6px 0 0; font-size:14px; font-weight:bold; color:#2E6B3F;"></p></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-b1" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">B. Direct quotation and page</label><textarea id="m1a3-b1" data-m1a3 rows="4" placeholder="&ldquo;Exact words&rdquo; (Slavin, 2021, p. 00)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-c1" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">C. Implications for teaching</label><textarea id="m1a3-c1" data-m1a3 rows="4" placeholder="What this means for your teaching (2&ndash;3 sentences)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+        </div><div style="display:flex; flex-wrap:wrap; gap:14px; padding:16px 0; border-top:1px solid #E6D9DA;">
+          <div style="flex:0 0 190px; min-width:0;"><p style="margin:0; font-size:14px; font-weight:bold; color:#B03A48;">A. CONSTRUCT</p><p style="margin:2px 0 0; font-size:19px; font-weight:700; line-height:1.3; color:#4A0010;">3. Intentionality</p><p id="m1a3-ok2" style="margin:6px 0 0; font-size:14px; font-weight:bold; color:#2E6B3F;"></p></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-b2" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">B. Direct quotation and page</label><textarea id="m1a3-b2" data-m1a3 rows="4" placeholder="&ldquo;Exact words&rdquo; (Slavin, 2021, p. 00)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-c2" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">C. Implications for teaching</label><textarea id="m1a3-c2" data-m1a3 rows="4" placeholder="What this means for your teaching (2&ndash;3 sentences)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+        </div><div style="display:flex; flex-wrap:wrap; gap:14px; padding:16px 0; border-top:1px solid #E6D9DA;">
+          <div style="flex:0 0 190px; min-width:0;"><p style="margin:0; font-size:14px; font-weight:bold; color:#B03A48;">A. CONSTRUCT</p><p style="margin:2px 0 0; font-size:19px; font-weight:700; line-height:1.3; color:#4A0010;">4. Teacher Efficacy</p><p id="m1a3-ok3" style="margin:6px 0 0; font-size:14px; font-weight:bold; color:#2E6B3F;"></p></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-b3" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">B. Direct quotation and page</label><textarea id="m1a3-b3" data-m1a3 rows="4" placeholder="&ldquo;Exact words&rdquo; (Slavin, 2021, p. 00)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-c3" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">C. Implications for teaching</label><textarea id="m1a3-c3" data-m1a3 rows="4" placeholder="What this means for your teaching (2&ndash;3 sentences)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+        </div><div style="display:flex; flex-wrap:wrap; gap:14px; padding:16px 0; border-top:1px solid #E6D9DA;">
+          <div style="flex:0 0 190px; min-width:0;"><p style="margin:0; font-size:14px; font-weight:bold; color:#B03A48;">A. CONSTRUCT</p><p style="margin:2px 0 0; font-size:19px; font-weight:700; line-height:1.3; color:#4A0010;">5. Collective Efficacy</p><p id="m1a3-ok4" style="margin:6px 0 0; font-size:14px; font-weight:bold; color:#2E6B3F;"></p></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-b4" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">B. Direct quotation and page</label><textarea id="m1a3-b4" data-m1a3 rows="4" placeholder="&ldquo;Exact words&rdquo; (Slavin, 2021, p. 00)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-c4" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">C. Implications for teaching</label><textarea id="m1a3-c4" data-m1a3 rows="4" placeholder="What this means for your teaching (2&ndash;3 sentences)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+        </div><div style="display:flex; flex-wrap:wrap; gap:14px; padding:16px 0; border-top:1px solid #E6D9DA;">
+          <div style="flex:0 0 190px; min-width:0;"><p style="margin:0; font-size:14px; font-weight:bold; color:#B03A48;">A. CONSTRUCT</p><p style="margin:2px 0 0; font-size:19px; font-weight:700; line-height:1.3; color:#4A0010;">6. 21st Century Skills</p><p id="m1a3-ok5" style="margin:6px 0 0; font-size:14px; font-weight:bold; color:#2E6B3F;"></p></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-b5" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">B. Direct quotation and page</label><textarea id="m1a3-b5" data-m1a3 rows="4" placeholder="&ldquo;Exact words&rdquo; (Slavin, 2021, p. 00)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-c5" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">C. Implications for teaching</label><textarea id="m1a3-c5" data-m1a3 rows="4" placeholder="What this means for your teaching (2&ndash;3 sentences)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+        </div><div style="display:flex; flex-wrap:wrap; gap:14px; padding:16px 0; border-top:1px solid #E6D9DA;">
+          <div style="flex:0 0 190px; min-width:0;"><p style="margin:0; font-size:14px; font-weight:bold; color:#B03A48;">A. CONSTRUCT</p><p style="margin:2px 0 0; font-size:19px; font-weight:700; line-height:1.3; color:#4A0010;">7. College- and Career-Ready Standards</p><p id="m1a3-ok6" style="margin:6px 0 0; font-size:14px; font-weight:bold; color:#2E6B3F;"></p></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-b6" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">B. Direct quotation and page</label><textarea id="m1a3-b6" data-m1a3 rows="4" placeholder="&ldquo;Exact words&rdquo; (Slavin, 2021, p. 00)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-c6" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">C. Implications for teaching</label><textarea id="m1a3-c6" data-m1a3 rows="4" placeholder="What this means for your teaching (2&ndash;3 sentences)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+        </div><div style="display:flex; flex-wrap:wrap; gap:14px; padding:16px 0; border-top:1px solid #E6D9DA;">
+          <div style="flex:0 0 190px; min-width:0;"><p style="margin:0; font-size:14px; font-weight:bold; color:#B03A48;">A. CONSTRUCT</p><p style="margin:2px 0 0; font-size:19px; font-weight:700; line-height:1.3; color:#4A0010;">8. Principle</p><p id="m1a3-ok7" style="margin:6px 0 0; font-size:14px; font-weight:bold; color:#2E6B3F;"></p></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-b7" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">B. Direct quotation and page</label><textarea id="m1a3-b7" data-m1a3 rows="4" placeholder="&ldquo;Exact words&rdquo; (Slavin, 2021, p. 00)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-c7" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">C. Implications for teaching</label><textarea id="m1a3-c7" data-m1a3 rows="4" placeholder="What this means for your teaching (2&ndash;3 sentences)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+        </div><div style="display:flex; flex-wrap:wrap; gap:14px; padding:16px 0; border-top:1px solid #E6D9DA;">
+          <div style="flex:0 0 190px; min-width:0;"><p style="margin:0; font-size:14px; font-weight:bold; color:#B03A48;">A. CONSTRUCT</p><p style="margin:2px 0 0; font-size:19px; font-weight:700; line-height:1.3; color:#4A0010;">9. Law</p><p id="m1a3-ok8" style="margin:6px 0 0; font-size:14px; font-weight:bold; color:#2E6B3F;"></p></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-b8" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">B. Direct quotation and page</label><textarea id="m1a3-b8" data-m1a3 rows="4" placeholder="&ldquo;Exact words&rdquo; (Slavin, 2021, p. 00)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-c8" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">C. Implications for teaching</label><textarea id="m1a3-c8" data-m1a3 rows="4" placeholder="What this means for your teaching (2&ndash;3 sentences)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+        </div><div style="display:flex; flex-wrap:wrap; gap:14px; padding:16px 0; border-top:1px solid #E6D9DA;">
+          <div style="flex:0 0 190px; min-width:0;"><p style="margin:0; font-size:14px; font-weight:bold; color:#B03A48;">A. CONSTRUCT</p><p style="margin:2px 0 0; font-size:19px; font-weight:700; line-height:1.3; color:#4A0010;">10. Theory</p><p id="m1a3-ok9" style="margin:6px 0 0; font-size:14px; font-weight:bold; color:#2E6B3F;"></p></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-b9" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">B. Direct quotation and page</label><textarea id="m1a3-b9" data-m1a3 rows="4" placeholder="&ldquo;Exact words&rdquo; (Slavin, 2021, p. 00)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-c9" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">C. Implications for teaching</label><textarea id="m1a3-c9" data-m1a3 rows="4" placeholder="What this means for your teaching (2&ndash;3 sentences)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+        </div><div style="display:flex; flex-wrap:wrap; gap:14px; padding:16px 0; border-top:1px solid #E6D9DA;">
+          <div style="flex:0 0 190px; min-width:0;"><p style="margin:0; font-size:14px; font-weight:bold; color:#B03A48;">A. CONSTRUCT</p><p style="margin:2px 0 0; font-size:19px; font-weight:700; line-height:1.3; color:#4A0010;">11. InTASC Standards</p><p id="m1a3-ok10" style="margin:6px 0 0; font-size:14px; font-weight:bold; color:#2E6B3F;"></p></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-b10" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">B. Direct quotation and page</label><textarea id="m1a3-b10" data-m1a3 rows="4" placeholder="&ldquo;Exact words&rdquo; (Slavin, 2021, p. 00)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+          <div style="flex:1 1 260px; min-width:0;"><label for="m1a3-c10" style="display:block; font-size:14px; font-weight:bold; color:#B03A48; margin-bottom:4px;">C. Implications for teaching</label><textarea id="m1a3-c10" data-m1a3 rows="4" placeholder="What this means for your teaching (2&ndash;3 sentences)" style="display:block; width:100%; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; color:#2B2B2B; background:#ffffff; border:2px solid #D98C96; border-radius:8px; padding:10px 12px; resize:vertical;"></textarea></div>
+        </div>
+        <div style="border-top:1px solid #E6D9DA; padding-top:16px;">
+          <button type="button" id="m1a3-save" style="font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; padding:10px 20px; border-radius:22px; cursor:pointer; border:2px solid #7A0019; background:#7A0019; color:#ffffff; margin:0 10px 10px 0;">Save My Chart</button>
+          <button type="button" id="m1a3-copy" style="font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; padding:10px 20px; border-radius:22px; cursor:pointer; border:2px solid #7A0019; background:#7A0019; color:#ffffff; margin:0 10px 10px 0;">Copy Chart for Word</button>
+          <button type="button" id="m1a3-clear" style="font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; padding:10px 20px; border-radius:22px; cursor:pointer; border:2px solid #7A0019; background:#ffffff; color:#7A0019; margin:0 10px 10px 0;">Clear Chart</button>
+          <p id="m1a3-status" aria-live="polite" style="margin:4px 0 0; font-size:16px; color:#5E0A16;"></p>
+        </div>
+      </div>
+
+      <p style="margin:22px 0 4px; font-size:21px; font-weight:700; color:#4A0010;">Add your chart to your Word document</p>
+      <div style="display:flex; gap:14px; align-items:flex-start; margin-top:12px;">
+          <span style="flex:0 0 34px; height:34px; background:#7A0019; color:#fff; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:bold;">1</span>
+          <div style="flex:1; min-width:0;"><p style="margin:0; font-weight:bold; color:#4A0010;">Complete Columns B and C for all 11 constructs in the chart above.</p><p style="margin:2px 0 0; font-size:16px;">A check mark appears next to each construct when both columns are filled in.</p></div>
+        </div>
+      <div style="display:flex; gap:14px; align-items:flex-start; margin-top:12px;">
+          <span style="flex:0 0 34px; height:34px; background:#7A0019; color:#fff; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:bold;">2</span>
+          <div style="flex:1; min-width:0;"><p style="margin:0; font-weight:bold; color:#4A0010;">Click Save My Chart.</p><p style="margin:2px 0 0; font-size:16px;">Your chart is saved in this browser on this device, so you can come back and finish it. It is not sent to your instructor.</p></div>
+        </div>
+      <div style="display:flex; gap:14px; align-items:flex-start; margin-top:12px;">
+          <span style="flex:0 0 34px; height:34px; background:#7A0019; color:#fff; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:bold;">3</span>
+          <div style="flex:1; min-width:0;"><p style="margin:0; font-weight:bold; color:#4A0010;">Click Copy Chart for Word, then paste into your Word document.</p><p style="margin:2px 0 0; font-size:16px;">Your answers are copied as a table you can paste directly into Word (Ctrl + V, or Command + V on a Mac). If copying does not work in your browser, take screenshots of the completed chart instead.</p></div>
+        </div>
+    </div>
+
+    <!-- READING -->
+    <div style="background:#ffffff; border:1px solid #E6D9DA; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 style="margin:0; font-size:30px; font-weight:700; line-height:1.25; color:#4A0010;">Chapter 1 Reading</h2>
+      <div style="width:48px; height:4px; background:#D98C96; border-radius:2px; margin:10px 0 18px;"></div>
+      <p style="margin:0 0 18px;">Use this reader to complete the chart above. You can scroll between the chapter and your chart as you work. As you read, pay attention to the concepts of educational psychology, intentional teaching, teacher efficacy, and research-informed decision-making.</p>
+      <div style="position:relative; width:100%; height:700px; border-radius:12px; overflow:hidden; background:#ffffff; border:1px solid #E6D9DA;">
+        <iframe src="https://drive.google.com/file/d/1yU7unuv3B6W3Uhy9KQnGZ0IDB9LkYkEt/preview" title="Slavin (2021), Chapter 1: Educational Psychology: A Foundation for Teaching" style="display:block; width:100%; height:100%; border:0;"></iframe>
+      </div>
+    </div>
+
+    <!-- READY TO SUBMIT -->
+    <div style="background:#FBF2F3; border:1px solid #E6D9DA; border-left:4px solid #B03A48; border-radius:12px; padding:18px 22px; margin-top:24px;">
+      <p style="margin:0 0 4px; font-size:21px; font-weight:700; color:#4A0010;">Ready to submit?</p>
+      <p style="margin:0;">Paste your completed chart into your Module 1 Word document under the heading <strong>Activity 3: Active Reading</strong>, after Activity 2. Follow the setup and APA instructions from Activity 1, and list Slavin (2021) on your References page.</p>
+    </div>
+
+    <!-- WHAT YOU MUST SUBMIT -->
+    <div style="background:#ffffff; border:1px solid #E6D9DA; border-radius:14px; padding:26px 28px; box-sizing:border-box; margin-top:24px;">
+      <h2 style="margin:0; font-size:30px; font-weight:700; line-height:1.25; color:#4A0010;">What You Must Submit</h2>
+      <div style="width:48px; height:4px; background:#D98C96; border-radius:2px; margin:10px 0 18px;"></div>
+      <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:16px;">
+        <thead><tr><th style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#F8E3E6; color:#5E0A16; text-align:left;">Chart component</th><th style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#F8E3E6; color:#5E0A16; text-align:left;">What earns full credit</th><th style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#F8E3E6; color:#5E0A16; text-align:left; white-space:nowrap;">Points</th></tr></thead>
+        <tbody>
+          <tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Column B:</strong> Direct quotations</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;">For all 11 constructs, an exact quotation from Chapter 1 that explains the construct</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;">11 pts</td></tr>
+          <tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Column B:</strong> APA citations</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;">Quotation marks and a correct in-text citation with the page number for every quotation</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;">5 pts</td></tr>
+          <tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;"><strong>Column C:</strong> Implications for teaching</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;">For all 11 constructs, 2&ndash;3 sentences in your own words that explain a specific, realistic implication for your teaching</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top;">14 pts</td></tr>
+          <tr><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#FBF2F3; font-weight:bold;" colspan="2">Total</td><td style="border:1px solid #E6D9DA; padding:12px 14px; vertical-align:top; background:#FBF2F3; font-weight:bold;">30 pts</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('m1a3-chart');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+  var KEY = 'm1a3_chart_v1', N = 11;
+  var NAMES = ["Educational Psychology", "Pedagogy", "Intentionality", "Teacher Efficacy", "Collective Efficacy", "21st Century Skills", "College- and Career-Ready Standards", "Principle", "Law", "Theory", "InTASC Standards"];
+  var $ = function (id) { return document.getElementById(id); };
+  var status = $('m1a3-status');
+  function fields() { var o = []; for (var i = 0; i < N; i++) o.push([$('m1a3-b' + i), $('m1a3-c' + i)]); return o; }
+  function progress() {
+    var done = 0;
+    fields().forEach(function (p, i) {
+      var ok = p[0].value.trim() && p[1].value.trim();
+      $('m1a3-ok' + i).textContent = ok ? '\u2713 Complete' : '';
+      if (ok) done++;
+    });
+    $('m1a3-progress').textContent = done + ' of ' + N + ' constructs complete';
+  }
+  try {
+    var saved = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+    if (saved && saved.length) { fields().forEach(function (p, i) { if (saved[i]) { p[0].value = saved[i][0] || ''; p[1].value = saved[i][1] || ''; } }); status.textContent = 'Your saved chart was restored.'; }
+  } catch (e) {}
+  progress();
+  root.addEventListener('input', function (e) { if (e.target.hasAttribute('data-m1a3')) { progress(); status.textContent = ''; } });
+  $('m1a3-save').addEventListener('click', function () {
+    var ok = false;
+    try { window.localStorage.setItem(KEY, JSON.stringify(fields().map(function (p) { return [p[0].value, p[1].value]; }))); ok = true; } catch (e) {}
+    var time = new Date().toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+    status.textContent = ok ? 'Saved at ' + time + '.' : 'This browser could not save your chart. Copy it into your Word document now so you do not lose your work.';
+  });
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>'); }
+  $('m1a3-copy').addEventListener('click', function () {
+    var cell = 'border:1px solid #000; padding:6px; vertical-align:top; font-family:Times New Roman, serif; font-size:12pt;';
+    var h = '<table style="border-collapse:collapse; width:100%;"><tr><th style="' + cell + '">Construct</th><th style="' + cell + '">Direct Quotation and Page</th><th style="' + cell + '">Implications for Teaching</th></tr>';
+    fields().forEach(function (p, i) { h += '<tr><td style="' + cell + '">' + NAMES[i] + '</td><td style="' + cell + '">' + esc(p[0].value) + '</td><td style="' + cell + '">' + esc(p[1].value) + '</td></tr>'; });
+    h += '</table>';
+    var box = document.createElement('div');
+    box.style.cssText = 'position:fixed; left:-9999px; top:0;';
+    box.innerHTML = h; document.body.appendChild(box);
+    var ok = false;
+    try { var r = document.createRange(); r.selectNodeContents(box); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); ok = document.execCommand('copy'); s.removeAllRanges(); } catch (e) {}
+    document.body.removeChild(box);
+    status.textContent = ok ? 'Chart copied. Paste it into your Word document under the heading Activity 3: Active Reading.' : 'Your browser blocked copying. Take screenshots of your completed chart instead.';
+  });
+  var armed = false, timer;
+  $('m1a3-clear').addEventListener('click', function () {
+    var b = $('m1a3-clear');
+    if (!armed) { armed = true; b.textContent = 'Click again to erase everything'; status.textContent = 'This will erase all of your answers.'; timer = setTimeout(function () { armed = false; b.textContent = 'Clear Chart'; status.textContent = ''; }, 5000); return; }
+    clearTimeout(timer); armed = false; b.textContent = 'Clear Chart';
+    fields().forEach(function (p) { p[0].value = ''; p[1].value = ''; });
+    try { window.localStorage.removeItem(KEY); } catch (e) {}
+    progress(); status.textContent = 'The chart has been cleared.';
+  });
+})();
+</script>

@@ -228,21 +228,21 @@ const sessions = [
       </span>
       <button
         type="button"
-        data-book-goto="0"
+        data-book-goto="9"
         class="inline-flex items-center gap-2 rounded-lg bg-[#5FD3F3] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#0B2545] transition-colors hover:bg-[#9FE6F8]"
       >
-        <span>{labels.contents}</span>
-        <span aria-hidden="true">&crarr;</span>
+        <span>{labels.nextPage}: Activity 1: Warm-Up</span>
+        <span aria-hidden="true">&rarr;</span>
       </button>
     </footer>
   </div>
 
-  <!-- Tactile Folded Page-Corner Curl (Last page -> Back to Contents) -->
+  <!-- Tactile Folded Page-Corner Curl (Top-Right -> Next Page) -->
   <button
     type="button"
-    data-book-goto="0"
-    title={labels.contents}
-    aria-label={labels.contents}
-    class="book-corner-prev print:hidden"
+    data-book-goto="9"
+    title={labels.turnPageHint}
+    aria-label={`${labels.nextPage}: Activity 1: Warm-Up`}
+    class="book-corner-next print:hidden"
   />
 </article>
