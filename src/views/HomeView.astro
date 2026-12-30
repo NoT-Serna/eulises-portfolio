@@ -19,7 +19,7 @@ const [profile, slides, bioPage] = await Promise.all([
 ]);
 
 // Lowered crimson quick bar (mirrors UDC's CHOOSE YOUR PATH bar)
-const loweredBarLinks = (['teaching', 'service', 'research', 'narrative'] as const).map((slug) => ({
+const loweredBarLinks = (['narrative', 'teaching', 'service', 'research'] as const).map((slug) => ({
   slug,
   label: t(locale, `nav.${slug}` as const),
   href: getLocalizedPath(`/${slug}`, locale),

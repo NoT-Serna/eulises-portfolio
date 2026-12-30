@@ -40,7 +40,7 @@ const highlightStats = [
   },
 ];
 
-const portfolioPillars = (['teaching', 'service', 'research', 'narrative'] as const).map((slug) => ({
+const portfolioPillars = (['narrative', 'teaching', 'service', 'research'] as const).map((slug) => ({
   slug,
   label: t(locale, `nav.${slug}` as const),
   href: getLocalizedPath(`/${slug}`, locale),

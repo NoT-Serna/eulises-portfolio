@@ -18,7 +18,7 @@ const activeBase = stripLocalePrefix(currentPath);
 const homeHref = getLocalizedPath('/', locale);
 
 // Dropdown items inside "My UDC Portfolio"
-const udcPortfolioLinks = (['teaching', 'service', 'research', 'narrative'] as const).map((slug) => ({
+const udcPortfolioLinks = (['narrative', 'teaching', 'service', 'research'] as const).map((slug) => ({
   slug,
   label: t(locale, `nav.${slug}` as const),
   href: getLocalizedPath(`/${slug}`, locale),
